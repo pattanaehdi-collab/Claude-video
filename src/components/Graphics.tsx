@@ -59,7 +59,8 @@ const Hook: React.FC<{text: string; durationInFrames: number}> = ({text, duratio
 /** Sticker-style callout with optional emoji. */
 const CalloutView: React.FC<{c: Callout; durationInFrames: number}> = ({c, durationInFrames}) => {
   const {enter, exit, frame} = useInOut(durationInFrames);
-  const top = c.position === 'middle' ? SAFE.top + 420 : SAFE.top + 260;
+  const top =
+    c.position === 'middle' ? SAFE.top + 420 : c.position === 'lower' ? SAFE.top + 640 : SAFE.top + 260;
   return (
     <div
       style={{

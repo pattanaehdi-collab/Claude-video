@@ -1,6 +1,6 @@
 import type {Caption} from '@remotion/captions';
 
-export type SfxName = 'whoosh' | 'pop' | 'ding' | 'click' | 'impact' | 'riser' | 'sparkle';
+export type SfxName = 'whoosh' | 'pop' | 'ding' | 'click' | 'impact' | 'riser' | 'sparkle' | 'boing';
 
 export type SfxCue = {sfx: SfxName; atMs: number; volume?: number};
 
@@ -10,11 +10,13 @@ export type Callout = {
   startMs: number;
   endMs: number;
   /** vertical position inside the safe area: top or middle */
-  position?: 'top' | 'middle';
+  position?: 'top' | 'middle' | 'lower';
   color?: string;
 };
 
-export type Zoom = {startMs: number; endMs: number; scale: number};
+export type Zoom = {startMs: number; endMs: number; scale: number; /** zoom focus, % of frame */ originX?: number; originY?: number};
+
+export type EmojiBurst = {emoji: string; startMs: number; endMs: number; count?: number};
 
 export type EditPlan = {
   hook?: {text: string; startMs: number; endMs: number};
@@ -24,6 +26,9 @@ export type EditPlan = {
   keywords: string[];
   cta?: {text: string; startMs: number};
   sfx: SfxCue[];
+  bursts?: EmojiBurst[];
+  /** spelling fixes for the transcript: lowercase word -> replacement */
+  wordFixes?: Record<string, string>;
 };
 
 export type VideoMeta = {

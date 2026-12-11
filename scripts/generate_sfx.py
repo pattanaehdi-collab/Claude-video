@@ -89,3 +89,9 @@ for fr in notes:
     tt = t(0.09)
     parts.append(np.sin(2 * np.pi * fr * tt) * np.exp(-tt * 20))
 save("sparkle", np.concatenate(parts + [np.zeros(int(SR * 0.2))]), 0.55)
+
+# Boing: cartoon spring (pitch wobble), for comedic beats
+tt = t(0.7)
+f = 180 + 120 * np.sin(2 * np.pi * 9 * tt) * np.exp(-tt * 3) + 140 * tt
+boing = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 4)
+save("boing", boing * env(len(tt), 0.003, 0.15), 0.7)

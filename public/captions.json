@@ -1,0 +1,128 @@
+[
+  {
+    "text": "Makcik,",
+    "startMs": 520,
+    "endMs": 1260,
+    "timestampMs": 700,
+    "confidence": 0.976715
+  },
+  {
+    "text": " saya",
+    "startMs": 1260,
+    "endMs": 1460,
+    "timestampMs": 1340,
+    "confidence": 0.969428
+  },
+  {
+    "text": " nak",
+    "startMs": 1460,
+    "endMs": 1610,
+    "timestampMs": 1500,
+    "confidence": 0.991906
+  },
+  {
+    "text": " pesan",
+    "startMs": 1610,
+    "endMs": 1860,
+    "timestampMs": 1700,
+    "confidence": 0.574625
+  },
+  {
+    "text": " mie",
+    "startMs": 1860,
+    "endMs": 2010,
+    "timestampMs": 1960,
+    "confidence": 0.708665
+  },
+  {
+    "text": " goreng",
+    "startMs": 2010,
+    "endMs": 2310,
+    "timestampMs": 2140,
+    "confidence": 0.972602
+  },
+  {
+    "text": " mamak",
+    "startMs": 2310,
+    "endMs": 2640,
+    "timestampMs": 2440,
+    "confidence": 0.820594
+  },
+  {
+    "text": " dua",
+    "startMs": 2640,
+    "endMs": 2800,
+    "timestampMs": 2780,
+    "confidence": 0.408266
+  },
+  {
+    "text": " bungkus.",
+    "startMs": 2800,
+    "endMs": 3480,
+    "timestampMs": 2980,
+    "confidence": 0.996675
+  },
+  {
+    "text": " Okey,",
+    "startMs": 3480,
+    "endMs": 4190,
+    "timestampMs": 3980,
+    "confidence": 0.714741
+  },
+  {
+    "text": " baik.",
+    "startMs": 4190,
+    "endMs": 4880,
+    "timestampMs": 4280,
+    "confidence": 0.975208
+  },
+  {
+    "text": " Kenapa",
+    "startMs": 4880,
+    "endMs": 5160,
+    "timestampMs": 4960,
+    "confidence": 0.514674
+  },
+  {
+    "text": " lelaki",
+    "startMs": 5160,
+    "endMs": 5500,
+    "timestampMs": 5260,
+    "confidence": 0.960382
+  },
+  {
+    "text": " kau",
+    "startMs": 5500,
+    "endMs": 5640,
+    "timestampMs": 5580,
+    "confidence": 0.985282
+  },
+  {
+    "text": " rambut",
+    "startMs": 5640,
+    "endMs": 5960,
+    "timestampMs": 5680,
+    "confidence": 0.974416
+  },
+  {
+    "text": " macam",
+    "startMs": 5960,
+    "endMs": 6240,
+    "timestampMs": 6060,
+    "confidence": 0.952574
+  },
+  {
+    "text": " Maggie",
+    "startMs": 6240,
+    "endMs": 6570,
+    "timestampMs": 6400,
+    "confidence": 0.927101
+  },
+  {
+    "text": " ni?",
+    "startMs": 6570,
+    "endMs": 6920,
+    "timestampMs": 6600,
+    "confidence": 0.512903
+  }
+]

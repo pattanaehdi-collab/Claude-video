@@ -26,7 +26,7 @@ export const Root: React.FC = () => (
     calculateMetadata={async ({props}) => {
       const meta = await fetchJson<VideoMeta>('video-meta.json');
       const captions = (await fetchJson<Caption[]>('captions.json')) ?? [];
-      const fps = meta ? (meta.fps > 45 ? 60 : 30) : 30;
+      const fps = 30;
       return {
         fps,
         durationInFrames: meta ? Math.floor(meta.durationInSeconds * fps) : 300,

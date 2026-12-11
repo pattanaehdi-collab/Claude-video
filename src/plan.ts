@@ -5,7 +5,37 @@ import type {EditPlan, SfxCue, Zoom} from './types';
  * Hand-tuned edit for this video. Fill this in after reading the transcript
  * (public/captions.json). Anything set here replaces the automatic version.
  */
-export const MANUAL_PLAN: Partial<EditPlan> = {};
+// Video: mamak-stall comedy skit (8s). Girl orders mee goreng, camera pans to the
+// makcik, who roasts the husband's curly blonde hair: "rambut macam Maggi".
+// Beats (ms): order 520-3480 | pan ~3300 | "Okey, baik" 3480-4880 |
+// "Kenapa..." 4880 | "Maggi" 6240 | laugh 6900-8040.
+// Graphics sit low (above captions) so they never cover the faces.
+export const MANUAL_PLAN: Partial<EditPlan> = {
+  wordFixes: {mie: 'mee', maggie: 'Maggi'},
+  hook: {text: 'Bila makcik kedai terlalu jujur 😂', startMs: 0, endMs: 3000},
+  callouts: [
+    {text: 'Mee goreng x2', emoji: '🍜', startMs: 2000, endMs: 3500, position: 'lower', color: '#FF8A00'},
+    {text: 'Rambut Maggi?!', emoji: '🍜', startMs: 6240, endMs: 8040, position: 'lower', color: '#FF2D55'},
+  ],
+  zooms: [
+    {startMs: 4880, endMs: 6200, scale: 1.08, originX: 55, originY: 30},
+    {startMs: 6240, endMs: 8100, scale: 1.2, originX: 55, originY: 30},
+  ],
+  keywords: ['mee', 'goreng', 'mamak', 'maggi', 'rambut'],
+  cta: undefined,
+  bursts: [{emoji: '😂', startMs: 6700, endMs: 8040, count: 12}],
+  sfx: [
+    {sfx: 'impact', atMs: 0, volume: 0.45},
+    {sfx: 'pop', atMs: 2000, volume: 0.6},
+    {sfx: 'pop', atMs: 2640, volume: 0.45},
+    {sfx: 'whoosh', atMs: 3150, volume: 0.4},
+    {sfx: 'click', atMs: 4190, volume: 0.5},
+    {sfx: 'riser', atMs: 5050, volume: 0.25},
+    {sfx: 'impact', atMs: 6240, volume: 0.6},
+    {sfx: 'boing', atMs: 6300, volume: 0.55},
+    {sfx: 'sparkle', atMs: 6900, volume: 0.3},
+  ],
+};
 
 const clean = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}%]/gu, '');
 
