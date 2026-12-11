@@ -1,0 +1,27 @@
+{
+  "name": "claude-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion edit: transcription captions, motion graphics, SFX, TikTok/IG safe zones",
+  "scripts": {
+    "studio": "remotion studio",
+    "sfx": "python3 scripts/generate_sfx.py",
+    "transcribe": "node scripts/transcribe.mjs",
+    "render": "remotion render Main out/final.mp4",
+    "render:safezone": "remotion render Main out/preview-safezone.mp4 --props='{\"showSafeZone\":true}'"
+  },
+  "dependencies": {
+    "@remotion/captions": "^4.0.549",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/fonts": "^4.0.549",
+    "@remotion/install-whisper-cpp": "^4.0.549",
+    "@remotion/media-utils": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}

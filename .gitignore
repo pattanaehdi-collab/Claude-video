@@ -1,0 +1,5 @@
+node_modules
+.whisper
+out
+public/input.mp4
+public/*.mov
