@@ -16,3 +16,43 @@ Vertical 1080×1920 edit built with [Remotion](https://remotion.dev), safe for *
 - **Sound effects** (`public/sfx`, synthesized by `npm run sfx`, royalty-free): whoosh, pop, ding, click, impact, riser, sparkle.
 - **Safe zones** (`src/safe-zone.ts`): the stricter of TikTok and IG Reels on each side:
   top 260px, bottom 520px, left 70px, right 160px. All text stays inside the 850×1140 safe box.
+
+---
+
+## Explainer template (faceless "rajah" style)
+
+A second composition, **`Explainer`**, for faceless explainer / soft-sell videos with no footage. It has a cream grid background with a soft glow, big karaoke text at the top (grey words turn dark as they are spoken, keywords in colour, a yellow highlighter), one big sticker picture per sentence, a brand sticker, a progress bar and a `RAJAH 01 · …` footer.
+
+### Cara guna (BM)
+1. **Tulis skrip** dalam `src/explainer/script.ts`. Satu scene = satu ayat voiceover:
+   ```ts
+   {
+     text: 'AIR MANI LELAKI|ANTARA TEMPAT|PALING BANYAK ZINK', // | = baris baru
+     colors: {ZINK: 'green'},          // warna kata kunci
+     marker: ['ZINK'],                 // highlighter kuning
+     visual: {type: 'element', symbol: 'Zn', number: 30, name: 'ZINK', badge: 'PALING BANYAK', sideEmoji: '💪'},
+     label: 'TINGGI ZINK',             // pill bawah gambar (optional)
+     stamp: 'HARI-HARI?',              // cop merah senget (optional)
+     glow: 'green',                    // warna cahaya belakang
+   }
+   ```
+2. **Preview tanpa suara:** `npm run studio` → pilih `Explainer`. Masa setiap scene dikira automatik dari bilangan perkataan.
+3. **Tambah voiceover:** letak `public/explainer/voiceover.mp3`, jalankan `npm run transcribe:vo`, kemudian buka komen `voiceover` + `captions` dalam `script.ts`. Teks akan bertukar warna ikut suara, perkataan demi perkataan. Pastikan `text` sama dengan apa yang disebut (ejaan sikit lain tak apa).
+4. **Gambar produk:** letak PNG tanpa background dalam `public/explainer/`, dan guna `visual: {type: 'product', src: 'explainer/produk.png'}`.
+5. **Render:** `npm run render:explainer` → `out/explainer.mp4` (`npm run render:explainer:safezone` untuk semak safe zone).
+
+### Visual types
+| type | Example | What it does |
+|---|---|---|
+| `emoji` | `{type:'emoji', emoji:'🍌', anim:'droop'}` | big sticker emoji; anim `pop` `bounce` `wiggle` `droop` `float` |
+| `emojiRow` | `{type:'emojiRow', items:['🍞','🍛'], cross:true}` | appear one by one with the voice, red ❌ at the end |
+| `swarm` | `{type:'swarm', emoji:['📷','🎵']}` | emojis swimming across |
+| `element` | `{type:'element', symbol:'Zn', number:30, name:'ZINK'}` | periodic-table tile + badge |
+| `meter` | `{type:'meter', label:'Zn', from:64, to:28, drops:true}` | jar draining/filling with % |
+| `battery` | `{type:'battery', from:17, to:96}` | phone battery, red → green |
+| `counter` | `{type:'counter', to:48, suffix:'%'}` | big number counting up when the number is spoken |
+| `product` | `{type:'product', src:'explainer/produk.png', caption:'SEBIJI SEHARI'}` | product with rotating sun rays |
+| `image` | `{type:'image', src:'explainer/ikon.png'}` | any picture with sticker outline |
+
+Colours: `green red orange yellow purple blue pink teal gray` or any `#hex`.
+Files: `src/explainer/` (`script.ts` content, `Explainer.tsx` layout, `KaraokeTitle.tsx` text, `visuals.tsx` pictures, `timing.ts` voice sync, `theme.ts` colours).

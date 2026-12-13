@@ -1,0 +1,86 @@
+import type {SfxName} from '../types';
+
+/**
+ * Colour names usable in `colors`, `glow` etc. Any hex value (#RRGGBB) also works.
+ */
+export type ColorName = 'green' | 'red' | 'orange' | 'yellow' | 'purple' | 'blue' | 'pink' | 'teal' | 'gray';
+export type Color = ColorName | `#${string}`;
+
+/** The one big "rajah" (picture) in the middle of a scene. */
+export type Visual =
+  /** One big sticker emoji. anim: pop (default), bounce, wiggle, droop (wilts), float */
+  | {type: 'emoji'; emoji: string; anim?: 'pop' | 'bounce' | 'wiggle' | 'droop' | 'float'}
+  /** Emojis that appear one by one while the line is spoken. cross: red X over them at the end */
+  | {type: 'emojiRow'; items: string[]; cross?: boolean}
+  /** Emojis swimming across the screen (e.g. fish, cells, apps) */
+  | {type: 'swarm'; emoji: string | string[]; count?: number}
+  /** Periodic-table style tile, e.g. Zn / 30 / ZINK */
+  | {type: 'element'; symbol: string; number?: number; name?: string; badge?: string; sideEmoji?: string}
+  /** Tall jar that fills/drains from `from`% to `to`%. drops: little blobs dripping out */
+  | {type: 'meter'; label: string; from: number; to: number; drops?: boolean}
+  /** Phone battery from `from`% to `to`% (red -> orange -> green) */
+  | {type: 'battery'; from: number; to: number}
+  /** Big counting number, e.g. 48% */
+  | {type: 'counter'; to: number; from?: number; prefix?: string; suffix?: string; color?: Color}
+  /** Product shot. src = file in public/ (transparent PNG). No src = placeholder bottle */
+  | {type: 'product'; src?: string; name?: string; rays?: boolean; caption?: string}
+  /** Any picture from public/ (PNG/SVG/JPG) */
+  | {type: 'image'; src: string; height?: number; anim?: 'pop' | 'bounce' | 'wiggle' | 'float'};
+
+export type Scene = {
+  /**
+   * The words on screen, exactly as spoken. Use `|` to break lines:
+   * 'AIR MANI LELAKI|ANTARA TEMPAT|PALING BANYAK'. Each line auto-sizes to the width,
+   * so short lines come out big.
+   */
+  text: string;
+  /** WORD -> colour, e.g. {ZINK: 'green', BENIH: 'red'} (matched without punctuation) */
+  colors?: Record<string, Color>;
+  /** Words that get a yellow highlighter swipe when spoken */
+  marker?: string[];
+  visual?: Visual;
+  /** White pill label under the picture (e.g. 'TINGGI ZINK') */
+  label?: string;
+  /** Red rotated stamp that slams in near the end (e.g. 'HARI-HARI?') */
+  stamp?: string;
+  /** Soft background glow colour for this scene */
+  glow?: Color;
+  /** Length when there is no voiceover (default: from word count) */
+  durationMs?: number;
+  /** Sound when the scene starts. null = silent. Default 'pop' */
+  sfx?: SfxName | null;
+  /** Small footer text, default 'RAJAH 01 · EMOJI' */
+  footer?: string;
+};
+
+export type ExplainerConfig = {
+  /** Logo sticker text, top left */
+  brand: string;
+  /** Voiceover in public/, e.g. 'explainer/voiceover.mp3'. Omit to render silent with auto timing */
+  voiceover?: string;
+  /** Word timings from `npm run transcribe:vo`, e.g. 'explainer/captions.json' */
+  captions?: string;
+  /** Background music in public/ (optional) */
+  music?: string;
+  musicVolume?: number;
+  /** Reading speed used when there is no voiceover (words per second) */
+  wordsPerSecond?: number;
+  scenes: Scene[];
+};
+
+export type TimedWord = {
+  text: string;
+  /** when the word is spoken, ms relative to the scene start */
+  atMs: number;
+};
+
+export type TimedScene = {
+  index: number;
+  scene: Scene;
+  startMs: number;
+  endMs: number;
+  lines: TimedWord[][];
+  /** relative ms of the first / last spoken word */
+  spokenStartMs: number;
+  spokenEndMs: number;
+};
