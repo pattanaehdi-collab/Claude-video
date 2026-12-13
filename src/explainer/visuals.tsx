@@ -98,7 +98,10 @@ const RedCross: React.FC<{size: number; p: number}> = ({size, p}) => (
 const EmojiRowVisual: React.FC<{v: Extract<Visual, {type: 'emojiRow'}>; ctx: VisualCtx}> = ({v, ctx}) => {
   const {frame, fps} = useMs();
   const n = v.items.length;
-  const size = Math.min(230, 760 / (n + (v.cross ? 0.8 : 0)));
+  // count glyphs (an item can be two emojis, e.g. '🚫🍬'); emoji glyphs are ~1.2em wide
+  const seg = new Intl.Segmenter();
+  const units = v.items.reduce((a, e) => a + [...seg.segment(e)].length, 0) + (v.cross ? 0.9 : 0);
+  const size = Math.min(220, 820 / (units * 1.35));
   const span = Math.max(600, ctx.spokenEndMs - ctx.spokenStartMs);
   const crossP = spring({frame: frame - Math.round(((ctx.spokenEndMs - 100) / 1000) * fps), fps, config: {damping: 10, stiffness: 200}});
   return (
@@ -331,12 +334,13 @@ const CounterVisual: React.FC<{v: Extract<Visual, {type: 'counter'}>; ctx: Visua
     easing: Easing.out(Easing.cubic),
   });
   const decimals = Number.isInteger(v.to) ? 0 : 1;
+  const chars = `${v.prefix ?? ''}${v.to.toFixed(decimals)}${v.suffix ?? ''}`.length;
   return (
     <div
       style={{
         fontFamily,
         fontWeight: 900,
-        fontSize: 360,
+        fontSize: Math.min(360, 880 / (chars * 0.78)),
         lineHeight: 1,
         color: color(v.color, '#E5362F'),
         WebkitTextStroke: `14px ${INK}`,

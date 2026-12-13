@@ -6,15 +6,32 @@ import type {ExplainerConfig} from './types';
  * One scene = one sentence of the voiceover. Write `text` exactly as it is spoken
  * (use | for line breaks), then pick one picture (`visual`) that shows what the sentence means.
  *
- * Example below: "why does your phone battery die so fast" -> powerbank soft-sell.
- * Swap in your own topic, product and brand.
+ * Video: Careleaf Biotin 10000 mcg Gummies (keratin 25 mg + horsetail extract).
+ * Structure: hook -> fact -> problem -> science -> "takkan nak..." -> product -> features -> CTA.
+ * Claims kept to what is on the label (hair, skin & nail health, sugar free, halal, 60 gummies)
+ * plus general nutrition facts. No "cure / treat / stop hair loss" claims (TikTok Shop rejects them).
+ *
+ * VOICEOVER (read it like this, ~38s):
+ *   Sis perasan tak, rambut gugur penuh sikat?
+ *   Normal gugur 50 hingga 100 helai sehari.
+ *   Tapi kalau lebih dari tu, rambut makin nipis.
+ *   Rambut kau sebenarnya dibina dari protein keratin.
+ *   Dan biotin, vitamin B7, antara vitamin yang badan guna untuk rambut.
+ *   Kalau tak cukup biotin, rambut boleh jadi rapuh.
+ *   Tapi takkan nak makan kuning telur hari-hari?
+ *   Cara senang: Careleaf Biotin Gummies.
+ *   Sepuluh ribu mikrogram biotin, tambah keratin 25 miligram.
+ *   Plus ekstrak horsetail, sumber silika semula jadi.
+ *   Rasa oren, bebas gula, dan halal.
+ *   Jaga rambut, kulit dan kuku. Tekan beg kuning sebelum habis stok.
  */
 export const EXPLAINER: ExplainerConfig = {
-  brand: 'BRAND KAU ✏️',
+  brand: 'CARELEAF 🌿',
+  wordsPerSecond: 3.2, // preview speed without voiceover
 
-  // 1) Put your voiceover at public/explainer/voiceover.mp3
+  // 1) Rakam voiceover di atas -> public/explainer/voiceover.mp3
   // 2) npm run transcribe:vo   (writes public/explainer/captions.json)
-  // 3) Uncomment these two lines. Without them the video renders silent with automatic timing.
+  // 3) Buang // pada dua baris ni:
   // voiceover: 'explainer/voiceover.mp3',
   // captions: 'explainer/captions.json',
 
@@ -22,84 +39,103 @@ export const EXPLAINER: ExplainerConfig = {
   // musicVolume: 0.1,
 
   scenes: [
-    // HOOK
+    // ── HOOK ─────────────────────────────────────────────
     {
-      text: 'BRO PERNAH TAK|PHONE KAU MATI|TENGAH JALAN?',
-      colors: {MATI: 'red'},
-      visual: {type: 'emoji', emoji: '📱', anim: 'wiggle'},
+      text: 'SIS PERASAN TAK|RAMBUT GUGUR|PENUH SIKAT?',
+      colors: {GUGUR: 'red'},
+      marker: ['GUGUR'],
+      visual: {type: 'emoji', emoji: '😩', anim: 'wiggle'},
       glow: 'red',
     },
+    // ── FACT ─────────────────────────────────────────────
     {
-      text: 'PAGI BATERI PENUH|TENGAH HARI DAH|TINGGAL 20%',
-      colors: {'20%': 'red'},
-      visual: {type: 'battery', from: 100, to: 20},
+      text: 'NORMAL GUGUR|50 HINGGA 100 HELAI|SEHARI',
+      colors: {'50': 'green', '100': 'green'},
+      visual: {type: 'counter', from: 0, to: 100, color: 'green'},
+      label: 'HELAI SEHARI',
+      glow: 'green',
+    },
+    // ── PROBLEM ──────────────────────────────────────────
+    {
+      text: 'TAPI KALAU LEBIH|DARI TU|RAMBUT MAKIN NIPIS',
+      colors: {NIPIS: 'red'},
+      visual: {type: 'meter', label: 'RAMBUT', from: 90, to: 30, drops: true},
       glow: 'orange',
     },
-    // WHY (science bit)
+    // ── SCIENCE ──────────────────────────────────────────
     {
-      text: 'BATERI PHONE GUNA|LITIUM',
-      colors: {LITIUM: 'teal'},
-      marker: ['LITIUM'],
-      visual: {type: 'element', symbol: 'Li', number: 3, name: 'LITIUM', badge: 'SENSITIF', sideEmoji: '🔋'},
-      glow: 'teal',
-    },
-    {
-      text: 'DAN LITIUM|TAK SUKA|PANAS',
-      colors: {PANAS: 'red'},
-      visual: {type: 'emoji', emoji: '🔥', anim: 'bounce'},
-      label: 'CEPAT ROSAK',
-      glow: 'red',
-    },
-    {
-      text: 'APPS YANG BUKA|DI BELAKANG|SEDUT BATERI|SENYAP-SENYAP',
-      colors: {APPS: 'purple'},
-      visual: {type: 'swarm', emoji: ['📷', '🎵', '💬', '🎮', '🗺️']},
+      text: 'RAMBUT KAU SEBENARNYA|DIBINA DARI|PROTEIN KERATIN',
+      colors: {KERATIN: 'purple'},
+      marker: ['KERATIN'],
+      visual: {type: 'emoji', emoji: '🧬', anim: 'float'},
+      label: 'KERATIN',
       glow: 'purple',
     },
     {
-      text: 'MAKIN BANYAK APP|MAKIN LAJU|TENAGA KELUAR',
-      colors: {TENAGA: 'yellow'},
-      visual: {type: 'meter', label: '⚡', from: 80, to: 25, drops: true},
-      glow: 'blue',
+      text: 'DAN BIOTIN VITAMIN B7|ANTARA VITAMIN|YANG BADAN GUNA|UNTUK RAMBUT',
+      colors: {BIOTIN: 'green', B7: 'green'},
+      visual: {type: 'element', symbol: 'B7', number: 7, name: 'BIOTIN', badge: 'VITAMIN B', sideEmoji: '💇‍♀️'},
+      glow: 'green',
     },
-    // PROBLEM WITH THE OBVIOUS FIX
     {
-      text: 'TAPI TAKKAN NAK|BAWA CHARGER|KE MANA-MANA?',
-      colors: {CHARGER: 'blue'},
-      marker: ['CHARGER'],
-      visual: {type: 'emojiRow', items: ['🔌', '🎒', '🔌'], cross: true},
-      stamp: 'SETIAP HARI?',
-      glow: 'gray',
+      text: 'KALAU TAK CUKUP BIOTIN|RAMBUT BOLEH JADI|RAPUH',
+      colors: {RAPUH: 'red', BIOTIN: 'green'},
+      visual: {type: 'meter', label: 'B7', from: 75, to: 20, drops: true},
+      glow: 'red',
     },
-    // PRODUCT
+    // ── "TAKKAN NAK..." ──────────────────────────────────
     {
-      text: 'CARA MUDAH:|POWERBANK POKET',
-      colors: {POWERBANK: 'green', POKET: 'green'},
-      visual: {type: 'product', name: 'POWERBANK', caption: 'SAIZ POKET'},
+      text: 'TAPI TAKKAN NAK MAKAN|KUNING TELUR|HARI-HARI?',
+      colors: {KUNING: 'yellow', TELUR: 'yellow'},
+      marker: ['HARI-HARI?'],
+      visual: {type: 'emojiRow', items: ['🥚', '🍳', '🥚'], cross: true},
+      stamp: 'HARI-HARI?',
       glow: 'yellow',
+    },
+    // ── PRODUCT ──────────────────────────────────────────
+    {
+      text: 'CARA SENANG:|CARELEAF BIOTIN|GUMMIES',
+      colors: {CARELEAF: 'green', BIOTIN: 'green', GUMMIES: 'orange'},
+      visual: {type: 'product', src: 'explainer/careleaf-biotin.png', caption: 'GUMMIES'},
+      glow: 'green',
       sfx: 'sparkle',
     },
     {
-      text: 'SEKALI CAS|BOLEH ISI PENUH|3 KALI',
-      colors: {'3': 'red', KALI: 'red'},
-      visual: {type: 'counter', to: 3, suffix: 'X'},
-      label: 'CAS PENUH',
-      glow: 'pink',
+      text: '10000 MCG BIOTIN|TAMBAH KERATIN 25MG',
+      colors: {'10000': 'orange', MCG: 'orange', KERATIN: 'purple', '25MG': 'purple'},
+      visual: {type: 'counter', to: 10000, color: 'orange'},
+      label: 'MCG BIOTIN + KERATIN',
+      glow: 'orange',
     },
-    // PAYOFF + CTA
     {
-      text: 'ISI BALIK|BATERI KAU',
-      colors: {BATERI: 'green'},
-      marker: ['BATERI'],
-      visual: {type: 'battery', from: 17, to: 96},
-      glow: 'green',
+      text: 'PLUS EKSTRAK HORSETAIL|SUMBER SILIKA|SEMULA JADI',
+      colors: {HORSETAIL: 'green', SILIKA: 'teal'},
+      marker: ['SILIKA'],
+      visual: {type: 'emoji', emoji: '🌿', anim: 'float'},
+      label: 'HORSETAIL',
+      glow: 'teal',
+    },
+    {
+      text: 'RASA OREN|BEBAS GULA|DAN HALAL',
+      colors: {OREN: 'orange', GULA: 'green', HALAL: 'green'},
+      visual: {type: 'emojiRow', items: ['🍊', '🚫🍬', '✅']},
+      label: '60 GUMMIES SEBOTOL',
+      glow: 'orange',
+    },
+    // ── PAYOFF + CTA ─────────────────────────────────────
+    {
+      text: 'JAGA RAMBUT|KULIT DAN KUKU',
+      colors: {RAMBUT: 'purple', KULIT: 'pink', KUKU: 'pink'},
+      visual: {type: 'emojiRow', items: ['💇‍♀️', '✨', '💅']},
+      glow: 'pink',
     },
     {
       text: 'TEKAN BEG KUNING|SEBELUM HABIS STOK',
       colors: {KUNING: 'yellow'},
-      visual: {type: 'emoji', emoji: '🛒', anim: 'bounce'},
+      marker: ['KUNING'],
+      visual: {type: 'product', src: 'explainer/careleaf-biotin.png'},
       label: 'BEG KUNING 👇',
-      glow: 'orange',
+      glow: 'yellow',
     },
   ],
 };
