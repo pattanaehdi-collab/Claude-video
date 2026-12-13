@@ -11,7 +11,8 @@
     "render:safezone": "remotion render Main out/preview-safezone.mp4 --props='{\"showSafeZone\":true}'",
     "transcribe:vo": "node scripts/transcribe.mjs --input public/explainer/voiceover.mp3 --out public/explainer/captions.json",
     "render:explainer": "remotion render Explainer out/explainer.mp4",
-    "render:explainer:safezone": "remotion render Explainer out/explainer-safezone.mp4 --props='{\"showSafeZone\":true}'"
+    "render:explainer:safezone": "remotion render Explainer out/explainer-safezone.mp4 --props='{\"showSafeZone\":true}'",
+    "voiceover": "python3 scripts/make_voiceover.py"
   },
   "dependencies": {
     "@remotion/captions": "^4.0.549",

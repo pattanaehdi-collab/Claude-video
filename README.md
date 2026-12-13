@@ -37,7 +37,8 @@ A second composition, **`Explainer`**, for faceless explainer / soft-sell videos
    }
    ```
 2. **Preview tanpa suara:** `npm run studio` → pilih `Explainer`. Masa setiap scene dikira automatik dari bilangan perkataan.
-3. **Tambah voiceover:** letak `public/explainer/voiceover.mp3`, jalankan `npm run transcribe:vo`, kemudian buka komen `voiceover` + `captions` dalam `script.ts`. Teks akan bertukar warna ikut suara, perkataan demi perkataan. Pastikan `text` sama dengan apa yang disebut (ejaan sikit lain tak apa).
+3. **Voiceover AI (paling senang):** tulis ayat yang dibaca dalam `public/explainer/voiceover.txt` (satu ayat satu baris, eja ikut bunyi, contoh `Kerlif`, `B tujuh`), kemudian `pip install edge-tts` dan `npm run voiceover` (pilihan: `-- --voice ms-MY-OsmanNeural` untuk suara lelaki, `-- --rate +10%` untuk lebih perlahan). Ini tulis `voiceover.mp3` dan `captions.json` terus, tak perlu whisper.
+   **Atau suara sendiri:** letak `public/explainer/voiceover.mp3`, jalankan `npm run transcribe:vo`, kemudian buka komen `voiceover` + `captions` dalam `script.ts`. Teks akan bertukar warna ikut suara, perkataan demi perkataan. Pastikan `text` sama dengan apa yang disebut (ejaan sikit lain tak apa).
 4. **Gambar produk:** letak PNG tanpa background dalam `public/explainer/`, dan guna `visual: {type: 'product', src: 'explainer/produk.png'}`.
 5. **Render:** `npm run render:explainer` → `out/explainer.mp4` (`npm run render:explainer:safezone` untuk semak safe zone).
 

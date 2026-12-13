@@ -32,8 +32,8 @@ export const EXPLAINER: ExplainerConfig = {
   // 1) Rakam voiceover di atas -> public/explainer/voiceover.mp3
   // 2) npm run transcribe:vo   (writes public/explainer/captions.json)
   // 3) Buang // pada dua baris ni:
-  // voiceover: 'explainer/voiceover.mp3',
-  // captions: 'explainer/captions.json',
+  voiceover: 'explainer/voiceover.mp3',
+  captions: 'explainer/captions.json',
 
   // music: 'explainer/music.mp3',
   // musicVolume: 0.1,
