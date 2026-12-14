@@ -2,6 +2,7 @@ import React from 'react';
 import {
   Easing,
   Img,
+  OffthreadVideo,
   interpolate,
   interpolateColors,
   random,
@@ -411,6 +412,34 @@ const ProductVisual: React.FC<{v: Extract<Visual, {type: 'product'}>; ctx: Visua
   );
 };
 
+const ClipVisual: React.FC<{v: Extract<Visual, {type: 'clip'}>}> = ({v}) => {
+  const pop = usePop();
+  const {fps} = useVideoConfig();
+  const w = v.width ?? 470;
+  const h = v.height ?? 540;
+  return (
+    <div
+      style={{
+        width: w,
+        height: h,
+        borderRadius: 36,
+        border: `8px solid ${INK}`,
+        overflow: 'hidden',
+        background: INK,
+        boxShadow: HARD_SHADOW,
+        transform: `scale(${pop}) rotate(${v.rotate ?? -2}deg)`,
+      }}
+    >
+      <OffthreadVideo
+        src={staticFile(v.src)}
+        muted
+        startFrom={Math.round((v.startFrom ?? 0) * fps)}
+        style={{width: '100%', height: '100%', objectFit: 'cover'}}
+      />
+    </div>
+  );
+};
+
 export const VisualView: React.FC<{v: Visual; ctx: VisualCtx}> = ({v, ctx}) => {
   switch (v.type) {
     case 'emoji':
@@ -431,6 +460,8 @@ export const VisualView: React.FC<{v: Visual; ctx: VisualCtx}> = ({v, ctx}) => {
       return <ProductVisual v={v} ctx={ctx} />;
     case 'image':
       return <ImageVisual v={v} ctx={ctx} />;
+    case 'clip':
+      return <ClipVisual v={v} />;
   }
 };
 

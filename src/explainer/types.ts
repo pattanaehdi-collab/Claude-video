@@ -25,7 +25,13 @@ export type Visual =
   /** Product shot. src = file in public/ (transparent PNG). No src = placeholder bottle */
   | {type: 'product'; src?: string; name?: string; rays?: boolean; caption?: string}
   /** Any picture from public/ (PNG/SVG/JPG) */
-  | {type: 'image'; src: string; height?: number; anim?: 'pop' | 'bounce' | 'wiggle' | 'float'};
+  | {type: 'image'; src: string; height?: number; anim?: 'pop' | 'bounce' | 'wiggle' | 'float'}
+  /**
+   * Video clip from public/ (e.g. made in Google Flow / Veo), shown muted in a rounded sticker
+   * frame. startFrom = seconds to skip at the start of the clip. If the clip is shorter than the
+   * scene it holds its last frame.
+   */
+  | {type: 'clip'; src: string; startFrom?: number; width?: number; height?: number; rotate?: number};
 
 export type Scene = {
   /**

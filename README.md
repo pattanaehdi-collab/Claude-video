@@ -54,6 +54,7 @@ A second composition, **`Explainer`**, for faceless explainer / soft-sell videos
 | `counter` | `{type:'counter', to:48, suffix:'%'}` | big number counting up when the number is spoken |
 | `product` | `{type:'product', src:'explainer/produk.png', caption:'SEBIJI SEHARI'}` | product with rotating sun rays |
 | `image` | `{type:'image', src:'explainer/ikon.png'}` | any picture with sticker outline |
+| `clip` | `{type:'clip', src:'explainer/klip.mp4', startFrom:1}` | video clip (e.g. from Google Flow / Veo), muted, in a rounded frame; holds its last frame if shorter than the scene |
 
 Colours: `green red orange yellow purple blue pink teal gray` or any `#hex`.
 Files: `src/explainer/` (`script.ts` content, `Explainer.tsx` layout, `KaraokeTitle.tsx` text, `visuals.tsx` pictures, `timing.ts` voice sync, `theme.ts` colours).
