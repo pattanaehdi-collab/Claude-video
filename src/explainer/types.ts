@@ -39,7 +39,9 @@ export type Visual =
    * under a magnifier), 'week-1'..'week-4' (4-week calendar, that week ticks off),
    * 'creaky-knee' (knee with KRAT! KRUP! sounds), and combined scenes: 'elders-collagen',
    * 'week-1-moist', 'week-4-floor', 'creaky-knee-skin', 'ingredients' (blood orange, pomegranate,
-   * fish 900MG, raspberry), 'month-tear' (tear-off calendar BULAN 1 -> 2 -> 3), 'solat-walk' (man praying + walking).
+   * fish 900MG, raspberry), 'month-tear' (tear-off calendar BULAN 1 -> 2 -> 3), 'solat-walk' (man praying + walking),
+   * 'smile-lines' (woman in tudung, fine lines in a mirror), 'sagging-face', 'peptide-chain',
+   * 'three-ingredients' (retinol, peptide, bakuchiol badges).
    */
   | {type: 'illustration'; name: IllustrationName};
 

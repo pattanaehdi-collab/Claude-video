@@ -3,8 +3,6 @@ import type {ExplainerConfig} from './types';
 /*
  * CURRENT EXPLAINER: Boom De Ah Dah Retinol Peptide Lifting Pad (12 pads). Audience: women 30+.
  * House style: see CLAUDE.md. Finished videos live in src/explainer/videos/.
- * DRAFT: voiceover + captions are done; visuals are first-pass placeholders, to be replaced with
- * custom illustrations and the product cut-out when the video is made.
  *
  * VOICEOVER (public/explainer/boomdeahdah/voiceover.txt; brand and bakuchiol spelled by sound
  * there: "Bum Di A Da", "bakuciol"):
@@ -22,7 +20,7 @@ import type {ExplainerConfig} from './types';
  *   Mula jaga kulit sis dari sekarang.
  *   Tekan beg kuning sebelum habis stok!
  */
-const PRODUCT = 'explainer/boomdeahdah/produk-asal.webp';
+const PRODUCT = 'explainer/boomdeahdah/produk.png';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -38,7 +36,7 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'SIS PERASAN TAK|GARIS HALUS|MAKIN JELAS|BILA SENYUM?',
       colors: {HALUS: 'purple'},
       marker: ['GARIS', 'HALUS'],
-      visual: {type: 'emoji', emoji: '🪞', anim: 'wiggle'},
+      visual: {type: 'illustration', name: 'smile-lines'},
       glow: 'purple',
       sfx: 'whoosh',
     },
@@ -53,7 +51,8 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'SEBAB TU KULIT|MULA NAMPAK KENDUR|DAN KURANG ANJAL',
       colors: {KENDUR: 'red', ANJAL: 'red'},
       marker: ['KENDUR'],
-      visual: {type: 'emoji', emoji: '😟', anim: 'droop'},
+      visual: {type: 'illustration', name: 'sagging-face'},
+      label: 'KENDUR',
       glow: 'orange',
     },
     {
@@ -65,7 +64,7 @@ export const EXPLAINER: ExplainerConfig = {
     {
       text: 'PEPTIDE PULA|RANTAIAN ASID AMINO|YANG BANTU KULIT|NAMPAK LEBIH TEGANG',
       colors: {PEPTIDE: 'blue', TEGANG: 'green'},
-      visual: {type: 'emoji', emoji: '🔗', anim: 'float'},
+      visual: {type: 'illustration', name: 'peptide-chain'},
       label: 'PEPTIDE',
       glow: 'blue',
     },
@@ -87,15 +86,14 @@ export const EXPLAINER: ExplainerConfig = {
     {
       text: 'CARA SENANG:|BOOM DE AH DAH|RETINOL PEPTIDE|LIFTING PAD',
       colors: {RETINOL: 'purple', PEPTIDE: 'purple', LIFTING: 'purple'},
-      visual: {type: 'image', src: PRODUCT, height: 520, anim: 'pop'},
+      visual: {type: 'product', src: PRODUCT, caption: 'LIFTING PAD'},
       glow: 'purple',
       sfx: 'sparkle',
     },
     {
       text: 'TIGA BAHAN NI|ADA DALAM SATU PAD|RETINOL PEPTIDE|DAN BAKUCHIOL',
       colors: {RETINOL: 'purple', PEPTIDE: 'blue', BAKUCHIOL: 'green'},
-      visual: {type: 'emojiRow', items: ['🟣', '🔗', '🌿']},
-      label: '3 IN 1',
+      visual: {type: 'illustration', name: 'three-ingredients'},
       glow: 'purple',
     },
     {
@@ -122,7 +120,7 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'TEKAN BEG KUNING|SEBELUM HABIS STOK',
       colors: {KUNING: 'yellow'},
       marker: ['KUNING'],
-      visual: {type: 'image', src: PRODUCT, height: 520, anim: 'pop'},
+      visual: {type: 'product', src: PRODUCT},
       label: 'BEG KUNING 👇',
       glow: 'yellow',
     },

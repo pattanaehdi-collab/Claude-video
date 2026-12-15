@@ -3,7 +3,26 @@ import {Easing, interpolate, random, spring, useCurrentFrame, useVideoConfig} fr
 import {fontFamily} from '../fonts';
 import {INK} from './theme';
 import type {VisualCtx} from './visuals';
-import {BloodOrange, CleanFloor, CollagenPowder, EmojiIcon, Fish, MoistFace, Pomegranate, PrayingMan, Raspberry, Scaled, TearCalendar, ThinSkin, popAt, wordAt} from './icons';
+import {
+  BloodOrange,
+  CleanFloor,
+  CollagenPowder,
+  EmojiIcon,
+  Fish,
+  IngredientBadge,
+  MirrorLines,
+  MoistFace,
+  PeptideChain,
+  Pomegranate,
+  PrayingMan,
+  Raspberry,
+  Scaled,
+  TearCalendar,
+  ThinSkin,
+  WomanFace,
+  popAt,
+  wordAt,
+} from './icons';
 
 /*
  * Hand-drawn style SVG illustrations (thick ink outline + soft hard shadow), animated in sync
@@ -514,6 +533,63 @@ const SolatWalk: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   );
 };
 
+/** Woman smiling in a mirror; crow's feet draw in on "garis halus". */
+const SmileLines: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps, ms} = useT();
+  const at = wordAt(ctx, 'GARIS', 0.3);
+  const lines = interpolate(ms, [at, at + 1300], [0, 1], clamp);
+  return (
+    <div style={{filter: SHADOW, transform: `scale(${pop(frame, fps)})`}}>
+      <MirrorLines lines={lines} size={450} />
+    </div>
+  );
+};
+
+/** Face sagging with red down arrows on "kendur". */
+const SaggingFace: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps, ms} = useT();
+  const at = wordAt(ctx, 'KENDUR', 0.4);
+  const sag = interpolate(ms, [at - 300, at + 700], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  const arrowY = sag * 26;
+  return (
+    <div style={{position: 'relative', filter: SHADOW, transform: `scale(${pop(frame, fps)})`}}>
+      <WomanFace sag={sag} lines={0.25} size={440} />
+      {[-1, 1].map((d) => (
+        <svg key={d} width={70} height={130} viewBox="0 0 70 130" style={{position: 'absolute', left: 220 + d * 250 - 35, top: 190 + arrowY, opacity: sag}}>
+          <path d="M35 8 L35 100 M12 78 L35 104 L58 78" stroke="#E5362F" strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        </svg>
+      ))}
+    </div>
+  );
+};
+
+const Peptides: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {ms} = useT();
+  const a = wordAt(ctx, 'PEPTIDE', 0.05);
+  const b = wordAt(ctx, 'AMINO', 0.45);
+  const p = interpolate(ms, [a, b + 400], [0, 1], clamp);
+  return (
+    <div style={{filter: SHADOW}}>
+      <PeptideChain p={p} size={760} />
+    </div>
+  );
+};
+
+const ThreeIngredients: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  const kinds = ['retinol', 'peptide', 'bakuchiol'] as const;
+  const words = ['RETINOL', 'PEPTIDE', 'BAKUCHIOL'];
+  return (
+    <Row gap={14}>
+      {kinds.map((k, i) => (
+        <div key={k} style={{filter: SHADOW, transform: `scale(${popAt(frame, fps, wordAt(ctx, words[i], 0.5 + i * 0.15) - 120)}) translateY(${i === 1 ? 30 : 0}px)`}}>
+          <IngredientBadge kind={k} size={250} />
+        </div>
+      ))}
+    </Row>
+  );
+};
+
 const MonthTear: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {frame, fps} = useT();
   const t1 = Math.max(ctx.durMs * 0.22, 200);
@@ -532,7 +608,11 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'creaky-knee-skin'
   | 'ingredients'
   | 'month-tear'
-  | 'solat-walk';
+  | 'solat-walk'
+  | 'smile-lines'
+  | 'sagging-face'
+  | 'peptide-chain'
+  | 'three-ingredients';
 
 export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = ({name, ctx}) => {
   switch (name) {
@@ -570,6 +650,14 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <MonthTear ctx={ctx} />;
     case 'solat-walk':
       return <SolatWalk ctx={ctx} />;
+    case 'smile-lines':
+      return <SmileLines ctx={ctx} />;
+    case 'sagging-face':
+      return <SaggingFace ctx={ctx} />;
+    case 'peptide-chain':
+      return <Peptides ctx={ctx} />;
+    case 'three-ingredients':
+      return <ThreeIngredients ctx={ctx} />;
     case 'week-1':
     case 'week-2':
     case 'week-3':

@@ -391,3 +391,171 @@ export const PrayingMan: React.FC<{size?: number}> = ({size = 300}) => {
     </svg>
   );
 };
+
+/* ───────── woman in tudung: fine lines (crow's feet) and sagging cheeks ───────── */
+
+const TUDUNG = '#C98BB9';
+const TUDUNG_DARK = '#A86C98';
+
+export const WomanFace: React.FC<{lines?: number; sag?: number; smile?: boolean; size?: number}> = ({lines = 0, sag = 0, smile = false, size = 300}) => {
+  const dash = (p: number) => ({pathLength: 1, strokeDasharray: 1, strokeDashoffset: 1 - p});
+  const lp = (i: number) => interpolate(lines, [i * 0.2, i * 0.2 + 0.5], [0, 1], clamp);
+  const s = sag;
+  const face = `M80 150 Q80 70 150 68 Q220 70 220 150 C220 ${204 + s * 18} ${192 + s * 4} ${244 + s * 14} 150 ${248 + s * 12} C${108 - s * 4} ${244 + s * 14} 80 ${204 + s * 18} 80 150 Z`;
+  return (
+    <svg width={size} height={size * 1.13} viewBox="0 0 300 340" style={{overflow: 'visible'}}>
+      {/* tudung behind head + shoulders */}
+      <path d="M150 22 C64 22 42 100 44 168 C46 228 30 282 18 340 L282 340 C270 282 254 228 256 168 C258 100 236 22 150 22 Z" fill={TUDUNG} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+      <path d="M96 300 Q150 330 204 300" stroke={TUDUNG_DARK} strokeWidth={6} fill="none" strokeLinecap="round" />
+      {/* face */}
+      <path d={face} fill={SKIN} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+      {/* tudung inner band over the forehead */}
+      <path d="M74 156 Q70 62 150 58 Q230 62 226 156 L214 152 Q212 88 150 84 Q88 88 86 152 Z" fill={TUDUNG} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      {/* brows */}
+      <path d={smile ? 'M104 122 Q118 114 132 120' : 'M104 120 Q118 124 132 118'} stroke={INK} strokeWidth={6} strokeLinecap="round" fill="none" />
+      <path d={smile ? 'M168 120 Q182 114 196 122' : 'M168 118 Q182 124 196 120'} stroke={INK} strokeWidth={6} strokeLinecap="round" fill="none" />
+      {/* eyes */}
+      {smile ? (
+        <>
+          <path d="M106 148 Q118 136 130 148" stroke={INK} strokeWidth={7} strokeLinecap="round" fill="none" />
+          <path d="M170 148 Q182 136 194 148" stroke={INK} strokeWidth={7} strokeLinecap="round" fill="none" />
+        </>
+      ) : (
+        <>
+          <ellipse cx={118} cy={146} rx={9} ry={11} fill={INK} />
+          <ellipse cx={182} cy={146} rx={9} ry={11} fill={INK} />
+          <circle cx={121} cy={142} r={3} fill="white" />
+          <circle cx={185} cy={142} r={3} fill="white" />
+        </>
+      )}
+      {/* crow's feet */}
+      {[0, 1, 2].map((i) => (
+        <g key={i} stroke="#9C5B45" strokeWidth={4} strokeLinecap="round" fill="none">
+          <path d={`M98 ${142 + (i - 1) * 9} L${84 - Math.abs(i - 1) * 2} ${138 + (i - 1) * 16}`} {...dash(lp(i))} />
+          <path d={`M202 ${142 + (i - 1) * 9} L${216 + Math.abs(i - 1) * 2} ${138 + (i - 1) * 16}`} {...dash(lp(i))} />
+        </g>
+      ))}
+      {/* nose */}
+      <path d="M152 160 Q148 178 144 184 Q150 188 156 186" stroke={INK} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      {/* blush */}
+      <ellipse cx={104} cy={190 + s * 10} rx={16} ry={10} fill="#F79AA8" opacity={0.6} />
+      <ellipse cx={196} cy={190 + s * 10} rx={16} ry={10} fill="#F79AA8" opacity={0.6} />
+      {/* smile lines + sag folds */}
+      <path d={`M122 ${196 + s * 6} Q114 ${214 + s * 14} ${122 + s * 2} ${228 + s * 16}`} stroke="#9C5B45" strokeWidth={4} strokeLinecap="round" fill="none" opacity={Math.max(lines * 0.8, s)} />
+      <path d={`M178 ${196 + s * 6} Q186 ${214 + s * 14} ${178 - s * 2} ${228 + s * 16}`} stroke="#9C5B45" strokeWidth={4} strokeLinecap="round" fill="none" opacity={Math.max(lines * 0.8, s)} />
+      {/* mouth */}
+      {smile ? (
+        <path d="M126 214 Q150 238 174 214 Z" fill="#C8434F" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      ) : (
+        <path d={`M132 ${222 + s * 12} Q150 ${214 + s * 12} 168 ${222 + s * 12}`} stroke={INK} strokeWidth={6} strokeLinecap="round" fill="none" />
+      )}
+    </svg>
+  );
+};
+
+/** Woman smiling into an oval mirror; fine lines draw in, red rings mark them. */
+export const MirrorLines: React.FC<{lines: number; size?: number}> = ({lines, size = 380}) => {
+  const {frame} = useT();
+  const ring = interpolate(lines, [0.4, 0.8], [0, 1], clamp) * (0.85 + Math.sin(frame / 4) * 0.15);
+  return (
+    <svg width={size} height={size * 1.2} viewBox="0 0 380 456" style={{overflow: 'visible'}}>
+      <rect x={176} y={410} width={28} height={40} fill="#D9A441" stroke={INK} strokeWidth={7} />
+      <ellipse cx={190} cy={452} rx={80} ry={14} fill="#D9A441" stroke={INK} strokeWidth={7} />
+      <ellipse cx={190} cy={210} rx={180} ry={206} fill="#F2C230" stroke={INK} strokeWidth={8} />
+      <ellipse cx={190} cy={210} rx={156} ry={182} fill="#DDEFF7" stroke={INK} strokeWidth={6} />
+      <g transform="translate(55 60) scale(0.9)">
+        <WomanFace lines={lines} smile />
+      </g>
+      <path d="M86 110 Q100 70 140 56" stroke="white" strokeWidth={10} strokeLinecap="round" fill="none" opacity={0.8} />
+      <g fill="none" stroke={RED} strokeWidth={6} opacity={ring}>
+        <circle cx={55 + 84 * 0.9} cy={60 + 142 * 0.9} r={30} />
+        <circle cx={55 + 216 * 0.9} cy={60 + 142 * 0.9} r={30} />
+      </g>
+    </svg>
+  );
+};
+
+/* ───────── peptide: chain of amino-acid beads ───────── */
+
+export const PeptideChain: React.FC<{p: number; size?: number}> = ({p, size = 700}) => {
+  const {frame} = useT();
+  const n = 8;
+  const cols = ['#7B5CE5', '#3BA7E0', '#F0609E', '#22B45A', '#FF8A1F', '#7B5CE5', '#3BA7E0', '#F0609E'];
+  const pts = Array.from({length: n}).map((_, i) => {
+    const x = 50 + i * 86;
+    const y = 120 + Math.sin(i * 1.1 + frame / 12) * 46;
+    return [x, y] as const;
+  });
+  const vis = (i: number) => interpolate(p, [i / n, (i + 0.6) / n], [0, 1], clamp);
+  return (
+    <svg width={size} height={size * 0.36} viewBox="0 0 700 250" style={{overflow: 'visible'}}>
+      {pts.slice(1).map(([x, y], i) => (
+        <line key={i} x1={pts[i][0]} y1={pts[i][1]} x2={x} y2={y} stroke={INK} strokeWidth={12} strokeLinecap="round" opacity={vis(i + 1)} />
+      ))}
+      {pts.map(([x, y], i) => (
+        <g key={i} transform={`translate(${x} ${y}) scale(${vis(i)})`}>
+          <circle r={38} fill={cols[i]} stroke={INK} strokeWidth={7} />
+          <circle cx={-12} cy={-12} r={9} fill="white" opacity={0.55} />
+        </g>
+      ))}
+    </svg>
+  );
+};
+
+/* ───────── ingredient badge: icon in a circle + name ───────── */
+
+export const IngredientBadge: React.FC<{kind: 'retinol' | 'peptide' | 'bakuchiol'; size?: number}> = ({kind, size = 230}) => {
+  const cfg = {
+    retinol: {bg: '#7B5CE5', name: 'RETINOL'},
+    peptide: {bg: '#3BA7E0', name: 'PEPTIDE'},
+    bakuchiol: {bg: '#22B45A', name: 'BAKUCHIOL'},
+  }[kind];
+  return (
+    <svg width={size} height={size * 1.15} viewBox="0 0 230 265" style={{overflow: 'visible'}}>
+      <circle cx={115} cy={110} r={100} fill={cfg.bg} stroke={INK} strokeWidth={8} />
+      <circle cx={115} cy={110} r={82} fill="none" stroke="white" strokeWidth={4} strokeDasharray="10 10" opacity={0.6} />
+      {kind === 'retinol' ? (
+        <g>
+          <path d="M115 44 C140 80 156 102 156 124 A41 41 0 0 1 74 124 C74 102 90 80 115 44 Z" fill="#E7DEFF" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+          <text x={115} y={146} textAnchor="middle" fontFamily={fontFamily} fontWeight={900} fontSize={52} fill="#7B5CE5">
+            A
+          </text>
+        </g>
+      ) : kind === 'peptide' ? (
+        <g>
+          {[
+            [68, 130],
+            [100, 92],
+            [132, 128],
+            [164, 90],
+          ].map(([x, y], i, arr) => (
+            <g key={i}>
+              {i ? <line x1={arr[i - 1][0]} y1={arr[i - 1][1]} x2={x} y2={y} stroke={INK} strokeWidth={8} /> : null}
+            </g>
+          ))}
+          {[
+            [68, 130],
+            [100, 92],
+            [132, 128],
+            [164, 90],
+          ].map(([x, y], i) => (
+            <circle key={i} cx={x} cy={y} r={20} fill={['#E7F6FF', '#FFE0EE', '#E2F8E8', '#FFF1D6'][i]} stroke={INK} strokeWidth={6} />
+          ))}
+        </g>
+      ) : (
+        <g>
+          <path d="M115 168 Q112 120 116 70" stroke={INK} strokeWidth={8} fill="none" strokeLinecap="round" />
+          <path d="M116 96 Q78 92 68 58 Q104 56 116 96 Z" fill="#B9F0C6" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+          <path d="M116 124 Q154 120 164 86 Q128 84 116 124 Z" fill="#B9F0C6" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+          <path d="M115 72 Q100 50 116 30 Q132 50 115 72 Z" fill="#B9F0C6" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        </g>
+      )}
+      <g transform="translate(115 236) rotate(-3)">
+        <rect x={-104} y={-24} width={208} height={48} rx={24} fill="white" stroke={INK} strokeWidth={6} />
+        <text y={11} textAnchor="middle" fontFamily={fontFamily} fontWeight={900} fontSize={kind === 'bakuchiol' ? 28 : 32} fill={INK}>
+          {cfg.name}
+        </text>
+      </g>
+    </svg>
+  );
+};
