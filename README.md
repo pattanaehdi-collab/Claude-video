@@ -21,7 +21,7 @@ Vertical 1080×1920 edit built with [Remotion](https://remotion.dev), safe for *
 
 ## Explainer template (faceless "rajah" style)
 
-A second composition, **`Explainer`**, for faceless explainer / soft-sell videos with no footage. It has a cream grid background with a soft glow, big karaoke text at the top (grey words turn dark as they are spoken, keywords in colour, a yellow highlighter), one big sticker picture per sentence, a brand sticker, a progress bar and a `RAJAH 01 · …` footer.
+A second composition, **`Explainer`**, for faceless explainer / soft-sell videos with no footage. It has a cream newsprint-textured background with a soft glow, big karaoke text at the top (max 3 words at a time, grey words turn dark as they are spoken, keywords in colour, a yellow highlighter), one big picture per sentence, a brand sticker (`@sifupat`), a disclaimer line, a progress bar and a `RAJAH 01 · …` footer. The approved house style is written down in `CLAUDE.md`.
 
 ### Cara guna (BM)
 1. **Tulis skrip** dalam `src/explainer/script.ts`. Satu scene = satu ayat voiceover:
@@ -54,7 +54,10 @@ A second composition, **`Explainer`**, for faceless explainer / soft-sell videos
 | `counter` | `{type:'counter', to:48, suffix:'%'}` | big number counting up when the number is spoken |
 | `product` | `{type:'product', src:'explainer/produk.png', caption:'SEBIJI SEHARI'}` | product with rotating sun rays |
 | `image` | `{type:'image', src:'explainer/ikon.png'}` | any picture with sticker outline |
+| `illustration` | `{type:'illustration', name:'comb-shock'}` | animated SVG drawing: `comb-shock` (comb full of hair + shocked man), `thinning-head` (hair on top thinning), `brittle-hair` (strand snapping under a magnifier) |
 | `clip` | `{type:'clip', src:'explainer/klip.mp4', startFrom:1}` | video clip (e.g. from Google Flow / Veo), muted, in a rounded frame; holds its last frame if shorter than the scene |
+
+**ElevenLabs voice:** after generating a take, `python3 scripts/finish_voiceover.py take.mp3 words.json --speed 1.2` writes a 1.2x `voiceover.mp3` and matching `captions.json`.
 
 Colours: `green red orange yellow purple blue pink teal gray` or any `#hex`.
 Files: `src/explainer/` (`script.ts` content, `Explainer.tsx` layout, `KaraokeTitle.tsx` text, `visuals.tsx` pictures, `timing.ts` voice sync, `theme.ts` colours).
