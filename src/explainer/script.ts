@@ -1,141 +1,182 @@
 import type {ExplainerConfig} from './types';
 
-/**
- * ✏️  EDIT THIS FILE FOR EACH NEW VIDEO.
+/*
+ * CURRENT EXPLAINER: Pentavite Mixed Collagen with Blood Orange (chewable tablet).
+ * House style: see CLAUDE.md. Finished videos live in src/explainer/videos/.
  *
- * One scene = one sentence of the voiceover. Write `text` exactly as it is spoken; it is shown
- * max 3 words at a time. Pick one picture (`visual`) that shows what the sentence means.
+ * One scene = one sentence of the voiceover. `text` is exactly what is spoken (numbers may be
+ * written as digits); `|` marks where an on-screen chunk ends (max 3 words per chunk).
+ * The product footage (public/explainer/pentavite/produk.mp4) is shown muted in the product scenes.
  *
- * Video: Careleaf Biotin 10000 mcg Gummies (keratin 25 mg + horsetail extract), for men.
- * Claims kept to the label (hair, skin & nail health, sugar free, halal, 60 gummies) plus
- * general nutrition facts. No "cure / stop hair loss / regrow" claims (TikTok Shop rejects them).
- *
- * VOICEOVER (public/explainer/voiceover.txt, same words):
- *   Bro, perasan tak rambut gugur penuh sikat?
- *   Normal gugur lima puluh hingga seratus helai sehari.
- *   Tapi kalau lebih dari tu, rambut atas kepala makin nipis.
- *   Rambut kau sebenarnya dibina dari protein keratin.
- *   Dan biotin, vitamin B7, antara vitamin yang badan guna untuk rambut.
- *   Kalau tak cukup biotin, rambut boleh jadi rapuh.
- *   Tapi takkan nak makan kuning telur hari-hari?
- *   Cara senang: Careleaf Biotin Gummies.
- *   Sepuluh ribu mikrogram biotin, tambah keratin dua puluh lima miligram.
- *   Plus ekstrak horsetail, sumber silika semula jadi.
- *   Rasa oren, bebas gula, dan halal.
- *   Mula jaga rambut kau dari sekarang.
- *   Tekan beg kuning sebelum habis stok!
+ * VOICEOVER (public/explainer/pentavite/voiceover.txt, same words):
+ *   Apa jadi kalau umur dah enam puluh, tapi makan kolagen hari-hari?
+ *   Minggu satu, badan baru nak adapt, kulit dah tak rasa kering macam kertas.
+ *   Minggu dua, proses sintesis start.
+ *   Muka nampak moist, garis halus pun segan nak muncul.
+ *   Minggu tiga, paling best, sendi rasa longgar sikit.
+ *   Nak solat, nak jalan jauh pun tak ketat dah.
+ *   Minggu empat, rambut dah tak banyak gugur kat lantai.
+ *   Bila dah masuk enam puluh ni, kulit makin nipis, sendi pun dah mula bunyi krat krup.
+ *   Tu tandanya badan dah haus kolagen.
+ *   Saya cadangkan Pentavite kolagen ni.
+ *   Ada blood orange, ekstrak buah delima, sembilan ratus miligram fish collagen peptide, dan rasberi juga.
+ *   Untuk wanita dan lelaki yang nak nampak awet muda, ada masalah sendi dan rambut gugur, memang sesuai.
+ *   Satu hari cukup ambil satu biji saja selepas makan.
+ *   Dan satu botol ni pun cukup untuk satu bulan.
+ *   Rasa dia pun tak pahit, tapi rasa masam manis buah rasberi.
+ *   Tapi nak lagi jimat, boleh ambil tiga botol untuk satu harga.
+ *   Boleh ambil berbulan-bulan.
+ *   So kalau korang masih ada rezeki, beg kuning dekat bawah tu boleh tolong korang.
  */
+const CLIP = 'explainer/pentavite/produk.mp4';
+
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
   disclaimer: '*Individual results may vary',
   maxWordsPerChunk: 3,
-  wordsPerSecond: 3.8, // preview speed without voiceover (~1.2x)
+  wordsPerSecond: 3.8,
 
-  voiceover: 'explainer/voiceover.mp3',
-  captions: 'explainer/captions.json',
-
-  // music: 'explainer/music.mp3',
-  // musicVolume: 0.1,
+  voiceover: 'explainer/pentavite/voiceover.mp3',
+  captions: 'explainer/pentavite/captions.json',
 
   scenes: [
     // ── HOOK ─────────────────────────────────────────────
     {
-      text: 'BRO PERASAN TAK|RAMBUT GUGUR|PENUH SIKAT?',
-      colors: {GUGUR: 'red'},
-      marker: ['GUGUR'],
-      visual: {type: 'illustration', name: 'comb-shock'},
-      glow: 'red',
+      text: 'APA JADI KALAU|UMUR DAH 60|TAPI MAKAN KOLAGEN|HARI-HARI?',
+      colors: {'60': 'red', KOLAGEN: 'pink'},
+      marker: ['HARI-HARI?'],
+      visual: {type: 'emojiRow', items: ['👵', '👴']},
+      stamp: 'HARI-HARI?',
+      glow: 'pink',
+      sfx: 'whoosh',
     },
-    // ── FACT ─────────────────────────────────────────────
+    // ── WEEK BY WEEK ─────────────────────────────────────
     {
-      text: 'NORMAL GUGUR|50 HINGGA 100|HELAI SEHARI',
-      colors: {'50': 'green', '100': 'green'},
-      visual: {type: 'counter', from: 0, to: 100, color: 'green'},
-      label: 'HELAI SEHARI',
-      glow: 'green',
-    },
-    // ── PROBLEM ──────────────────────────────────────────
-    {
-      text: 'TAPI KALAU LEBIH|DARI TU|RAMBUT ATAS KEPALA|MAKIN NIPIS',
-      colors: {NIPIS: 'red'},
-      marker: ['NIPIS'],
-      visual: {type: 'illustration', name: 'thinning-head'},
+      text: 'MINGGU SATU|BADAN BARU|NAK ADAPT|KULIT DAH TAK|RASA KERING|MACAM KERTAS',
+      colors: {SATU: 'orange', KERING: 'red'},
+      visual: {type: 'illustration', name: 'week-1'},
+      label: 'KULIT TAK KERING',
       glow: 'orange',
     },
-    // ── SCIENCE ──────────────────────────────────────────
     {
-      text: 'RAMBUT KAU SEBENARNYA|DIBINA DARI|PROTEIN KERATIN',
-      colors: {KERATIN: 'purple'},
-      marker: ['KERATIN'],
-      visual: {type: 'emoji', emoji: '🧬', anim: 'float'},
-      label: 'KERATIN',
+      text: 'MINGGU DUA|PROSES SINTESIS|START',
+      colors: {DUA: 'orange', SINTESIS: 'purple'},
+      marker: ['SINTESIS'],
+      visual: {type: 'illustration', name: 'week-2'},
+      label: 'SINTESIS KOLAGEN',
       glow: 'purple',
     },
     {
-      text: 'DAN BIOTIN|VITAMIN B7|ANTARA VITAMIN|YANG BADAN GUNA|UNTUK RAMBUT',
-      colors: {BIOTIN: 'green', B7: 'green'},
-      visual: {type: 'element', symbol: 'B7', number: 7, name: 'BIOTIN', badge: 'VITAMIN B', sideEmoji: '💇‍♂️'},
-      glow: 'green',
-    },
-    {
-      text: 'KALAU TAK CUKUP|BIOTIN|RAMBUT BOLEH|JADI RAPUH',
-      colors: {RAPUH: 'red', BIOTIN: 'green'},
-      visual: {type: 'illustration', name: 'brittle-hair'},
-      label: 'RAPUH',
-      glow: 'red',
-    },
-    // ── "TAKKAN NAK..." ──────────────────────────────────
-    {
-      text: 'TAPI TAKKAN NAK|MAKAN KUNING TELUR|HARI-HARI?',
-      colors: {KUNING: 'yellow', TELUR: 'yellow'},
-      marker: ['HARI-HARI?'],
-      visual: {type: 'emojiRow', items: ['🥚', '🍳', '🥚'], cross: true},
-      stamp: 'HARI-HARI?',
-      glow: 'yellow',
-    },
-    // ── PRODUCT ──────────────────────────────────────────
-    {
-      text: 'CARA SENANG:|CARELEAF|BIOTIN GUMMIES',
-      colors: {CARELEAF: 'green', BIOTIN: 'green', GUMMIES: 'orange'},
-      visual: {type: 'product', src: 'explainer/careleaf-biotin.png', caption: 'GUMMIES'},
-      glow: 'green',
+      text: 'MUKA NAMPAK MOIST|GARIS HALUS PUN|SEGAN NAK MUNCUL',
+      colors: {MOIST: 'blue', HALUS: 'pink'},
+      marker: ['MOIST'],
+      visual: {type: 'emojiRow', items: ['💧', '😊', '✨']},
+      glow: 'blue',
       sfx: 'sparkle',
     },
     {
-      text: '10000 MCG BIOTIN|TAMBAH KERATIN 25MG',
-      colors: {'10000': 'orange', MCG: 'orange', KERATIN: 'purple', '25MG': 'purple'},
-      visual: {type: 'counter', to: 10000, color: 'orange'},
-      label: 'MCG BIOTIN + KERATIN',
-      glow: 'orange',
+      text: 'MINGGU TIGA|PALING BEST|SENDI RASA|LONGGAR SIKIT',
+      colors: {TIGA: 'orange', SENDI: 'green', LONGGAR: 'green'},
+      visual: {type: 'illustration', name: 'week-3'},
+      label: 'SENDI LONGGAR',
+      glow: 'green',
     },
     {
-      text: 'PLUS EKSTRAK HORSETAIL|SUMBER SILIKA|SEMULA JADI',
-      colors: {HORSETAIL: 'green', SILIKA: 'teal'},
-      marker: ['SILIKA'],
-      visual: {type: 'emoji', emoji: '🌿', anim: 'float'},
-      label: 'HORSETAIL',
+      text: 'NAK SOLAT|NAK JALAN JAUH|PUN TAK KETAT DAH',
+      colors: {SOLAT: 'green', JALAN: 'teal'},
+      visual: {type: 'emojiRow', items: ['🧎', '🚶']},
       glow: 'teal',
     },
     {
-      text: 'RASA OREN|BEBAS GULA|DAN HALAL',
-      colors: {OREN: 'orange', GULA: 'green', HALAL: 'green'},
-      visual: {type: 'emojiRow', items: ['🍊', '🚫🍬', '✅']},
-      label: '60 GUMMIES SEBOTOL',
+      text: 'MINGGU EMPAT|RAMBUT DAH TAK|BANYAK GUGUR|KAT LANTAI',
+      colors: {EMPAT: 'orange', RAMBUT: 'purple', GUGUR: 'red'},
+      visual: {type: 'illustration', name: 'week-4'},
+      label: 'KURANG GUGUR',
       glow: 'orange',
     },
-    // ── PAYOFF + CTA ─────────────────────────────────────
+    // ── PROBLEM ──────────────────────────────────────────
     {
-      text: 'MULA JAGA|RAMBUT KAU|DARI SEKARANG',
-      colors: {RAMBUT: 'purple', SEKARANG: 'red'},
-      marker: ['SEKARANG'],
-      visual: {type: 'emojiRow', items: ['💇‍♂️', '💪', '✨']},
-      glow: 'blue',
+      text: 'BILA DAH MASUK|60 NI|KULIT MAKIN NIPIS|SENDI PUN DAH|MULA BUNYI|KRAT KRUP',
+      colors: {NIPIS: 'red', KRAT: 'red', KRUP: 'red'},
+      marker: ['NIPIS'],
+      visual: {type: 'illustration', name: 'creaky-knee'},
+      glow: 'red',
+      sfx: 'impact',
     },
     {
-      text: 'TEKAN BEG KUNING|SEBELUM HABIS STOK',
-      colors: {KUNING: 'yellow'},
+      text: 'TU TANDANYA|BADAN DAH HAUS|KOLAGEN',
+      colors: {HAUS: 'red', KOLAGEN: 'pink'},
+      marker: ['HAUS'],
+      visual: {type: 'battery', from: 80, to: 12},
+      label: 'KOLAGEN',
+      glow: 'red',
+    },
+    // ── PRODUCT (footage, muted) ─────────────────────────
+    {
+      text: 'SAYA CADANGKAN|PENTAVITE KOLAGEN NI',
+      colors: {PENTAVITE: 'pink', KOLAGEN: 'pink'},
+      marker: ['PENTAVITE'],
+      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 16.8},
+      glow: 'pink',
+      sfx: 'sparkle',
+    },
+    {
+      text: 'ADA BLOOD ORANGE|EKSTRAK BUAH DELIMA|900MG|FISH COLLAGEN PEPTIDE|DAN RASBERI JUGA',
+      colors: {BLOOD: 'red', ORANGE: 'orange', DELIMA: 'red', '900MG': 'pink', COLLAGEN: 'pink', RASBERI: 'pink'},
+      visual: {type: 'counter', to: 900, suffix: 'MG', color: 'pink'},
+      label: 'FISH COLLAGEN PEPTIDE',
+      glow: 'pink',
+    },
+    {
+      text: 'UNTUK WANITA|DAN LELAKI|YANG NAK NAMPAK|AWET MUDA|ADA MASALAH SENDI|DAN RAMBUT GUGUR|MEMANG SESUAI',
+      colors: {WANITA: 'pink', LELAKI: 'blue', AWET: 'green', MUDA: 'green'},
+      marker: ['SESUAI'],
+      visual: {type: 'emojiRow', items: ['👩', '👨', '✨']},
+      glow: 'purple',
+    },
+    {
+      text: 'SATU HARI CUKUP|AMBIL SATU BIJI|SAJA SELEPAS MAKAN',
+      colors: {BIJI: 'pink'},
+      marker: ['BIJI'],
+      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 6.4},
+      label: '1 BIJI SEHARI',
+      glow: 'pink',
+    },
+    {
+      text: 'DAN SATU BOTOL|NI PUN CUKUP|UNTUK SATU BULAN',
+      colors: {BOTOL: 'pink', BULAN: 'green'},
+      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 13},
+      label: '1 BOTOL = 1 BULAN',
+      glow: 'green',
+    },
+    {
+      text: 'RASA DIA PUN|TAK PAHIT|TAPI RASA|MASAM MANIS|BUAH RASBERI',
+      colors: {PAHIT: 'red', MASAM: 'pink', MANIS: 'pink', RASBERI: 'pink'},
+      visual: {type: 'emoji', emoji: '😋', anim: 'bounce'},
+      label: 'MASAM MANIS',
+      glow: 'pink',
+    },
+    {
+      text: 'TAPI NAK|LAGI JIMAT|BOLEH AMBIL|3 BOTOL|UNTUK SATU HARGA',
+      colors: {JIMAT: 'green', '3': 'orange', BOTOL: 'orange'},
+      marker: ['JIMAT'],
+      visual: {type: 'counter', to: 3, color: 'orange'},
+      label: 'BOTOL · SATU HARGA',
+      glow: 'orange',
+      sfx: 'ding',
+    },
+    {
+      text: 'BOLEH AMBIL|BERBULAN-BULAN',
+      colors: {'BERBULAN-BULAN': 'green'},
+      visual: {type: 'emoji', emoji: '🔁', anim: 'float'},
+      glow: 'green',
+    },
+    // ── CTA ──────────────────────────────────────────────
+    {
+      text: 'SO KALAU KORANG|MASIH ADA REZEKI|BEG KUNING|DEKAT BAWAH TU|BOLEH TOLONG KORANG',
+      colors: {KUNING: 'yellow', REZEKI: 'green'},
       marker: ['KUNING'],
-      visual: {type: 'product', src: 'explainer/careleaf-biotin.png'},
+      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 17.6},
       label: 'BEG KUNING 👇',
       glow: 'yellow',
     },

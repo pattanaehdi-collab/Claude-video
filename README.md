@@ -54,10 +54,10 @@ A second composition, **`Explainer`**, for faceless explainer / soft-sell videos
 | `counter` | `{type:'counter', to:48, suffix:'%'}` | big number counting up when the number is spoken |
 | `product` | `{type:'product', src:'explainer/produk.png', caption:'SEBIJI SEHARI'}` | product with rotating sun rays |
 | `image` | `{type:'image', src:'explainer/ikon.png'}` | any picture with sticker outline |
-| `illustration` | `{type:'illustration', name:'comb-shock'}` | animated SVG drawing: `comb-shock` (comb full of hair + shocked man), `thinning-head` (hair on top thinning), `brittle-hair` (strand snapping under a magnifier) |
+| `illustration` | `{type:'illustration', name:'comb-shock'}` | animated SVG drawing: `comb-shock` (comb full of hair + shocked man), `thinning-head` (hair on top thinning), `brittle-hair` (strand snapping under a magnifier), `week-1`…`week-4` (4-week calendar ticking off), `creaky-knee` (knee with KRAT! KRUP!) |
 | `clip` | `{type:'clip', src:'explainer/klip.mp4', startFrom:1}` | video clip (e.g. from Google Flow / Veo), muted, in a rounded frame; holds its last frame if shorter than the scene |
 
-**ElevenLabs voice:** after generating a take, `python3 scripts/finish_voiceover.py take.mp3 words.json --speed 1.2` writes a 1.2x `voiceover.mp3` and matching `captions.json`.
+**ElevenLabs voice:** after generating a take, `python3 scripts/finish_voiceover.py take.mp3 words.json --speed 1.2` writes a 1.2x `voiceover.mp3` and matching `captions.json` (add `--out public/explainer/<produk>`). Finished videos are kept in `src/explainer/videos/` and registered in `src/Root.tsx` (e.g. composition `Explainer-Careleaf`).
 
 Colours: `green red orange yellow purple blue pink teal gray` or any `#hex`.
 Files: `src/explainer/` (`script.ts` content, `Explainer.tsx` layout, `KaraokeTitle.tsx` text, `visuals.tsx` pictures, `timing.ts` voice sync, `theme.ts` colours).

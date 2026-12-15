@@ -1,3 +1,4 @@
+import type {IllustrationName} from './illustrations';
 import type {SfxName} from '../types';
 
 /**
@@ -35,9 +36,10 @@ export type Visual =
   /**
    * Built-in animated drawings: 'comb-shock' (shocked man + comb full of fallen hair),
    * 'thinning-head' (hair on top of the head thinning out), 'brittle-hair' (hair snapping
-   * under a magnifier).
+   * under a magnifier), 'week-1'..'week-4' (4-week calendar, that week ticks off),
+   * 'creaky-knee' (knee with KRAT! KRUP! sounds).
    */
-  | {type: 'illustration'; name: 'comb-shock' | 'thinning-head' | 'brittle-hair'};
+  | {type: 'illustration'; name: IllustrationName};
 
 export type Scene = {
   /**

@@ -6,9 +6,16 @@ import {HEIGHT, WIDTH} from './safe-zone';
 import type {MainProps, VideoMeta} from './types';
 import {makeExplainer, type ExplainerProps} from './explainer/Explainer';
 import {EXPLAINER} from './explainer/script';
+import {CARELEAF_BIOTIN} from './explainer/videos/careleaf-biotin';
+import type {ExplainerConfig} from './explainer/types';
 import {buildTimeline} from './explainer/timing';
 
-const Explainer = makeExplainer(EXPLAINER);
+/** Explainer videos: the current one (`script.ts`) plus finished ones kept for re-rendering. */
+const EXPLAINER_CONFIGS: {id: string; config: ExplainerConfig}[] = [
+  {id: 'Explainer', config: EXPLAINER},
+  {id: 'Explainer-Careleaf', config: CARELEAF_BIOTIN},
+];
+const EXPLAINERS = EXPLAINER_CONFIGS.map((e) => ({...e, component: makeExplainer(e.config)}));
 
 const fetchJson = async <T,>(file: string): Promise<T | null> => {
   try {
@@ -40,20 +47,23 @@ export const Root: React.FC = () => (
         };
       }}
     />
-    <Composition
-      id="Explainer"
-      component={Explainer}
-      width={WIDTH}
-      height={HEIGHT}
-      fps={30}
-      durationInFrames={300}
-      defaultProps={{showSafeZone: false, captions: null} satisfies ExplainerProps}
-      calculateMetadata={async ({props}) => {
-        const captions = EXPLAINER.captions ? await fetchJson<Caption[]>(EXPLAINER.captions) : null;
-        const timeline = buildTimeline(EXPLAINER, captions);
-        const endMs = timeline[timeline.length - 1]?.endMs ?? 10000;
-        return {durationInFrames: Math.ceil((endMs / 1000) * 30), props: {...props, captions}};
-      }}
-    />
+    {EXPLAINERS.map(({id, config, component}) => (
+      <Composition
+        key={id}
+        id={id}
+        component={component}
+        width={WIDTH}
+        height={HEIGHT}
+        fps={30}
+        durationInFrames={300}
+        defaultProps={{showSafeZone: false, captions: null} satisfies ExplainerProps}
+        calculateMetadata={async ({props}) => {
+          const captions = config.captions ? await fetchJson<Caption[]>(config.captions) : null;
+          const timeline = buildTimeline(config, captions);
+          const endMs = timeline[timeline.length - 1]?.endMs ?? 10000;
+          return {durationInFrames: Math.ceil((endMs / 1000) * 30), props: {...props, captions}};
+        }}
+      />
+    ))}
   </>
 );

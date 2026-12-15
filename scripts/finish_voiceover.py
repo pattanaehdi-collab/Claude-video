@@ -2,9 +2,10 @@
 """Turn an ElevenLabs take into the Explainer's voiceover.mp3 + captions.json.
 
 Usage:
-  python3 scripts/finish_voiceover.py take.mp3 words.json [--speed 1.2]
+  python3 scripts/finish_voiceover.py take.mp3 words.json [--speed 1.2] [--out public/explainer/<video>]
 
-words.json is the `words` list ElevenLabs returns for the take:
+words.json is the `words` list ElevenLabs returns for the take (or a transcript's
+words.json, {"words": [...]}):
   [{"text": "Bro,", "start": 0, "end": 0.56}, ...]
 
 The audio is sped up with ffmpeg atempo (house style: 1.2x) and loudness
@@ -17,15 +18,20 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'public' / 'explainer'
 
 p = argparse.ArgumentParser()
 p.add_argument('audio')
 p.add_argument('words')
 p.add_argument('--speed', type=float, default=1.2)
+p.add_argument('--out', default=str(ROOT / 'public' / 'explainer'))
 a = p.parse_args()
 
-words = [w for w in json.load(open(a.words)) if w.get('type', 'word') == 'word']
+OUT = Path(a.out)
+OUT.mkdir(parents=True, exist_ok=True)
+raw = json.load(open(a.words))
+if isinstance(raw, dict):
+    raw = raw['words']
+words = [w for w in raw if w.get('type', 'word') == 'word']
 caps = []
 for w in words:
     s = w['start'] / a.speed * 1000

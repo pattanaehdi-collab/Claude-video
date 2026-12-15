@@ -273,7 +273,158 @@ const BrittleHair: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   );
 };
 
-export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair';
+/* ───────────── Rajah: 4-week calendar, current week ticks off ───────────── */
+
+const GREEN = '#22B45A';
+const ORANGE = '#FF8A1F';
+const RED = '#E5362F';
+
+const WeekCalendar: React.FC<{week: number; ctx: VisualCtx}> = ({week, ctx}) => {
+  const {frame, fps, ms} = useT();
+  const cardP = pop(frame, fps);
+  const span = Math.max(600, ctx.spokenEndMs - ctx.spokenStartMs);
+  const tickP = interpolate(ms, [ctx.spokenStartMs + span * 0.35, ctx.spokenStartMs + span * 0.6], [0, 1], clamp);
+  const pulse = 1 + Math.sin(frame / 5) * 0.035;
+  const tiles = [1, 2, 3, 4];
+  return (
+    <div style={{filter: SHADOW, transform: `scale(${cardP}) rotate(-2deg)`}}>
+      <svg width={620} height={440} viewBox="0 0 620 440" style={{overflow: 'visible'}}>
+        <rect x={10} y={30} width={600} height={400} rx={36} fill="white" stroke={INK} strokeWidth={9} />
+        <path d="M10 66 Q10 30 46 30 L574 30 Q610 30 610 66 L610 130 L10 130 Z" fill={RED} stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+        {[150, 310, 470].map((x) => (
+          <rect key={x} x={x - 12} y={4} width={24} height={60} rx={12} fill="#CFCFD8" stroke={INK} strokeWidth={7} />
+        ))}
+        <text x={310} y={104} textAnchor="middle" fontFamily={fontFamily} fontWeight={900} fontSize={54} fill="white" letterSpacing={6}>
+          MINGGU
+        </text>
+        {tiles.map((n, i) => {
+          const x = 40 + i * 140;
+          const done = n < week;
+          const cur = n === week;
+          const fill = done ? GREEN : cur ? ORANGE : '#ECEAF2';
+          const sc = cur ? pulse : 1;
+          const cx = x + 60;
+          const cy = 280;
+          return (
+            <g key={n} transform={`translate(${cx} ${cy}) scale(${sc}) translate(${-cx} ${-cy})`}>
+              <rect x={x} y={200} width={120} height={160} rx={22} fill={fill} stroke={INK} strokeWidth={8} />
+              <text
+                x={cx}
+                y={300}
+                textAnchor="middle"
+                fontFamily={fontFamily}
+                fontWeight={900}
+                fontSize={84}
+                fill={done || cur ? 'white' : '#A9A6B8'}
+                stroke={done || cur ? INK : 'none'}
+                strokeWidth={6}
+                paintOrder="stroke fill"
+                opacity={done ? 0.3 : 1 - tickP * 0.7}
+              >
+                {n}
+              </text>
+              {done || cur ? (
+                <path
+                  d={`M${x + 22} ${282} L${x + 52} ${318} L${x + 104} ${236}`}
+                  fill="none"
+                  stroke="white"
+                  strokeWidth={16}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  pathLength={1}
+                  strokeDasharray={1}
+                  strokeDashoffset={done ? 0 : 1 - tickP}
+                  style={{filter: 'drop-shadow(3px 3px 0 rgba(28,26,43,0.55))'}}
+                />
+              ) : null}
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+};
+
+/* ───────────── Rajah: creaky knee ("krat krup") ───────────── */
+
+const SoundWord: React.FC<{text: string; p: number; x: number; y: number; rot: number; color: string}> = ({text, p, x, y, rot, color}) => (
+  <div
+    style={{
+      position: 'absolute',
+      left: x,
+      top: y,
+      fontFamily,
+      fontWeight: 900,
+      fontSize: 92,
+      color,
+      WebkitTextStroke: `9px ${INK}`,
+      paintOrder: 'stroke fill',
+      transform: `scale(${p}) rotate(${rot}deg)`,
+      opacity: Math.min(1, p * 2),
+      whiteSpace: 'nowrap',
+    }}
+  >
+    {text}
+  </div>
+);
+
+const CreakyKnee: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps, ms} = useT();
+  const legP = pop(frame, fps);
+  const span = Math.max(600, ctx.spokenEndMs - ctx.spokenStartMs);
+  const k1 = ctx.spokenStartMs + span * 0.6;
+  const k2 = ctx.spokenStartMs + span * 0.8;
+  const p1 = pop(frame, fps, k1);
+  const p2 = pop(frame, fps, k2);
+  const hit = (at: number) => Math.max(0, 1 - Math.abs(ms - at) / 260);
+  const jolt = (hit(k1) + hit(k2)) * Math.sin(frame * 2.3) * 7;
+  const glow = interpolate(ms, [k1 - 400, k1], [0, 1], clamp) * (0.75 + Math.sin(frame / 3) * 0.25);
+  // thick outlined "tube" limb: ink stroke under a coloured stroke
+  const limb = (d: string, color: string, w: number) => (
+    <>
+      <path d={d} stroke={INK} strokeWidth={w + 16} strokeLinecap="round" fill="none" />
+      <path d={d} stroke={color} strokeWidth={w} strokeLinecap="round" fill="none" />
+    </>
+  );
+  return (
+    <div style={{position: 'relative', width: 600, height: 470, transform: `scale(${legP}) translateX(${jolt}px)`}}>
+      <svg width={600} height={470} viewBox="0 0 600 470" style={{overflow: 'visible', filter: SHADOW}}>
+        {/* shin + foot */}
+        {limb('M300 210 L250 390', SKIN, 78)}
+        <path d="M206 372 Q200 436 262 440 L352 440 Q378 438 372 412 Q366 392 330 386 L292 372 Z" fill="#7A5236" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+        {/* thigh (trousers) */}
+        {limb('M90 130 L300 210', '#5B6B8C', 96)}
+        {/* knee cap */}
+        <circle cx={300} cy={212} r={46} fill={SKIN} stroke={INK} strokeWidth={8} />
+        {/* pain glow + crack lines */}
+        <circle cx={300} cy={212} r={58 + glow * 16} fill={RED} opacity={0.28 * glow} />
+        <path d="M282 196 L298 214 L288 226 L306 240" stroke={RED} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" fill="none" opacity={glow} />
+        {[-60, -20, 20, 60, 100].map((a, i) => {
+          const r1 = 70;
+          const r2 = 100 + glow * 12;
+          const rad = (a * Math.PI) / 180;
+          return (
+            <line
+              key={i}
+              x1={300 + Math.cos(rad) * r1}
+              y1={212 + Math.sin(rad) * r1 - 0}
+              x2={300 + Math.cos(rad) * r2}
+              y2={212 + Math.sin(rad) * r2}
+              stroke={INK}
+              strokeWidth={8}
+              strokeLinecap="round"
+              opacity={glow}
+            />
+          );
+        })}
+      </svg>
+      <SoundWord text="KRAT!" p={p1} x={360} y={60} rot={10} color="#FFD23F" />
+      <SoundWord text="KRUP!" p={p2} x={380} y={250} rot={-8} color={RED} />
+    </div>
+  );
+};
+
+export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' | 'week-1' | 'week-2' | 'week-3' | 'week-4' | 'creaky-knee';
 
 export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = ({name, ctx}) => {
   switch (name) {
@@ -283,5 +434,12 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <ThinningHead ctx={ctx} />;
     case 'brittle-hair':
       return <BrittleHair ctx={ctx} />;
+    case 'creaky-knee':
+      return <CreakyKnee ctx={ctx} />;
+    case 'week-1':
+    case 'week-2':
+    case 'week-3':
+    case 'week-4':
+      return <WeekCalendar week={Number(name.slice(5))} ctx={ctx} />;
   }
 };
