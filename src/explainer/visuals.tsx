@@ -13,11 +13,12 @@ import {
 } from 'remotion';
 import {fontFamily} from '../fonts';
 import {EMOJI_FONT, HARD_SHADOW, INK, MONO_FONT, STICKER_FILTER, color} from './theme';
-import type {Visual} from './types';
+import type {Visual, TimedWord} from './types';
 import {Illustration} from './illustrations';
 
 /** Timing info a visual can sync to (ms, relative to scene start). */
-export type VisualCtx = {durMs: number; spokenStartMs: number; spokenEndMs: number; numberAtMs: number};
+/** Timing of the scene for a visual; all ms are relative to the scene start. */
+export type VisualCtx = {durMs: number; spokenStartMs: number; spokenEndMs: number; numberAtMs: number; words: TimedWord[]};
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 

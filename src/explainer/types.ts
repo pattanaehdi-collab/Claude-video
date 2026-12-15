@@ -37,7 +37,9 @@ export type Visual =
    * Built-in animated drawings: 'comb-shock' (shocked man + comb full of fallen hair),
    * 'thinning-head' (hair on top of the head thinning out), 'brittle-hair' (hair snapping
    * under a magnifier), 'week-1'..'week-4' (4-week calendar, that week ticks off),
-   * 'creaky-knee' (knee with KRAT! KRUP! sounds).
+   * 'creaky-knee' (knee with KRAT! KRUP! sounds), and combined scenes: 'elders-collagen',
+   * 'week-1-moist', 'week-4-floor', 'creaky-knee-skin', 'ingredients' (blood orange, pomegranate,
+   * fish 900MG, raspberry), 'month-tear' (tear-off calendar BULAN 1 -> 2 -> 3).
    */
   | {type: 'illustration'; name: IllustrationName};
 

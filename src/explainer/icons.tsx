@@ -1,0 +1,336 @@
+import React from 'react';
+import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {fontFamily} from '../fonts';
+import {EMOJI_FONT, INK, STICKER_FILTER} from './theme';
+import type {VisualCtx} from './visuals';
+
+/*
+ * Small hand-drawn SVG icons (ink outline, flat colours) used inside the illustrations,
+ * plus helpers to time them to a spoken word.
+ */
+
+export const SKIN = '#F2C49B';
+export const SHADOW = 'drop-shadow(12px 14px 0 rgba(28,26,43,0.16))';
+const PINK = '#F0609E';
+const RED = '#E5362F';
+const GREEN = '#22B45A';
+const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+
+export const useT = () => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  return {frame, fps, ms: (frame / fps) * 1000};
+};
+
+export const popAt = (frame: number, fps: number, ms: number) =>
+  spring({frame: frame - Math.round((ms / 1000) * fps), fps, config: {damping: 11, stiffness: 170}});
+
+/** Time (scene-relative ms) a word is spoken, else a fraction of the spoken span. */
+export const wordAt = (ctx: VisualCtx, word: string, frac: number) => {
+  const w = ctx.words.find((x) => x.text.replace(/[^A-Z0-9]/gi, '').toUpperCase() === word);
+  return w ? w.atMs : ctx.spokenStartMs + (ctx.spokenEndMs - ctx.spokenStartMs) * frac;
+};
+
+/** Shrinks a fixed-size child while keeping layout size in step. */
+export const Scaled: React.FC<{w: number; h: number; s: number; children: React.ReactNode}> = ({w, h, s, children}) => (
+  <div style={{width: w * s, height: h * s, position: 'relative'}}>
+    <div style={{width: w, height: h, transform: `scale(${s})`, transformOrigin: '0 0', position: 'absolute', left: 0, top: 0}}>
+      {children}
+    </div>
+  </div>
+);
+
+export const EmojiIcon: React.FC<{e: string; size: number; p: number}> = ({e, size, p}) => (
+  <span style={{fontFamily: EMOJI_FONT, fontSize: size, lineHeight: 1, filter: STICKER_FILTER, display: 'inline-block', transform: `scale(${p})`}}>
+    {e}
+  </span>
+);
+
+/* ───────── collagen powder tub + scoop ───────── */
+
+export const CollagenPowder: React.FC<{size?: number}> = ({size = 280}) => {
+  const {frame} = useT();
+  const tilt = -28 + Math.sin(frame / 9) * 6;
+  return (
+    <svg width={size} height={size * 1.15} viewBox="0 0 260 300" style={{overflow: 'visible'}}>
+      {/* falling powder */}
+      {Array.from({length: 9}).map((_, i) => {
+        const y = 52 + ((frame * 3.2 + i * 13) % 74);
+        const x = 158 + Math.sin(i * 2.1) * 9;
+        return <circle key={i} cx={x} cy={y} r={4.5} fill="#FFF3DF" stroke={INK} strokeWidth={2} opacity={interpolate(y, [52, 64, 116, 126], [0, 1, 1, 0])} />;
+      })}
+      {/* tub */}
+      <path d="M44 128 L60 282 Q62 292 74 292 L186 292 Q198 292 200 282 L216 128 Z" fill="white" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+      <rect x={52} y={176} width={156} height={66} fill={PINK} stroke={INK} strokeWidth={7} />
+      <text x={130} y={210} textAnchor="middle" fontFamily={fontFamily} fontWeight={900} fontSize={30} fill="white" stroke={INK} strokeWidth={5} paintOrder="stroke fill">
+        COLLAGEN
+      </text>
+      <text x={130} y={233} textAnchor="middle" fontFamily={fontFamily} fontWeight={800} fontSize={17} fill="white" letterSpacing={3}>
+        POWDER
+      </text>
+      <ellipse cx={130} cy={128} rx={88} ry={20} fill="#F4F1EA" stroke={INK} strokeWidth={8} />
+      <ellipse cx={130} cy={132} rx={70} ry={12} fill="#FFF3DF" />
+      {/* scoop */}
+      <g transform={`translate(150 46) rotate(${tilt})`}>
+        <path d="M118 -6 L44 6" stroke={INK} strokeWidth={16} strokeLinecap="round" />
+        <path d="M118 -6 L44 6" stroke="white" strokeWidth={6} strokeLinecap="round" />
+        <path d="M-12 0 Q16 46 48 0 Z" fill="white" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <path d="M-8 0 Q18 -26 44 0 Z" fill="#FFF3DF" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      </g>
+    </svg>
+  );
+};
+
+/* ───────── moist, glowing skin (happy face with droplets) ───────── */
+
+const Drop: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M0 -30 C14 -10 22 2 22 12 A22 22 0 0 1 -22 12 C-22 2 -14 -10 0 -30 Z" fill="#5BC0F8" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+    <path d="M-9 8 Q-10 -2 -3 -10" stroke="white" strokeWidth={5} strokeLinecap="round" fill="none" />
+  </g>
+);
+
+const Sparkle: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) => (
+  <path
+    transform={`translate(${x} ${y}) scale(${s})`}
+    d="M0 -20 Q3 -3 20 0 Q3 3 0 20 Q-3 3 -20 0 Q-3 -3 0 -20 Z"
+    fill="#FFD23F"
+    stroke={INK}
+    strokeWidth={4}
+    strokeLinejoin="round"
+  />
+);
+
+export const MoistFace: React.FC<{size?: number}> = ({size = 280}) => {
+  const {frame} = useT();
+  const bob = (k: number) => Math.sin(frame / 7 + k) * 6;
+  const tw = (k: number) => 0.7 + Math.abs(Math.sin(frame / 8 + k)) * 0.5;
+  return (
+    <svg width={size} height={size} viewBox="0 0 280 280" style={{overflow: 'visible'}}>
+      <circle cx={140} cy={156} r={100} fill={SKIN} stroke={INK} strokeWidth={8} />
+      {/* glossy shine */}
+      <ellipse cx={104} cy={104} rx={34} ry={18} fill="white" opacity={0.65} transform="rotate(-30 104 104)" />
+      <circle cx={88} cy={180} r={20} fill="#F79AA8" opacity={0.75} />
+      <circle cx={192} cy={180} r={20} fill="#F79AA8" opacity={0.75} />
+      <path d="M92 150 Q106 136 120 150" stroke={INK} strokeWidth={8} strokeLinecap="round" fill="none" />
+      <path d="M160 150 Q174 136 188 150" stroke={INK} strokeWidth={8} strokeLinecap="round" fill="none" />
+      <path d="M108 196 Q140 228 172 196" stroke={INK} strokeWidth={8} strokeLinecap="round" fill="#C8434F" strokeLinejoin="round" />
+      <Drop x={240} y={70 + bob(0)} s={1} />
+      <Drop x={30} y={112 + bob(2)} s={0.8} />
+      <Drop x={250} y={200 + bob(4)} s={0.7} />
+      <Sparkle x={52} y={40} s={tw(1)} />
+      <Sparkle x={200} y={22} s={tw(3) * 0.8} />
+    </svg>
+  );
+};
+
+/* ───────── clean floor: fallen hair disappears, green tick ───────── */
+
+const FLOOR_HAIRS = [
+  'M70 200 Q90 180 110 198 T150 196',
+  'M150 150 Q170 136 186 152 T222 148',
+  'M60 170 Q74 152 96 166',
+  'M190 214 Q214 196 236 214 T262 208',
+  'M110 222 Q128 206 150 222',
+  'M210 170 Q228 160 246 174',
+  'M96 140 Q112 128 130 142',
+  'M150 182 Q166 170 182 184 T214 186',
+];
+
+export const CleanFloor: React.FC<{p: number; tickP: number; size?: number}> = ({p, tickP, size = 300}) => (
+  <svg width={size} height={size * 0.9} viewBox="0 0 300 270" style={{overflow: 'visible'}}>
+    <path d="M58 110 L242 110 L292 250 L8 250 Z" fill="#E9E4DA" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+    {[0.33, 0.66].map((k) => (
+      <line key={k} x1={58 + 184 * k} y1={110} x2={8 + 284 * k} y2={250} stroke="#C9C1B3" strokeWidth={4} />
+    ))}
+    <line x1={40} y1={160} x2={260} y2={160} stroke="#C9C1B3" strokeWidth={4} />
+    <line x1={22} y1={205} x2={278} y2={205} stroke="#C9C1B3" strokeWidth={4} />
+    {FLOOR_HAIRS.map((d, i) => {
+      // all hairs at first, then they disappear one by one, leaving one strand
+      const keep = i === 0;
+      const o = keep ? 1 : interpolate(p, [i / FLOOR_HAIRS.length, (i + 1) / FLOOR_HAIRS.length], [1, 0], clamp);
+      return <path key={i} d={d} stroke="#2B211D" strokeWidth={5} strokeLinecap="round" fill="none" opacity={o} />;
+    })}
+    <g transform={`translate(246 66) scale(${tickP})`}>
+      <circle r={44} fill={GREEN} stroke={INK} strokeWidth={8} />
+      <path d="M-20 2 L-6 16 L22 -14" stroke="white" strokeWidth={11} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </g>
+  </svg>
+);
+
+/* ───────── skin cross-section getting thinner ───────── */
+
+export const ThinSkin: React.FC<{p: number; size?: number}> = ({p, size = 300}) => {
+  const th = interpolate(p, [0, 1], [46, 14]);
+  const amp = p * 7;
+  const top = 92;
+  const surf = Array.from({length: 27})
+    .map((_, i) => {
+      const x = 24 + i * 10;
+      return `${i ? 'L' : 'M'}${x} ${top + Math.sin(i * 1.3) * amp}`;
+    })
+    .join(' ');
+  const base = top + th;
+  const arrowO = interpolate(p, [0.05, 0.3], [0, 1], clamp);
+  return (
+    <svg width={size} height={size * 0.95} viewBox="0 0 300 285" style={{overflow: 'visible'}}>
+      <defs>
+        <clipPath id="skinclip">
+          <rect x={24} y={60} width={256} height={196} rx={22} />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#skinclip)">
+        <rect x={24} y={60} width={256} height={200} fill="#F4F1EA" />
+        <rect x={24} y={226} width={256} height={40} fill="#FBE3A1" />
+        <rect x={24} y={base} width={256} height={226 - base} fill="#F5B3B0" />
+        {/* collagen fibres fade away */}
+        {[0, 1, 2, 3].map((r) => (
+          <path
+            key={r}
+            d={`M24 ${base + 22 + r * 24} q16 -12 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0`}
+            stroke="#D9534F"
+            strokeWidth={4}
+            fill="none"
+            opacity={interpolate(p, [r * 0.2, r * 0.2 + 0.35], [0.9, 0.12], clamp)}
+          />
+        ))}
+        <path d={`${surf} L274 ${base} L24 ${base} Z`} fill={SKIN} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      </g>
+      <rect x={24} y={60} width={256} height={196} rx={22} fill="none" stroke={INK} strokeWidth={8} />
+      {/* squeeze arrows */}
+      <g opacity={arrowO} stroke={RED} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" fill="none">
+        <path d={`M150 ${top - 64} L150 ${top - 18} M136 ${top - 32} L150 ${top - 16} L164 ${top - 32}`} />
+        <path d={`M150 ${base + 64} L150 ${base + 18} M136 ${base + 32} L150 ${base + 16} L164 ${base + 32}`} />
+      </g>
+    </svg>
+  );
+};
+
+/* ───────── fruit + fish ───────── */
+
+export const BloodOrange: React.FC<{size?: number}> = ({size = 190}) => (
+  <svg width={size} height={size} viewBox="0 0 200 200" style={{overflow: 'visible'}}>
+    <circle cx={100} cy={104} r={82} fill="#FF8A1F" stroke={INK} strokeWidth={8} />
+    <circle cx={100} cy={104} r={68} fill="#FFE9D2" />
+    <circle cx={100} cy={104} r={61} fill="#B8123A" />
+    {Array.from({length: 8}).map((_, i) => {
+      const a = (i * Math.PI) / 4;
+      return <line key={i} x1={100} y1={104} x2={100 + Math.cos(a) * 61} y2={104 + Math.sin(a) * 61} stroke="#FFE9D2" strokeWidth={5} />;
+    })}
+    <circle cx={100} cy={104} r={9} fill="#FFE9D2" />
+    <ellipse cx={74} cy={80} rx={14} ry={8} fill="white" opacity={0.5} transform="rotate(-35 74 80)" />
+  </svg>
+);
+
+export const Pomegranate: React.FC<{size?: number}> = ({size = 190}) => (
+  <svg width={size} height={size} viewBox="0 0 200 200" style={{overflow: 'visible'}}>
+    <path d="M78 44 L82 20 L92 34 L100 16 L108 34 L118 20 L122 44 Z" fill="#A3192E" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+    <circle cx={100} cy={116} r={76} fill="#D7263D" stroke={INK} strokeWidth={8} />
+    <ellipse cx={72} cy={88} rx={18} ry={10} fill="white" opacity={0.45} transform="rotate(-35 72 88)" />
+    {/* cut window with seeds */}
+    <path d="M100 118 L160 118 A60 60 0 0 1 100 178 Z" fill="#FBE3D8" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+    {[
+      [114, 132],
+      [132, 130],
+      [148, 132],
+      [116, 150],
+      [134, 148],
+      [120, 166],
+    ].map(([x, y], i) => (
+      <circle key={i} cx={x} cy={y} r={8} fill="#E0284A" stroke={INK} strokeWidth={3} />
+    ))}
+  </svg>
+);
+
+export const Raspberry: React.FC<{size?: number}> = ({size = 190}) => {
+  const rows = [3, 4, 4, 3, 2];
+  const dots: [number, number][] = [];
+  rows.forEach((n, r) => {
+    for (let i = 0; i < n; i++) dots.push([100 + (i - (n - 1) / 2) * 30, 70 + r * 27]);
+  });
+  return (
+    <svg width={size} height={size} viewBox="0 0 200 200" style={{overflow: 'visible'}}>
+      <path d="M100 56 L70 30 L94 44 L100 18 L106 44 L130 30 Z" fill="#3FA34D" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      {dots.map(([x, y], i) => (
+        <g key={i}>
+          <circle cx={x} cy={y} r={17} fill="#E8336E" stroke={INK} strokeWidth={5} />
+          <circle cx={x - 5} cy={y - 6} r={4} fill="white" opacity={0.6} />
+        </g>
+      ))}
+    </svg>
+  );
+};
+
+export const Fish: React.FC<{size?: number; badge?: string}> = ({size = 190, badge}) => {
+  const {frame} = useT();
+  const wag = Math.sin(frame / 4) * 8;
+  return (
+    <svg width={size} height={size} viewBox="0 0 200 200" style={{overflow: 'visible'}}>
+      <g transform={`rotate(${wag * 0.3} 100 100)`}>
+        <path d={`M150 100 L194 ${66 + wag} L186 100 L194 ${134 + wag} Z`} fill="#2A86C7" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <path d="M90 58 Q110 30 132 62 Z" fill="#2A86C7" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <path d="M10 100 Q60 40 156 100 Q60 160 10 100 Z" fill="#45B4EA" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+        {[70, 92, 114].map((x) => (
+          <path key={x} d={`M${x} 86 Q${x + 10} 100 ${x} 114`} stroke="#2A86C7" strokeWidth={5} fill="none" strokeLinecap="round" />
+        ))}
+        <circle cx={42} cy={92} r={10} fill="white" stroke={INK} strokeWidth={4} />
+        <circle cx={44} cy={93} r={4} fill={INK} />
+        <path d="M20 108 Q28 112 34 108" stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round" />
+      </g>
+      {badge ? (
+        <g transform="translate(100 170) rotate(-6)">
+          <rect x={-70} y={-22} width={140} height={44} rx={22} fill={PINK} stroke={INK} strokeWidth={6} />
+          <text y={11} textAnchor="middle" fontFamily={fontFamily} fontWeight={900} fontSize={27} fill="white">
+            {badge}
+          </text>
+        </g>
+      ) : null}
+    </svg>
+  );
+};
+
+/* ───────── tear-off month calendar ───────── */
+
+export const TearCalendar: React.FC<{tears: number[]; size?: number}> = ({tears, size = 360}) => {
+  const {ms} = useT();
+  const pages = [1, 2, 3];
+  const colors = ['#FF8A1F', GREEN, PINK];
+  return (
+    <svg width={size} height={size * 1.06} viewBox="0 0 360 380" style={{overflow: 'visible'}}>
+      {/* back pages, last page at the bottom */}
+      {[...pages].reverse().map((n) => {
+        const i = n - 1;
+        const tearAt = tears[i];
+        const p = tearAt === undefined ? 0 : interpolate(ms, [tearAt, tearAt + 340], [0, 1], clamp);
+        if (p >= 1) return null;
+        return (
+          <g
+            key={n}
+            transform={`translate(${-p * 150} ${p * 420}) rotate(${-p * 38} 40 110)`}
+            opacity={1 - p * 0.6}
+          >
+            <rect x={30} y={100} width={300} height={260} rx={18} fill="white" stroke={INK} strokeWidth={8} />
+            <text x={180} y={170} textAnchor="middle" fontFamily={fontFamily} fontWeight={900} fontSize={44} fill={INK} letterSpacing={6}>
+              BULAN
+            </text>
+            <text x={180} y={322} textAnchor="middle" fontFamily={fontFamily} fontWeight={900} fontSize={170} fill={colors[i]} stroke={INK} strokeWidth={9} paintOrder="stroke fill">
+              {n}
+            </text>
+          </g>
+        );
+      })}
+      {/* header with rings */}
+      <path d="M30 60 Q30 30 60 30 L300 30 Q330 30 330 60 L330 110 L30 110 Z" fill={RED} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+      {[110, 180, 250].map((x) => (
+        <rect key={x} x={x - 11} y={6} width={22} height={54} rx={11} fill="#CFCFD8" stroke={INK} strokeWidth={7} />
+      ))}
+      <path d="M30 110 L330 110" stroke={INK} strokeWidth={8} />
+      {/* torn paper stubs */}
+      {tears.map((t, i) =>
+        ms > t ? (
+          <path key={i} d="M34 110 l14 12 l14 -10 l16 12 l14 -10 l16 12 l14 -10 l16 12 l14 -10 l16 12 l14 -10 l16 12 l14 -10 l16 12 l14 -10 l16 12 l14 -10 l16 12 l12 -8 L326 110 Z" fill="white" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+        ) : null,
+      )}
+    </svg>
+  );
+};

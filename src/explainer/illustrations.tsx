@@ -3,6 +3,7 @@ import {Easing, interpolate, random, spring, useCurrentFrame, useVideoConfig} fr
 import {fontFamily} from '../fonts';
 import {INK} from './theme';
 import type {VisualCtx} from './visuals';
+import {BloodOrange, CleanFloor, CollagenPowder, EmojiIcon, Fish, MoistFace, Pomegranate, Raspberry, Scaled, TearCalendar, ThinSkin, popAt, wordAt} from './icons';
 
 /*
  * Hand-drawn style SVG illustrations (thick ink outline + soft hard shadow), animated in sync
@@ -424,7 +425,100 @@ const CreakyKnee: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   );
 };
 
-export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' | 'week-1' | 'week-2' | 'week-3' | 'week-4' | 'creaky-knee';
+/* ───────────── Combined scenes (main drawing + side icon) ───────────── */
+
+const Row: React.FC<{children: React.ReactNode; gap?: number}> = ({children, gap = 24}) => (
+  <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap}}>{children}</div>
+);
+
+/** Old couple + collagen powder (pops in on "kolagen"). */
+const EldersCollagen: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  const span = Math.max(600, ctx.spokenEndMs - ctx.spokenStartMs);
+  return (
+    <Row gap={10}>
+      <EmojiIcon e="👵" size={170} p={pop(frame, fps, ctx.spokenStartMs)} />
+      <EmojiIcon e="👴" size={170} p={pop(frame, fps, ctx.spokenStartMs + span * 0.15)} />
+      <div style={{filter: SHADOW, transform: `scale(${popAt(frame, fps, wordAt(ctx, 'KOLAGEN', 0.6) - 120)})`}}>
+        <CollagenPowder size={270} />
+      </div>
+    </Row>
+  );
+};
+
+/** Week calendar (scaled down) + a side icon that pops in on a keyword. */
+const WeekWith: React.FC<{week: number; ctx: VisualCtx; side: (ms: number, frame: number, fps: number) => React.ReactNode; sideAtMs: number}> = ({
+  week,
+  ctx,
+  side,
+  sideAtMs,
+}) => {
+  const {frame, fps, ms} = useT();
+  const sideP = popAt(frame, fps, sideAtMs);
+  return (
+    <Row gap={10}>
+      <Scaled w={620} h={440} s={0.74}>
+        <WeekCalendar week={week} ctx={ctx} />
+      </Scaled>
+      <div style={{filter: SHADOW, transform: `scale(${sideP})`}}>{side(ms, frame, fps)}</div>
+    </Row>
+  );
+};
+
+const CreakyKneeSkin: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps, ms} = useT();
+  const at = wordAt(ctx, 'KULIT', 0.3);
+  const p = interpolate(ms, [at, at + 1100], [0, 1], clamp);
+  return (
+    <Row gap={0}>
+      <div style={{filter: SHADOW, transform: `scale(${popAt(frame, fps, at - 150)})`}}>
+        <ThinSkin p={p} size={290} />
+      </div>
+      <Scaled w={600} h={470} s={0.78}>
+        <CreakyKnee ctx={ctx} />
+      </Scaled>
+    </Row>
+  );
+};
+
+/** Blood orange, pomegranate, fish (900MG), raspberry, each popping in as it is named. */
+const Ingredients: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  const items: [React.ReactNode, number][] = [
+    [<BloodOrange key="o" size={192} />, wordAt(ctx, 'BLOOD', 0.05)],
+    [<Pomegranate key="p" size={192} />, wordAt(ctx, 'DELIMA', 0.3)],
+    [<Fish key="f" size={192} badge="900MG" />, wordAt(ctx, '900MG', 0.5)],
+    [<Raspberry key="r" size={192} />, wordAt(ctx, 'RASBERI', 0.9)],
+  ];
+  return (
+    <Row gap={18}>
+      {items.map(([node, at], i) => (
+        <div key={i} style={{filter: SHADOW, transform: `scale(${popAt(frame, fps, at - 120)}) translateY(${i % 2 ? 26 : -10}px)`}}>
+          {node}
+        </div>
+      ))}
+    </Row>
+  );
+};
+
+const MonthTear: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  const t1 = Math.max(ctx.durMs * 0.22, 200);
+  const t2 = Math.max(ctx.durMs * 0.5, t1 + 380);
+  return (
+    <div style={{filter: SHADOW, transform: `scale(${pop(frame, fps)}) rotate(-3deg)`}}>
+      <TearCalendar tears={[t1, t2]} size={380} />
+    </div>
+  );
+};
+
+export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' | 'week-1' | 'week-2' | 'week-3' | 'week-4' | 'creaky-knee'
+  | 'elders-collagen'
+  | 'week-1-moist'
+  | 'week-4-floor'
+  | 'creaky-knee-skin'
+  | 'ingredients'
+  | 'month-tear';
 
 export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = ({name, ctx}) => {
   switch (name) {
@@ -436,6 +530,30 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <BrittleHair ctx={ctx} />;
     case 'creaky-knee':
       return <CreakyKnee ctx={ctx} />;
+    case 'elders-collagen':
+      return <EldersCollagen ctx={ctx} />;
+    case 'week-1-moist':
+      return <WeekWith week={1} ctx={ctx} sideAtMs={wordAt(ctx, 'KULIT', 0.55) - 120} side={() => <MoistFace size={270} />} />;
+    case 'week-4-floor': {
+      const at = wordAt(ctx, 'RAMBUT', 0.3);
+      const lantai = wordAt(ctx, 'LANTAI', 0.9);
+      return (
+        <WeekWith
+          week={4}
+          ctx={ctx}
+          sideAtMs={at - 120}
+          side={(ms, frame, fps) => (
+            <CleanFloor size={320} p={interpolate(ms, [at + 200, lantai], [0, 1], clamp)} tickP={popAt(frame, fps, lantai)} />
+          )}
+        />
+      );
+    }
+    case 'creaky-knee-skin':
+      return <CreakyKneeSkin ctx={ctx} />;
+    case 'ingredients':
+      return <Ingredients ctx={ctx} />;
+    case 'month-tear':
+      return <MonthTear ctx={ctx} />;
     case 'week-1':
     case 'week-2':
     case 'week-3':

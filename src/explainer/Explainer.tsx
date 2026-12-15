@@ -55,6 +55,7 @@ const SceneView: React.FC<{ts: TimedScene; maxWords: number}> = ({ts, maxWords})
     spokenStartMs: ts.spokenStartMs,
     spokenEndMs: ts.spokenEndMs,
     numberAtMs: numberWord?.atMs ?? ts.spokenStartMs,
+    words: ts.lines.flat(),
   };
   const span = ts.spokenEndMs - ts.spokenStartMs;
   const at = (ms: number) => Math.round((ms / 1000) * fps);

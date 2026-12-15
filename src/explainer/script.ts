@@ -45,7 +45,7 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'APA JADI KALAU|UMUR DAH 60|TAPI MAKAN KOLAGEN|HARI-HARI?',
       colors: {'60': 'red', KOLAGEN: 'pink'},
       marker: ['HARI-HARI?'],
-      visual: {type: 'emojiRow', items: ['👵', '👴']},
+      visual: {type: 'illustration', name: 'elders-collagen'},
       stamp: 'HARI-HARI?',
       glow: 'pink',
       sfx: 'whoosh',
@@ -54,7 +54,7 @@ export const EXPLAINER: ExplainerConfig = {
     {
       text: 'MINGGU SATU|BADAN BARU|NAK ADAPT|KULIT DAH TAK|RASA KERING|MACAM KERTAS',
       colors: {SATU: 'orange', KERING: 'red'},
-      visual: {type: 'illustration', name: 'week-1'},
+      visual: {type: 'illustration', name: 'week-1-moist'},
       label: 'KULIT TAK KERING',
       glow: 'orange',
     },
@@ -90,7 +90,7 @@ export const EXPLAINER: ExplainerConfig = {
     {
       text: 'MINGGU EMPAT|RAMBUT DAH TAK|BANYAK GUGUR|KAT LANTAI',
       colors: {EMPAT: 'orange', RAMBUT: 'purple', GUGUR: 'red'},
-      visual: {type: 'illustration', name: 'week-4'},
+      visual: {type: 'illustration', name: 'week-4-floor'},
       label: 'KURANG GUGUR',
       glow: 'orange',
     },
@@ -99,7 +99,7 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'BILA DAH MASUK|60 NI|KULIT MAKIN NIPIS|SENDI PUN DAH|MULA BUNYI|KRAT KRUP',
       colors: {NIPIS: 'red', KRAT: 'red', KRUP: 'red'},
       marker: ['NIPIS'],
-      visual: {type: 'illustration', name: 'creaky-knee'},
+      visual: {type: 'illustration', name: 'creaky-knee-skin'},
       glow: 'red',
       sfx: 'impact',
     },
@@ -123,7 +123,7 @@ export const EXPLAINER: ExplainerConfig = {
     {
       text: 'ADA BLOOD ORANGE|EKSTRAK BUAH DELIMA|900MG|FISH COLLAGEN PEPTIDE|DAN RASBERI JUGA',
       colors: {BLOOD: 'red', ORANGE: 'orange', DELIMA: 'red', '900MG': 'pink', COLLAGEN: 'pink', RASBERI: 'pink'},
-      visual: {type: 'counter', to: 900, suffix: 'MG', color: 'pink'},
+      visual: {type: 'illustration', name: 'ingredients'},
       label: 'FISH COLLAGEN PEPTIDE',
       glow: 'pink',
     },
@@ -168,7 +168,7 @@ export const EXPLAINER: ExplainerConfig = {
     {
       text: 'BOLEH AMBIL|BERBULAN-BULAN',
       colors: {'BERBULAN-BULAN': 'green'},
-      visual: {type: 'emoji', emoji: '🔁', anim: 'float'},
+      visual: {type: 'illustration', name: 'month-tear'},
       glow: 'green',
     },
     // ── CTA ──────────────────────────────────────────────
