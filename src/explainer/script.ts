@@ -1,34 +1,28 @@
 import type {ExplainerConfig} from './types';
 
 /*
- * CURRENT EXPLAINER: Pentavite Mixed Collagen with Blood Orange (chewable tablet).
+ * CURRENT EXPLAINER: Boom De Ah Dah Retinol Peptide Lifting Pad (12 pads). Audience: women 30+.
  * House style: see CLAUDE.md. Finished videos live in src/explainer/videos/.
+ * DRAFT: voiceover + captions are done; visuals are first-pass placeholders, to be replaced with
+ * custom illustrations and the product cut-out when the video is made.
  *
- * One scene = one sentence of the voiceover. `text` is exactly what is spoken (numbers may be
- * written as digits); `|` marks where an on-screen chunk ends (max 3 words per chunk).
- * The product footage (public/explainer/pentavite/produk.mp4) is shown muted in the product scenes.
- *
- * VOICEOVER (public/explainer/pentavite/voiceover.txt, same words):
- *   Apa jadi kalau umur dah enam puluh, tapi makan kolagen hari-hari?
- *   Minggu satu, badan baru nak adapt, kulit dah tak rasa kering macam kertas.
- *   Minggu dua, proses sintesis start.
- *   Muka nampak moist, garis halus pun segan nak muncul.
- *   Minggu tiga, paling best, sendi rasa longgar sikit.
- *   Nak solat, nak jalan jauh pun tak ketat dah.
- *   Minggu empat, rambut dah tak banyak gugur kat lantai.
- *   Bila dah masuk enam puluh ni, kulit makin nipis, sendi pun dah mula bunyi krat krup.
- *   Tu tandanya badan dah haus kolagen.
- *   Saya cadangkan Pentavite kolagen ni.
- *   Ada blood orange, ekstrak buah delima, sembilan ratus miligram fish collagen peptide, dan rasberi juga.
- *   Untuk wanita dan lelaki yang nak nampak awet muda, ada masalah sendi dan rambut gugur, memang sesuai.
- *   Satu hari cukup ambil satu biji saja selepas makan.
- *   Dan satu botol ni pun cukup untuk satu bulan.
- *   Rasa dia pun tak pahit, tapi rasa masam manis buah rasberi.
- *   Tapi nak lagi jimat, boleh ambil tiga botol untuk satu harga.
- *   Boleh ambil berbulan-bulan.
- *   So kalau korang masih ada rezeki, beg kuning dekat bawah tu boleh tolong korang.
+ * VOICEOVER (public/explainer/boomdeahdah/voiceover.txt; brand and bakuchiol spelled by sound
+ * there: "Bum Di A Da", "bakuciol"):
+ *   Sis, perasan tak garis halus makin jelas bila senyum?
+ *   Lepas umur dua puluh lima, kolagen kulit berkurang sikit demi sikit setiap tahun.
+ *   Sebab tu kulit mula nampak kendur dan kurang anjal.
+ *   Dalam skincare, retinol ialah sejenis vitamin A yang memang terkenal untuk garis halus.
+ *   Peptide pula rantaian asid amino yang bantu kulit nampak lebih tegang.
+ *   Bakuchiol pula bahan dari tumbuhan, sering digelar alternatif retinol yang lebih lembut.
+ *   Tapi takkan nak pergi facial kat klinik setiap minggu?
+ *   Cara senang: Boom De Ah Dah Retinol Peptide Lifting Pad.
+ *   Tiga bahan ni ada dalam satu pad: retinol, peptide dan bakuchiol.
+ *   Dua belas keping pad dalam satu pek.
+ *   Pek zip, senang bawa dalam beg masa travel.
+ *   Mula jaga kulit sis dari sekarang.
+ *   Tekan beg kuning sebelum habis stok!
  */
-const CLIP = 'explainer/pentavite/produk.mp4';
+const PRODUCT = 'explainer/boomdeahdah/produk-asal.webp';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -36,147 +30,99 @@ export const EXPLAINER: ExplainerConfig = {
   maxWordsPerChunk: 3,
   wordsPerSecond: 3.8,
 
-  voiceover: 'explainer/pentavite/voiceover.mp3',
-  captions: 'explainer/pentavite/captions.json',
+  voiceover: 'explainer/boomdeahdah/voiceover.mp3',
+  captions: 'explainer/boomdeahdah/captions.json',
 
   scenes: [
-    // ── HOOK ─────────────────────────────────────────────
     {
-      text: 'APA JADI KALAU|UMUR DAH 60|TAPI MAKAN KOLAGEN|HARI-HARI?',
-      colors: {'60': 'red', KOLAGEN: 'pink'},
-      marker: ['HARI-HARI?'],
-      visual: {type: 'illustration', name: 'elders-collagen'},
-      stamp: 'HARI-HARI?',
-      glow: 'pink',
+      text: 'SIS PERASAN TAK|GARIS HALUS|MAKIN JELAS|BILA SENYUM?',
+      colors: {HALUS: 'purple'},
+      marker: ['GARIS', 'HALUS'],
+      visual: {type: 'emoji', emoji: '🪞', anim: 'wiggle'},
+      glow: 'purple',
       sfx: 'whoosh',
     },
-    // ── WEEK BY WEEK ─────────────────────────────────────
     {
-      text: 'MINGGU SATU|BADAN BARU|NAK ADAPT|KULIT DAH TAK|RASA KERING|MACAM KERTAS',
-      colors: {SATU: 'orange', KERING: 'red'},
-      visual: {type: 'illustration', name: 'week-1-moist'},
-      label: 'KULIT TAK KERING',
-      glow: 'orange',
-    },
-    {
-      text: 'MINGGU DUA|PROSES SINTESIS|START',
-      colors: {DUA: 'orange', SINTESIS: 'purple'},
-      marker: ['SINTESIS'],
-      visual: {type: 'illustration', name: 'week-2'},
-      label: 'SINTESIS KOLAGEN',
-      glow: 'purple',
-    },
-    {
-      text: 'MUKA NAMPAK MOIST|GARIS HALUS PUN|SEGAN NAK MUNCUL',
-      colors: {MOIST: 'blue', HALUS: 'pink'},
-      marker: ['MOIST'],
-      visual: {type: 'emojiRow', items: ['💧', '😊', '✨']},
-      glow: 'blue',
-      sfx: 'sparkle',
-    },
-    {
-      text: 'MINGGU TIGA|PALING BEST|SENDI RASA|LONGGAR SIKIT',
-      colors: {TIGA: 'orange', SENDI: 'green', LONGGAR: 'green'},
-      visual: {type: 'illustration', name: 'week-3'},
-      label: 'SENDI LONGGAR',
-      glow: 'green',
-    },
-    {
-      text: 'NAK SOLAT|NAK JALAN JAUH|PUN TAK KETAT DAH',
-      colors: {SOLAT: 'green', JALAN: 'teal'},
-      visual: {type: 'illustration', name: 'solat-walk'},
-      glow: 'teal',
-    },
-    {
-      text: 'MINGGU EMPAT|RAMBUT DAH TAK|BANYAK GUGUR|KAT LANTAI',
-      colors: {EMPAT: 'orange', RAMBUT: 'purple', GUGUR: 'red'},
-      visual: {type: 'illustration', name: 'week-4-floor'},
-      label: 'KURANG GUGUR',
-      glow: 'orange',
-    },
-    // ── PROBLEM ──────────────────────────────────────────
-    {
-      text: 'BILA DAH MASUK|60 NI|KULIT MAKIN NIPIS|SENDI PUN DAH|MULA BUNYI|KRAT KRUP',
-      colors: {NIPIS: 'red', KRAT: 'red', KRUP: 'red'},
-      marker: ['NIPIS'],
-      visual: {type: 'illustration', name: 'creaky-knee-skin'},
-      glow: 'red',
-      sfx: 'impact',
-    },
-    {
-      text: 'TU TANDANYA|BADAN DAH HAUS|KOLAGEN',
-      colors: {HAUS: 'red', KOLAGEN: 'pink'},
-      marker: ['HAUS'],
-      visual: {type: 'battery', from: 80, to: 12},
+      text: 'LEPAS UMUR 25|KOLAGEN KULIT|BERKURANG SIKIT|DEMI SIKIT|SETIAP TAHUN',
+      colors: {'25': 'red', KOLAGEN: 'pink', BERKURANG: 'red'},
+      visual: {type: 'battery', from: 90, to: 30},
       label: 'KOLAGEN',
       glow: 'red',
     },
-    // ── PRODUCT (footage, muted) ─────────────────────────
     {
-      text: 'SAYA CADANGKAN|PENTAVITE KOLAGEN NI',
-      colors: {PENTAVITE: 'pink', KOLAGEN: 'pink'},
-      marker: ['PENTAVITE'],
-      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 16.8},
-      glow: 'pink',
-      sfx: 'sparkle',
+      text: 'SEBAB TU KULIT|MULA NAMPAK KENDUR|DAN KURANG ANJAL',
+      colors: {KENDUR: 'red', ANJAL: 'red'},
+      marker: ['KENDUR'],
+      visual: {type: 'emoji', emoji: '😟', anim: 'droop'},
+      glow: 'orange',
     },
     {
-      text: 'ADA BLOOD ORANGE|EKSTRAK BUAH DELIMA|900MG|FISH COLLAGEN PEPTIDE|DAN RASBERI JUGA',
-      colors: {BLOOD: 'red', ORANGE: 'orange', DELIMA: 'red', '900MG': 'pink', COLLAGEN: 'pink', RASBERI: 'pink'},
-      visual: {type: 'illustration', name: 'ingredients'},
-      label: 'FISH COLLAGEN PEPTIDE',
-      glow: 'pink',
-    },
-    {
-      text: 'UNTUK WANITA|DAN LELAKI|YANG NAK NAMPAK|AWET MUDA|ADA MASALAH SENDI|DAN RAMBUT GUGUR|MEMANG SESUAI',
-      colors: {WANITA: 'pink', LELAKI: 'blue', AWET: 'green', MUDA: 'green'},
-      marker: ['SESUAI'],
-      visual: {type: 'emojiRow', items: ['👩', '👨', '✨']},
+      text: 'DALAM SKINCARE|RETINOL IALAH|SEJENIS VITAMIN A|YANG MEMANG TERKENAL|UNTUK GARIS HALUS',
+      colors: {RETINOL: 'purple', A: 'purple'},
+      visual: {type: 'element', symbol: 'A', number: 1, name: 'RETINOL', badge: 'VITAMIN A'},
       glow: 'purple',
     },
     {
-      text: 'SATU HARI CUKUP|AMBIL SATU BIJI|SAJA SELEPAS MAKAN',
-      colors: {BIJI: 'pink'},
-      marker: ['BIJI'],
-      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 6.4},
-      label: '1 BIJI SEHARI',
-      glow: 'pink',
+      text: 'PEPTIDE PULA|RANTAIAN ASID AMINO|YANG BANTU KULIT|NAMPAK LEBIH TEGANG',
+      colors: {PEPTIDE: 'blue', TEGANG: 'green'},
+      visual: {type: 'emoji', emoji: '🔗', anim: 'float'},
+      label: 'PEPTIDE',
+      glow: 'blue',
     },
     {
-      text: 'DAN SATU BOTOL|NI PUN CUKUP|UNTUK SATU BULAN',
-      colors: {BOTOL: 'pink', BULAN: 'green'},
-      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 13},
-      label: '1 BOTOL = 1 BULAN',
+      text: 'BAKUCHIOL PULA|BAHAN DARI TUMBUHAN|SERING DIGELAR|ALTERNATIF RETINOL|YANG LEBIH LEMBUT',
+      colors: {BAKUCHIOL: 'green', TUMBUHAN: 'green', LEMBUT: 'teal'},
+      visual: {type: 'emoji', emoji: '🌿', anim: 'float'},
+      label: 'BAKUCHIOL',
       glow: 'green',
     },
     {
-      text: 'RASA DIA PUN|TAK PAHIT|TAPI RASA|MASAM MANIS|BUAH RASBERI',
-      colors: {PAHIT: 'red', MASAM: 'pink', MANIS: 'pink', RASBERI: 'pink'},
-      visual: {type: 'emoji', emoji: '😋', anim: 'bounce'},
-      label: 'MASAM MANIS',
+      text: 'TAPI TAKKAN NAK|PERGI FACIAL|KAT KLINIK|SETIAP MINGGU?',
+      colors: {FACIAL: 'pink', KLINIK: 'pink'},
+      marker: ['SETIAP', 'MINGGU?'],
+      visual: {type: 'emojiRow', items: ['🏥', '💸'], cross: true},
+      stamp: 'SETIAP MINGGU?',
+      glow: 'yellow',
+    },
+    {
+      text: 'CARA SENANG:|BOOM DE AH DAH|RETINOL PEPTIDE|LIFTING PAD',
+      colors: {RETINOL: 'purple', PEPTIDE: 'purple', LIFTING: 'purple'},
+      visual: {type: 'image', src: PRODUCT, height: 520, anim: 'pop'},
+      glow: 'purple',
+      sfx: 'sparkle',
+    },
+    {
+      text: 'TIGA BAHAN NI|ADA DALAM SATU PAD|RETINOL PEPTIDE|DAN BAKUCHIOL',
+      colors: {RETINOL: 'purple', PEPTIDE: 'blue', BAKUCHIOL: 'green'},
+      visual: {type: 'emojiRow', items: ['🟣', '🔗', '🌿']},
+      label: '3 IN 1',
+      glow: 'purple',
+    },
+    {
+      text: '12 KEPING PAD|DALAM SATU PEK',
+      colors: {'12': 'purple'},
+      visual: {type: 'counter', to: 12, color: 'purple'},
+      label: 'PAD SEPEK',
+      glow: 'purple',
+    },
+    {
+      text: 'PEK ZIP|SENANG BAWA|DALAM BEG|MASA TRAVEL',
+      colors: {ZIP: 'purple', TRAVEL: 'teal'},
+      visual: {type: 'emojiRow', items: ['👜', '✈️']},
+      glow: 'teal',
+    },
+    {
+      text: 'MULA JAGA|KULIT SIS|DARI SEKARANG',
+      colors: {KULIT: 'purple', SEKARANG: 'red'},
+      marker: ['SEKARANG'],
+      visual: {type: 'emojiRow', items: ['✨', '😊', '💜']},
       glow: 'pink',
     },
     {
-      text: 'TAPI NAK|LAGI JIMAT|BOLEH AMBIL|3 BOTOL|UNTUK SATU HARGA',
-      colors: {JIMAT: 'green', '3': 'orange', BOTOL: 'orange'},
-      marker: ['JIMAT'],
-      visual: {type: 'counter', to: 3, color: 'orange'},
-      label: 'BOTOL · SATU HARGA',
-      glow: 'orange',
-      sfx: 'ding',
-    },
-    {
-      text: 'BOLEH AMBIL|BERBULAN-BULAN',
-      colors: {'BERBULAN-BULAN': 'green'},
-      visual: {type: 'illustration', name: 'month-tear'},
-      glow: 'green',
-    },
-    // ── CTA ──────────────────────────────────────────────
-    {
-      text: 'SO KALAU KORANG|MASIH ADA REZEKI|BEG KUNING|DEKAT BAWAH TU|BOLEH TOLONG KORANG',
-      colors: {KUNING: 'yellow', REZEKI: 'green'},
+      text: 'TEKAN BEG KUNING|SEBELUM HABIS STOK',
+      colors: {KUNING: 'yellow'},
       marker: ['KUNING'],
-      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 17.6},
+      visual: {type: 'image', src: PRODUCT, height: 520, anim: 'pop'},
       label: 'BEG KUNING 👇',
       glow: 'yellow',
     },

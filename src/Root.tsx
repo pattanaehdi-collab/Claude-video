@@ -7,6 +7,7 @@ import type {MainProps, VideoMeta} from './types';
 import {makeExplainer, type ExplainerProps} from './explainer/Explainer';
 import {EXPLAINER} from './explainer/script';
 import {CARELEAF_BIOTIN} from './explainer/videos/careleaf-biotin';
+import {PENTAVITE} from './explainer/videos/pentavite';
 import type {ExplainerConfig} from './explainer/types';
 import {buildTimeline} from './explainer/timing';
 
@@ -14,6 +15,7 @@ import {buildTimeline} from './explainer/timing';
 const EXPLAINER_CONFIGS: {id: string; config: ExplainerConfig}[] = [
   {id: 'Explainer', config: EXPLAINER},
   {id: 'Explainer-Careleaf', config: CARELEAF_BIOTIN},
+  {id: 'Explainer-Pentavite', config: PENTAVITE},
 ];
 const EXPLAINERS = EXPLAINER_CONFIGS.map((e) => ({...e, component: makeExplainer(e.config)}));
 
