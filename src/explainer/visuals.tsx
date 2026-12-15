@@ -14,6 +14,7 @@ import {
 import {fontFamily} from '../fonts';
 import {EMOJI_FONT, HARD_SHADOW, INK, MONO_FONT, STICKER_FILTER, color} from './theme';
 import type {Visual} from './types';
+import {Illustration} from './illustrations';
 
 /** Timing info a visual can sync to (ms, relative to scene start). */
 export type VisualCtx = {durMs: number; spokenStartMs: number; spokenEndMs: number; numberAtMs: number};
@@ -462,6 +463,8 @@ export const VisualView: React.FC<{v: Visual; ctx: VisualCtx}> = ({v, ctx}) => {
       return <ImageVisual v={v} ctx={ctx} />;
     case 'clip':
       return <ClipVisual v={v} />;
+    case 'illustration':
+      return <Illustration name={v.name} ctx={ctx} />;
   }
 };
 

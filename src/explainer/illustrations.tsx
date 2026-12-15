@@ -1,0 +1,287 @@
+import React from 'react';
+import {Easing, interpolate, random, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {fontFamily} from '../fonts';
+import {INK} from './theme';
+import type {VisualCtx} from './visuals';
+
+/*
+ * Hand-drawn style SVG illustrations (thick ink outline + soft hard shadow), animated in sync
+ * with the line being spoken. Used via visual: {type: 'illustration', name: ...}.
+ */
+
+const SKIN = '#F2C49B';
+const SKIN_SHADE = '#E2A97C';
+const HAIR = '#2B211D';
+const SHIRT = '#3B6FE0';
+const SHADOW = 'drop-shadow(12px 14px 0 rgba(28,26,43,0.16))';
+const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+
+const useT = () => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  return {frame, fps, ms: (frame / fps) * 1000};
+};
+
+const pop = (frame: number, fps: number, delayMs = 0) =>
+  spring({frame: frame - Math.round((delayMs / 1000) * fps), fps, config: {damping: 11, stiffness: 170}});
+
+/* ───────────── Rajah: shocked man + comb full of fallen hair ───────────── */
+
+const ShockedMan: React.FC<{frame: number}> = ({frame}) => {
+  const shake = Math.sin(frame * 1.9) * 3;
+  return (
+    <svg width={330} height={380} viewBox="0 0 300 345" style={{overflow: 'visible', transform: `translateX(${shake}px)`}}>
+      {/* shirt + shoulders */}
+      <path d="M30 345 Q30 262 150 252 Q270 262 270 345 Z" fill={SHIRT} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+      <path d="M118 256 L150 292 L182 256" fill="none" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+      {/* neck */}
+      <rect x={124} y={215} width={52} height={50} fill={SKIN_SHADE} stroke={INK} strokeWidth={8} />
+      {/* ears */}
+      <ellipse cx={58} cy={150} rx={18} ry={26} fill={SKIN} stroke={INK} strokeWidth={8} />
+      <ellipse cx={242} cy={150} rx={18} ry={26} fill={SKIN} stroke={INK} strokeWidth={8} />
+      {/* head */}
+      <ellipse cx={150} cy={140} rx={92} ry={102} fill={SKIN} stroke={INK} strokeWidth={8} />
+      {/* short hair */}
+      <path
+        d="M58 128 Q52 44 150 36 Q248 44 242 128 Q228 92 196 86 Q170 100 150 84 Q128 100 104 86 Q72 92 58 128 Z"
+        fill={HAIR}
+        stroke={INK}
+        strokeWidth={8}
+        strokeLinejoin="round"
+      />
+      {/* raised eyebrows */}
+      <path d="M92 102 Q112 86 132 98" fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" />
+      <path d="M168 98 Q188 86 208 102" fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" />
+      {/* wide eyes */}
+      <circle cx={112} cy={132} r={23} fill="white" stroke={INK} strokeWidth={7} />
+      <circle cx={188} cy={132} r={23} fill="white" stroke={INK} strokeWidth={7} />
+      <circle cx={112} cy={134} r={8} fill={INK} />
+      <circle cx={188} cy={134} r={8} fill={INK} />
+      {/* open mouth */}
+      <ellipse cx={150} cy={196} rx={22} ry={28} fill="#5B1F22" stroke={INK} strokeWidth={7} />
+      <ellipse cx={150} cy={212} rx={13} ry={8} fill="#E36D73" />
+      {/* sweat drop */}
+      <path d="M236 70 Q248 92 236 100 Q224 92 236 70 Z" fill="#7CC8F2" stroke={INK} strokeWidth={5} />
+    </svg>
+  );
+};
+
+const Comb: React.FC<{hairP: number}> = ({hairP}) => {
+  const teeth = Array.from({length: 15});
+  // fallen hairs tangled in the teeth, drawn on as hairP goes 0 -> 1
+  const strands = Array.from({length: 22}).map((_, i) => {
+    const x = 34 + (i * 212) / 21 + (random(`hx${i}`) - 0.5) * 8;
+    const len = 90 + random(`hl${i}`) * 110;
+    const sway = (random(`hs${i}`) - 0.5) * 70;
+    return {d: `M${x} 70 C ${x + sway} ${70 + len * 0.35}, ${x - sway} ${70 + len * 0.7}, ${x + sway * 0.6} ${70 + len}`, delay: random(`hd${i}`) * 0.5};
+  });
+  return (
+    <svg width={300} height={360} viewBox="0 0 280 340" style={{overflow: 'visible'}}>
+      {strands.map((s, i) => {
+        const p = interpolate(hairP, [s.delay, s.delay + 0.5], [0, 1], clamp);
+        return (
+          <path key={i} d={s.d} fill="none" stroke={HAIR} strokeWidth={4} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />
+        );
+      })}
+      {teeth.map((_, i) => (
+        <rect key={i} x={26 + i * 15.5} y={58} width={9} height={78} rx={4} fill="#F0A94A" stroke={INK} strokeWidth={5} />
+      ))}
+      <rect x={14} y={14} width={252} height={58} rx={22} fill="#F0A94A" stroke={INK} strokeWidth={8} />
+      <rect x={34} y={28} width={120} height={10} rx={5} fill="rgba(255,255,255,0.55)" />
+    </svg>
+  );
+};
+
+const CombShock: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps, ms} = useT();
+  const combP = pop(frame, fps);
+  const manP = pop(frame, fps, ctx.spokenStartMs + 250);
+  const span = Math.max(600, ctx.spokenEndMs - ctx.spokenStartMs);
+  const hairP = interpolate(ms, [ctx.spokenStartMs, ctx.spokenStartMs + span * 0.8], [0, 1], clamp);
+  const bangP = pop(frame, fps, ctx.spokenStartMs + 500);
+  return (
+    <div style={{position: 'relative', display: 'flex', alignItems: 'flex-end', gap: 10, filter: SHADOW}}>
+      <div style={{transform: `scale(${combP}) rotate(-14deg)`, transformOrigin: '50% 20%'}}>
+        <Comb hairP={hairP} />
+      </div>
+      <div style={{transform: `scale(${manP})`, transformOrigin: '50% 100%', position: 'relative'}}>
+        <ShockedMan frame={frame} />
+        <div
+          style={{
+            position: 'absolute',
+            right: -30,
+            top: -40,
+            fontFamily,
+            fontWeight: 900,
+            fontSize: 110,
+            color: '#E5362F',
+            WebkitTextStroke: `8px ${INK}`,
+            paintOrder: 'stroke fill',
+            transform: `scale(${bangP}) rotate(12deg)`,
+          }}
+        >
+          !!
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ───────────── Rajah: hair on top of the head getting thinner ───────────── */
+
+const ThinningHead: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps, ms} = useT();
+  const p0 = pop(frame, fps);
+  const span = Math.max(600, ctx.spokenEndMs - ctx.spokenStartMs);
+  // 0 = full hair, 1 = thin crown
+  const thin = interpolate(ms, [ctx.spokenStartMs + span * 0.2, ctx.spokenStartMs + span * 0.95], [0, 1], {
+    ...clamp,
+    easing: Easing.inOut(Easing.cubic),
+  });
+  // strands on the crown, in rows; the ones nearest the centre-top disappear first
+  const strands: {x: number; y: number; r: number; th: number}[] = [];
+  for (let row = 0; row < 6; row++) {
+    const y = 60 + row * 13;
+    // half-width of the head ellipse (cx 150, cy 148, rx 92, ry 104) at this height, inset
+    const half = 92 * Math.sqrt(Math.max(0, 1 - ((y - 148) / 104) ** 2)) - 18;
+    const count = 7 + row * 2;
+    for (let k = 0; k < count; k++) {
+      const x = 150 - half + (2 * half * k) / (count - 1);
+      const centre = Math.abs(x - 150) / (half + 1); // 0 at middle
+      const th = 0.15 + centre * 0.7 + row * 0.03 + random(`t${row}-${k}`) * 0.18;
+      strands.push({x, y, r: (x - 150) * 0.12, th});
+    }
+  }
+  const scalpShine = interpolate(thin, [0.4, 1], [0, 1], clamp);
+  return (
+    <div style={{transform: `scale(${p0})`, filter: SHADOW}}>
+      <svg width={420} height={470} viewBox="0 0 300 335" style={{overflow: 'visible'}}>
+        <path d="M40 335 Q40 268 150 258 Q260 268 260 335 Z" fill={SHIRT} stroke={INK} strokeWidth={8} />
+        <rect x={124} y={222} width={52} height={46} fill={SKIN_SHADE} stroke={INK} strokeWidth={8} />
+        <ellipse cx={58} cy={160} rx={17} ry={25} fill={SKIN} stroke={INK} strokeWidth={8} />
+        <ellipse cx={242} cy={160} rx={17} ry={25} fill={SKIN} stroke={INK} strokeWidth={8} />
+        <ellipse cx={150} cy={148} rx={92} ry={104} fill={SKIN} stroke={INK} strokeWidth={8} />
+        {/* side hair stays */}
+        <path d="M60 150 Q56 104 76 80 L86 132 Z" fill={HAIR} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <path d="M240 150 Q244 104 224 80 L214 132 Z" fill={HAIR} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        {/* scalp shine shows as hair goes */}
+        <ellipse cx={132} cy={86} rx={26} ry={12} fill="white" opacity={0.7 * scalpShine} transform="rotate(-18 132 86)" />
+        {/* crown strands */}
+        {strands.map((s, i) => {
+          const o = interpolate(thin, [s.th - 0.12, s.th], [1, 0], clamp);
+          if (o <= 0) return null;
+          return (
+            <path
+              key={i}
+              d={`M${s.x} ${s.y + 14} Q ${s.x + s.r * 0.5 - 4} ${s.y + 4}, ${s.x + s.r * 0.9 - 2} ${s.y - 8}`}
+              stroke={HAIR}
+              strokeWidth={7}
+              strokeLinecap="round"
+              fill="none"
+              opacity={o}
+            />
+          );
+        })}
+        {/* worried face */}
+        <path d="M96 128 Q114 118 132 126" fill="none" stroke={INK} strokeWidth={7} strokeLinecap="round" />
+        <path d="M168 126 Q186 118 204 128" fill="none" stroke={INK} strokeWidth={7} strokeLinecap="round" />
+        <ellipse cx={114} cy={152} rx={10} ry={13} fill={INK} />
+        <ellipse cx={186} cy={152} rx={10} ry={13} fill={INK} />
+        <circle cx={117} cy={146} r={3.5} fill="white" />
+        <circle cx={189} cy={146} r={3.5} fill="white" />
+        <path d="M124 206 Q150 192 176 206" fill="none" stroke={INK} strokeWidth={7} strokeLinecap="round" />
+      </svg>
+    </div>
+  );
+};
+
+/* ───────────── Rajah: brittle hair snapping under a magnifier ───────────── */
+
+const BrittleHair: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps, ms} = useT();
+  const p0 = pop(frame, fps);
+  const span = Math.max(600, ctx.spokenEndMs - ctx.spokenStartMs);
+  const snapAt = ctx.spokenStartMs + span * 0.55;
+  const fall = interpolate(ms, [snapAt, snapAt + 1400], [0, 1], {...clamp, easing: Easing.in(Easing.quad)});
+  const crack = interpolate(ms, [snapAt - 500, snapAt], [0, 1], clamp);
+  const strandsX = [120, 180, 240];
+  const wave = (x: number, y0: number, y1: number) =>
+    `M${x} ${y0} C ${x - 22} ${y0 + (y1 - y0) * 0.33}, ${x + 22} ${y0 + (y1 - y0) * 0.66}, ${x} ${y1}`;
+  return (
+    <div style={{transform: `scale(${p0})`, filter: SHADOW}}>
+      <svg width={460} height={500} viewBox="0 0 360 390" style={{overflow: 'visible'}}>
+        <defs>
+          <clipPath id="lens">
+            <circle cx={180} cy={170} r={150} />
+          </clipPath>
+        </defs>
+        {/* handle */}
+        <rect x={262} y={272} width={44} height={120} rx={18} fill="#8A5A3B" stroke={INK} strokeWidth={8} transform="rotate(-40 284 332)" />
+        {/* lens */}
+        <circle cx={180} cy={170} r={150} fill="#FFF8EA" />
+        <g clipPath="url(#lens)">
+          {strandsX.map((x, i) =>
+            i === 1 ? (
+              <g key={i}>
+                {/* top half stays */}
+                <path d={wave(x, 0, 170)} stroke="#4A382F" strokeWidth={18} strokeLinecap="round" fill="none" />
+                {/* bottom half breaks off and falls */}
+                <g transform={`translate(${fall * 30} ${fall * 140}) rotate(${fall * 28} ${x} 180)`}>
+                  <path d={wave(x, 180, 360)} stroke="#4A382F" strokeWidth={18} strokeLinecap="round" fill="none" />
+                </g>
+                {/* snap burst */}
+                {[0, 1, 2, 3, 4, 5].map((k) => {
+                  const a = (k / 6) * Math.PI * 2;
+                  const b = interpolate(fall, [0, 0.15, 0.5], [0, 1, 0], clamp);
+                  return (
+                    <line key={`b${k}`} x1={x + Math.cos(a) * 24} y1={178 + Math.sin(a) * 24} x2={x + Math.cos(a) * (24 + 30 * b)} y2={178 + Math.sin(a) * (24 + 30 * b)} stroke="#E5362F" strokeWidth={6} strokeLinecap="round" opacity={b} />
+                  );
+                })}
+                {/* crack lines */}
+                <path d={`M${x - 14} 168 L${x + 4} 176 L${x - 6} 182 L${x + 14} 190`} stroke="#E5362F" strokeWidth={5} fill="none" opacity={crack} />
+                {/* flakes */}
+                {[0, 1, 2, 3].map((k) => (
+                  <rect
+                    key={k}
+                    x={x - 10 + k * 7}
+                    y={176}
+                    width={6}
+                    height={6}
+                    fill="#6B5244"
+                    transform={`translate(${(k - 1.5) * 30 * fall} ${fall * (120 + k * 30)})`}
+                    opacity={fall > 0 ? 1 - fall * 0.6 : 0}
+                  />
+                ))}
+              </g>
+            ) : (
+              <g key={i}>
+                <path d={wave(x, 0, 290)} stroke="#4A382F" strokeWidth={18} strokeLinecap="round" fill="none" />
+                {/* split, frayed ends */}
+                <path d={`M${x} 288 L${x - 18} 336 M${x} 288 L${x + 4} 344 M${x} 288 L${x + 20} 330`} stroke="#4A382F" strokeWidth={7} strokeLinecap="round" />
+              </g>
+            ),
+          )}
+          {/* dull highlight on strands */}
+          {strandsX.map((x, i) => (
+            <path key={`h${i}`} d={wave(x - 4, 10, 120)} stroke="rgba(255,255,255,0.25)" strokeWidth={4} fill="none" />
+          ))}
+        </g>
+        <circle cx={180} cy={170} r={150} fill="none" stroke={INK} strokeWidth={12} />
+        <path d="M84 96 Q110 56 158 44" stroke="white" strokeWidth={10} strokeLinecap="round" fill="none" opacity={0.8} />
+      </svg>
+    </div>
+  );
+};
+
+export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair';
+
+export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = ({name, ctx}) => {
+  switch (name) {
+    case 'comb-shock':
+      return <CombShock ctx={ctx} />;
+    case 'thinning-head':
+      return <ThinningHead ctx={ctx} />;
+    case 'brittle-hair':
+      return <BrittleHair ctx={ctx} />;
+  }
+};

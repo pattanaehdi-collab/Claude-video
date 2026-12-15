@@ -3,35 +3,34 @@ import type {ExplainerConfig} from './types';
 /**
  * ✏️  EDIT THIS FILE FOR EACH NEW VIDEO.
  *
- * One scene = one sentence of the voiceover. Write `text` exactly as it is spoken
- * (use | for line breaks), then pick one picture (`visual`) that shows what the sentence means.
+ * One scene = one sentence of the voiceover. Write `text` exactly as it is spoken; it is shown
+ * max 3 words at a time. Pick one picture (`visual`) that shows what the sentence means.
  *
- * Video: Careleaf Biotin 10000 mcg Gummies (keratin 25 mg + horsetail extract).
- * Structure: hook -> fact -> problem -> science -> "takkan nak..." -> product -> features -> CTA.
- * Claims kept to what is on the label (hair, skin & nail health, sugar free, halal, 60 gummies)
- * plus general nutrition facts. No "cure / treat / stop hair loss" claims (TikTok Shop rejects them).
+ * Video: Careleaf Biotin 10000 mcg Gummies (keratin 25 mg + horsetail extract), for men.
+ * Claims kept to the label (hair, skin & nail health, sugar free, halal, 60 gummies) plus
+ * general nutrition facts. No "cure / stop hair loss / regrow" claims (TikTok Shop rejects them).
  *
- * VOICEOVER (read it like this, ~38s):
- *   Sis perasan tak, rambut gugur penuh sikat?
- *   Normal gugur 50 hingga 100 helai sehari.
- *   Tapi kalau lebih dari tu, rambut makin nipis.
+ * VOICEOVER (public/explainer/voiceover.txt, same words):
+ *   Bro, perasan tak rambut gugur penuh sikat?
+ *   Normal gugur lima puluh hingga seratus helai sehari.
+ *   Tapi kalau lebih dari tu, rambut atas kepala makin nipis.
  *   Rambut kau sebenarnya dibina dari protein keratin.
  *   Dan biotin, vitamin B7, antara vitamin yang badan guna untuk rambut.
  *   Kalau tak cukup biotin, rambut boleh jadi rapuh.
  *   Tapi takkan nak makan kuning telur hari-hari?
  *   Cara senang: Careleaf Biotin Gummies.
- *   Sepuluh ribu mikrogram biotin, tambah keratin 25 miligram.
+ *   Sepuluh ribu mikrogram biotin, tambah keratin dua puluh lima miligram.
  *   Plus ekstrak horsetail, sumber silika semula jadi.
  *   Rasa oren, bebas gula, dan halal.
- *   Jaga rambut, kulit dan kuku. Tekan beg kuning sebelum habis stok.
+ *   Mula jaga rambut kau dari sekarang.
+ *   Tekan beg kuning sebelum habis stok!
  */
 export const EXPLAINER: ExplainerConfig = {
-  brand: 'CARELEAF 🌿',
-  wordsPerSecond: 3.2, // preview speed without voiceover
+  brand: '@sifupat',
+  disclaimer: '*Individual results may vary',
+  maxWordsPerChunk: 3,
+  wordsPerSecond: 3.8, // preview speed without voiceover (~1.2x)
 
-  // 1) Rakam voiceover di atas -> public/explainer/voiceover.mp3
-  // 2) npm run transcribe:vo   (writes public/explainer/captions.json)
-  // 3) Buang // pada dua baris ni:
   voiceover: 'explainer/voiceover.mp3',
   captions: 'explainer/captions.json',
 
@@ -41,15 +40,15 @@ export const EXPLAINER: ExplainerConfig = {
   scenes: [
     // ── HOOK ─────────────────────────────────────────────
     {
-      text: 'SIS PERASAN TAK|RAMBUT GUGUR|PENUH SIKAT?',
+      text: 'BRO PERASAN TAK|RAMBUT GUGUR|PENUH SIKAT?',
       colors: {GUGUR: 'red'},
       marker: ['GUGUR'],
-      visual: {type: 'emoji', emoji: '😩', anim: 'wiggle'},
+      visual: {type: 'illustration', name: 'comb-shock'},
       glow: 'red',
     },
     // ── FACT ─────────────────────────────────────────────
     {
-      text: 'NORMAL GUGUR|50 HINGGA 100 HELAI|SEHARI',
+      text: 'NORMAL GUGUR|50 HINGGA 100|HELAI SEHARI',
       colors: {'50': 'green', '100': 'green'},
       visual: {type: 'counter', from: 0, to: 100, color: 'green'},
       label: 'HELAI SEHARI',
@@ -57,9 +56,10 @@ export const EXPLAINER: ExplainerConfig = {
     },
     // ── PROBLEM ──────────────────────────────────────────
     {
-      text: 'TAPI KALAU LEBIH|DARI TU|RAMBUT MAKIN NIPIS',
+      text: 'TAPI KALAU LEBIH|DARI TU|RAMBUT ATAS KEPALA|MAKIN NIPIS',
       colors: {NIPIS: 'red'},
-      visual: {type: 'meter', label: 'RAMBUT', from: 90, to: 30, drops: true},
+      marker: ['NIPIS'],
+      visual: {type: 'illustration', name: 'thinning-head'},
       glow: 'orange',
     },
     // ── SCIENCE ──────────────────────────────────────────
@@ -72,20 +72,21 @@ export const EXPLAINER: ExplainerConfig = {
       glow: 'purple',
     },
     {
-      text: 'DAN BIOTIN VITAMIN B7|ANTARA VITAMIN|YANG BADAN GUNA|UNTUK RAMBUT',
+      text: 'DAN BIOTIN|VITAMIN B7|ANTARA VITAMIN|YANG BADAN GUNA|UNTUK RAMBUT',
       colors: {BIOTIN: 'green', B7: 'green'},
-      visual: {type: 'element', symbol: 'B7', number: 7, name: 'BIOTIN', badge: 'VITAMIN B', sideEmoji: '💇‍♀️'},
+      visual: {type: 'element', symbol: 'B7', number: 7, name: 'BIOTIN', badge: 'VITAMIN B', sideEmoji: '💇‍♂️'},
       glow: 'green',
     },
     {
-      text: 'KALAU TAK CUKUP BIOTIN|RAMBUT BOLEH JADI|RAPUH',
+      text: 'KALAU TAK CUKUP|BIOTIN|RAMBUT BOLEH|JADI RAPUH',
       colors: {RAPUH: 'red', BIOTIN: 'green'},
-      visual: {type: 'meter', label: 'B7', from: 75, to: 20, drops: true},
+      visual: {type: 'illustration', name: 'brittle-hair'},
+      label: 'RAPUH',
       glow: 'red',
     },
     // ── "TAKKAN NAK..." ──────────────────────────────────
     {
-      text: 'TAPI TAKKAN NAK MAKAN|KUNING TELUR|HARI-HARI?',
+      text: 'TAPI TAKKAN NAK|MAKAN KUNING TELUR|HARI-HARI?',
       colors: {KUNING: 'yellow', TELUR: 'yellow'},
       marker: ['HARI-HARI?'],
       visual: {type: 'emojiRow', items: ['🥚', '🍳', '🥚'], cross: true},
@@ -94,7 +95,7 @@ export const EXPLAINER: ExplainerConfig = {
     },
     // ── PRODUCT ──────────────────────────────────────────
     {
-      text: 'CARA SENANG:|CARELEAF BIOTIN|GUMMIES',
+      text: 'CARA SENANG:|CARELEAF|BIOTIN GUMMIES',
       colors: {CARELEAF: 'green', BIOTIN: 'green', GUMMIES: 'orange'},
       visual: {type: 'product', src: 'explainer/careleaf-biotin.png', caption: 'GUMMIES'},
       glow: 'green',
@@ -124,10 +125,11 @@ export const EXPLAINER: ExplainerConfig = {
     },
     // ── PAYOFF + CTA ─────────────────────────────────────
     {
-      text: 'JAGA RAMBUT|KULIT DAN KUKU',
-      colors: {RAMBUT: 'purple', KULIT: 'pink', KUKU: 'pink'},
-      visual: {type: 'emojiRow', items: ['💇‍♀️', '✨', '💅']},
-      glow: 'pink',
+      text: 'MULA JAGA|RAMBUT KAU|DARI SEKARANG',
+      colors: {RAMBUT: 'purple', SEKARANG: 'red'},
+      marker: ['SEKARANG'],
+      visual: {type: 'emojiRow', items: ['💇‍♂️', '💪', '✨']},
+      glow: 'blue',
     },
     {
       text: 'TEKAN BEG KUNING|SEBELUM HABIS STOK',

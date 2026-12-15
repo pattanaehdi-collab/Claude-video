@@ -31,13 +31,19 @@ export type Visual =
    * frame. startFrom = seconds to skip at the start of the clip. If the clip is shorter than the
    * scene it holds its last frame.
    */
-  | {type: 'clip'; src: string; startFrom?: number; width?: number; height?: number; rotate?: number};
+  | {type: 'clip'; src: string; startFrom?: number; width?: number; height?: number; rotate?: number}
+  /**
+   * Built-in animated drawings: 'comb-shock' (shocked man + comb full of fallen hair),
+   * 'thinning-head' (hair on top of the head thinning out), 'brittle-hair' (hair snapping
+   * under a magnifier).
+   */
+  | {type: 'illustration'; name: 'comb-shock' | 'thinning-head' | 'brittle-hair'};
 
 export type Scene = {
   /**
-   * The words on screen, exactly as spoken. Use `|` to break lines:
-   * 'AIR MANI LELAKI|ANTARA TEMPAT|PALING BANYAK'. Each line auto-sizes to the width,
-   * so short lines come out big.
+   * The words on screen, exactly as spoken. They are shown a few words at a time
+   * (see `maxWordsPerChunk`), each chunk auto-sized to the width. Put `|` where a chunk
+   * should end ('DAN BIOTIN|VITAMIN B7'); a part longer than the max is split evenly.
    */
   text: string;
   /** WORD -> colour, e.g. {ZINK: 'green', BENIH: 'red'} (matched without punctuation) */
@@ -60,8 +66,12 @@ export type Scene = {
 };
 
 export type ExplainerConfig = {
-  /** Logo sticker text, top left */
+  /** Logo sticker text, top left (shown exactly as typed, e.g. '@sifupat') */
   brand: string;
+  /** Most words on screen at once (default 3) */
+  maxWordsPerChunk?: number;
+  /** Small fixed line near the bottom, e.g. 'Individual results may vary' */
+  disclaimer?: string;
   /** Voiceover in public/, e.g. 'explainer/voiceover.mp3'. Omit to render silent with auto timing */
   voiceover?: string;
   /** Word timings from `npm run transcribe:vo`, e.g. 'explainer/captions.json' */

@@ -2,11 +2,12 @@ import React, {useMemo} from 'react';
 import type {Caption} from '@remotion/captions';
 import {AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {fontFamily} from '../fonts';
-import {SAFE, WIDTH} from '../safe-zone';
+import {HEIGHT, SAFE, WIDTH} from '../safe-zone';
 import {SoundEffects} from '../components/SoundEffects';
 import {SafeZoneOverlay} from '../components/SafeZoneOverlay';
 import type {SfxCue} from '../types';
 import {KaraokeTitle} from './KaraokeTitle';
+import {Newsprint} from './Newsprint';
 import {Badge, VisualView, type VisualCtx} from './visuals';
 import {BLUE, CREAM, HARD_SHADOW, INK, MONO_FONT, color} from './theme';
 import {buildTimeline} from './timing';
@@ -22,46 +23,6 @@ export type ExplainerProps = {
 const TITLE_TOP = SAFE.top + 60;
 const VISUAL_CENTER_Y = 1020;
 const LABEL_TOP = 1310;
-
-const GridAndDoodles: React.FC = () => {
-  const frame = useCurrentFrame();
-  const doodles = [
-    {t: '?', x: 120, y: 820, r: -12},
-    {t: '+', x: 930, y: 600, r: 0},
-    {t: 'Σ', x: 860, y: 1480, r: 8},
-    {t: '×', x: 150, y: 1500, r: 10},
-    {t: '%', x: 940, y: 1150, r: -8},
-    {t: '?', x: 520, y: 1620, r: 14},
-  ];
-  return (
-    <AbsoluteFill
-      style={{
-        background: CREAM,
-        backgroundImage:
-          'linear-gradient(rgba(40,40,80,0.055) 2px, transparent 2px), linear-gradient(90deg, rgba(40,40,80,0.055) 2px, transparent 2px)',
-        backgroundSize: '72px 72px',
-      }}
-    >
-      {doodles.map((d, i) => (
-        <div
-          key={i}
-          style={{
-            position: 'absolute',
-            left: d.x,
-            top: d.y + Math.sin(frame / 30 + i) * 10,
-            transform: `rotate(${d.r}deg)`,
-            fontFamily,
-            fontWeight: 900,
-            fontSize: 64,
-            color: 'rgba(40,40,80,0.08)',
-          }}
-        >
-          {d.t}
-        </div>
-      ))}
-    </AbsoluteFill>
-  );
-};
 
 const Glow: React.FC<{c: string}> = ({c}) => {
   const frame = useCurrentFrame();
@@ -83,7 +44,7 @@ const Glow: React.FC<{c: string}> = ({c}) => {
   );
 };
 
-const SceneView: React.FC<{ts: TimedScene}> = ({ts}) => {
+const SceneView: React.FC<{ts: TimedScene; maxWords: number}> = ({ts, maxWords}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const {scene} = ts;
@@ -106,7 +67,7 @@ const SceneView: React.FC<{ts: TimedScene}> = ({ts}) => {
     <AbsoluteFill>
       <Glow c={color(scene.glow, '#9AA3B5')} />
       <div style={{position: 'absolute', top: TITLE_TOP, left: SAFE.left, right: SAFE.left, display: 'flex', justifyContent: 'center'}}>
-        <KaraokeTitle lines={ts.lines} colors={scene.colors} marker={scene.marker} />
+        <KaraokeTitle lines={ts.lines} colors={scene.colors} marker={scene.marker} maxWords={maxWords} />
       </div>
       {scene.visual ? (
         <div
@@ -172,7 +133,7 @@ const SceneView: React.FC<{ts: TimedScene}> = ({ts}) => {
   );
 };
 
-const Chrome: React.FC<{brand: string}> = ({brand}) => {
+const Chrome: React.FC<{brand: string; disclaimer?: string}> = ({brand, disclaimer}) => {
   const frame = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
   return (
@@ -195,11 +156,28 @@ const Chrome: React.FC<{brand: string}> = ({brand}) => {
           padding: '8px 18px',
           boxShadow: '6px 7px 0 rgba(28,26,43,0.9)',
           transform: 'rotate(-3deg)',
-          textTransform: 'uppercase',
         }}
       >
         {brand}
       </div>
+      {disclaimer ? (
+        <div
+          style={{
+            position: 'absolute',
+            top: HEIGHT - SAFE.bottom + 22,
+            left: SAFE.left,
+            right: SAFE.right,
+            textAlign: 'center',
+            fontFamily,
+            fontWeight: 600,
+            fontStyle: 'italic',
+            fontSize: 28,
+            color: 'rgba(28,26,43,0.7)',
+          }}
+        >
+          {disclaimer}
+        </div>
+      ) : null}
     </AbsoluteFill>
   );
 };
@@ -217,6 +195,8 @@ const buildSfx = (timeline: TimedScene[]): SfxCue[] => {
       const n = ts.lines.flat().find((w) => /\d/.test(w.text));
       cues.push({sfx: 'ding', atMs: ts.startMs + (n?.atMs ?? ts.spokenStartMs) + 700, volume: 0.4});
     }
+    if (s.visual?.type === 'illustration' && s.visual.name === 'brittle-hair')
+      cues.push({sfx: 'click', atMs: ts.startMs + ts.spokenStartMs + span * 0.55, volume: 0.5});
     if (s.visual?.type === 'battery' && s.visual.to > s.visual.from) cues.push({sfx: 'riser', atMs: ts.startMs + ts.spokenStartMs, volume: 0.25});
   });
   return cues;
@@ -230,13 +210,13 @@ export const makeExplainer = (config: ExplainerConfig) => {
     const f = (ms: number) => Math.round((ms / 1000) * fps);
     return (
       <AbsoluteFill style={{background: CREAM}}>
-        <GridAndDoodles />
+        <Newsprint />
         {timeline.map((ts) => (
           <Sequence key={ts.index} from={f(ts.startMs)} durationInFrames={Math.max(1, f(ts.endMs) - f(ts.startMs))} name={`Rajah ${ts.index + 1}`}>
-            <SceneView ts={ts} />
+            <SceneView ts={ts} maxWords={config.maxWordsPerChunk ?? 3} />
           </Sequence>
         ))}
-        <Chrome brand={config.brand} />
+        <Chrome brand={config.brand} disclaimer={config.disclaimer} />
         {config.voiceover && captions ? <Audio src={staticFile(config.voiceover)} /> : null}
         {config.music ? <Audio src={staticFile(config.music)} volume={config.musicVolume ?? 0.12} loop /> : null}
         <SoundEffects cues={sfx} />
