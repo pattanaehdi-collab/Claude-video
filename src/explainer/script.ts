@@ -84,7 +84,7 @@ export const EXPLAINER: ExplainerConfig = {
     {
       text: 'NAK SOLAT|NAK JALAN JAUH|PUN TAK KETAT DAH',
       colors: {SOLAT: 'green', JALAN: 'teal'},
-      visual: {type: 'emojiRow', items: ['🧎', '🚶']},
+      visual: {type: 'illustration', name: 'solat-walk'},
       glow: 'teal',
     },
     {

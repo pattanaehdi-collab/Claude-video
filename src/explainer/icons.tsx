@@ -334,3 +334,60 @@ export const TearCalendar: React.FC<{tears: number[]; size?: number}> = ({tears,
     </svg>
   );
 };
+
+/* ───────── man praying (qiyam, hands folded) on a prayer mat ───────── */
+
+export const PrayingMan: React.FC<{size?: number}> = ({size = 300}) => {
+  const {frame} = useT();
+  const breathe = Math.sin(frame / 14) * 1.5;
+  const SLEEVE = '#2E9E8F';
+  const SLEEVE_DARK = '#227A6F';
+  return (
+    <svg width={size} height={size * 1.46} viewBox="0 0 260 380" style={{overflow: 'visible'}}>
+      {/* sejadah */}
+      <path d="M28 318 L232 318 L254 374 L6 374 Z" fill="#1F8A5B" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+      <path d="M44 326 L216 326 L232 366 L28 366 Z" fill="none" stroke="#F2C230" strokeWidth={4} strokeLinejoin="round" />
+      <path d="M100 366 L100 344 Q130 322 160 344 L160 366" fill="none" stroke="#F2C230" strokeWidth={4} />
+      {/* feet */}
+      <ellipse cx={108} cy={340} rx={20} ry={10} fill={SKIN} stroke={INK} strokeWidth={5} />
+      <ellipse cx={152} cy={340} rx={20} ry={10} fill={SKIN} stroke={INK} strokeWidth={5} />
+      <g transform={`translate(0 ${breathe})`}>
+        {/* kain sarung with checks */}
+        <path d="M74 214 L186 214 L198 334 L62 334 Z" fill="#6B4FA0" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        {[96, 130, 164].map((x) => (
+          <line key={x} x1={x} y1={216} x2={x + (x - 130) * 0.1} y2={332} stroke="#8E74C4" strokeWidth={6} />
+        ))}
+        {[252, 292].map((y) => (
+          <line key={y} x1={70} y1={y} x2={190} y2={y} stroke="#8E74C4" strokeWidth={6} />
+        ))}
+        {/* baju melayu */}
+        <path d="M70 128 Q130 104 190 128 L198 226 L62 226 Z" fill={SLEEVE} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <path d="M130 116 L130 170" stroke={SLEEVE_DARK} strokeWidth={5} />
+        {/* upper arms */}
+        <path d="M72 132 Q52 150 62 190" fill="none" stroke={INK} strokeWidth={30} strokeLinecap="round" />
+        <path d="M72 132 Q52 150 62 190" fill="none" stroke={SLEEVE} strokeWidth={18} strokeLinecap="round" />
+        <path d="M188 132 Q208 150 198 190" fill="none" stroke={INK} strokeWidth={30} strokeLinecap="round" />
+        <path d="M188 132 Q208 150 198 190" fill="none" stroke={SLEEVE} strokeWidth={18} strokeLinecap="round" />
+        {/* folded forearms: left arm under, right arm over */}
+        <path d="M196 190 L118 176" stroke={INK} strokeWidth={30} strokeLinecap="round" />
+        <path d="M196 190 L118 176" stroke={SLEEVE_DARK} strokeWidth={18} strokeLinecap="round" />
+        <circle cx={110} cy={175} r={13} fill={SKIN} stroke={INK} strokeWidth={5} />
+        <path d="M64 190 L142 174" stroke={INK} strokeWidth={30} strokeLinecap="round" />
+        <path d="M64 190 L142 174" stroke={SLEEVE} strokeWidth={18} strokeLinecap="round" />
+        <circle cx={150} cy={173} r={13} fill={SKIN} stroke={INK} strokeWidth={5} />
+        {/* neck + head */}
+        <rect x={116} y={100} width={28} height={22} fill="#E2A97C" stroke={INK} strokeWidth={6} />
+        <circle cx={130} cy={72} r={40} fill={SKIN} stroke={INK} strokeWidth={7} />
+        {/* short grey beard */}
+        <path d="M98 82 Q102 116 130 118 Q158 116 162 82 Q150 100 130 100 Q110 100 98 82 Z" fill="#D9D6D0" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+        {/* eyes closed, calm */}
+        <path d="M108 72 Q116 78 124 72" stroke={INK} strokeWidth={5} strokeLinecap="round" fill="none" />
+        <path d="M136 72 Q144 78 152 72" stroke={INK} strokeWidth={5} strokeLinecap="round" fill="none" />
+        <path d="M122 96 Q130 100 138 96" stroke={INK} strokeWidth={4} strokeLinecap="round" fill="none" />
+        {/* songkok */}
+        <path d="M92 58 L94 30 Q130 20 166 30 L168 58 Q130 50 92 58 Z" fill="#1C1A2B" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <path d="M100 36 Q130 30 160 36" stroke="#4A4660" strokeWidth={4} fill="none" />
+      </g>
+    </svg>
+  );
+};

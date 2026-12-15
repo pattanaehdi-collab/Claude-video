@@ -3,7 +3,7 @@ import {Easing, interpolate, random, spring, useCurrentFrame, useVideoConfig} fr
 import {fontFamily} from '../fonts';
 import {INK} from './theme';
 import type {VisualCtx} from './visuals';
-import {BloodOrange, CleanFloor, CollagenPowder, EmojiIcon, Fish, MoistFace, Pomegranate, Raspberry, Scaled, TearCalendar, ThinSkin, popAt, wordAt} from './icons';
+import {BloodOrange, CleanFloor, CollagenPowder, EmojiIcon, Fish, MoistFace, Pomegranate, PrayingMan, Raspberry, Scaled, TearCalendar, ThinSkin, popAt, wordAt} from './icons';
 
 /*
  * Hand-drawn style SVG illustrations (thick ink outline + soft hard shadow), animated in sync
@@ -501,6 +501,19 @@ const Ingredients: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   );
 };
 
+/** Man praying (pops in on "solat") + walking emoji (on "jalan"). */
+const SolatWalk: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  return (
+    <Row gap={40}>
+      <div style={{filter: SHADOW, transform: `scale(${popAt(frame, fps, wordAt(ctx, 'SOLAT', 0.1) - 150)})`}}>
+        <PrayingMan size={270} />
+      </div>
+      <EmojiIcon e="🚶" size={240} p={popAt(frame, fps, wordAt(ctx, 'JALAN', 0.45) - 120)} />
+    </Row>
+  );
+};
+
 const MonthTear: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {frame, fps} = useT();
   const t1 = Math.max(ctx.durMs * 0.22, 200);
@@ -518,7 +531,8 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'week-4-floor'
   | 'creaky-knee-skin'
   | 'ingredients'
-  | 'month-tear';
+  | 'month-tear'
+  | 'solat-walk';
 
 export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = ({name, ctx}) => {
   switch (name) {
@@ -554,6 +568,8 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <Ingredients ctx={ctx} />;
     case 'month-tear':
       return <MonthTear ctx={ctx} />;
+    case 'solat-walk':
+      return <SolatWalk ctx={ctx} />;
     case 'week-1':
     case 'week-2':
     case 'week-3':
