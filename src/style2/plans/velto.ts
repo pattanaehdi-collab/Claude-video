@@ -18,7 +18,7 @@ const scenes: S2Scene[] = [
   {
     startMs: 0,
     endMs: 3800,
-    theme: 'blue',
+    theme: 'rust',
     video: 'card',
     card: {y: 670, w: 760, h: 640},
     items: [
@@ -30,7 +30,7 @@ const scenes: S2Scene[] = [
   {
     startMs: 3800,
     endMs: 6600,
-    theme: 'red',
+    theme: 'ember',
     video: 'none',
     items: [
       {type: 'icon', name: 'drop', x: 540, y: 650, size: 300, atMs: 3900},
@@ -42,20 +42,20 @@ const scenes: S2Scene[] = [
   {
     startMs: 6600,
     endMs: 9400,
-    theme: 'teal',
+    theme: 'rust', microscope: true,
     video: 'none',
     items: [
       {type: 'icon', name: 'bacteria', x: 380, y: 610, size: 200, atMs: 6700},
       {type: 'icon', name: 'bacteria', x: 690, y: 540, size: 160, atMs: 7300},
       {type: 'icon', name: 'bacteria', x: 600, y: 850, size: 180, atMs: 7800},
-      {type: 'pill', text: 'Bakteria ketiak', x: 540, y: 1100, atMs: 7000},
+      {type: 'pill', text: 'Bakteria ketiak', x: 540, y: 1030, atMs: 7000},
     ],
   },
   // 4. "yang pecahkan peluh, jadi bau busuk."
   {
     startMs: 9400,
     endMs: 12400,
-    theme: 'amber',
+    theme: 'ember', lab: true,
     video: 'none',
     items: [
       {type: 'icon', name: 'drop', x: 280, y: 650, size: 190, atMs: 9500},
@@ -68,22 +68,22 @@ const scenes: S2Scene[] = [
   {
     startMs: 12400,
     endMs: 16400,
-    theme: 'red',
+    theme: 'rust', microscope: true,
     video: 'none',
     items: [
       {type: 'icon', name: 'warning', x: 540, y: 550, size: 180, atMs: 12600, color: '#FFD26A'},
       {type: 'bar', label: 'PANAS & LEMBAP', x: 540, y: 810, width: 560, from: 0.2, to: 0.95, atMs: 13200, durMs: 1200},
-      {type: 'icon', name: 'bacteria', x: 250, y: 1050, size: 120, atMs: 14600},
-      {type: 'icon', name: 'bacteria', x: 420, y: 1080, size: 100, atMs: 14900},
-      {type: 'icon', name: 'bacteria', x: 660, y: 1080, size: 110, atMs: 15200},
-      {type: 'icon', name: 'bacteria', x: 830, y: 1050, size: 120, atMs: 15500},
+      {type: 'icon', name: 'bacteria', x: 290, y: 1000, size: 110, atMs: 14600},
+      {type: 'icon', name: 'bacteria', x: 440, y: 1020, size: 90, atMs: 14900},
+      {type: 'icon', name: 'bacteria', x: 640, y: 1020, size: 100, atMs: 15200},
+      {type: 'icon', name: 'bacteria', x: 790, y: 1000, size: 110, atMs: 15500},
     ],
   },
   // 6. "Deodoran cuma tutup bau dekat permukaan, sebab tu petang dah bau balik."
   {
     startMs: 16400,
     endMs: 20600,
-    theme: 'purple',
+    theme: 'ember', lab: true,
     video: 'none',
     items: [
       {type: 'icon', name: 'shield', x: 540, y: 610, size: 270, atMs: 16500},
@@ -95,7 +95,7 @@ const scenes: S2Scene[] = [
   {
     startMs: 20600,
     endMs: 23200,
-    theme: 'green',
+    theme: 'velto',
     video: 'full',
     src: PRODUCT_CLIP,
     srcStartMs: 3500,
@@ -108,7 +108,7 @@ const scenes: S2Scene[] = [
   {
     startMs: 23200,
     endMs: 27600,
-    theme: 'green',
+    theme: 'velto',
     video: 'none',
     items: [
       {type: 'icon', name: 'leaf', x: 250, y: 670, size: 170, atMs: 24600, label: 'Parsley', color: '#52FFAA'},
@@ -120,7 +120,7 @@ const scenes: S2Scene[] = [
   {
     startMs: 27600,
     endMs: 31000,
-    theme: 'teal',
+    theme: 'mint', lab: true,
     video: 'none',
     items: [
       {type: 'icon', name: 'shield', x: 320, y: 670, size: 220, atMs: 28700, label: 'Halal', color: '#52FFAA'},
@@ -131,7 +131,7 @@ const scenes: S2Scene[] = [
   {
     startMs: 31000,
     endMs: 33600,
-    theme: 'blue',
+    theme: 'velto',
     video: 'none',
     items: [
       {type: 'icon', name: 'capsule', x: 540, y: 640, size: 280, atMs: 31100},
@@ -142,7 +142,7 @@ const scenes: S2Scene[] = [
   {
     startMs: 33600,
     endMs: 36800,
-    theme: 'red',
+    theme: 'mint',
     video: 'card',
     card: {x: 330, y: 670, w: 400, h: 560},
     src: PRODUCT_CLIP,
@@ -156,7 +156,7 @@ const scenes: S2Scene[] = [
   {
     startMs: 36800,
     endMs: 42000,
-    theme: 'purple',
+    theme: 'velto', lab: true,
     video: 'none',
     items: [
       {type: 'icon', name: 'calendar', x: 540, y: 550, size: 200, atMs: 36900},
@@ -169,7 +169,7 @@ const scenes: S2Scene[] = [
   {
     startMs: 42000,
     endMs: 47500,
-    theme: 'amber',
+    theme: 'mint',
     video: 'card',
     card: {x: 720, y: 580, w: 420, h: 620},
     src: PRODUCT_CLIP,

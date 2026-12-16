@@ -6,7 +6,12 @@ import type {SfxCue} from '../types';
  * labels and progress bars; sentence captions at the TOP where upcoming words are
  * dim and light up as they are spoken, keywords glow in the scene's accent colour.
  */
-export type ThemeName = 'blue' | 'purple' | 'red' | 'teal' | 'amber' | 'green';
+export type ThemeName =
+  | 'blue' | 'purple' | 'red' | 'teal' | 'amber' | 'green'
+  // "problem" moods: warm, dusty, hazy (smell, sweat, bacteria)
+  | 'rust' | 'ember'
+  // "fresh" moods: brand green / mint, bubbles, light (the product)
+  | 'velto' | 'mint';
 
 export type IconName =
   | 'tooth'
@@ -51,6 +56,10 @@ export type S2Scene = {
    * none: pure neon infographic (video audio keeps playing)
    */
   video: 'full' | 'card' | 'none';
+  /** lab-screen grid with a moving scan line over the background (science scenes) */
+  lab?: boolean;
+  /** microscope lens: everything outside a glowing circle goes dark (bacteria scenes) */
+  microscope?: boolean;
   /**
    * Optional B-roll clip (path under public/, e.g. 'broll/velto-product.mp4') shown
    * instead of the main video in this scene. Always muted: the voice-over keeps

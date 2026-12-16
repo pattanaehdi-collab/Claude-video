@@ -8,6 +8,8 @@ export type Theme = {
   glow: string;
   /** caption keyword colour */
   accent: string;
+  /** which background to draw: classic star field, hazy "problem" or clean "fresh" */
+  mood?: 'stars' | 'problem' | 'fresh';
 };
 
 // Sampled from the reference edit: each scene gets one dark hue, with the
@@ -19,7 +21,16 @@ export const THEMES: Record<ThemeName, Theme> = {
   teal: {mid: '#0d5a56', edge: '#021514', glow: '#45f0da', accent: '#FFD26A'},
   amber: {mid: '#7d4b07', edge: '#1a0c01', glow: '#ffb54d', accent: '#86DDFF'},
   green: {mid: '#0f5c3b', edge: '#02170d', glow: '#52ffaa', accent: '#FFD26A'},
+  // Problem: warm, dusty, uncomfortable
+  rust: {mid: '#5c1d16', edge: '#120403', glow: '#ff7a59', accent: '#FFC15C', mood: 'problem'},
+  ember: {mid: '#6a3612', edge: '#150802', glow: '#ffa24d', accent: '#FFE07A', mood: 'problem'},
+  // Fresh: Velto label green + mint, clean and bright
+  velto: {mid: '#11654a', edge: '#02150e', glow: '#5dffb8', accent: '#FFE27A', mood: 'fresh'},
+  mint: {mid: '#0f6266', edge: '#021617', glow: '#7affe6', accent: '#FFE27A', mood: 'fresh'},
 };
+
+/** signature colour of the scene-change wipe */
+export const WIPE_COLOR = '#7affe6';
 
 export const THEME_CYCLE: ThemeName[] = ['blue', 'purple', 'red', 'teal', 'amber', 'green'];
 
