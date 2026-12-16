@@ -22,10 +22,10 @@ export const STYLE2_MANUAL: Partial<Style2Plan> = {
       endMs: 3400,
       theme: 'blue',
       video: 'card',
-      card: {y: 890, w: 780, h: 820},
+      card: {y: 740, w: 780, h: 820},
       items: [
-        {type: 'pill', text: 'Mee goreng mamak', x: 350, y: 1360, atMs: 2000},
-        {type: 'pill', text: 'x2 bungkus', x: 770, y: 1360, atMs: 2700},
+        {type: 'pill', text: 'Mee goreng mamak', x: 350, y: 1210, atMs: 2000},
+        {type: 'pill', text: 'x2 bungkus', x: 770, y: 1210, atMs: 2700},
       ],
     },
     {startMs: 3400, endMs: 4880, theme: 'purple', video: 'full'},
@@ -34,11 +34,11 @@ export const STYLE2_MANUAL: Partial<Style2Plan> = {
       endMs: 9000,
       theme: 'red',
       video: 'card',
-      card: {x: 400, y: 880, w: 540, h: 720},
+      card: {x: 400, y: 730, w: 540, h: 720},
       items: [
-        {type: 'icon', name: 'question', x: 830, y: 640, size: 170, atMs: 5100},
-        {type: 'icon', name: 'cross', x: 830, y: 960, size: 150, atMs: 6300, color: '#ff4d6d'},
-        {type: 'pill', text: 'Rambut Maggi?!', x: 540, y: 1350, atMs: 6240, size: 42},
+        {type: 'icon', name: 'question', x: 830, y: 490, size: 170, atMs: 5100},
+        {type: 'icon', name: 'cross', x: 830, y: 810, size: 150, atMs: 6300, color: '#ff4d6d'},
+        {type: 'pill', text: 'Rambut Maggi?!', x: 540, y: 1200, atMs: 6240, size: 42},
       ],
     },
   ],
@@ -76,7 +76,7 @@ export const buildAutoPlan2 = (captions: Caption[], durationMs: number): Style2P
       endMs: stop,
       theme: THEME_CYCLE[i % THEME_CYCLE.length],
       video: i % 2 === 0 ? 'card' : 'full',
-      card: {w: 820, h: 860, y: 900},
+      card: {w: 820, h: 860, y: 750},
     });
     if (i > 0) sfx.push({sfx: 'whoosh', atMs: Math.max(0, start - 120), volume: 0.35});
     t = stop;

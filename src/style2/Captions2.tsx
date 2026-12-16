@@ -17,12 +17,20 @@ export const pagesFrom = (captions: Caption[], wordsPerPage: number): Page[] => 
     out.push({startMs: cur[0].startMs, endMs: cur[cur.length - 1].endMs, words: cur});
     cur = [];
   };
+  // ~44 characters fit in two lines at 62px inside the 850px safe width
+  const MAX_CHARS = 44;
+  const len = (ws: Caption[]) => ws.map((w) => w.text.trim()).join(' ').length;
   captions.forEach((c, i) => {
-    cur.push(c);
     const next = captions[i + 1];
+    // start a new page before this word if it would push the page past two lines
+    if (cur.length && len([...cur, c]) > MAX_CHARS) flush();
+    cur.push(c);
     const punct = /[.!?,;:]$/.test(c.text.trim());
     const pause = next && next.startMs - c.endMs > 450;
-    if ((punct && cur.length >= 2) || pause || cur.length >= wordsPerPage) flush();
+    // don't leave a sentence's last word alone on the next page
+    const nextEndsSentence = next && /[.!?]$/.test(next.text.trim()) && len([...cur, next]) <= MAX_CHARS;
+    const endsSentence = /[.!?]$/.test(c.text.trim());
+    if (endsSentence || (punct && cur.length >= 2) || pause || (cur.length >= wordsPerPage && !nextEndsSentence)) flush();
   });
   flush();
   return out;
@@ -43,7 +51,9 @@ const PageView: React.FC<{page: Page; keywords: Set<string>; accentAt: (ms: numb
     <div
       style={{
         position: 'absolute',
-        top: SAFE.top + 10,
+        // bottom of the safe area, under the icons/graphics
+        bottom: SAFE.bottom + 20,
+        alignContent: 'flex-end',
         left: SAFE_RECT.x,
         width: SAFE_RECT.width,
         display: 'flex',
@@ -57,7 +67,7 @@ const PageView: React.FC<{page: Page; keywords: Set<string>; accentAt: (ms: numb
         textAlign: 'center',
         opacity: enter,
         filter: `blur(${(1 - enter) * 10}px)`,
-        transform: `translateY(${(1 - enter) * 14}px)`,
+        transform: `translateY(${(1 - enter) * -14}px)`,
       }}
     >
       {page.words.map((w, i) => {

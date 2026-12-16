@@ -21,7 +21,7 @@ const Scene: React.FC<{scene: S2Scene; index: number; durationInFrames: number}>
   const {fps} = useVideoConfig();
   const theme = THEMES[scene.theme];
   const inP = index === 0 ? 1 : interpolate(frame, [0, TRANSITION], [0, 1], {extrapolateRight: 'clamp'});
-  const card = {x: 540, y: 900, w: 820, h: 860, ...scene.card};
+  const card = {x: 540, y: 750, w: 820, h: 860, ...scene.card};
   const cardIn = spring({frame, fps, config: {damping: 14, stiffness: 160}});
   // Slow push-in keeps static shots alive
   const push = 1 + 0.04 * (frame / Math.max(1, durationInFrames));
@@ -31,8 +31,8 @@ const Scene: React.FC<{scene: S2Scene; index: number; durationInFrames: number}>
       {scene.video === 'full' ? (
         <AbsoluteFill style={{transform: `scale(${push})`}}>
           <OffthreadVideo muted src={staticFile(SRC)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-          {/* top darkening so the caption reads over footage */}
-          <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 32%)'}} />
+          {/* bottom darkening so the caption reads over footage */}
+          <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.45) 30%, rgba(0,0,0,0) 48%)'}} />
         </AbsoluteFill>
       ) : (
         <NeonBackground theme={theme} seed={`s${index}`} />
@@ -109,7 +109,7 @@ export const Main2: React.FC<MainProps> = ({showSafeZone, captions: raw}) => {
         <div
           style={{
             position: 'absolute',
-            top: HEIGHT - SAFE.bottom - 60,
+            top: HEIGHT - SAFE.bottom + 30,
             width: WIDTH,
             textAlign: 'center',
             fontFamily,
@@ -126,13 +126,13 @@ export const Main2: React.FC<MainProps> = ({showSafeZone, captions: raw}) => {
         <div
           style={{
             position: 'absolute',
-            top: HEIGHT - SAFE.bottom + 20,
+            top: HEIGHT - SAFE.bottom + 100,
             right: SAFE.right,
-            width: 520,
+            width: 440,
             textAlign: 'right',
             fontFamily,
             fontWeight: 500,
-            fontSize: 20,
+            fontSize: 16,
             lineHeight: 1.35,
             color: 'rgba(255,255,255,0.55)',
           }}

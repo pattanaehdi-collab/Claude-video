@@ -145,13 +145,13 @@ const FollowCta: React.FC<{theme: Theme; delay: number; handle?: string}> = ({th
   const bob = Math.sin((frame - delay) / 7) * 10;
   return (
     <>
-      <div style={{position: 'absolute', left: 540 - 140, top: 820 - 140}}>
+      <div style={{position: 'absolute', left: 540 - 140, top: 670 - 140}}>
         <NeonIcon name="follow" size={280} color={theme.glow} delay={delay} />
       </div>
-      <div style={{position: 'absolute', left: 0, width: 1080, top: 990, display: 'flex', justifyContent: 'center'}}>
+      <div style={{position: 'absolute', left: 0, width: 1080, top: 840, display: 'flex', justifyContent: 'center'}}>
         <NeonPill text="Follow" color={theme.accent} delay={delay + 8} size={40} />
       </div>
-      <div style={{position: 'absolute', left: 110, top: 1180, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10}}>
+      <div style={{position: 'absolute', left: 110, top: 1030, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10}}>
         <NeonPill text="Link di bawah" color={theme.glow} delay={delay + 14} size={30} />
         <div style={{transform: `translateY(${bob}px)`}}>
           <NeonIcon name="arrowDown" size={70} color={theme.glow} delay={delay + 18} />
