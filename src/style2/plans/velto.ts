@@ -4,7 +4,7 @@ import type {S2Scene, Style2Plan} from '../types';
 /**
  * STYLE 2 plan: Velto Nutrition Body Deodorizing Supplement (script in skrip/velto-style2.md).
  *
- * Timings are ESTIMATES for a ~49s voice-over at a natural pace. After you record and
+ * Underarm-only version. Timings are ESTIMATES for a ~49s voice-over at a natural pace. After you record and
  * run `npm run transcribe`, move each scene's startMs/endMs to the first word of its
  * line in public/captions.json (items keep their positions; shift their atMs too).
  *
@@ -35,7 +35,7 @@ const scenes: S2Scene[] = [
       {type: 'pill', text: 'Peluh = tak berbau', x: 540, y: 1100, atMs: 5200},
     ],
   },
-  // 3. "Yang bau tu sebenarnya bakteria kat kulit,"
+  // 3. "Yang bau tu sebenarnya bakteria kat ketiak,"
   {
     startMs: 6600,
     endMs: 9400,
@@ -45,8 +45,7 @@ const scenes: S2Scene[] = [
       {type: 'icon', name: 'bacteria', x: 380, y: 760, size: 200, atMs: 6700},
       {type: 'icon', name: 'bacteria', x: 690, y: 690, size: 160, atMs: 7300},
       {type: 'icon', name: 'bacteria', x: 600, y: 1000, size: 180, atMs: 7800},
-      {type: 'icon', name: 'bacteria', x: 300, y: 1040, size: 130, atMs: 8300},
-      {type: 'pill', text: 'Bakteria', x: 540, y: 1250, atMs: 7000},
+      {type: 'pill', text: 'Bakteria ketiak', x: 540, y: 1250, atMs: 7000},
     ],
   },
   // 4. "yang pecahkan peluh, jadi bau busuk."
@@ -62,104 +61,108 @@ const scenes: S2Scene[] = [
       {type: 'pill', text: 'Peluh + bakteria = bau', x: 540, y: 1100, atMs: 11200},
     ],
   },
-  // 5. "Deodoran cuma tutup bau dekat permukaan je."
+  // 5. "Ketiak pula panas dan lembap, tempat bakteria paling suka membiak."
   {
     startMs: 12400,
-    endMs: 15400,
-    theme: 'purple',
-    video: 'none',
-    items: [
-      {type: 'icon', name: 'shield', x: 540, y: 790, size: 290, atMs: 12500},
-      {type: 'bar', label: 'PERMUKAAN JE', x: 540, y: 1130, width: 560, to: 0.35, atMs: 13500},
-    ],
-  },
-  // 6. "Tapi bau badan bukan dari ketiak je. Nafas dan kawasan sulit pun sama."
-  {
-    startMs: 15400,
-    endMs: 20000,
+    endMs: 16400,
     theme: 'red',
     video: 'none',
     items: [
-      {type: 'icon', name: 'smell', x: 540, y: 740, size: 230, atMs: 15500},
-      {type: 'pill', text: 'Ketiak', x: 260, y: 1010, atMs: 16600},
-      {type: 'pill', text: 'Nafas', x: 540, y: 1100, atMs: 17600},
-      {type: 'pill', text: 'Kawasan sulit', x: 750, y: 1010, atMs: 18600},
+      {type: 'icon', name: 'warning', x: 540, y: 700, size: 180, atMs: 12600, color: '#FFD26A'},
+      {type: 'bar', label: 'PANAS & LEMBAP', x: 540, y: 960, width: 560, from: 0.2, to: 0.95, atMs: 13200, durMs: 1200},
+      {type: 'icon', name: 'bacteria', x: 250, y: 1200, size: 120, atMs: 14600},
+      {type: 'icon', name: 'bacteria', x: 420, y: 1230, size: 100, atMs: 14900},
+      {type: 'icon', name: 'bacteria', x: 660, y: 1230, size: 110, atMs: 15200},
+      {type: 'icon', name: 'bacteria', x: 830, y: 1200, size: 120, atMs: 15500},
     ],
   },
-  // 7. "Sebab tu sekarang ada supplement yang bantu jaga bau badan dari dalam."
+  // 6. "Deodoran cuma tutup bau dekat permukaan, sebab tu petang dah bau balik."
   {
-    startMs: 20000,
-    endMs: 23400,
+    startMs: 16400,
+    endMs: 20600,
+    theme: 'purple',
+    video: 'none',
+    items: [
+      {type: 'icon', name: 'shield', x: 540, y: 760, size: 270, atMs: 16500},
+      {type: 'bar', label: 'PERMUKAAN JE', x: 540, y: 1080, width: 560, to: 0.35, atMs: 17400},
+      {type: 'pill', text: 'Petang bau balik', x: 540, y: 1290, atMs: 19000, color: '#FF5C7A'},
+    ],
+  },
+  // 7. "Sebab tu sekarang ada supplement yang bantu jaga bau ketiak dari dalam."
+  {
+    startMs: 20600,
+    endMs: 24000,
     theme: 'green',
     video: 'none',
     items: [
-      {type: 'icon', name: 'bulb', x: 540, y: 720, size: 210, atMs: 20100, color: '#FFD26A'},
-      {type: 'icon', name: 'capsule', x: 540, y: 1030, size: 190, atMs: 21300},
-      {type: 'pill', text: 'Jaga dari dalam', x: 540, y: 1260, atMs: 22000},
+      {type: 'icon', name: 'bulb', x: 540, y: 720, size: 210, atMs: 20700, color: '#FFD26A'},
+      {type: 'icon', name: 'capsule', x: 540, y: 1030, size: 190, atMs: 21900},
+      {type: 'pill', text: 'Jaga dari dalam', x: 540, y: 1260, atMs: 22600},
     ],
   },
   // 8. PRODUCT HERO (footage full screen): "Ni Velto, Body Deodorizing Supplement."
   {
-    startMs: 23400,
-    endMs: 27000,
+    startMs: 24000,
+    endMs: 27600,
     theme: 'green',
     video: 'full',
     items: [
-      {type: 'pill', text: 'Velto Nutrition', x: 540, y: 560, atMs: 23800, color: '#52FFAA'},
-      {type: 'pill', text: 'Body Deodorizing Supplement', x: 540, y: 650, atMs: 24600, size: 28, color: '#52FFAA'},
+      {type: 'pill', text: 'Velto Nutrition', x: 540, y: 560, atMs: 24400, color: '#52FFAA'},
+      {type: 'pill', text: 'Body Deodorizing Supplement', x: 540, y: 650, atMs: 25200, size: 28, color: '#52FFAA'},
     ],
   },
-  // 9. "Satu botol, tiga fokus: ketiak, kawasan sulit, dan nafas lebih segar."
+  // 9. "Label dia sendiri tulis, Fresh Underarms. Ketiak lebih segar."
   {
-    startMs: 27000,
-    endMs: 33000,
+    startMs: 27600,
+    endMs: 32000,
     theme: 'teal',
     video: 'card',
-    card: {y: 760, w: 600, h: 520},
+    card: {y: 780, w: 640, h: 560},
     items: [
-      {type: 'pill', text: 'Ketiak lebih segar', x: 540, y: 1110, atMs: 28000},
-      {type: 'pill', text: 'Kawasan sulit lebih segar', x: 540, y: 1210, atMs: 29800},
-      {type: 'pill', text: 'Nafas lebih segar', x: 540, y: 1310, atMs: 31600},
+      {type: 'pill', text: 'Fresh Underarms', x: 540, y: 1150, atMs: 28800, size: 40},
+      {type: 'icon', name: 'check', x: 540, y: 1290, size: 100, atMs: 30400, color: '#52FFAA'},
     ],
   },
   // 10. "Bukan ganti deodoran, tapi pelengkap dari dalam."
   {
-    startMs: 33000,
-    endMs: 36600,
+    startMs: 32000,
+    endMs: 35600,
     theme: 'blue',
     video: 'none',
     items: [
-      {type: 'icon', name: 'shield', x: 320, y: 800, size: 210, atMs: 33100, label: 'Deodoran'},
-      {type: 'icon', name: 'capsule', x: 760, y: 800, size: 200, atMs: 34000, label: 'Dari dalam'},
-      {type: 'pill', text: 'Pelengkap, bukan pengganti', x: 540, y: 1230, atMs: 35000},
+      {type: 'icon', name: 'shield', x: 320, y: 800, size: 210, atMs: 32100, label: 'Deodoran'},
+      {type: 'icon', name: 'capsule', x: 760, y: 800, size: 200, atMs: 33000, label: 'Dari dalam'},
+      {type: 'pill', text: 'Pelengkap, bukan pengganti', x: 540, y: 1230, atMs: 34000},
     ],
   },
   // 11. "Satu botol 30 biji. Kuncinya, ambil konsisten setiap hari."
   {
-    startMs: 36600,
-    endMs: 41000,
+    startMs: 35600,
+    endMs: 40000,
     theme: 'red',
     video: 'none',
     items: [
-      {type: 'counter', x: 320, y: 790, from: 1, to: 30, atMs: 36800, durMs: 2800, caption: 'HARI'},
-      {type: 'icon', name: 'leaf', x: 770, y: 790, size: 210, atMs: 37200, color: '#52FFAA'},
-      {type: 'bar', label: 'KONSISTEN', x: 540, y: 1130, width: 600, from: 0.08, to: 1, atMs: 37000, durMs: 2800},
+      {type: 'counter', x: 320, y: 790, from: 1, to: 30, atMs: 35800, durMs: 2800, caption: 'HARI'},
+      {type: 'icon', name: 'leaf', x: 770, y: 790, size: 210, atMs: 36200, color: '#52FFAA'},
+      {type: 'bar', label: 'KONSISTEN', x: 540, y: 1130, width: 600, from: 0.08, to: 1, atMs: 36000, durMs: 2800},
     ],
   },
-  // 12. "Kau pula, bau mana yang paling buat kau tak yakin? Cuba komen."
+  // 12. "Kau pula, ketiak kau mula bau pukul berapa? Pagi, tengah hari, atau petang? Komen."
   {
-    startMs: 41000,
-    endMs: 44600,
+    startMs: 40000,
+    endMs: 45000,
     theme: 'amber',
     video: 'none',
     items: [
-      {type: 'icon', name: 'question', x: 790, y: 640, size: 130, atMs: 41500},
-      {type: 'icon', name: 'chat', x: 540, y: 900, size: 230, atMs: 42600},
-      {type: 'pill', text: 'Komen di bawah', x: 540, y: 1180, atMs: 43000},
+      {type: 'icon', name: 'question', x: 540, y: 700, size: 170, atMs: 40300},
+      {type: 'pill', text: 'Pagi', x: 310, y: 960, atMs: 41800},
+      {type: 'pill', text: 'Tengah hari', x: 540, y: 960, atMs: 42400},
+      {type: 'pill', text: 'Petang', x: 800, y: 960, atMs: 43000},
+      {type: 'icon', name: 'chat', x: 540, y: 1220, size: 170, atMs: 43800},
     ],
   },
   // 13. CTA: "Link di bawah. Follow untuk lagi rahsia pelik badan manusia."
-  {startMs: 44600, endMs: 49500, theme: 'purple', video: 'none', items: [{type: 'follow', atMs: 44700}]},
+  {startMs: 45000, endMs: 49500, theme: 'purple', video: 'none', items: [{type: 'follow', atMs: 45100}]},
 ];
 
 // SFX: whoosh on every scene change, pop on every label, sparkle on icons, ding on the CTA.
@@ -179,8 +182,8 @@ export const VELTO_PLAN: Partial<Style2Plan> = {
   sfx,
   wordsPerPage: 7,
   keywords: [
-    'ketiak', 'bau', 'deodoran', 'peluh', 'bakteria', 'busuk', 'permukaan', 'nafas', 'sulit',
-    'dalam', 'velto', 'segar', 'pelengkap', 'konsisten', '30', 'komen', 'follow', 'rahsia',
+    'ketiak', 'bau', 'deodoran', 'peluh', 'bakteria', 'busuk', 'panas', 'lembap', 'membiak', 'permukaan',
+    'petang', 'dalam', 'velto', 'underarms', 'segar', 'pelengkap', 'konsisten', '30', 'komen', 'follow', 'rahsia',
   ],
   wordFixes: {deodorant: 'deodoran', velto: 'Velto', veltu: 'Velto', supplemen: 'supplement'},
   disclaimer:
