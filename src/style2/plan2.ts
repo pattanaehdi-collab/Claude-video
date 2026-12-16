@@ -1,0 +1,102 @@
+import type {Caption} from '@remotion/captions';
+import {cleanWord, splitSentences} from '../plan';
+import type {SfxCue} from '../types';
+import {THEME_CYCLE} from './theme';
+import type {S2Scene, Style2Plan} from './types';
+
+/**
+ * Hand-tuned STYLE 2 edit for the current video (public/input.mp4).
+ * Anything set here replaces the automatic version.
+ *
+ * Current video: 8s mamak skit. The footage sits in a neon card for the order,
+ * goes full screen for the pan, then the roast gets a red neon scene.
+ */
+export const STYLE2_MANUAL: Partial<Style2Plan> = {
+  wordFixes: {mie: 'mee', maggie: 'Maggi'},
+  keywords: ['makcik', 'mee', 'goreng', 'bungkus', 'rambut', 'maggi'],
+  scenes: [
+    {
+      startMs: 0,
+      endMs: 3400,
+      theme: 'blue',
+      video: 'card',
+      card: {y: 890, w: 780, h: 820},
+      items: [
+        {type: 'pill', text: 'Mee goreng mamak', x: 350, y: 1360, atMs: 2000},
+        {type: 'pill', text: 'x2 bungkus', x: 770, y: 1360, atMs: 2700},
+      ],
+    },
+    {startMs: 3400, endMs: 4880, theme: 'purple', video: 'full'},
+    {
+      startMs: 4880,
+      endMs: 9000,
+      theme: 'red',
+      video: 'card',
+      card: {x: 400, y: 880, w: 540, h: 720},
+      items: [
+        {type: 'icon', name: 'question', x: 830, y: 640, size: 170, atMs: 5100},
+        {type: 'icon', name: 'cross', x: 830, y: 960, size: 150, atMs: 6300, color: '#ff4d6d'},
+        {type: 'pill', text: 'Rambut Maggi?!', x: 540, y: 1350, atMs: 6240, size: 42},
+      ],
+    },
+  ],
+  sfx: [
+    {sfx: 'riser', atMs: 0, volume: 0.25},
+    {sfx: 'pop', atMs: 2000, volume: 0.5},
+    {sfx: 'pop', atMs: 2700, volume: 0.45},
+    {sfx: 'whoosh', atMs: 3300, volume: 0.4},
+    {sfx: 'whoosh', atMs: 4780, volume: 0.4},
+    {sfx: 'click', atMs: 5100, volume: 0.45},
+    {sfx: 'impact', atMs: 6240, volume: 0.55},
+    {sfx: 'pop', atMs: 6300, volume: 0.5},
+  ],
+};
+
+/**
+ * Automatic STYLE 2 plan: one scene per sentence, cycling the neon colour themes.
+ * Odd sentences show the footage in a neon card, even ones full screen; the last
+ * 3 seconds become the Follow / "Link di bawah" end card. Numbers get a glow.
+ */
+export const buildAutoPlan2 = (captions: Caption[], durationMs: number): Style2Plan => {
+  const sentences = splitSentences(captions);
+  const scenes: S2Scene[] = [];
+  const sfx: SfxCue[] = [];
+  const ctaStart = durationMs > 10000 ? durationMs - 3000 : Infinity;
+
+  let t = 0;
+  sentences.forEach((s, i) => {
+    const end = i === sentences.length - 1 ? durationMs : sentences[i + 1].startMs;
+    const start = t;
+    const stop = Math.min(end, ctaStart);
+    if (stop <= start) return;
+    scenes.push({
+      startMs: start,
+      endMs: stop,
+      theme: THEME_CYCLE[i % THEME_CYCLE.length],
+      video: i % 2 === 0 ? 'card' : 'full',
+      card: {w: 820, h: 860, y: 900},
+    });
+    if (i > 0) sfx.push({sfx: 'whoosh', atMs: Math.max(0, start - 120), volume: 0.35});
+    t = stop;
+  });
+  if (!scenes.length) scenes.push({startMs: 0, endMs: Math.min(durationMs, ctaStart), theme: 'blue', video: 'card'});
+  if (Number.isFinite(ctaStart)) {
+    scenes.push({startMs: ctaStart, endMs: durationMs, theme: 'purple', video: 'none', items: [{type: 'follow', atMs: ctaStart + 200}]});
+    sfx.push({sfx: 'whoosh', atMs: ctaStart - 120, volume: 0.35}, {sfx: 'ding', atMs: ctaStart + 400, volume: 0.45});
+  }
+
+  const keywords = new Set<string>();
+  captions.forEach((c) => {
+    if (/\d/.test(c.text)) {
+      keywords.add(cleanWord(c.text));
+      sfx.push({sfx: 'sparkle', atMs: c.startMs, volume: 0.25});
+    }
+  });
+
+  return {scenes, keywords: [...keywords], sfx, wordsPerPage: 7};
+};
+
+export const resolvePlan2 = (captions: Caption[], durationMs: number): Style2Plan => ({
+  ...buildAutoPlan2(captions, durationMs),
+  ...STYLE2_MANUAL,
+});

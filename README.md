@@ -16,3 +16,20 @@ Vertical 1080×1920 edit built with [Remotion](https://remotion.dev), safe for *
 - **Sound effects** (`public/sfx`, synthesized by `npm run sfx`, royalty-free): whoosh, pop, ding, click, impact, riser, sparkle.
 - **Safe zones** (`src/safe-zone.ts`): the stricter of TikTok and IG Reels on each side:
   top 260px, bottom 520px, left 70px, right 160px. All text stays inside the 850×1140 safe box.
+
+## Style 2 — neon infographic
+A second edit style, in `src/style2/` (composition id **`Style2`**). It is based on a science-explainer reference video:
+- **Captions at the top**, one sentence at a time (2 lines). Words not spoken yet are dim grey, turn white when spoken, and **keywords glow** in the scene's accent colour. Each line fades in with a short blur.
+- **Coloured scenes**: dark blue, purple, red, teal, amber or green gradients with twinkling star dust and a vignette. Every scene change has a blur-fade transition and a whoosh.
+- The footage is shown **full screen** (`video: 'full'`), inside a **glowing neon card** (`'card'`), or hidden behind a pure infographic scene (`'none'`, the audio keeps playing).
+- **Neon line-art icons** that draw themselves on: tooth, bone, crown, check, cross, cup, follow, arrowDown, warning, bulb, heart, star, question, chat, calendar.
+- **Neon pill labels**, **progress bars** (e.g. `ENAMEL`), **day counters**.
+- **End card**: a Follow icon, a `Follow` pill and a `Link di bawah` pill with a bouncing arrow (item `{type: 'follow'}`).
+- Optional faint `@handle` watermark and a small disclaimer (`handle`, `disclaimer` in the plan).
+
+Use it the same way as Style 1: transcribe, then edit `STYLE2_MANUAL` in `src/style2/plan2.ts` (scenes, items, keywords, SFX). Leave it empty for the automatic version: one scene per sentence, cycling colours, with the Follow end card in the last 3 seconds.
+
+```
+npm run render:style2            # out/final-style2.mp4
+npm run render:style2:safezone   # check the safe zones
+```

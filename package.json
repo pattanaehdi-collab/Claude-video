@@ -8,7 +8,9 @@
     "sfx": "python3 scripts/generate_sfx.py",
     "transcribe": "node scripts/transcribe.mjs",
     "render": "remotion render Main out/final.mp4",
-    "render:safezone": "remotion render Main out/preview-safezone.mp4 --props='{\"showSafeZone\":true}'"
+    "render:safezone": "remotion render Main out/preview-safezone.mp4 --props='{\"showSafeZone\":true}'",
+    "render:style2": "remotion render Style2 out/final-style2.mp4",
+    "render:style2:safezone": "remotion render Style2 out/preview-style2-safezone.mp4 --props='{\"showSafeZone\":true}'"
   },
   "dependencies": {
     "@remotion/captions": "^4.0.549",

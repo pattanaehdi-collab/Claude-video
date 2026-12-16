@@ -1,0 +1,103 @@
+import React from 'react';
+import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import type {IconName} from './types';
+import {glow} from './theme';
+
+// Line-art icons drawn on a 100x100 grid. Each entry is a list of paths so the
+// "draw-on" animation can trace every stroke.
+const PATHS: Record<IconName, string[]> = {
+  tooth: [
+    'M30 12 C18 12 12 24 14 38 C16 52 22 58 24 72 C26 86 30 92 34 92 C40 92 40 70 50 62 C60 70 60 92 66 92 C70 92 74 86 76 72 C78 58 84 52 86 38 C88 24 82 12 70 12 C62 12 58 18 50 18 C42 18 38 12 30 12 Z',
+  ],
+  bone: [
+    'M22 30 C14 22 22 10 30 18 C34 12 46 14 42 26 L74 58 C86 54 88 66 82 70 C90 78 78 90 70 82 C66 88 54 86 58 74 L26 42 C14 46 12 34 22 30 Z',
+  ],
+  crown: ['M14 72 L18 30 L36 50 L50 22 L64 50 L82 30 L86 72 Z', 'M14 82 L86 82'],
+  check: ['M18 52 L40 74 L84 26'],
+  cross: ['M24 24 L76 76', 'M76 24 L24 76'],
+  cup: [
+    'M20 40 L74 40 L68 84 L26 84 Z',
+    'M74 50 C90 50 90 72 72 72',
+    'M12 90 L82 90',
+    'M36 30 C32 24 40 20 36 12',
+    'M50 30 C46 24 54 20 50 12',
+    'M64 30 C60 24 68 20 64 12',
+  ],
+  follow: [
+    'M4 50 A46 46 0 1 0 96 50 A46 46 0 1 0 4 50 Z',
+    'M30 38 A12 12 0 1 0 54 38 A12 12 0 1 0 30 38',
+    'M20 74 C22 56 62 56 64 74',
+    'M72 34 L72 54 M62 44 L82 44',
+  ],
+  arrowDown: ['M50 10 L50 86', 'M28 64 L50 88 L72 64'],
+  warning: ['M50 10 L92 86 L8 86 Z', 'M50 38 L50 62', 'M50 72 L50 74'],
+  bulb: [
+    'M50 12 C30 12 22 28 24 40 C26 54 38 58 38 70 L62 70 C62 58 74 54 76 40 C78 28 70 12 50 12 Z',
+    'M40 80 L60 80',
+    'M43 89 L57 89',
+    'M50 0 L50 4 M14 10 L18 14 M86 10 L82 14 M4 40 L10 40 M90 40 L96 40',
+  ],
+  heart: ['M50 86 C10 58 10 26 30 20 C42 16 50 28 50 34 C50 28 58 16 70 20 C90 26 90 58 50 86 Z'],
+  star: ['M50 8 L61 38 L94 38 L67 58 L77 90 L50 70 L23 90 L33 58 L6 38 L39 38 Z'],
+  question: ['M30 32 C30 10 72 10 72 32 C72 48 50 48 50 64', 'M50 80 L50 84'],
+  chat: ['M12 18 L88 18 C92 18 92 22 92 24 L92 62 C92 66 90 68 86 68 L40 68 L20 86 L24 68 L14 68 C10 68 8 66 8 62 L8 24 C8 20 10 18 12 18 Z', 'M32 43 L33 43 M50 43 L51 43 M68 43 L69 43'],
+  calendar: ['M12 22 L88 22 L88 90 L12 90 Z', 'M12 40 L88 40', 'M30 10 L30 30', 'M70 10 L70 30'],
+};
+
+export const NeonIcon: React.FC<{
+  name: IconName;
+  size: number;
+  color: string;
+  /** frame offset (relative to the current Sequence) when the icon starts drawing */
+  delay?: number;
+  fill?: string;
+}> = ({name, size, color, delay = 0, fill = 'rgba(0,0,0,0.28)'}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const draw = interpolate(frame - delay, [0, 14], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const pop = spring({frame: frame - delay, fps, config: {damping: 12, stiffness: 180}});
+  const flicker = 0.92 + 0.08 * Math.sin((frame + delay) / 3.1);
+  return (
+    <svg
+      viewBox="-6 -6 112 112"
+      width={size}
+      height={size}
+      style={{
+        overflow: 'visible',
+        filter: glow(color, size / 220),
+        transform: `scale(${interpolate(pop, [0, 1], [0.6, 1])})`,
+        opacity: Math.min(1, draw * 3) * flicker,
+      }}
+    >
+      {PATHS[name].map((d, i) => (
+        <path
+          key={i}
+          d={d}
+          pathLength={1}
+          fill={i === 0 && /Z\s*$/.test(d) ? fill : 'none'}
+          stroke={i === 0 ? color : color}
+          strokeWidth={4.2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeDasharray={1}
+          strokeDashoffset={1 - draw}
+        />
+      ))}
+      {/* white hot core of the neon tube */}
+      {PATHS[name].map((d, i) => (
+        <path
+          key={`c${i}`}
+          d={d}
+          pathLength={1}
+          fill="none"
+          stroke="rgba(255,255,255,0.55)"
+          strokeWidth={1.4}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeDasharray={1}
+          strokeDashoffset={1 - draw}
+        />
+      ))}
+    </svg>
+  );
+};

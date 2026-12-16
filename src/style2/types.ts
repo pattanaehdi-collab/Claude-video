@@ -1,0 +1,63 @@
+import type {SfxCue} from '../types';
+
+/**
+ * STYLE 2 — "neon infographic" edit.
+ * Dark coloured gradient scenes with stars, glowing line-art icons, neon pill
+ * labels and progress bars; sentence captions at the TOP where upcoming words are
+ * dim and light up as they are spoken, keywords glow in the scene's accent colour.
+ */
+export type ThemeName = 'blue' | 'purple' | 'red' | 'teal' | 'amber' | 'green';
+
+export type IconName =
+  | 'tooth'
+  | 'bone'
+  | 'crown'
+  | 'check'
+  | 'cross'
+  | 'cup'
+  | 'follow'
+  | 'arrowDown'
+  | 'warning'
+  | 'bulb'
+  | 'heart'
+  | 'star'
+  | 'question'
+  | 'chat'
+  | 'calendar';
+
+/** Positions are the CENTRE of the element in 1080x1920 pixels. */
+export type S2Item =
+  | {type: 'icon'; name: IconName; x: number; y: number; size?: number; color?: string; atMs: number; endMs?: number; label?: string}
+  | {type: 'pill'; text: string; x: number; y: number; color?: string; atMs: number; endMs?: number; size?: number}
+  | {type: 'bar'; label?: string; x: number; y: number; width?: number; from?: number; to: number; color?: string; atMs: number; durMs?: number}
+  | {type: 'counter'; x: number; y: number; from: number; to: number; atMs: number; durMs: number; caption?: string; color?: string}
+  | {type: 'follow'; atMs: number; handle?: string};
+
+export type S2Scene = {
+  startMs: number;
+  endMs: number;
+  theme: ThemeName;
+  /**
+   * full: the source video fills the screen (B-roll moment)
+   * card: the video sits inside a glowing rounded card on the neon background
+   * none: pure neon infographic (video audio keeps playing)
+   */
+  video: 'full' | 'card' | 'none';
+  /** card placement (centre + size), defaults to a wide card in the middle */
+  card?: {x?: number; y?: number; w?: number; h?: number};
+  items?: S2Item[];
+};
+
+export type Style2Plan = {
+  scenes: S2Scene[];
+  /** words (lowercase, no punctuation) that glow in the accent colour */
+  keywords: string[];
+  sfx: SfxCue[];
+  /** max words per caption page (2 lines) */
+  wordsPerPage?: number;
+  /** faint centred watermark, e.g. "@akaun_anda" */
+  handle?: string;
+  /** tiny right-aligned disclaimer above the bottom safe line */
+  disclaimer?: string;
+  wordFixes?: Record<string, string>;
+};

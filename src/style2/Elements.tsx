@@ -1,0 +1,227 @@
+import React from 'react';
+import {interpolate, spring, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
+import {fontFamily} from '../fonts';
+import {NeonIcon} from './NeonIcon';
+import {PILL_BG, glow, type Theme} from './theme';
+import type {S2Item} from './types';
+
+const msToF = (ms: number, fps: number) => Math.round((ms / 1000) * fps);
+
+/** Fade-out helper for items that have an endMs. Frames are scene-relative. */
+const useLife = (startF: number, endF: number | undefined) => {
+  const frame = useCurrentFrame();
+  if (endF === undefined) return 1;
+  return interpolate(frame, [endF - 6, endF], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+};
+
+export const NeonPill: React.FC<{text: string; color: string; delay: number; size?: number}> = ({
+  text,
+  color,
+  delay,
+  size = 34,
+}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const p = spring({frame: frame - delay, fps, config: {damping: 11, stiffness: 220}});
+  return (
+    <div
+      style={{
+        fontFamily,
+        fontWeight: 800,
+        fontSize: size,
+        color: 'white',
+        background: PILL_BG,
+        border: `${Math.max(3, size / 10)}px solid ${color}`,
+        borderRadius: 999,
+        padding: `${size * 0.22}px ${size * 0.7}px`,
+        whiteSpace: 'nowrap',
+        boxShadow: `0 0 14px ${color}, 0 0 34px ${color}66, inset 0 0 10px ${color}55`,
+        transform: `scale(${interpolate(p, [0, 1], [0.3, 1])})`,
+        opacity: Math.min(1, p * 1.6),
+      }}
+    >
+      {text}
+    </div>
+  );
+};
+
+export const NeonBar: React.FC<{
+  width: number;
+  from: number;
+  to: number;
+  color: string;
+  delay: number;
+  durF: number;
+  label?: string;
+}> = ({width, from, to, color, delay, durF, label}) => {
+  const frame = useCurrentFrame();
+  const v = interpolate(frame - delay, [0, durF], [from, to], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: Easing.out(Easing.cubic),
+  });
+  const appear = interpolate(frame - delay, [-6, 0], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const h = 46;
+  return (
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, opacity: appear}}>
+      <div
+        style={{
+          width,
+          height: h,
+          borderRadius: h,
+          border: '4px solid rgba(255,255,255,0.75)',
+          background: 'rgba(10,6,20,0.85)',
+          boxShadow: `0 0 18px ${color}66`,
+          padding: 5,
+          boxSizing: 'border-box',
+        }}
+      >
+        <div
+          style={{
+            width: `${Math.max(0, Math.min(1, v)) * 100}%`,
+            height: '100%',
+            borderRadius: h,
+            background: `linear-gradient(90deg, ${color}, #fff6d0)`,
+            boxShadow: `0 0 16px ${color}`,
+          }}
+        />
+      </div>
+      {label ? (
+        <div
+          style={{
+            fontFamily,
+            fontWeight: 900,
+            fontSize: 38,
+            letterSpacing: 1,
+            color,
+            textShadow: `0 0 12px ${color}, 0 0 28px ${color}88`,
+          }}
+        >
+          {label}
+        </div>
+      ) : null}
+    </div>
+  );
+};
+
+const Counter: React.FC<{from: number; to: number; delay: number; durF: number; caption?: string; color: string}> = ({
+  from,
+  to,
+  delay,
+  durF,
+  caption,
+  color,
+}) => {
+  const frame = useCurrentFrame();
+  const v = Math.round(
+    interpolate(frame - delay, [0, durF], [from, to], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
+  );
+  return (
+    <div
+      style={{
+        width: 200,
+        height: 200,
+        borderRadius: 26,
+        border: `6px solid ${color}`,
+        boxShadow: `0 0 18px ${color}, inset 0 0 16px ${color}66`,
+        background: 'rgba(20,5,15,0.7)',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        fontFamily,
+        color: 'white',
+      }}
+    >
+      {caption ? <div style={{fontSize: 24, fontWeight: 800, letterSpacing: 2}}>{caption}</div> : null}
+      <div style={{fontSize: 92, fontWeight: 900, lineHeight: 1}}>{v}</div>
+    </div>
+  );
+};
+
+/** "Follow" end card: neon user-plus circle, Follow pill, "Link di bawah" pill with arrow. */
+const FollowCta: React.FC<{theme: Theme; delay: number; handle?: string}> = ({theme, delay}) => {
+  const frame = useCurrentFrame();
+  const bob = Math.sin((frame - delay) / 7) * 10;
+  return (
+    <>
+      <div style={{position: 'absolute', left: 540 - 140, top: 820 - 140}}>
+        <NeonIcon name="follow" size={280} color={theme.glow} delay={delay} />
+      </div>
+      <div style={{position: 'absolute', left: 0, width: 1080, top: 990, display: 'flex', justifyContent: 'center'}}>
+        <NeonPill text="Follow" color={theme.accent} delay={delay + 8} size={40} />
+      </div>
+      <div style={{position: 'absolute', left: 110, top: 1180, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10}}>
+        <NeonPill text="Link di bawah" color={theme.glow} delay={delay + 14} size={30} />
+        <div style={{transform: `translateY(${bob}px)`}}>
+          <NeonIcon name="arrowDown" size={70} color={theme.glow} delay={delay + 18} />
+        </div>
+      </div>
+    </>
+  );
+};
+
+/** Renders one scene item. `sceneStartMs` converts absolute times to scene-relative frames. */
+export const SceneItem: React.FC<{item: S2Item; theme: Theme; sceneStartMs: number}> = ({item, theme, sceneStartMs}) => {
+  const {fps} = useVideoConfig();
+  const rel = (ms: number) => msToF(ms - sceneStartMs, fps);
+  const delay = rel(item.atMs);
+  const endF = 'endMs' in item && item.endMs !== undefined ? rel(item.endMs) : undefined;
+  const life = useLife(delay, endF);
+  const frame = useCurrentFrame();
+  if (frame < delay - 8) return null;
+
+  const at = (x: number, y: number, child: React.ReactNode) => (
+    <div
+      style={{
+        position: 'absolute',
+        left: x,
+        top: y,
+        transform: 'translate(-50%, -50%)',
+        opacity: life,
+      }}
+    >
+      {child}
+    </div>
+  );
+
+  switch (item.type) {
+    case 'icon': {
+      const color = item.color ?? theme.glow;
+      return at(
+        item.x,
+        item.y,
+        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18}}>
+          <NeonIcon name={item.name} size={item.size ?? 240} color={color} delay={delay} />
+          {item.label ? <NeonPill text={item.label} color={color} delay={delay + 10} size={30} /> : null}
+        </div>,
+      );
+    }
+    case 'pill':
+      return at(item.x, item.y, <NeonPill text={item.text} color={item.color ?? theme.accent} delay={delay} size={item.size} />);
+    case 'bar':
+      return at(
+        item.x,
+        item.y,
+        <NeonBar
+          width={item.width ?? 300}
+          from={item.from ?? 0}
+          to={item.to}
+          color={item.color ?? theme.accent}
+          delay={delay}
+          durF={msToF(item.durMs ?? 700, fps)}
+          label={item.label}
+        />,
+      );
+    case 'counter':
+      return at(
+        item.x,
+        item.y,
+        <Counter from={item.from} to={item.to} delay={delay} durF={msToF(item.durMs, fps)} caption={item.caption} color={item.color ?? theme.glow} />,
+      );
+    case 'follow':
+      return <FollowCta theme={theme} delay={delay} handle={item.handle} />;
+  }
+};
+
+export {glow};
