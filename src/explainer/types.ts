@@ -41,7 +41,9 @@ export type Visual =
    * 'week-1-moist', 'week-4-floor', 'creaky-knee-skin', 'ingredients' (blood orange, pomegranate,
    * fish 900MG, raspberry), 'month-tear' (tear-off calendar BULAN 1 -> 2 -> 3), 'solat-walk' (man praying + walking),
    * 'smile-lines' (woman in tudung, fine lines in a mirror), 'sagging-face', 'peptide-chain',
-   * 'three-ingredients' (retinol, peptide, bakuchiol badges).
+   * 'three-ingredients' (retinol, peptide, bakuchiol badges), dry shampoo: 'oily-hair',
+   * 'scalp-sebum', 'tudung-tired', 'phone-invite', 'shy-face', 'spray-30cm', 'fingertip-massage',
+   * 'no-residue'.
    */
   | {type: 'illustration'; name: IllustrationName};
 

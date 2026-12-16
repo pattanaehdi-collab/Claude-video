@@ -3,8 +3,6 @@ import type {ExplainerConfig} from './types';
 /*
  * CURRENT EXPLAINER: VitaCense Vanilla Perfume Dry Shampoo (150ml). Audience: women in tudung.
  * House style: see CLAUDE.md. Finished videos live in src/explainer/videos/.
- * DRAFT: voiceover + captions are done; visuals are first-pass placeholders, to be replaced with
- * custom illustrations and the product cut-out when the video is made.
  * Do not name other perfume brands (the brand sheet mentions one): trademark risk on TikTok Shop.
  *
  * VOICEOVER (public/explainer/vitacense/voiceover.txt; brand spelled by sound there: "Vitasens"):
@@ -22,7 +20,7 @@ import type {ExplainerConfig} from './types';
  *   Rambut segar walaupun tak sempat syampu.
  *   Tekan beg kuning sebelum habis stok!
  */
-const PRODUCT = 'explainer/vitacense/tin-tangan.png';
+const PRODUCT = 'explainer/vitacense/produk.png';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -38,7 +36,7 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'SIS RAMBUT DAH|BERMINYAK PADAHAL|BARU SEMALAM|SYAMPU?',
       colors: {BERMINYAK: 'orange'},
       marker: ['BERMINYAK'],
-      visual: {type: 'emoji', emoji: '💇‍♀️', anim: 'wiggle'},
+      visual: {type: 'illustration', name: 'oily-hair'},
       glow: 'orange',
       sfx: 'whoosh',
     },
@@ -46,7 +44,7 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'KULIT KEPALA|MEMANG HASILKAN|MINYAK SEMULA JADI|SETIAP HARI|NAMA DIA SEBUM',
       colors: {MINYAK: 'orange', SEBUM: 'orange'},
       marker: ['SEBUM'],
-      visual: {type: 'emoji', emoji: '💧', anim: 'bounce'},
+      visual: {type: 'illustration', name: 'scalp-sebum'},
       label: 'SEBUM',
       glow: 'yellow',
     },
@@ -54,20 +52,20 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'BILA PAKAI TUDUNG|SEHARIAN|RAMBUT JADI LEPEK|DAN RASA|KURANG SEGAR',
       colors: {TUDUNG: 'pink', LEPEK: 'red'},
       marker: ['LEPEK'],
-      visual: {type: 'emojiRow', items: ['🧕', '⏰']},
+      visual: {type: 'illustration', name: 'tudung-tired'},
       glow: 'pink',
     },
     {
       text: 'BARU BALIK KERJA|TIBA-TIBA KAWAN|AJAK KELUAR MAKAN|TAPI TAK SEMPAT|NAK SYAMPU',
       colors: {KAWAN: 'blue', MAKAN: 'orange', SEMPAT: 'red'},
-      visual: {type: 'emojiRow', items: ['💼', '📱', '🍜']},
+      visual: {type: 'illustration', name: 'phone-invite'},
       glow: 'blue',
     },
     {
       text: 'NAK BUKA TUDUNG|DEPAN SUAMI|PUN SEGAN|SEBAB RAMBUT|DAH LEPEK',
       colors: {SUAMI: 'pink', SEGAN: 'red'},
       marker: ['SEGAN'],
-      visual: {type: 'emoji', emoji: '🙈', anim: 'wiggle'},
+      visual: {type: 'illustration', name: 'shy-face'},
       glow: 'pink',
     },
     {
@@ -81,7 +79,7 @@ export const EXPLAINER: ExplainerConfig = {
     {
       text: 'CARA SENANG:|VITACENSE|DRY SHAMPOO',
       colors: {VITACENSE: 'pink', DRY: 'pink', SHAMPOO: 'pink'},
-      visual: {type: 'image', src: PRODUCT, height: 540, anim: 'pop'},
+      visual: {type: 'product', src: PRODUCT, caption: 'DRY SHAMPOO'},
       glow: 'pink',
       sfx: 'sparkle',
     },
@@ -96,20 +94,19 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'CEPAT SERAP|DAN TAK TINGGAL|KESAN PUTIH',
       colors: {SERAP: 'green', PUTIH: 'blue'},
       marker: ['PUTIH'],
-      visual: {type: 'emojiRow', items: ['💨', '✅']},
+      visual: {type: 'illustration', name: 'no-residue'},
       glow: 'green',
     },
     {
       text: 'GONCANG DULU|SEMBUR KAT|AKAR RAMBUT|DARI JARAK|30 SENTIMETER',
       colors: {GONCANG: 'pink', AKAR: 'orange', '30': 'pink'},
-      visual: {type: 'emoji', emoji: '🧴', anim: 'wiggle'},
-      label: 'JARAK 30 CM',
+      visual: {type: 'illustration', name: 'spray-30cm'},
       glow: 'pink',
     },
     {
       text: 'LEPAS TU URUT|PERLAHAN DENGAN|HUJUNG JARI|SIAP!',
       colors: {URUT: 'purple', SIAP: 'green'},
-      visual: {type: 'emoji', emoji: '👆', anim: 'bounce'},
+      visual: {type: 'illustration', name: 'fingertip-massage'},
       glow: 'purple',
     },
     {
@@ -123,7 +120,7 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'TEKAN BEG KUNING|SEBELUM HABIS STOK',
       colors: {KUNING: 'yellow'},
       marker: ['KUNING'],
-      visual: {type: 'image', src: PRODUCT, height: 540, anim: 'pop'},
+      visual: {type: 'product', src: PRODUCT},
       label: 'BEG KUNING 👇',
       glow: 'yellow',
     },

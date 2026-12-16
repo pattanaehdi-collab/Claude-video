@@ -397,7 +397,13 @@ export const PrayingMan: React.FC<{size?: number}> = ({size = 300}) => {
 const TUDUNG = '#C98BB9';
 const TUDUNG_DARK = '#A86C98';
 
-export const WomanFace: React.FC<{lines?: number; sag?: number; smile?: boolean; size?: number}> = ({lines = 0, sag = 0, smile = false, size = 300}) => {
+export const WomanFace: React.FC<{lines?: number; sag?: number; smile?: boolean; mood?: 'tired' | 'shy'; size?: number}> = ({
+  lines = 0,
+  sag = 0,
+  smile = false,
+  mood,
+  size = 300,
+}) => {
   const dash = (p: number) => ({pathLength: 1, strokeDasharray: 1, strokeDashoffset: 1 - p});
   const lp = (i: number) => interpolate(lines, [i * 0.2, i * 0.2 + 0.5], [0, 1], clamp);
   const s = sag;
@@ -415,7 +421,20 @@ export const WomanFace: React.FC<{lines?: number; sag?: number; smile?: boolean;
       <path d={smile ? 'M104 122 Q118 114 132 120' : 'M104 120 Q118 124 132 118'} stroke={INK} strokeWidth={6} strokeLinecap="round" fill="none" />
       <path d={smile ? 'M168 120 Q182 114 196 122' : 'M168 118 Q182 124 196 120'} stroke={INK} strokeWidth={6} strokeLinecap="round" fill="none" />
       {/* eyes */}
-      {smile ? (
+      {mood === 'shy' ? (
+        <g stroke={INK} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" fill="none">
+          <path d="M106 138 L128 148 L106 158" />
+          <path d="M194 138 L172 148 L194 158" />
+        </g>
+      ) : mood === 'tired' ? (
+        <g>
+          <ellipse cx={118} cy={150} rx={10} ry={7} fill={INK} />
+          <ellipse cx={182} cy={150} rx={10} ry={7} fill={INK} />
+          <path d="M104 144 L132 144" stroke={INK} strokeWidth={7} strokeLinecap="round" />
+          <path d="M168 144 L196 144" stroke={INK} strokeWidth={7} strokeLinecap="round" />
+          <path d="M108 164 Q118 170 128 164 M172 164 Q182 170 192 164" stroke="#B98A9E" strokeWidth={4} strokeLinecap="round" fill="none" />
+        </g>
+      ) : smile ? (
         <>
           <path d="M106 148 Q118 136 130 148" stroke={INK} strokeWidth={7} strokeLinecap="round" fill="none" />
           <path d="M170 148 Q182 136 194 148" stroke={INK} strokeWidth={7} strokeLinecap="round" fill="none" />
@@ -438,13 +457,15 @@ export const WomanFace: React.FC<{lines?: number; sag?: number; smile?: boolean;
       {/* nose */}
       <path d="M152 160 Q148 178 144 184 Q150 188 156 186" stroke={INK} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" fill="none" />
       {/* blush */}
-      <ellipse cx={104} cy={190 + s * 10} rx={16} ry={10} fill="#F79AA8" opacity={0.6} />
-      <ellipse cx={196} cy={190 + s * 10} rx={16} ry={10} fill="#F79AA8" opacity={0.6} />
+      <ellipse cx={104} cy={190 + s * 10} rx={mood === 'shy' ? 24 : 16} ry={mood === 'shy' ? 14 : 10} fill={mood === 'shy' ? '#F2667E' : '#F79AA8'} opacity={mood === 'shy' ? 0.85 : 0.6} />
+      <ellipse cx={196} cy={190 + s * 10} rx={mood === 'shy' ? 24 : 16} ry={mood === 'shy' ? 14 : 10} fill={mood === 'shy' ? '#F2667E' : '#F79AA8'} opacity={mood === 'shy' ? 0.85 : 0.6} />
       {/* smile lines + sag folds */}
       <path d={`M122 ${196 + s * 6} Q114 ${214 + s * 14} ${122 + s * 2} ${228 + s * 16}`} stroke="#9C5B45" strokeWidth={4} strokeLinecap="round" fill="none" opacity={Math.max(lines * 0.8, s)} />
       <path d={`M178 ${196 + s * 6} Q186 ${214 + s * 14} ${178 - s * 2} ${228 + s * 16}`} stroke="#9C5B45" strokeWidth={4} strokeLinecap="round" fill="none" opacity={Math.max(lines * 0.8, s)} />
       {/* mouth */}
-      {smile ? (
+      {mood === 'shy' ? (
+        <path d="M134 220 Q142 214 150 220 Q158 226 166 220" stroke={INK} strokeWidth={6} strokeLinecap="round" fill="none" />
+      ) : smile ? (
         <path d="M126 214 Q150 238 174 214 Z" fill="#C8434F" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
       ) : (
         <path d={`M132 ${222 + s * 12} Q150 ${214 + s * 12} 168 ${222 + s * 12}`} stroke={INK} strokeWidth={6} strokeLinecap="round" fill="none" />

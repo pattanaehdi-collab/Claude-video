@@ -23,6 +23,7 @@ import {
   popAt,
   wordAt,
 } from './icons';
+import {Clock, FingertipMassage, Hearts, NoResidue, OilyHair, PhoneChat, ScalpSebum, SprayDemo} from './icons-hair';
 
 /*
  * Hand-drawn style SVG illustrations (thick ink outline + soft hard shadow), animated in sync
@@ -590,6 +591,98 @@ const ThreeIngredients: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   );
 };
 
+/* ───── dry shampoo scenes ───── */
+
+const OilyHairScene: React.FC<{ctx: VisualCtx}> = () => {
+  const {frame, fps} = useT();
+  return (
+    <div style={{filter: SHADOW, transform: `scale(${pop(frame, fps)}) rotate(-2deg)`}}>
+      <OilyHair size={460} />
+    </div>
+  );
+};
+
+const SebumScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps, ms} = useT();
+  const at = wordAt(ctx, 'MINYAK', 0.3);
+  return (
+    <div style={{filter: SHADOW, transform: `scale(${pop(frame, fps)})`}}>
+      <ScalpSebum p={interpolate(ms, [at - 200, at + 2200], [0, 1], clamp)} size={520} />
+    </div>
+  );
+};
+
+const TudungTired: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  return (
+    <Row gap={10}>
+      <div style={{filter: SHADOW, transform: `scale(${pop(frame, fps)})`}}>
+        <WomanFace mood="tired" size={360} />
+      </div>
+      <div style={{filter: SHADOW, transform: `scale(${popAt(frame, fps, wordAt(ctx, 'SEHARIAN', 0.25) - 120)}) rotate(8deg)`}}>
+        <Clock size={210} />
+      </div>
+    </Row>
+  );
+};
+
+const PhoneInvite: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  return (
+    <div style={{filter: SHADOW, transform: `scale(${pop(frame, fps)}) rotate(-4deg)`}}>
+      <PhoneChat size={300} p1={popAt(frame, fps, wordAt(ctx, 'KAWAN', 0.35) - 100)} p2={popAt(frame, fps, wordAt(ctx, 'SEMPAT', 0.75) - 100)} />
+    </div>
+  );
+};
+
+const ShyFace: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  return (
+    <Row gap={0}>
+      <div style={{filter: SHADOW, transform: `scale(${pop(frame, fps)})`}}>
+        <WomanFace mood="shy" size={390} />
+      </div>
+      <div style={{opacity: popAt(frame, fps, wordAt(ctx, 'SEGAN', 0.4) - 150)}}>
+        <Hearts size={150} />
+      </div>
+    </Row>
+  );
+};
+
+const SprayScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps, ms} = useT();
+  const sembur = wordAt(ctx, 'SEMBUR', 0.3);
+  const thirty = wordAt(ctx, '30', 0.7);
+  const shake = interpolate(ms, [sembur - 250, sembur], [1, 0], clamp);
+  const spray = interpolate(ms, [sembur, sembur + 200], [0, 1], clamp);
+  return (
+    <div style={{filter: SHADOW, transform: `scale(${pop(frame, fps)})`}}>
+      <SprayDemo shake={shake} spray={spray} label={popAt(frame, fps, thirty - 120)} size={700} />
+    </div>
+  );
+};
+
+const MassageScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps, ms} = useT();
+  const at = wordAt(ctx, 'URUT', 0.2);
+  return (
+    <div style={{filter: SHADOW, transform: `scale(${pop(frame, fps)})`}}>
+      <FingertipMassage p={interpolate(ms, [at - 200, at + 200], [0, 1], clamp)} size={470} />
+    </div>
+  );
+};
+
+const NoResidueScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps, ms} = useT();
+  const tak = wordAt(ctx, 'TAK', 0.4);
+  const putih = wordAt(ctx, 'PUTIH', 0.85);
+  return (
+    <div style={{filter: SHADOW, transform: `scale(${pop(frame, fps)})`}}>
+      <NoResidue fade={interpolate(ms, [tak - 300, putih - 150], [0, 1], clamp)} tick={popAt(frame, fps, putih - 100)} size={470} />
+    </div>
+  );
+};
+
 const MonthTear: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {frame, fps} = useT();
   const t1 = Math.max(ctx.durMs * 0.22, 200);
@@ -612,7 +705,15 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'smile-lines'
   | 'sagging-face'
   | 'peptide-chain'
-  | 'three-ingredients';
+  | 'three-ingredients'
+  | 'oily-hair'
+  | 'scalp-sebum'
+  | 'tudung-tired'
+  | 'phone-invite'
+  | 'shy-face'
+  | 'spray-30cm'
+  | 'fingertip-massage'
+  | 'no-residue';
 
 export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = ({name, ctx}) => {
   switch (name) {
@@ -658,6 +759,22 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <Peptides ctx={ctx} />;
     case 'three-ingredients':
       return <ThreeIngredients ctx={ctx} />;
+    case 'oily-hair':
+      return <OilyHairScene ctx={ctx} />;
+    case 'scalp-sebum':
+      return <SebumScene ctx={ctx} />;
+    case 'tudung-tired':
+      return <TudungTired ctx={ctx} />;
+    case 'phone-invite':
+      return <PhoneInvite ctx={ctx} />;
+    case 'shy-face':
+      return <ShyFace ctx={ctx} />;
+    case 'spray-30cm':
+      return <SprayScene ctx={ctx} />;
+    case 'fingertip-massage':
+      return <MassageScene ctx={ctx} />;
+    case 'no-residue':
+      return <NoResidueScene ctx={ctx} />;
     case 'week-1':
     case 'week-2':
     case 'week-3':
