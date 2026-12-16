@@ -28,6 +28,14 @@ const calculateMetadata = async ({props}: {props: MainProps}) => {
 
 const defaultProps = {showSafeZone: false, captions: [], meta: null} satisfies MainProps;
 
+/** Voice-over driven: captions from the props' caption file, length = last word + 1 s. */
+const calculateVoiceoverMetadata = async ({props}: {props: MainProps}) => {
+  const captions = (await fetchJson<Caption[]>(props.captionsFile ?? 'captions.json')) ?? [];
+  const fps = 30;
+  const endMs = captions.length ? captions[captions.length - 1].endMs + 1000 : 10000;
+  return {fps, durationInFrames: Math.ceil((endMs / 1000) * fps), props: {...props, captions}};
+};
+
 export const Root: React.FC = () => (
   <>
     {/* Style 1: bold TikTok captions at the bottom, stickers, punch-in zooms */}
@@ -51,6 +59,22 @@ export const Root: React.FC = () => (
       durationInFrames={300}
       defaultProps={defaultProps}
       calculateMetadata={calculateMetadata}
+    />
+    {/* Velto product video: Style 2 + Rizq Khalid voice-over (ElevenLabs) */}
+    <Composition
+      id="VeltoStyle2"
+      component={Main2}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={30}
+      durationInFrames={1335}
+      defaultProps={{
+        ...defaultProps,
+        planId: 'velto',
+        audioSrc: 'vo/velto-rizq-take1.mp3',
+        captionsFile: 'vo/velto-rizq-take1.captions.json',
+      }}
+      calculateMetadata={calculateVoiceoverMetadata}
     />
   </>
 );

@@ -42,4 +42,10 @@ export type MainProps = {
   showSafeZone: boolean;
   captions: Caption[];
   meta: VideoMeta | null;
+  /** Style 2 only: a voice-over file (under public/) to play instead of input.mp4's audio */
+  audioSrc?: string;
+  /** Style 2 only: caption file (under public/) to load instead of captions.json */
+  captionsFile?: string;
+  /** Style 2 only: a named plan from src/style2/plan2.ts PLANS (e.g. "velto") */
+  planId?: string;
 };

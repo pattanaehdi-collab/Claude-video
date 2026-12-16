@@ -1,5 +1,5 @@
 import React, {useCallback, useMemo} from 'react';
-import {AbsoluteFill, Easing, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Easing, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {fontFamily} from '../fonts';
 import {SAFE, WIDTH, HEIGHT} from '../safe-zone';
 import {cleanWord} from '../plan';
@@ -102,10 +102,10 @@ const Scene: React.FC<{scene: S2Scene; index: number; durationInFrames: number}>
   );
 };
 
-export const Main2: React.FC<MainProps> = ({showSafeZone, captions: raw}) => {
+export const Main2: React.FC<MainProps> = ({showSafeZone, captions: raw, audioSrc, planId}) => {
   const {fps, durationInFrames} = useVideoConfig();
   const durationMs = (durationInFrames / fps) * 1000;
-  const plan = useMemo(() => resolvePlan2(raw, durationMs), [raw, durationMs]);
+  const plan = useMemo(() => resolvePlan2(raw, durationMs, planId), [raw, durationMs, planId]);
   const captions = useMemo(() => {
     const fixes = plan.wordFixes ?? {};
     return raw.map((c) => {
@@ -126,8 +126,12 @@ export const Main2: React.FC<MainProps> = ({showSafeZone, captions: raw}) => {
 
   return (
     <AbsoluteFill style={{backgroundColor: 'black'}}>
-      {/* Audio source: the original clip plays underneath every scene */}
-      <OffthreadVideo src={staticFile(SRC)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+      {/* Audio: a separate voice-over file, or the original clip playing underneath every scene */}
+      {audioSrc ? (
+        <Audio src={staticFile(audioSrc)} />
+      ) : (
+        <OffthreadVideo src={staticFile(SRC)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+      )}
       {plan.scenes.map((s, i) => {
         const from = Math.round((s.startMs / 1000) * fps);
         const to = Math.min(durationInFrames, Math.round((s.endMs / 1000) * fps));

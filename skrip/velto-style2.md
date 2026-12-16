@@ -57,15 +57,21 @@ Babak lain ialah grafik neon sepenuhnya, dan audio voice-over tetap berjalan.
 
 ---
 
+## Voiceover
+
+- Suara **Rizq Khalid** (ElevenLabs, model eleven_v4), 2 take:
+  - `public/vo/velto-rizq-take1.mp3` (43.5s), yang **dipakai** dalam video;
+  - `public/vo/velto-rizq-take2.mp3` (43.0s), simpanan.
+- Masa setiap perkataan dari ElevenLabs ada dalam `public/vo/velto-rizq-take1.captions.json`. Babak dan kapsyen dah diselaraskan dengan take 1.
+
 ## Cara render
 
-1. Eksport voice-over (dengan footage hook untuk babak 1) sebagai `public/input.mp4`. Klip produk diambil sendiri dari `public/broll/`.
-2. `npm run transcribe` (perkataan dan masa ditulis ke `public/captions.json`).
-3. Dalam `src/style2/plan2.ts`, tukar ke `export const STYLE2_MANUAL = VELTO_PLAN;` (import dari `./plans/velto`).
-4. Laraskan `startMs`/`endMs` setiap babak ikut masa perkataan pertama ayatnya dalam `captions.json`. Masa dalam pelan cuma anggaran.
-5. `npm run studio` untuk pratonton, kemudian `npm run render:style2`.
+```
+npm run render:velto      # out/velto-style2.mp4
+```
 
----
+Pratonton: `npm run studio`, pilih komposisi **VeltoStyle2**.
+Babak 1 sekarang grafik neon (ikon bau dan "Masih bau?!"). Kalau ada footage "hidu ketiak", letak dalam `public/broll/` dan tukar babak 1 jadi `video: 'card'` dengan `src`.
 
 ## Nota penting sebelum siar
 
