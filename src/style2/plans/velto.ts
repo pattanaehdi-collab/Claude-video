@@ -10,6 +10,9 @@ import type {S2Scene, Style2Plan} from '../types';
  *
  * To use: in src/style2/plan2.ts set `export const STYLE2_MANUAL = VELTO_PLAN;`
  */
+/** 8s B-roll: Velto bottle held in hand in a car (public/broll/velto-product.mp4). */
+const PRODUCT_CLIP = 'broll/velto-product.mp4';
+
 const scenes: S2Scene[] = [
   // 1. HOOK: "Kenapa ketiak masih bau, walaupun pagi tadi dah pakai deodoran?"
   {
@@ -88,12 +91,14 @@ const scenes: S2Scene[] = [
       {type: 'pill', text: 'Petang bau balik', x: 540, y: 1140, atMs: 19000, color: '#FF5C7A'},
     ],
   },
-  // 7. PRODUCT HERO (footage full screen): "Nah, kena guna Velto ni."
+  // 7. PRODUCT HERO (B-roll full screen, close-up of the bottle): "Nah, kena guna Velto ni."
   {
     startMs: 20600,
     endMs: 23200,
     theme: 'green',
     video: 'full',
+    src: PRODUCT_CLIP,
+    srcStartMs: 3500,
     items: [
       {type: 'pill', text: 'Velto Nutrition', x: 540, y: 410, atMs: 21200, color: '#52FFAA'},
       {type: 'pill', text: 'Body Deodorizing Supplement', x: 540, y: 500, atMs: 21800, size: 28, color: '#52FFAA'},
@@ -140,6 +145,8 @@ const scenes: S2Scene[] = [
     theme: 'red',
     video: 'card',
     card: {x: 330, y: 670, w: 400, h: 560},
+    src: PRODUCT_CLIP,
+    srcStartMs: 4600,
     items: [
       {type: 'counter', x: 770, y: 670, from: 1, to: 30, atMs: 34400, durMs: 2000, caption: 'HARI'},
       {type: 'pill', text: '1 botol = 30 hari', x: 540, y: 1080, atMs: 35600},
@@ -158,15 +165,19 @@ const scenes: S2Scene[] = [
     ],
   },
   // 13. CTA: "Kalau tak nak orang tegur bau busuk, klik beg kuning dekat bawah ni."
+  //     Product B-roll in a card on the right (from the start: hand turns + points at the bottle)
   {
     startMs: 42000,
     endMs: 47500,
     theme: 'amber',
-    video: 'none',
+    video: 'card',
+    card: {x: 720, y: 580, w: 420, h: 620},
+    src: PRODUCT_CLIP,
+    srcStartMs: 0,
     items: [
-      {type: 'icon', name: 'smell', x: 300, y: 540, size: 150, atMs: 42100, color: '#FF8A5C'},
-      {type: 'icon', name: 'cross', x: 300, y: 540, size: 190, atMs: 43000, color: '#FF4D6D'},
-      {type: 'icon', name: 'bag', x: 700, y: 610, size: 260, atMs: 44200, color: '#FFD21E'},
+      {type: 'icon', name: 'smell', x: 270, y: 420, size: 150, atMs: 42100, color: '#FF8A5C'},
+      {type: 'icon', name: 'cross', x: 270, y: 420, size: 190, atMs: 43000, color: '#FF4D6D'},
+      {type: 'icon', name: 'bag', x: 270, y: 720, size: 200, atMs: 44200, color: '#FFD21E'},
       {type: 'pill', text: 'Klik beg kuning', x: 330, y: 1000, atMs: 44700, color: '#FFD21E', size: 40},
       {type: 'icon', name: 'arrowDown', x: 330, y: 1150, size: 110, atMs: 45100, color: '#FFD21E'},
     ],

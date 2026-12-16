@@ -51,6 +51,15 @@ export type S2Scene = {
    * none: pure neon infographic (video audio keeps playing)
    */
   video: 'full' | 'card' | 'none';
+  /**
+   * Optional B-roll clip (path under public/, e.g. 'broll/velto-product.mp4') shown
+   * instead of the main video in this scene. Always muted: the voice-over keeps
+   * playing from the main video. Without it the scene shows public/input.mp4 at
+   * the scene's own time.
+   */
+  src?: string;
+  /** where to start inside the B-roll clip, in ms (default 0) */
+  srcStartMs?: number;
   /** card placement (centre + size), defaults to a wide card in the middle */
   card?: {x?: number; y?: number; w?: number; h?: number};
   items?: S2Item[];

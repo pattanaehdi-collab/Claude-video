@@ -34,13 +34,13 @@
 | 4 | 9.4–12.4s | yang pecahkan peluh, jadi bau **busuk**. | Oren | Titisan + bakteria + ikon **bau**, pil "Peluh + bakteria = bau" |
 | 5 | 12.4–16.4s | Ketiak pula **panas** dan **lembap**, tempat bakteria paling suka **membiak**. | Merah | Ikon **amaran**, bar "PANAS & LEMBAP" naik hampir penuh, 4 bakteria kecil muncul berderet (membiak) |
 | 6 | 16.4–20.6s | Deodoran cuma tutup bau dekat **permukaan**, sebab tu **petang** dah bau balik. | Ungu | Ikon **perisai**, bar "PERMUKAAN JE" naik ke 35% sahaja, pil merah "Petang bau balik" |
-| 7 | 20.6–23.2s | Nah, kena guna **Velto** ni. | Footage penuh | **Shot produk skrin penuh** (botol dalam tangan, dalam kereta). Pil "Velto Nutrition" dan "Body Deodorizing Supplement" |
+| 7 | 20.6–23.2s | Nah, kena guna **Velto** ni. | Footage penuh | **Klip produk skrin penuh** (`broll/velto-product.mp4`, saat 3.5–6.1: close-up botol). Pil "Velto Nutrition" dan "Body Deodorizing Supplement" |
 | 8 | 23.2–27.6s | Sebab dalam ni ada **parsley**, **peppermint** dan **klorofilin**. | Hijau | 3 ikon neon keluar ikut sebutan: daun "Parsley", daun "Peppermint", titisan "Klorofilin" |
 | 9 | 27.6–31.0s | Yang paling penting, **halal** dan ada **lab test**. | Teal | Perisai ✓ "Halal" + kelalang makmal "Lab test" |
 | 10 | 31.0–33.6s | Sehari kau ambil **satu biji** je, | Biru | Ikon **kapsul** besar, pil "1 biji sehari" |
-| 11 | 33.6–36.8s | satu botol ni cukup untuk **tiga puluh hari**. | Merah | Footage botol dalam **kad neon** di kiri, kaunter **HARI 1 → 30** di kanan, pil "1 botol = 30 hari" |
+| 11 | 33.6–36.8s | satu botol ni cukup untuk **tiga puluh hari**. | Merah | **Klip produk** dalam **kad neon** di kiri (saat 4.6–7.8), kaunter **HARI 1 → 30** di kanan, pil "1 botol = 30 hari" |
 | 12 | 36.8–42.0s | Amalkan secara **konsisten** sekurang-kurangnya dua ke tiga **minggu** untuk korang nampak **hasil**. | Ungu | Ikon **kalendar**, bar "KONSISTEN" naik penuh, pil "Sekurang-kurangnya 2–3 minggu" |
-| 13 | 42.0–47.5s | Kalau tak nak orang tegur bau **busuk**, klik **beg kuning** dekat bawah ni. | Oren | Ikon bau dipangkah merah, ikon **beg kuning** neon, pil kuning "Klik beg kuning" dengan anak panah ke bawah kiri (tempat beg kuning TikTok Shop) |
+| 13 | 42.0–47.5s | Kalau tak nak orang tegur bau **busuk**, klik **beg kuning** dekat bawah ni. | Oren | **Klip produk** dalam kad neon di kanan (saat 0–5.5, tangan tunjuk botol), ikon bau dipangkah merah, ikon **beg kuning** neon, pil kuning "Klik beg kuning" dengan anak panah ke bawah kiri (tempat beg kuning TikTok Shop) |
 
 Perkataan **tebal** ialah kata kunci yang bercahaya dalam kapsyen.
 Penafian di bawah skrin: *"Visual hanya ilustrasi. Produk ini makanan tambahan, bukan ubat. Keputusan setiap individu berbeza."*
@@ -50,9 +50,8 @@ Penafian di bawah skrin: *"Visual hanya ilustrasi. Produk ini makanan tambahan, 
 ## Senarai shot footage (rakam menegak)
 
 1. **Hook (babak 1):** angkat tangan dan hidu ketiak, muka berkerut. Dalam kereta pun sesuai. 3–4 saat.
-2. **Produk hero (babak 7):** botol dalam tangan, label menghadap kamera, kereta sebagai latar (macam gambar produk), gerak perlahan ke depan. 3 saat.
-3. **Botol (babak 11):** botol berdiri atau dipegang, boleh goncang sikit supaya nampak kapsul di dalam. 3 saat (dipaparkan dalam kad kecil).
-4. (Pilihan) Keluarkan sebiji kapsul dan ambil dengan air. Boleh ganti babak 10 jadi `video: 'card'`.
+2. **Bahagian produk:** guna klip `public/broll/velto-product.mp4` (8 saat, botol dalam tangan dalam kereta, sudah ada dalam projek). Klip ini dipotong automatik untuk babak 7, 11 dan 13, dan bunyinya dimatikan. Jadi footage produk **tak perlu** disunting masuk ke `input.mp4`.
+3. (Pilihan) Keluarkan sebiji kapsul dan ambil dengan air. Boleh ganti babak 10 jadi `video: 'card'`.
 
 Babak lain ialah grafik neon sepenuhnya, dan audio voice-over tetap berjalan.
 
@@ -60,7 +59,7 @@ Babak lain ialah grafik neon sepenuhnya, dan audio voice-over tetap berjalan.
 
 ## Cara render
 
-1. Sunting footage ikut urutan shot dan letak voice-over atasnya, kemudian eksport sebagai `public/input.mp4`.
+1. Eksport voice-over (dengan footage hook untuk babak 1) sebagai `public/input.mp4`. Klip produk diambil sendiri dari `public/broll/`.
 2. `npm run transcribe` (perkataan dan masa ditulis ke `public/captions.json`).
 3. Dalam `src/style2/plan2.ts`, tukar ke `export const STYLE2_MANUAL = VELTO_PLAN;` (import dari `./plans/velto`).
 4. Laraskan `startMs`/`endMs` setiap babak ikut masa perkataan pertama ayatnya dalam `captions.json`. Masa dalam pelan cuma anggaran.

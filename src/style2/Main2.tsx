@@ -25,12 +25,15 @@ const Scene: React.FC<{scene: S2Scene; index: number; durationInFrames: number}>
   const cardIn = spring({frame, fps, config: {damping: 14, stiffness: 160}});
   // Slow push-in keeps static shots alive
   const push = 1 + 0.04 * (frame / Math.max(1, durationInFrames));
+  // B-roll clip from its own start point, or the main video at this scene's time
+  const clip = scene.src ?? SRC;
+  const trimBefore = Math.round((((scene.src ? scene.srcStartMs : scene.startMs) ?? 0) / 1000) * fps);
 
   return (
     <AbsoluteFill style={{opacity: inP, filter: inP < 1 ? `blur(${(1 - inP) * 18}px)` : undefined}}>
       {scene.video === 'full' ? (
         <AbsoluteFill style={{transform: `scale(${push})`}}>
-          <OffthreadVideo muted src={staticFile(SRC)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+          <OffthreadVideo muted src={staticFile(clip)} trimBefore={trimBefore || undefined} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
           {/* bottom darkening so the caption reads over footage */}
           <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.45) 30%, rgba(0,0,0,0) 48%)'}} />
         </AbsoluteFill>
@@ -55,7 +58,8 @@ const Scene: React.FC<{scene: S2Scene; index: number; durationInFrames: number}>
         >
           <OffthreadVideo
             muted
-            src={staticFile(SRC)}
+            src={staticFile(clip)}
+            trimBefore={trimBefore || undefined}
             style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${push})`}}
           />
         </div>
