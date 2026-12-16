@@ -147,15 +147,16 @@ export const Main2: React.FC<MainProps> = ({showSafeZone, captions: raw, audioSr
       {plan.handle ? (
         <div
           style={{
+            // bottom-left, on the same row as the disclaimer
             position: 'absolute',
-            top: HEIGHT - SAFE.bottom + 30,
-            width: WIDTH,
-            textAlign: 'center',
+            top: HEIGHT - SAFE.bottom + 100,
+            left: SAFE.left,
             fontFamily,
             fontWeight: 800,
             fontStyle: 'italic',
-            fontSize: 30,
-            color: 'rgba(255,255,255,0.22)',
+            fontSize: 32,
+            color: 'rgba(255,255,255,0.55)',
+            textShadow: '0 2px 8px rgba(0,0,0,0.6)',
           }}
         >
           {plan.handle}

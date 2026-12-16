@@ -30,7 +30,7 @@ A second edit style, in `src/style2/` (composition id **`Style2`**). It is based
 - **Neon line-art icons** (drawn 25% bigger than the plan size, `ICON_SCALE` in `Elements.tsx`) that draw themselves on: tooth, bone, crown, check, cross, cup, follow, arrowDown, warning, bulb, heart, star, question, chat, calendar.
 - **Neon pill labels**, **progress bars** (e.g. `ENAMEL`), **day counters**.
 - **End card**: a Follow icon, a `Follow` pill and a `Link di bawah` pill with a bouncing arrow (item `{type: 'follow'}`).
-- Optional faint `@handle` watermark and a small 16px disclaimer just under the bottom safe line (`handle`, `disclaimer` in the plan).
+- Optional `@handle` watermark (bottom-left) and a small 16px disclaimer just under the bottom safe line (`handle`, `disclaimer` in the plan).
 
 Use it the same way as Style 1: transcribe, then edit `STYLE2_MANUAL` in `src/style2/plan2.ts` (scenes, items, keywords, SFX). Leave it empty for the automatic version: one scene per sentence, cycling colours, with the Follow end card in the last 3 seconds.
 
