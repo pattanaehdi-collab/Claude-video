@@ -29,7 +29,9 @@ export type IconName =
   | 'capsule'
   | 'leaf'
   | 'smell'
-  | 'shield';
+  | 'shield'
+  | 'flask'
+  | 'bag';
 
 /** Positions are the CENTRE of the element in 1080x1920 pixels. */
 export type S2Item =
