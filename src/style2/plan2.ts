@@ -95,7 +95,7 @@ export const buildAutoPlan2 = (captions: Caption[], durationMs: number): Style2P
     }
   });
 
-  return {scenes, keywords: [...keywords], sfx, wordsPerPage: 7};
+  return {scenes, keywords: [...keywords], sfx, wordsPerPage: 3};
 };
 
 export const resolvePlan2 = (captions: Caption[], durationMs: number): Style2Plan => ({

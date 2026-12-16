@@ -189,7 +189,7 @@ scenes.forEach((s, i) => {
 export const VELTO_PLAN: Partial<Style2Plan> = {
   scenes,
   sfx,
-  wordsPerPage: 7,
+  wordsPerPage: 3,
   keywords: [
     'ketiak', 'bau', 'deodoran', 'peluh', 'bakteria', 'busuk', 'panas', 'lembap', 'membiak', 'permukaan',
     'petang', 'velto', 'parsley', 'peppermint', 'klorofilin', 'halal', 'lab', 'test', 'satu', 'biji',

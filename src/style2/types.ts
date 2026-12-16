@@ -61,7 +61,7 @@ export type Style2Plan = {
   /** words (lowercase, no punctuation) that glow in the accent colour */
   keywords: string[];
   sfx: SfxCue[];
-  /** max words per caption page (2 lines) */
+  /** max words per caption page (default 3, easy to read) */
   wordsPerPage?: number;
   /** faint centred watermark, e.g. "@akaun_anda" */
   handle?: string;

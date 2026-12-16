@@ -140,7 +140,7 @@ export const Main2: React.FC<MainProps> = ({showSafeZone, captions: raw}) => {
           {plan.disclaimer}
         </div>
       ) : null}
-      <Captions2 captions={captions} keywords={plan.keywords} wordsPerPage={plan.wordsPerPage ?? 7} accentAt={accentAt} />
+      <Captions2 captions={captions} keywords={plan.keywords} wordsPerPage={plan.wordsPerPage ?? 3} accentAt={accentAt} />
       <SoundEffects cues={plan.sfx} />
       {showSafeZone ? <SafeZoneOverlay /> : null}
     </AbsoluteFill>

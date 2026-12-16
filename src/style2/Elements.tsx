@@ -7,6 +7,9 @@ import type {S2Item} from './types';
 
 const msToF = (ms: number, fps: number) => Math.round((ms / 1000) * fps);
 
+/** All scene icons are drawn this much bigger than the size written in the plan. */
+export const ICON_SCALE = 1.25;
+
 /** Fade-out helper for items that have an endMs. Frames are scene-relative. */
 const useLife = (startF: number, endF: number | undefined) => {
   const frame = useCurrentFrame();
@@ -192,7 +195,7 @@ export const SceneItem: React.FC<{item: S2Item; theme: Theme; sceneStartMs: numb
         item.x,
         item.y,
         <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18}}>
-          <NeonIcon name={item.name} size={item.size ?? 240} color={color} delay={delay} />
+          <NeonIcon name={item.name} size={(item.size ?? 240) * ICON_SCALE} color={color} delay={delay} />
           {item.label ? <NeonPill text={item.label} color={color} delay={delay + 10} size={30} /> : null}
         </div>,
       );

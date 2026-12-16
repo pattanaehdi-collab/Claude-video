@@ -8,31 +8,38 @@ import {DIM_WORD} from './theme';
 
 type Page = {startMs: number; endMs: number; words: Caption[]};
 
-/** Group words into short 2-line pages: break on punctuation, pauses or wordsPerPage. */
+/**
+ * Group words into short pages of at most `wordsPerPage` words (default 3).
+ * First split into phrases (punctuation or a pause), then cut each phrase into
+ * evenly sized chunks so no word is left alone: 4 -> 2+2, 5 -> 3+2, 7 -> 3+2+2.
+ */
 export const pagesFrom = (captions: Caption[], wordsPerPage: number): Page[] => {
-  const out: Page[] = [];
+  const max = Math.max(1, wordsPerPage);
+  const phrases: Caption[][] = [];
   let cur: Caption[] = [];
-  const flush = () => {
-    if (!cur.length) return;
-    out.push({startMs: cur[0].startMs, endMs: cur[cur.length - 1].endMs, words: cur});
-    cur = [];
-  };
-  // ~44 characters fit in two lines at 62px inside the 850px safe width
-  const MAX_CHARS = 44;
-  const len = (ws: Caption[]) => ws.map((w) => w.text.trim()).join(' ').length;
   captions.forEach((c, i) => {
     const next = captions[i + 1];
-    // start a new page before this word if it would push the page past two lines
-    if (cur.length && len([...cur, c]) > MAX_CHARS) flush();
     cur.push(c);
     const punct = /[.!?,;:]$/.test(c.text.trim());
     const pause = next && next.startMs - c.endMs > 450;
-    // don't leave a sentence's last word alone on the next page
-    const nextEndsSentence = next && /[.!?]$/.test(next.text.trim()) && len([...cur, next]) <= MAX_CHARS;
-    const endsSentence = /[.!?]$/.test(c.text.trim());
-    if (endsSentence || (punct && cur.length >= 2) || pause || (cur.length >= wordsPerPage && !nextEndsSentence)) flush();
+    if (punct || pause) {
+      phrases.push(cur);
+      cur = [];
+    }
   });
-  flush();
+  if (cur.length) phrases.push(cur);
+
+  const out: Page[] = [];
+  phrases.forEach((ph) => {
+    const n = Math.ceil(ph.length / max);
+    let i = 0;
+    for (let k = 0; k < n; k++) {
+      const size = Math.ceil((ph.length - i) / (n - k));
+      const words = ph.slice(i, i + size);
+      out.push({startMs: words[0].startMs, endMs: words[words.length - 1].endMs, words});
+      i += size;
+    }
+  });
   return out;
 };
 
@@ -62,8 +69,8 @@ const PageView: React.FC<{page: Page; keywords: Set<string>; accentAt: (ms: numb
         gap: '0 16px',
         fontFamily,
         fontWeight: 800,
-        fontSize: 62,
-        lineHeight: 1.22,
+        fontSize: 70,
+        lineHeight: 1.2,
         textAlign: 'center',
         opacity: enter,
         filter: `blur(${(1 - enter) * 10}px)`,
