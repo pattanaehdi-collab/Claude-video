@@ -23,7 +23,13 @@ export type IconName =
   | 'star'
   | 'question'
   | 'chat'
-  | 'calendar';
+  | 'calendar'
+  | 'drop'
+  | 'bacteria'
+  | 'capsule'
+  | 'leaf'
+  | 'smell'
+  | 'shield';
 
 /** Positions are the CENTRE of the element in 1080x1920 pixels. */
 export type S2Item =

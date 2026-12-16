@@ -11,6 +11,8 @@ import type {S2Scene, Style2Plan} from './types';
  * Current video: 8s mamak skit. The footage sits in a neon card for the order,
  * goes full screen for the pan, then the roast gets a red neon scene.
  */
+// Velto product script (skrip/velto-style2.md): replace the object below with VELTO_PLAN
+// from './plans/velto' to render it.
 export const STYLE2_MANUAL: Partial<Style2Plan> = {
   wordFixes: {mie: 'mee', maggie: 'Maggi'},
   keywords: ['makcik', 'mee', 'goreng', 'bungkus', 'rambut', 'maggi'],
