@@ -76,5 +76,21 @@ export const Root: React.FC = () => (
       }}
       calculateMetadata={calculateVoiceoverMetadata}
     />
+    {/* VTEAY Omega-3 video: Style 2 + Rizq Khalid voice-over take 1 (ElevenLabs) */}
+    <Composition
+      id="VteayStyle2"
+      component={Main2}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={30}
+      durationInFrames={1000}
+      defaultProps={{
+        ...defaultProps,
+        planId: 'vteay',
+        audioSrc: 'vo/vteay-rizq-take1.mp3',
+        captionsFile: 'vo/vteay-rizq-take1.captions.json',
+      }}
+      calculateMetadata={calculateVoiceoverMetadata}
+    />
   </>
 );

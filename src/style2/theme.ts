@@ -10,6 +10,10 @@ export type Theme = {
   accent: string;
   /** which background to draw: classic star field, hazy "problem" or clean "fresh" */
   mood?: 'stars' | 'problem' | 'fresh';
+  /** fresh mood only: what floats up the screen (default mint leaves) */
+  floaters?: 'leaves' | 'softgels';
+  /** fresh mood only: aurora blob colours (default brand green) */
+  blobs?: string[];
 };
 
 // Sampled from the reference edit: each scene gets one dark hue, with the
@@ -27,6 +31,9 @@ export const THEMES: Record<ThemeName, Theme> = {
   // Fresh: Velto label green + mint, clean and bright
   velto: {mid: '#11654a', edge: '#02150e', glow: '#5dffb8', accent: '#FFE27A', mood: 'fresh'},
   mint: {mid: '#0f6266', edge: '#021617', glow: '#7affe6', accent: '#FFE27A', mood: 'fresh'},
+  // Fresh ocean: VTEAY label blue + golden fish-oil softgels
+  ocean: {mid: '#0d4f8c', edge: '#020b1c', glow: '#5cd2ff', accent: '#FFD45C', mood: 'fresh', floaters: 'softgels', blobs: ['#5cd2ff66', '#0a2f5c', '#1f8fbf55', '#ffc84d33']},
+  deepsea: {mid: '#123a78', edge: '#030716', glow: '#86b8ff', accent: '#FFD45C', mood: 'fresh', floaters: 'softgels', blobs: ['#86b8ff55', '#0b1f4d', '#2a6fd155', '#ffc84d2a']},
 };
 
 /** signature colour of the scene-change wipe */

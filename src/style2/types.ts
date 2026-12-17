@@ -11,7 +11,9 @@ export type ThemeName =
   // "problem" moods: warm, dusty, hazy (smell, sweat, bacteria)
   | 'rust' | 'ember'
   // "fresh" moods: brand green / mint, bubbles, light (the product)
-  | 'velto' | 'mint';
+  | 'velto' | 'mint'
+  // "fresh" ocean moods: VTEAY label blue, golden softgels
+  | 'ocean' | 'deepsea';
 
 export type IconName =
   | 'tooth'
@@ -36,7 +38,9 @@ export type IconName =
   | 'smell'
   | 'shield'
   | 'flask'
-  | 'bag';
+  | 'bag'
+  | 'brain'
+  | 'fish';
 
 /** Positions are the CENTRE of the element in 1080x1920 pixels. */
 export type S2Item =

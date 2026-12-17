@@ -126,7 +126,7 @@ export const FreshBackground: React.FC<{theme: Theme; seed: string}> = ({theme, 
   const sway = Math.sin(frame / 50) * 6;
   return (
     <AbsoluteFill style={{background: `radial-gradient(ellipse 120% 80% at 50% 35%, ${theme.mid} 0%, ${theme.edge} 95%)`}}>
-      <Blobs colors={[`${theme.glow}66`, '#0b3d2b', '#1fbf8f55', `${theme.glow}44`]} seed={`${seed}a`} speed={1} opacity={0.5} />
+      <Blobs colors={theme.blobs ?? [`${theme.glow}66`, '#0b3d2b', '#1fbf8f55', `${theme.glow}44`]} seed={`${seed}a`} speed={1} opacity={0.5} />
       {/* light rays from the top */}
       <AbsoluteFill
         style={{
@@ -151,14 +151,21 @@ export const FreshBackground: React.FC<{theme: Theme; seed: string}> = ({theme, 
           const x = l.x + Math.sin(frame / 30 + l.ph) * 30;
           const rot = Math.sin(frame / 25 + l.ph) * 40;
           return (
-            <path
-              key={`l${i}`}
-              transform={`translate(${x} ${y}) rotate(${rot}) scale(${l.s / 40})`}
-              d="M-20 20 C-20 -4 -4 -18 20 -20 C20 4 4 20 -20 20 Z M-20 20 L8 -8"
-              fill="rgba(93,255,184,0.12)"
-              stroke="rgba(150,255,210,0.5)"
-              strokeWidth={2}
-            />
+            theme.floaters === 'softgels' ? (
+              <g key={`l${i}`} transform={`translate(${x} ${y}) rotate(${rot * 2}) scale(${l.s / 40})`} opacity={0.6}>
+                <ellipse rx={30} ry={17} fill="rgba(255,196,64,0.22)" stroke="rgba(255,214,110,0.75)" strokeWidth={2} />
+                <ellipse cx={-10} cy={-6} rx={9} ry={4} fill="rgba(255,255,230,0.6)" />
+              </g>
+            ) : (
+              <path
+                key={`l${i}`}
+                transform={`translate(${x} ${y}) rotate(${rot}) scale(${l.s / 40})`}
+                d="M-20 20 C-20 -4 -4 -18 20 -20 C20 4 4 20 -20 20 Z M-20 20 L8 -8"
+                fill="rgba(93,255,184,0.12)"
+                stroke="rgba(150,255,210,0.5)"
+                strokeWidth={2}
+              />
+            )
           );
         })}
       </svg>
