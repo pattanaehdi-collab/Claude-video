@@ -43,7 +43,7 @@
 | 4 | 10–14s | Membantu menyokong kesihatan jantung dengan otak. | Muka, angguk | |
 | 5 | 14–19s | Dia ada saiz 30, 60, 120 biji `[semak]`. Baik ambil terus 120 biji, lagi berbaloi. | Tunjuk botol, kira dengan jari | 30 · 60 · 120 |
 | 6 | 19–24s | Yang orang selalu tanya: hanyir tak? Tak hanyir pun, senang telan. | Ambil sebiji, pusing depan kamera | Tak hanyir |
-| 7 | 24–28s | Ada nombor KKM dan halal, jadi tak payah risau. | Zoom label belakang: nombor MAL + logo halal | KKM · HALAL |
+| 7 | 24–28s | Ada nombor KKM, jadi tak payah risau. | Zoom label belakang: nombor MAL | KKM |
 | 8 | 28–31s | Dua biji lepas sarapan je, senang. | Letak 2 biji atas tapak tangan | |
 | 9 **CTA** | 31–35s | Nak cuba, tekan beg kuning dekat bawah ni. `[promo jika ada]` | Telan sebiji (atau tunjuk ke kamera), tunjuk ke bawah | Beg kuning ↓ |
 
@@ -70,4 +70,4 @@ Struktur sama. Shot tangan sahaja: tuang softgel ke penutup (0s), close-up label
 - Tudung, aurat tertutup ✅ (kekal macam rujukan).
 - Claim hanya "membantu menyokong jantung dan otak". Tiada lutut, hati, sendi, atau "dah baik".
 - KKM/MAL, saiz 30/60/120, promo, harga: sebut hanya jika betul. `[isi]`
-- Shot #7 "nombor KKM dan halal": pastikan nombor MAL dan logo halal (JAKIM / badan diiktiraf) memang ada pada botol, dan tunjuk kedua-duanya dalam shot sebagai bukti.
+- Shot #7 "nombor KKM": pastikan nombor MAL memang ada pada botol, dan tunjuk dalam shot sebagai bukti.
