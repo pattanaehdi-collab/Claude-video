@@ -14,8 +14,10 @@ export const scene01: StillSceneProps = {
       audio: 'scene01/l1.mp3',
       atMs: 0,
       trimMs: 100,
-      focus: {x: 0.245, y: 0.18},
-      scale: 2.0,
+      // Seedance 2.5 Flash 720p clip, lip-synced to l1.mp3 (played muted; l1.mp3 is the audio)
+      video: {src: 'scene01/v1.mp4', width: 720, height: 1280},
+      focus: {x: 0.27, y: 0.17},
+      scale: 1.6,
       pages: [2, 3, 2, 2],
       words: [
         {text: 'Mak', startMs: 160, endMs: 320},

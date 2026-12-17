@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {fontFamily} from '../fonts';
 import {HEIGHT, WIDTH} from '../safe-zone';
 
@@ -23,6 +23,8 @@ export type Line = {
   words: Word[];
   /** words per caption page */
   pages: number[];
+  /** optional animated clip (image-to-video) used in place of the still, played muted from the line's start */
+  video?: {src: string; width: number; height: number};
 };
 
 export type StillSceneProps = {
@@ -46,9 +48,10 @@ const Shot: React.FC<{image: string; imageSize: StillSceneProps['imageSize']; li
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   // the image is laid out to cover the frame, then zoomed on the speaker
-  const cover = Math.max(WIDTH / imageSize.width, HEIGHT / imageSize.height);
-  const w = imageSize.width * cover;
-  const h = imageSize.height * cover;
+  const size = line.video ?? imageSize;
+  const cover = Math.max(WIDTH / size.width, HEIGHT / size.height);
+  const w = size.width * cover;
+  const h = size.height * cover;
   const punch = spring({frame, fps, config: {damping: 16, stiffness: 160}, durationInFrames: 10});
   const drift = interpolate(frame, [0, (durationMs / 1000) * fps], [0, 0.06], {extrapolateRight: 'clamp'});
   const s = line.scale * (0.94 + 0.06 * punch + drift);
@@ -59,7 +62,16 @@ const Shot: React.FC<{image: string; imageSize: StillSceneProps['imageSize']; li
   const y = clamp(HEIGHT * FACE_Y - line.focus.y * sh, HEIGHT - sh, 0);
   return (
     <AbsoluteFill style={{backgroundColor: 'black', overflow: 'hidden'}}>
-      <Img src={staticFile(image)} style={{position: 'absolute', left: x, top: y, width: sw, height: sh}} />
+      {line.video ? (
+        <OffthreadVideo
+          src={staticFile(line.video.src)}
+          muted
+          startFrom={Math.round(((line.trimMs ?? 0) / 1000) * fps)}
+          style={{position: 'absolute', left: x, top: y, width: sw, height: sh}}
+        />
+      ) : (
+        <Img src={staticFile(image)} style={{position: 'absolute', left: x, top: y, width: sw, height: sh}} />
+      )}
     </AbsoluteFill>
   );
 };
