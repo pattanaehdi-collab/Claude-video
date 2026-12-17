@@ -9,6 +9,7 @@ import {EXPLAINER} from './explainer/script';
 import {CARELEAF_BIOTIN} from './explainer/videos/careleaf-biotin';
 import {PENTAVITE} from './explainer/videos/pentavite';
 import {BOOMDEAHDAH} from './explainer/videos/boomdeahdah';
+import {VITACENSE} from './explainer/videos/vitacense';
 import type {ExplainerConfig} from './explainer/types';
 import {buildTimeline} from './explainer/timing';
 
@@ -18,6 +19,7 @@ const EXPLAINER_CONFIGS: {id: string; config: ExplainerConfig}[] = [
   {id: 'Explainer-Careleaf', config: CARELEAF_BIOTIN},
   {id: 'Explainer-Pentavite', config: PENTAVITE},
   {id: 'Explainer-BoomDeAhDah', config: BOOMDEAHDAH},
+  {id: 'Explainer-VitaCense', config: VITACENSE},
 ];
 const EXPLAINERS = EXPLAINER_CONFIGS.map((e) => ({...e, component: makeExplainer(e.config)}));
 
