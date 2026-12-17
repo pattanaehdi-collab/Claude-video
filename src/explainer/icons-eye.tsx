@@ -1,0 +1,183 @@
+import React from 'react';
+import {interpolate} from 'remotion';
+import {fontFamily} from '../fonts';
+import {INK} from './theme';
+import {SKIN, useT} from './icons';
+
+/*
+ * Eye icons (Oxyenergy Lutein video): a big cartoon eye that can squint, go red and dry, with
+ * floaters drifting past, plus a "blurry centre" vision card.
+ */
+
+const IRIS = '#7A4A2A';
+const RED = '#E5362F';
+const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+
+/**
+ * Big almond eye. squint 0..1 closes it to a slit, red 0..1 draws veins, dry shows cracked
+ * pink rims, look = pupil offset in px.
+ */
+export const Eye: React.FC<{size?: number; squint?: number; red?: number; dry?: boolean; look?: number}> = ({
+  size = 420,
+  squint = 0,
+  red = 0,
+  dry = false,
+  look = 0,
+}) => {
+  const {frame} = useT();
+  // occasional blink
+  const blinkPhase = frame % 96;
+  const blink = blinkPhase < 6 ? interpolate(blinkPhase, [0, 3, 6], [0, 1, 0]) : 0;
+  const open = Math.max(0.06, (1 - 0.72 * squint) * (1 - 0.94 * blink));
+  const top = 130 - 112 * open;
+  const bot = 130 + 112 * open;
+  const almond = `M20 130 Q200 ${top - 40} 380 130 Q200 ${bot + 40} 20 130 Z`;
+  return (
+    <svg width={size} height={size * 0.68} viewBox="0 0 400 272" style={{overflow: 'visible'}}>
+      <defs>
+        <clipPath id="eyeclip">
+          <path d={almond} />
+        </clipPath>
+      </defs>
+      {/* brow */}
+      <path
+        d={`M70 ${top - 52 + squint * 30} Q200 ${top - 100 + squint * 40} 330 ${top - 46 + squint * 22}`}
+        stroke={INK}
+        strokeWidth={18}
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path d={almond} fill={dry ? '#FFE9E6' : 'white'} />
+      <g clipPath="url(#eyeclip)">
+        {/* veins */}
+        <g stroke={RED} strokeWidth={4} fill="none" strokeLinecap="round" opacity={red}>
+          <path d="M28 130 Q70 120 95 100 M60 128 Q85 140 110 150" />
+          <path d="M372 130 Q330 118 305 96 M340 132 Q318 146 292 158" />
+          <path d="M40 132 Q60 150 84 160 M360 128 Q338 108 318 112" />
+        </g>
+        <circle cx={200 + look} cy={130} r={78} fill={INK} />
+        <circle cx={200 + look} cy={130} r={70} fill={IRIS} />
+        <circle cx={200 + look} cy={130} r={70} fill="none" stroke="#5A3418" strokeWidth={10} opacity={0.5} />
+        <circle cx={200 + look} cy={130} r={32} fill={INK} />
+        <circle cx={222 + look} cy={106} r={14} fill="white" />
+        <circle cx={182 + look} cy={152} r={6} fill="white" opacity={0.8} />
+        {/* eyelid skin when squinting */}
+        <rect x={0} y={0} width={400} height={top + 8} fill={SKIN} />
+        <rect x={0} y={bot - 8} width={400} height={272} fill={SKIN} />
+      </g>
+      <path d={almond} fill="none" stroke={dry ? RED : INK} strokeWidth={dry ? 7 : 9} strokeLinejoin="round" opacity={dry ? 0.85 : 1} />
+      <path d={almond} fill="none" stroke={INK} strokeWidth={9} strokeLinejoin="round" opacity={dry ? 0.6 : 0} />
+      {/* lashes */}
+      {[80, 130, 200, 270, 320].map((x, i) => {
+        const t = (x - 20) / 360;
+        const y = (1 - t) ** 2 * 130 + 2 * t * (1 - t) * (top - 40) + t ** 2 * 130 - 2;
+        const dx = (x - 200) * 0.12;
+        return <path key={i} d={`M${x} ${y + 4} L${x + dx} ${y - 26}`} stroke={INK} strokeWidth={9} strokeLinecap="round" />;
+      })}
+    </svg>
+  );
+};
+
+/** Dark specks and squiggles drifting slowly across (floaters). o = overall opacity. */
+export const Floaters: React.FC<{w: number; h: number; o: number}> = ({w, h, o}) => {
+  const {frame} = useT();
+  const items = [
+    {x: 0.1, y: 0.18, k: 'dot', s: 22},
+    {x: 0.82, y: 0.12, k: 'worm', s: 1},
+    {x: 0.9, y: 0.7, k: 'dot', s: 16},
+    {x: 0.05, y: 0.75, k: 'worm', s: 0.8},
+    {x: 0.5, y: 0.02, k: 'dot', s: 13},
+    {x: 0.62, y: 0.9, k: 'ring', s: 20},
+    {x: 0.28, y: 0.92, k: 'dot', s: 11},
+  ];
+  return (
+    <svg width={w} height={h} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}} opacity={o}>
+      {items.map((it, i) => {
+        const dx = Math.sin(frame / 40 + i) * 18;
+        const dy = Math.cos(frame / 55 + i * 2) * 12 + frame * 0.25 * (i % 2 ? 1 : -1) * 0.3;
+        const x = it.x * w + dx;
+        const y = it.y * h + dy;
+        if (it.k === 'dot') return <circle key={i} cx={x} cy={y} r={it.s} fill="#4A4658" opacity={0.75} />;
+        if (it.k === 'ring')
+          return <circle key={i} cx={x} cy={y} r={it.s} fill="none" stroke="#4A4658" strokeWidth={6} opacity={0.6} />;
+        return (
+          <path
+            key={i}
+            transform={`translate(${x} ${y}) scale(${it.s}) rotate(${Math.sin(frame / 30 + i) * 20})`}
+            d="M-40 0 Q-25 -18 -10 0 T20 0 T50 -4"
+            stroke="#4A4658"
+            strokeWidth={8}
+            strokeLinecap="round"
+            fill="none"
+            opacity={0.65}
+          />
+        );
+      })}
+    </svg>
+  );
+};
+
+/** Little stress/pain lines next to a squinting eye. */
+export const PainLines: React.FC<{p: number}> = ({p}) => (
+  <svg width={90} height={120} viewBox="0 0 90 120" style={{overflow: 'visible', opacity: p}}>
+    {[0, 1, 2].map((i) => (
+      <path
+        key={i}
+        d={`M10 ${20 + i * 38} L${10 + 60 * p} ${10 + i * 44}`}
+        stroke={RED}
+        strokeWidth={10}
+        strokeLinecap="round"
+      />
+    ))}
+  </svg>
+);
+
+/**
+ * Vision card: a face and lines of text, with a grey blur spot growing over the centre
+ * (blur 0..1).
+ */
+export const BlurCenter: React.FC<{blur: number; size?: number}> = ({blur, size = 470}) => (
+  <svg width={size} height={size * 0.86} viewBox="0 0 470 404" style={{overflow: 'visible'}}>
+    <defs>
+      <filter id="bc-soft" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation={26} />
+      </filter>
+      <filter id="bc-blur" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation={9 * blur} />
+      </filter>
+      <clipPath id="bc-clip">
+        <rect x={14} y={14} width={442} height={376} rx={34} />
+      </clipPath>
+    </defs>
+    <rect x={14} y={14} width={442} height={376} rx={34} fill="white" />
+    <g clipPath="url(#bc-clip)">
+      <g filter="url(#bc-blur)">
+        {/* face */}
+        <circle cx={235} cy={140} r={78} fill={SKIN} stroke={INK} strokeWidth={7} />
+        <path d="M157 130 Q160 50 235 56 Q312 52 313 130 Q290 92 235 96 Q180 92 157 130 Z" fill="#3A2A22" />
+        <circle cx={208} cy={146} r={9} fill={INK} />
+        <circle cx={262} cy={146} r={9} fill={INK} />
+        <path d="M210 180 Q235 198 260 180" stroke={INK} strokeWidth={7} fill="none" strokeLinecap="round" />
+        {/* text lines */}
+        {[262, 296, 330, 362].map((y, i) => (
+          <rect key={i} x={60} y={y} width={i === 3 ? 220 : 350} height={14} rx={7} fill="#2C2A3A" opacity={0.75} />
+        ))}
+      </g>
+      {/* grey smudge in the middle of the view */}
+      <ellipse cx={235} cy={210} rx={170 * blur + 10} ry={150 * blur + 10} fill="#8E8A9C" opacity={0.85 * blur} filter="url(#bc-soft)" />
+    </g>
+    <rect x={14} y={14} width={442} height={376} rx={34} fill="none" stroke={INK} strokeWidth={9} />
+    <text
+      x={235}
+      y={-12}
+      textAnchor="middle"
+      fontFamily={fontFamily}
+      fontWeight={900}
+      fontSize={34}
+      fill={RED}
+      opacity={interpolate(blur, [0.6, 1], [0, 1], clamp)}
+    >
+      ???
+    </text>
+  </svg>
+);

@@ -43,7 +43,8 @@ export type Visual =
    * 'smile-lines' (woman in tudung, fine lines in a mirror), 'sagging-face', 'peptide-chain',
    * 'three-ingredients' (retinol, peptide, bakuchiol badges), dry shampoo: 'oily-hair',
    * 'scalp-sebum', 'tudung-tired', 'phone-invite', 'shy-face', 'spray-30cm', 'fingertip-massage',
-   * 'no-residue'.
+   * 'no-residue', eye (lutein): 'eye-floaters', 'eye-screen' (red dry eye + phone/laptop),
+   * 'eye-glare' (squint at the sun), 'blur-center' (blurry spot over a face and text).
    */
   | {type: 'illustration'; name: IllustrationName};
 

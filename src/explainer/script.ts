@@ -1,26 +1,15 @@
 import type {ExplainerConfig} from './types';
 
 /*
- * CURRENT EXPLAINER: VitaCense Vanilla Perfume Dry Shampoo (150ml). Audience: women in tudung.
+ * CURRENT EXPLAINER: Oxyenergy Lutein (Blueberry Lutein Complex, 60 chewable tablets).
+ * Owner's own script, filler words removed and "itu tanda" taken out at the owner's request.
+ * Label actives: lutein 5mg, blueberry extract, goji extract, vitamin C. Zeaxanthin is NOT on the
+ * label; the owner chose to keep it in the script. Dosage on label: chew 2 tablets once daily.
  * House style: see CLAUDE.md. Finished videos live in src/explainer/videos/.
- * Do not name other perfume brands (the brand sheet mentions one): trademark risk on TikTok Shop.
  *
- * VOICEOVER (public/explainer/vitacense/voiceover.txt; brand spelled by sound there: "Vitasens"):
- *   Sis, rambut dah berminyak padahal baru semalam syampu?
- *   Kulit kepala memang hasilkan minyak semula jadi setiap hari, nama dia sebum.
- *   Bila pakai tudung seharian, rambut jadi lepek dan rasa kurang segar.
- *   Baru balik kerja, tiba-tiba kawan ajak keluar makan, tapi tak sempat nak syampu.
- *   Nak buka tudung depan suami pun segan, sebab rambut dah lepek.
- *   Tapi takkan nak basuh dan blow rambut setiap kali nak keluar?
- *   Cara senang: VitaCense Dry Shampoo.
- *   Seratus lima puluh mililiter, dengan wangian vanilla mewah macam perfume.
- *   Cepat serap, dan tak tinggal kesan putih.
- *   Goncang dulu, sembur kat akar rambut dari jarak tiga puluh sentimeter.
- *   Lepas tu urut perlahan dengan hujung jari, siap!
- *   Rambut segar walaupun tak sempat syampu.
- *   Tekan beg kuning sebelum habis stok!
+ * VOICEOVER (public/explainer/lutein/voiceover.txt; spelled by sound there: "Oksienerji", "Zeaksantin")
  */
-const PRODUCT = 'explainer/vitacense/produk.png';
+const CLIP = 'explainer/lutein/produk.mp4';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -28,99 +17,114 @@ export const EXPLAINER: ExplainerConfig = {
   maxWordsPerChunk: 3,
   wordsPerSecond: 3.8,
 
-  voiceover: 'explainer/vitacense/voiceover.mp3',
-  captions: 'explainer/vitacense/captions.json',
+  voiceover: 'explainer/lutein/voiceover.mp3',
+  captions: 'explainer/lutein/captions.json',
 
   scenes: [
     {
-      text: 'SIS RAMBUT DAH|BERMINYAK PADAHAL|BARU SEMALAM|SYAMPU?',
-      colors: {BERMINYAK: 'orange'},
-      marker: ['BERMINYAK'],
-      visual: {type: 'illustration', name: 'oily-hair'},
-      glow: 'orange',
+      text: 'KALAU KORANG NAMPAK|FLOATERS ATAU|BINTIK-BINTIK|DALAM PENGLIHATAN|WALAUPUN MATA|RASA OKEY|KORANG PERLUKAN|LUTEIN',
+      colors: {FLOATERS: 'purple', LUTEIN: 'orange'},
+      marker: ['LUTEIN'],
+      visual: {type: 'illustration', name: 'eye-floaters'},
+      label: 'LUTEIN',
+      glow: 'purple',
       sfx: 'whoosh',
     },
     {
-      text: 'KULIT KEPALA|MEMANG HASILKAN|MINYAK SEMULA JADI|SETIAP HARI|NAMA DIA SEBUM',
-      colors: {MINYAK: 'orange', SEBUM: 'orange'},
-      marker: ['SEBUM'],
-      visual: {type: 'illustration', name: 'scalp-sebum'},
-      label: 'SEBUM',
+      text: 'KALAU MATA|RASA KERING|LETIH ATAU MERAH|LEPAS GUNA|PHONE ATAU LAPTOP|KORANG PERLUKAN|ZEAXANTHIN',
+      colors: {KERING: 'orange', MERAH: 'red', ZEAXANTHIN: 'orange'},
+      marker: ['ZEAXANTHIN'],
+      visual: {type: 'illustration', name: 'eye-screen'},
+      label: 'ZEAXANTHIN',
+      glow: 'red',
+    },
+    {
+      text: 'KALAU MATA|RASA PEDIH|BILA KENA|CAHAYA TERANG|DAN PENGLIHATAN|MAKIN CEPAT|MEROSOT|KORANG PERLUKAN|VITAMIN C',
+      colors: {PEDIH: 'red', TERANG: 'yellow', VITAMIN: 'orange', C: 'orange'},
+      marker: ['VITAMIN', 'C'],
+      visual: {type: 'illustration', name: 'eye-glare'},
+      label: 'VITAMIN C',
       glow: 'yellow',
     },
     {
-      text: 'BILA PAKAI TUDUNG|SEHARIAN|RAMBUT JADI LEPEK|DAN RASA|KURANG SEGAR',
-      colors: {TUDUNG: 'pink', LEPEK: 'red'},
-      marker: ['LEPEK'],
-      visual: {type: 'illustration', name: 'tudung-tired'},
-      glow: 'pink',
-    },
-    {
-      text: 'BARU BALIK KERJA|TIBA-TIBA KAWAN|AJAK KELUAR MAKAN|TAPI TAK SEMPAT|NAK SYAMPU',
-      colors: {KAWAN: 'blue', MAKAN: 'orange', SEMPAT: 'red'},
-      visual: {type: 'illustration', name: 'phone-invite'},
-      glow: 'blue',
-    },
-    {
-      text: 'NAK BUKA TUDUNG|DEPAN SUAMI|PUN SEGAN|SEBAB RAMBUT|DAH LEPEK',
-      colors: {SUAMI: 'pink', SEGAN: 'red'},
-      marker: ['SEGAN'],
-      visual: {type: 'illustration', name: 'shy-face'},
-      glow: 'pink',
-    },
-    {
-      text: 'TAPI TAKKAN NAK|BASUH DAN BLOW|RAMBUT SETIAP KALI|NAK KELUAR?',
-      colors: {BASUH: 'blue', BLOW: 'blue'},
-      marker: ['SETIAP', 'KALI'],
-      visual: {type: 'emojiRow', items: ['🚿', '💨', '⏰'], cross: true},
-      stamp: 'SETIAP KALI?',
-      glow: 'yellow',
-    },
-    {
-      text: 'CARA SENANG:|VITACENSE|DRY SHAMPOO',
-      colors: {VITACENSE: 'pink', DRY: 'pink', SHAMPOO: 'pink'},
-      visual: {type: 'product', src: PRODUCT, caption: 'DRY SHAMPOO'},
-      glow: 'pink',
-      sfx: 'sparkle',
-    },
-    {
-      text: '150 MILILITER|DENGAN WANGIAN|VANILLA MEWAH|MACAM PERFUME',
-      colors: {'150': 'pink', VANILLA: 'yellow', PERFUME: 'pink'},
-      visual: {type: 'counter', to: 150, suffix: 'ML', color: 'pink'},
-      label: 'VANILLA PERFUME',
-      glow: 'yellow',
-    },
-    {
-      text: 'CEPAT SERAP|DAN TAK TINGGAL|KESAN PUTIH',
-      colors: {SERAP: 'green', PUTIH: 'blue'},
-      marker: ['PUTIH'],
-      visual: {type: 'illustration', name: 'no-residue'},
-      glow: 'green',
-    },
-    {
-      text: 'GONCANG DULU|SEMBUR KAT|AKAR RAMBUT|DARI JARAK|30 SENTIMETER',
-      colors: {GONCANG: 'pink', AKAR: 'orange', '30': 'pink'},
-      visual: {type: 'illustration', name: 'spray-30cm'},
-      glow: 'pink',
-    },
-    {
-      text: 'LEPAS TU URUT|PERLAHAN DENGAN|HUJUNG JARI|SIAP!',
-      colors: {URUT: 'purple', SIAP: 'green'},
-      visual: {type: 'illustration', name: 'fingertip-massage'},
+      text: 'KALAU BAHAGIAN|TENGAH PENGLIHATAN|KORANG KABUR|SAMPAI SUSAH|NAK BACA|ATAUPUN KENAL|MUKA ORANG|KORANG PERLUKAN|LUTEIN DAN|ZEAXANTHIN',
+      colors: {KABUR: 'purple', LUTEIN: 'orange', ZEAXANTHIN: 'orange'},
+      marker: ['KABUR'],
+      visual: {type: 'illustration', name: 'blur-center'},
+      label: 'LUTEIN + ZEAXANTHIN',
       glow: 'purple',
     },
     {
-      text: 'RAMBUT SEGAR|WALAUPUN TAK|SEMPAT SYAMPU',
-      colors: {SEGAR: 'green'},
-      marker: ['SEGAR'],
-      visual: {type: 'emojiRow', items: ['✨', '😊', '💖']},
-      glow: 'pink',
+      text: 'RAMAI ORANG INGAT|SEMUA NI SEBAB|MATA PENAT|ATAUPUN|FAKTOR UMUR',
+      colors: {PENAT: 'blue', UMUR: 'blue'},
+      visual: {type: 'emojiRow', items: ['🥱', '👴', '🤔']},
+      glow: 'blue',
     },
     {
-      text: 'TEKAN BEG KUNING|SEBELUM HABIS STOK',
-      colors: {KUNING: 'yellow'},
+      text: 'TAPI SEBENARNYA|SELALUNYA SEBAB|MATA KEKURANGAN|NUTRISI PENTING',
+      colors: {KEKURANGAN: 'red', NUTRISI: 'green'},
+      marker: ['NUTRISI', 'PENTING'],
+      visual: {type: 'battery', from: 85, to: 12},
+      label: 'NUTRISI MATA',
+      glow: 'green',
+    },
+    {
+      text: 'RAMAI JUGA|SANGGUP HABISKAN|BERIBU BELI|SUPPLEMENT|ASING-ASING',
+      colors: {BERIBU: 'red'},
+      marker: ['BERIBU'],
+      visual: {type: 'emojiRow', items: ['💊', '🧴', '💊', '💸']},
+      stamp: 'BERIBU?',
+      glow: 'orange',
+    },
+    {
+      text: 'PADAHAL SEBENARNYA|ADA SATU FORMULA|YANG BOLEH|COVER SEMUA|SEKALI',
+      colors: {SATU: 'purple', FORMULA: 'purple'},
+      marker: ['SATU', 'FORMULA'],
+      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 7.0},
+      glow: 'purple',
+      sfx: 'sparkle',
+    },
+    {
+      text: 'OXYENERGY LUTEIN',
+      colors: {OXYENERGY: 'purple', LUTEIN: 'purple'},
+      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 11.5},
+      label: 'BLUEBERRY LUTEIN COMPLEX',
+      glow: 'purple',
+    },
+    {
+      text: 'SEMUA NI DAH|DIGABUNGKAN DALAM|SATU SUPPLEMENT|HARIAN YANG MUDAH',
+      colors: {DIGABUNGKAN: 'purple', MUDAH: 'green'},
+      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 3.0},
+      label: 'LUTEIN • BLUEBERRY • GOJI • VIT C',
+      glow: 'blue',
+    },
+    {
+      text: 'BAHAN SEMULA JADI|NI MEMANG BANTU|SUPPORT KESIHATAN|MATA DENGAN|EFEKTIF',
+      colors: {SEMULA: 'green', JADI: 'green', MATA: 'purple'},
+      visual: {type: 'emojiRow', items: ['🫐', '🌿', '👁️']},
+      glow: 'green',
+    },
+    {
+      text: 'CARA AMBIL|PUN SENANG JE|DUA TABLET|SEHARI',
+      colors: {DUA: 'purple', TABLET: 'purple'},
+      marker: ['DUA', 'TABLET'],
+      visual: {type: 'counter', to: 2, color: 'purple'},
+      label: 'TABLET SEHARI',
+      glow: 'purple',
+    },
+    {
+      text: 'TAPI ADA|SATU MASALAH|OXYENERGY LUTEIN NI|SELALU HABIS STOK|SEBAB ADA PROMOSI|EMPAT BOTOL|FREE SATU|VITAMIN C',
+      colors: {MASALAH: 'red', HABIS: 'red', STOK: 'red', EMPAT: 'purple', FREE: 'green'},
+      marker: ['HABIS', 'STOK'],
+      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 17.0},
+      label: '4 BOTOL FREE 1 VITAMIN C',
+      glow: 'red',
+    },
+    {
+      text: 'JADI KALAU KORANG|MASIH ADA REZEKI|BEG KUNING|DEKAT BAWAH TU|BOLEH TOLONG|KORANG',
+      colors: {KUNING: 'yellow', REZEKI: 'green'},
       marker: ['KUNING'],
-      visual: {type: 'product', src: PRODUCT},
+      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 20.5},
       label: 'BEG KUNING 👇',
       glow: 'yellow',
     },

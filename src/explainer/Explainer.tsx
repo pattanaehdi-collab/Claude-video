@@ -22,7 +22,7 @@ export type ExplainerProps = {
 // Layout (1080x1920). Title and picture stay inside the TikTok/IG safe box.
 /** Subtitle chunks sit on this line (their bottom edge), just above the picture. */
 const TITLE_BOTTOM = 760;
-/** Tall visuals (product image, footage) reach higher, so their subtitle sits a little higher. */
+/** Tall visuals (product image, footage, meter) reach higher, so their subtitle sits a little higher. */
 const TITLE_BOTTOM_TALL = 700;
 const VISUAL_CENTER_Y = 1020;
 const LABEL_TOP = 1310;
@@ -71,7 +71,7 @@ const SceneView: React.FC<{ts: TimedScene; maxWords: number}> = ({ts, maxWords})
     <AbsoluteFill>
       <Glow c={color(scene.glow, '#9AA3B5')} />
       <div
-        style={{position: 'absolute', bottom: HEIGHT - (scene.visual?.type === 'product' || scene.visual?.type === 'clip' ? TITLE_BOTTOM_TALL : TITLE_BOTTOM), left: SAFE.left, right: SAFE.left, display: 'flex', justifyContent: 'center', alignItems: 'flex-end'}}
+        style={{position: 'absolute', bottom: HEIGHT - (scene.visual?.type === 'product' || scene.visual?.type === 'clip' || scene.visual?.type === 'meter' ? TITLE_BOTTOM_TALL : TITLE_BOTTOM), left: SAFE.left, right: SAFE.left, display: 'flex', justifyContent: 'center', alignItems: 'flex-end'}}
       >
         <KaraokeTitle lines={ts.lines} colors={scene.colors} marker={scene.marker} maxWords={maxWords} />
       </div>

@@ -23,6 +23,7 @@ import {
   popAt,
   wordAt,
 } from './icons';
+import {BlurCenter, Eye, Floaters, PainLines} from './icons-eye';
 import {Clock, FingertipMassage, Hearts, NoResidue, OilyHair, PhoneChat, ScalpSebum, SprayDemo} from './icons-hair';
 
 /*
@@ -694,6 +695,71 @@ const MonthTear: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   );
 };
 
+/* ───── eye (lutein) scenes ───── */
+
+const EyeFloaters: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps, ms} = useT();
+  const at = wordAt(ctx, 'FLOATERS', 0.2);
+  return (
+    <div style={{position: 'relative', width: 560, height: 420, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+      <div style={{filter: SHADOW, transform: `scale(${pop(frame, fps)})`}}>
+        <Eye size={440} look={Math.sin(ms / 700) * 22} />
+      </div>
+      <Floaters w={560} h={420} o={interpolate(ms, [at - 200, at + 500], [0, 1], clamp)} />
+    </div>
+  );
+};
+
+const EyeScreen: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps, ms} = useT();
+  const kering = wordAt(ctx, 'KERING', 0.2);
+  const merah = wordAt(ctx, 'MERAH', 0.4);
+  return (
+    <Row gap={6}>
+      <div style={{filter: SHADOW, transform: `scale(${pop(frame, fps)})`}}>
+        <Eye
+          size={360}
+          squint={interpolate(ms, [kering, kering + 600], [0, 0.35], clamp)}
+          red={interpolate(ms, [merah - 200, merah + 300], [0, 1], clamp)}
+          dry={ms > kering}
+        />
+      </div>
+      <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4}}>
+        <EmojiIcon e="📱" size={120} p={popAt(frame, fps, wordAt(ctx, 'PHONE', 0.6) - 100)} />
+        <EmojiIcon e="💻" size={120} p={popAt(frame, fps, wordAt(ctx, 'LAPTOP', 0.7) - 100)} />
+      </div>
+    </Row>
+  );
+};
+
+const EyeGlare: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps, ms} = useT();
+  const pedih = wordAt(ctx, 'PEDIH', 0.2);
+  const cahaya = wordAt(ctx, 'CAHAYA', 0.35);
+  const sq = interpolate(ms, [pedih - 150, pedih + 350], [0, 0.85], clamp);
+  return (
+    <Row gap={0}>
+      <div style={{transform: `scale(${popAt(frame, fps, cahaya - 150)}) rotate(${frame * 0.8}deg)`}}>
+        <EmojiIcon e="☀️" size={170} p={1} />
+      </div>
+      <div style={{filter: SHADOW, transform: `scale(${pop(frame, fps)})`}}>
+        <Eye size={340} squint={sq} red={sq * 0.6} />
+      </div>
+      <PainLines p={sq} />
+    </Row>
+  );
+};
+
+const BlurScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps, ms} = useT();
+  const at = wordAt(ctx, 'KABUR', 0.3);
+  return (
+    <div style={{filter: SHADOW, transform: `scale(${pop(frame, fps)}) rotate(-2deg)`}}>
+      <BlurCenter blur={interpolate(ms, [at - 300, at + 900], [0, 1], clamp)} size={470} />
+    </div>
+  );
+};
+
 export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' | 'week-1' | 'week-2' | 'week-3' | 'week-4' | 'creaky-knee'
   | 'elders-collagen'
   | 'week-1-moist'
@@ -713,7 +779,11 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'shy-face'
   | 'spray-30cm'
   | 'fingertip-massage'
-  | 'no-residue';
+  | 'no-residue'
+  | 'eye-floaters'
+  | 'eye-screen'
+  | 'eye-glare'
+  | 'blur-center';
 
 export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = ({name, ctx}) => {
   switch (name) {
@@ -775,6 +845,14 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <MassageScene ctx={ctx} />;
     case 'no-residue':
       return <NoResidueScene ctx={ctx} />;
+    case 'eye-floaters':
+      return <EyeFloaters ctx={ctx} />;
+    case 'eye-screen':
+      return <EyeScreen ctx={ctx} />;
+    case 'eye-glare':
+      return <EyeGlare ctx={ctx} />;
+    case 'blur-center':
+      return <BlurScene ctx={ctx} />;
     case 'week-1':
     case 'week-2':
     case 'week-3':
