@@ -14,17 +14,18 @@ const PRODUCT_CLIP = 'broll/vteay-product.mp4';
 const GOLD = '#FFD45C';
 
 const scenes: S2Scene[] = [
-  // 1. HOOK (product in frame 1, like the reference): "Ambil je dua biji ni sehari, kalau umur dah masuk tiga puluhan."
+  // 1. HOOK (neon): a man taking two softgels. "Ambil je dua biji ni sehari, kalau umur dah masuk tiga puluhan."
   {
     startMs: 0,
     endMs: 3900,
     theme: 'ocean',
-    video: 'full',
-    src: PRODUCT_CLIP,
-    srcStartMs: 3600,
+    video: 'none',
     items: [
-      {type: 'pill', text: '2 biji sehari', x: 540, y: 420, atMs: 300, color: GOLD, size: 46},
-      {type: 'pill', text: 'Umur 30-an?', x: 540, y: 530, atMs: 2280, size: 38},
+      {type: 'icon', name: 'man', x: 420, y: 650, size: 380, atMs: 80, color: '#5CD2FF'},
+      {type: 'icon', name: 'capsule', x: 545, y: 540, size: 95, atMs: 760, color: GOLD},
+      {type: 'icon', name: 'capsule', x: 625, y: 505, size: 95, atMs: 900, color: GOLD},
+      {type: 'pill', text: '2 biji sehari', x: 540, y: 960, atMs: 1360, color: GOLD, size: 46},
+      {type: 'pill', text: 'Umur 30-an?', x: 540, y: 1070, atMs: 2280, size: 38},
     ],
   },
   // 2. "Sebab bila umur meningkat, kena jaga jantung dengan otak dari awal."
@@ -161,5 +162,6 @@ export const VTEAY_PLAN: Partial<Style2Plan> = {
     'beg', 'kuning',
   ],
   wordFixes: {vteay: 'VTEAY', veteay: 'VTEAY', bag: 'beg', bek: 'beg'},
-  disclaimer: 'Harga mungkin berbeza selepas promosi tamat. Makanan tambahan, bukan ubat.',
+  disclaimer:
+    'Visual hanya ilustrasi. Produk ini makanan tambahan, bukan ubat. Keputusan setiap individu berbeza.',
 };
