@@ -4,6 +4,8 @@ import type {Caption} from '@remotion/captions';
 import {Main} from './Main';
 import {HEIGHT, WIDTH} from './safe-zone';
 import type {MainProps, VideoMeta} from './types';
+import {StillScene} from './scenes/StillScene';
+import {scene01} from './scenes/scene01';
 
 const fetchJson = async <T,>(file: string): Promise<T | null> => {
   try {
@@ -15,6 +17,16 @@ const fetchJson = async <T,>(file: string): Promise<T | null> => {
 };
 
 export const Root: React.FC = () => (
+  <>
+  <Composition
+    id="Scene01"
+    component={StillScene}
+    width={WIDTH}
+    height={HEIGHT}
+    fps={30}
+    durationInFrames={Math.round((scene01.endMs / 1000) * 30)}
+    defaultProps={scene01}
+  />
   <Composition
     id="Main"
     component={Main}
@@ -34,4 +46,5 @@ export const Root: React.FC = () => (
       };
     }}
   />
+  </>
 );
