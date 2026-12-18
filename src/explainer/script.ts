@@ -1,131 +1,142 @@
 import type {ExplainerConfig} from './types';
 
 /*
- * CURRENT EXPLAINER: Oxyenergy Lutein (Blueberry Lutein Complex, 60 chewable tablets).
- * Owner's own script, filler words removed and "itu tanda" taken out at the owner's request.
- * Label actives: lutein 5mg, blueberry extract, goji extract, vitamin C. Zeaxanthin is NOT on the
- * label; the owner chose to keep it in the script. Dosage on label: chew 2 tablets once daily.
- * House style: see CLAUDE.md. Finished videos live in src/explainer/videos/.
+ * CURRENT EXPLAINER: Careleaf Shilajit Gummies (1000mg, with Ashwagandha, sugar free, 60 gummies).
+ * Audience: men. Owner's script, shortened to ~55 s at the owner's request; line 9 product name
+ * fixed by the owner. Layout asked by the owner: black square frame + 2D presenter bottom-right.
+ * DRAFT: no voiceover yet (auto timing). Not yet checked against the back label: "80 mineral",
+ * "Habbatussauda", "2 biji sehari".
  *
- * VOICEOVER (public/explainer/lutein/voiceover.txt; spelled by sound there: "Oksienerji", "Zeaksantin")
+ * VOICEOVER (to generate):
+ *   Ini low testosterone. Ini low testosterone. Dan ini pun low testosterone.
+ *   Ramai lelaki tak perasan testosterone jatuh ni berkait rapat dengan stress harian dan badan kurang mineral penting.
+ *   Buat dua tiga kerja, tidur tak cukup, makan banyak processed food.
+ *   Badan cepat penat, mood swing, otot makin lembik.
+ *   Ada satu mineral semula jadi yang ramai lelaki patut tahu, iaitu Shilajit.
+ *   Shilajit ni kaya dengan asid fulvik dan lebih lapan puluh mineral.
+ *   Mudah faham, dia bantu cas balik tenaga dalam sel badan korang.
+ *   Ada kajian tunjuk Shilajit bantu sokong paras testosterone lelaki, bukan sekadar tenaga instant je.
+ *   Paling senang, amalkan Careleaf Shilajit Gummies.
+ *   Dalam ni ada sekali Ashwagandha dan Habbatussauda yang bantu kawal kortisol dan imun badan.
+ *   Dulu orang makan Shilajit resin, tapi pahit, ramai tak boleh telan. Yang ni sedap.
+ *   Kunyah dua biji sehari je. Sebotol enam puluh biji, tahan sebulan, dan halal.
+ *   Nak jaga hormon dan tenaga jangka panjang, tengok link dekat bawah. Harga tengah turun sebab sale!
  */
-const CLIP = 'explainer/lutein/produk.mp4';
+const CLIP = 'explainer/careleaf-shilajit/produk.mp4';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
   disclaimer: '*Individual results may vary',
   maxWordsPerChunk: 3,
   wordsPerSecond: 3.8,
-
-  voiceover: 'explainer/lutein/voiceover.mp3',
-  captions: 'explainer/lutein/captions.json',
+  frameBox: true,
+  presenter: true,
 
   scenes: [
     {
-      text: 'KALAU KORANG NAMPAK|FLOATERS ATAU|BINTIK-BINTIK|DALAM PENGLIHATAN|WALAUPUN MATA|RASA OKEY|KORANG PERLUKAN|LUTEIN',
-      colors: {FLOATERS: 'purple', LUTEIN: 'orange'},
-      marker: ['LUTEIN'],
-      visual: {type: 'illustration', name: 'eye-floaters'},
-      label: 'LUTEIN',
-      glow: 'purple',
+      text: 'INI LOW|TESTOSTERONE',
+      colors: {LOW: 'red', TESTOSTERONE: 'red'},
+      visual: {type: 'illustration', name: 'man-boobs'},
+      glow: 'red',
       sfx: 'whoosh',
     },
     {
-      text: 'KALAU MATA|RASA KERING|LETIH ATAU MERAH|LEPAS GUNA|PHONE ATAU LAPTOP|KORANG PERLUKAN|ZEAXANTHIN',
-      colors: {KERING: 'orange', MERAH: 'red', ZEAXANTHIN: 'orange'},
-      marker: ['ZEAXANTHIN'],
-      visual: {type: 'illustration', name: 'eye-screen'},
-      label: 'ZEAXANTHIN',
-      glow: 'red',
-    },
-    {
-      text: 'KALAU MATA|RASA PEDIH|BILA KENA|CAHAYA TERANG|DAN PENGLIHATAN|MAKIN CEPAT|MEROSOT|KORANG PERLUKAN|VITAMIN C',
-      colors: {PEDIH: 'red', TERANG: 'yellow', VITAMIN: 'orange', C: 'orange'},
-      marker: ['VITAMIN', 'C'],
-      visual: {type: 'illustration', name: 'eye-glare'},
-      label: 'VITAMIN C',
-      glow: 'yellow',
-    },
-    {
-      text: 'KALAU BAHAGIAN|TENGAH PENGLIHATAN|KORANG KABUR|SAMPAI SUSAH|NAK BACA|ATAUPUN KENAL|MUKA ORANG|KORANG PERLUKAN|LUTEIN DAN|ZEAXANTHIN',
-      colors: {KABUR: 'purple', LUTEIN: 'orange', ZEAXANTHIN: 'orange'},
-      marker: ['KABUR'],
-      visual: {type: 'illustration', name: 'blur-center'},
-      label: 'LUTEIN + ZEAXANTHIN',
-      glow: 'purple',
-    },
-    {
-      text: 'RAMAI ORANG INGAT|SEMUA NI SEBAB|MATA PENAT|ATAUPUN|FAKTOR UMUR',
-      colors: {PENAT: 'blue', UMUR: 'blue'},
-      visual: {type: 'emojiRow', items: ['🥱', '👴', '🤔']},
-      glow: 'blue',
-    },
-    {
-      text: 'TAPI SEBENARNYA|SELALUNYA SEBAB|MATA KEKURANGAN|NUTRISI PENTING',
-      colors: {KEKURANGAN: 'red', NUTRISI: 'green'},
-      marker: ['NUTRISI', 'PENTING'],
-      visual: {type: 'battery', from: 85, to: 12},
-      label: 'NUTRISI MATA',
-      glow: 'green',
-    },
-    {
-      text: 'RAMAI JUGA|SANGGUP HABISKAN|BERIBU BELI|SUPPLEMENT|ASING-ASING',
-      colors: {BERIBU: 'red'},
-      marker: ['BERIBU'],
-      visual: {type: 'emojiRow', items: ['💊', '🧴', '💊', '💸']},
-      stamp: 'BERIBU?',
+      text: 'INI LOW|TESTOSTERONE',
+      colors: {LOW: 'red', TESTOSTERONE: 'red'},
+      visual: {type: 'illustration', name: 'belly-fat'},
       glow: 'orange',
     },
     {
-      text: 'PADAHAL SEBENARNYA|ADA SATU FORMULA|YANG BOLEH|COVER SEMUA|SEKALI',
-      colors: {SATU: 'purple', FORMULA: 'purple'},
-      marker: ['SATU', 'FORMULA'],
-      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 7.0},
-      glow: 'purple',
-      sfx: 'sparkle',
-    },
-    {
-      text: 'OXYENERGY LUTEIN',
-      colors: {OXYENERGY: 'purple', LUTEIN: 'purple'},
-      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 11.5},
-      label: 'BLUEBERRY LUTEIN COMPLEX',
-      glow: 'purple',
-    },
-    {
-      text: 'SEMUA NI DAH|DIGABUNGKAN DALAM|SATU SUPPLEMENT|HARIAN YANG MUDAH',
-      colors: {DIGABUNGKAN: 'purple', MUDAH: 'green'},
-      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 3.0},
-      label: 'LUTEIN • BLUEBERRY • GOJI • VIT C',
-      glow: 'blue',
-    },
-    {
-      text: 'BAHAN SEMULA JADI|NI MEMANG BANTU|SUPPORT KESIHATAN|MATA DENGAN|EFEKTIF',
-      colors: {SEMULA: 'green', JADI: 'green', MATA: 'purple'},
-      visual: {type: 'emojiRow', items: ['🫐', '🌿', '👁️']},
-      glow: 'green',
-    },
-    {
-      text: 'CARA AMBIL|PUN SENANG JE|DUA TABLET|SEHARI',
-      colors: {DUA: 'purple', TABLET: 'purple'},
-      marker: ['DUA', 'TABLET'],
-      visual: {type: 'counter', to: 2, color: 'purple'},
-      label: 'TABLET SEHARI',
-      glow: 'purple',
-    },
-    {
-      text: 'TAPI ADA|SATU MASALAH|OXYENERGY LUTEIN NI|SELALU HABIS STOK|SEBAB ADA PROMOSI|EMPAT BOTOL|FREE SATU|VITAMIN C',
-      colors: {MASALAH: 'red', HABIS: 'red', STOK: 'red', EMPAT: 'purple', FREE: 'green'},
-      marker: ['HABIS', 'STOK'],
-      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 17.0},
-      label: '4 BOTOL FREE 1 VITAMIN C',
+      text: 'DAN INI PUN|LOW TESTOSTERONE',
+      colors: {LOW: 'red', TESTOSTERONE: 'red'},
+      visual: {type: 'illustration', name: 'saggy-arm'},
       glow: 'red',
     },
     {
-      text: 'JADI KALAU KORANG|MASIH ADA REZEKI|BEG KUNING|DEKAT BAWAH TU|BOLEH TOLONG|KORANG',
-      colors: {KUNING: 'yellow', REZEKI: 'green'},
-      marker: ['KUNING'],
-      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 20.5},
-      label: 'BEG KUNING 👇',
+      text: 'RAMAI LELAKI|TAK PERASAN|TESTOSTERONE JATUH NI|BERKAIT RAPAT|DENGAN STRESS HARIAN|DAN BADAN KURANG|MINERAL PENTING',
+      colors: {JATUH: 'red', STRESS: 'orange', MINERAL: 'green'},
+      marker: ['STRESS', 'HARIAN'],
+      visual: {type: 'emojiRow', items: ['🤯', '📉']},
+      glow: 'orange',
+    },
+    {
+      text: 'BUAT DUA TIGA KERJA|TIDUR TAK CUKUP|MAKAN BANYAK|PROCESSED FOOD',
+      colors: {KERJA: 'blue', TIDUR: 'purple', PROCESSED: 'orange', FOOD: 'orange'},
+      visual: {type: 'emojiRow', items: ['💼', '😴', '🍔']},
+      glow: 'blue',
+    },
+    {
+      text: 'BADAN CEPAT PENAT|MOOD SWING|OTOT MAKIN LEMBIK',
+      colors: {PENAT: 'red', SWING: 'purple', LEMBIK: 'red'},
+      marker: ['LEMBIK'],
+      visual: {type: 'battery', from: 80, to: 10},
+      label: 'TENAGA',
+      glow: 'red',
+    },
+    {
+      text: 'ADA SATU MINERAL|SEMULA JADI|YANG RAMAI LELAKI|PATUT TAHU|IAITU SHILAJIT',
+      colors: {MINERAL: 'green', SHILAJIT: 'orange'},
+      marker: ['SHILAJIT'],
+      visual: {type: 'emoji', emoji: '🏔️', anim: 'float'},
+      label: 'SHILAJIT',
+      glow: 'orange',
+    },
+    {
+      text: 'SHILAJIT NI KAYA|DENGAN ASID FULVIK|DAN LEBIH|80 MINERAL',
+      colors: {FULVIK: 'orange', '80': 'green', MINERAL: 'green'},
+      visual: {type: 'counter', to: 80, suffix: '+', color: 'green'},
+      label: 'MINERAL + ASID FULVIK',
+      glow: 'green',
+    },
+    {
+      text: 'MUDAH FAHAM DIA|BANTU CAS BALIK|TENAGA DALAM SEL|BADAN KORANG',
+      colors: {CAS: 'green', TENAGA: 'green'},
+      marker: ['CAS', 'BALIK'],
+      visual: {type: 'battery', from: 15, to: 95},
+      label: 'TENAGA SEL',
+      glow: 'green',
+    },
+    {
+      text: 'ADA KAJIAN TUNJUK|SHILAJIT BANTU SOKONG|PARAS TESTOSTERONE|LELAKI BUKAN SEKADAR|TENAGA INSTANT JE',
+      colors: {KAJIAN: 'blue', TESTOSTERONE: 'orange'},
+      marker: ['KAJIAN'],
+      visual: {type: 'emojiRow', items: ['📄', '🔬', '💪']},
+      glow: 'blue',
+    },
+    {
+      text: 'PALING SENANG|AMALKAN CARELEAF|SHILAJIT GUMMIES',
+      colors: {CARELEAF: 'orange', SHILAJIT: 'orange', GUMMIES: 'orange'},
+      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 1.0},
+      glow: 'orange',
+      sfx: 'sparkle',
+    },
+    {
+      text: 'DALAM NI ADA|SEKALI ASHWAGANDHA|DAN HABBATUSSAUDA|YANG BANTU KAWAL|KORTISOL DAN|IMUN BADAN',
+      colors: {ASHWAGANDHA: 'green', HABBATUSSAUDA: 'purple', IMUN: 'blue'},
+      visual: {type: 'emojiRow', items: ['🌿', '⚫', '🛡️']},
+      label: 'ASHWAGANDHA + HABBATUSSAUDA',
+      glow: 'green',
+    },
+    {
+      text: 'DULU ORANG MAKAN|SHILAJIT RESIN|TAPI PAHIT|RAMAI TAK|BOLEH TELAN|YANG NI SEDAP',
+      colors: {PAHIT: 'red', SEDAP: 'green'},
+      marker: ['SEDAP'],
+      visual: {type: 'emojiRow', items: ['🤢', '➡️', '😋']},
+      glow: 'yellow',
+    },
+    {
+      text: 'KUNYAH 2 BIJI|SEHARI JE|SEBOTOL 60 BIJI|TAHAN SEBULAN|DAN HALAL',
+      colors: {'2': 'orange', '60': 'orange', HALAL: 'green'},
+      visual: {type: 'counter', to: 60, color: 'orange'},
+      label: '2 BIJI SEHARI • HALAL',
+      glow: 'orange',
+    },
+    {
+      text: 'NAK JAGA HORMON|DAN TENAGA|JANGKA PANJANG|TENGOK LINK|DEKAT BAWAH|HARGA TENGAH TURUN|SEBAB SALE',
+      colors: {LINK: 'yellow', TURUN: 'green', SALE: 'red'},
+      marker: ['LINK'],
+      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 4.0},
+      label: 'LINK DEKAT BAWAH 👇',
       glow: 'yellow',
     },
   ],

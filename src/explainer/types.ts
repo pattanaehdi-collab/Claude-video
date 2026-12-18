@@ -44,7 +44,8 @@ export type Visual =
    * 'three-ingredients' (retinol, peptide, bakuchiol badges), dry shampoo: 'oily-hair',
    * 'scalp-sebum', 'tudung-tired', 'phone-invite', 'shy-face', 'spray-30cm', 'fingertip-massage',
    * 'no-residue', eye (lutein): 'eye-floaters', 'eye-screen' (red dry eye + phone/laptop),
-   * 'eye-glare' (squint at the sun), 'blur-center' (blurry spot over a face and text).
+   * 'eye-glare' (squint at the sun), 'blur-center' (blurry spot over a face and text), men: 'man-boobs', 'belly-fat',
+   * 'saggy-arm'.
    */
   | {type: 'illustration'; name: IllustrationName};
 
@@ -88,6 +89,10 @@ export type ExplainerConfig = {
   /** Background music in public/ (optional) */
   music?: string;
   musicVolume?: number;
+  /** Black square outline framing the picture for the whole video (subtitles sit above it) */
+  frameBox?: boolean;
+  /** 2D presenter (black blazer, yellow tee) in the bottom-right corner, talking with the voice */
+  presenter?: boolean;
   /** Reading speed used when there is no voiceover (words per second) */
   wordsPerSecond?: number;
   scenes: Scene[];

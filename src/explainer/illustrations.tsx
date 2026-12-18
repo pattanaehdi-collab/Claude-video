@@ -23,6 +23,7 @@ import {
   popAt,
   wordAt,
 } from './icons';
+import {BellyFat, ManBoobs, SaggyArm} from './icons-men';
 import {BlurCenter, Eye, Floaters, PainLines} from './icons-eye';
 import {Clock, FingertipMassage, Hearts, NoResidue, OilyHair, PhoneChat, ScalpSebum, SprayDemo} from './icons-hair';
 
@@ -760,6 +761,13 @@ const BlurScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   );
 };
 
+/* ───── men's health (shilajit) scenes ───── */
+
+const Jiggly: React.FC<{children: React.ReactNode; rot?: number}> = ({children, rot = 0}) => {
+  const {frame, fps} = useT();
+  return <div style={{filter: SHADOW, transform: `scale(${pop(frame, fps)}) rotate(${rot}deg)`}}>{children}</div>;
+};
+
 export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' | 'week-1' | 'week-2' | 'week-3' | 'week-4' | 'creaky-knee'
   | 'elders-collagen'
   | 'week-1-moist'
@@ -783,7 +791,10 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'eye-floaters'
   | 'eye-screen'
   | 'eye-glare'
-  | 'blur-center';
+  | 'blur-center'
+  | 'man-boobs'
+  | 'belly-fat'
+  | 'saggy-arm';
 
 export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = ({name, ctx}) => {
   switch (name) {
@@ -845,6 +856,12 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <MassageScene ctx={ctx} />;
     case 'no-residue':
       return <NoResidueScene ctx={ctx} />;
+    case 'man-boobs':
+      return <Jiggly><ManBoobs size={430} /></Jiggly>;
+    case 'belly-fat':
+      return <Jiggly><BellyFat size={430} /></Jiggly>;
+    case 'saggy-arm':
+      return <Jiggly rot={-3}><SaggyArm size={460} /></Jiggly>;
     case 'eye-floaters':
       return <EyeFloaters ctx={ctx} />;
     case 'eye-screen':

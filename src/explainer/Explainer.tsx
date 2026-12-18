@@ -8,6 +8,7 @@ import {SafeZoneOverlay} from '../components/SafeZoneOverlay';
 import type {SfxCue} from '../types';
 import {KaraokeTitle} from './KaraokeTitle';
 import {Newsprint} from './Newsprint';
+import {Presenter} from './icons-men';
 import {Badge, VisualView, type VisualCtx} from './visuals';
 import {BLUE, CREAM, HARD_SHADOW, INK, MONO_FONT, color} from './theme';
 import {buildTimeline} from './timing';
@@ -26,6 +27,10 @@ const TITLE_BOTTOM = 760;
 const TITLE_BOTTOM_TALL = 700;
 const VISUAL_CENTER_Y = 1020;
 const LABEL_TOP = 1310;
+/** frameBox layout: black square around the picture; subtitles sit above it. */
+const BOX = 760;
+const BOX_TOP = VISUAL_CENTER_Y - BOX / 2;
+const TITLE_BOTTOM_BOXED = BOX_TOP - 30;
 
 const Glow: React.FC<{c: string}> = ({c}) => {
   const frame = useCurrentFrame();
@@ -47,7 +52,7 @@ const Glow: React.FC<{c: string}> = ({c}) => {
   );
 };
 
-const SceneView: React.FC<{ts: TimedScene; maxWords: number}> = ({ts, maxWords}) => {
+const SceneView: React.FC<{ts: TimedScene; maxWords: number; boxed: boolean}> = ({ts, maxWords, boxed}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const {scene} = ts;
@@ -71,7 +76,7 @@ const SceneView: React.FC<{ts: TimedScene; maxWords: number}> = ({ts, maxWords})
     <AbsoluteFill>
       <Glow c={color(scene.glow, '#9AA3B5')} />
       <div
-        style={{position: 'absolute', bottom: HEIGHT - (scene.visual?.type === 'product' || scene.visual?.type === 'clip' || scene.visual?.type === 'meter' ? TITLE_BOTTOM_TALL : TITLE_BOTTOM), left: SAFE.left, right: SAFE.left, display: 'flex', justifyContent: 'center', alignItems: 'flex-end'}}
+        style={{position: 'absolute', bottom: HEIGHT - (boxed ? TITLE_BOTTOM_BOXED : scene.visual?.type === 'product' || scene.visual?.type === 'clip' || scene.visual?.type === 'meter' ? TITLE_BOTTOM_TALL : TITLE_BOTTOM), left: SAFE.left, right: SAFE.left, display: 'flex', justifyContent: 'center', alignItems: 'flex-end'}}
       >
         <KaraokeTitle lines={ts.lines} colors={scene.colors} marker={scene.marker} maxWords={maxWords} />
       </div>
@@ -88,7 +93,9 @@ const SceneView: React.FC<{ts: TimedScene; maxWords: number}> = ({ts, maxWords})
             justifyContent: 'center',
           }}
         >
-          <VisualView v={scene.visual} ctx={ctx} />
+          <div style={{transform: boxed ? 'scale(0.84)' : undefined}}>
+            <VisualView v={scene.visual} ctx={ctx} />
+          </div>
         </div>
       ) : null}
       {scene.label ? (
@@ -188,6 +195,22 @@ const Chrome: React.FC<{brand: string; disclaimer?: string}> = ({brand, disclaim
   );
 };
 
+/** The presenter in the bottom-right corner; his mouth moves while a word is being spoken. */
+const PresenterLayer: React.FC<{timeline: TimedScene[]; captions: Caption[] | null}> = ({timeline, captions}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const ms = (frame / fps) * 1000;
+  const speaking = captions
+    ? captions.some((c) => ms >= c.startMs && ms <= c.endMs + 60)
+    : timeline.some((t) => ms >= t.startMs + t.spokenStartMs && ms <= t.startMs + t.spokenEndMs + 200);
+  const talk = speaking ? 0.35 + 0.65 * Math.abs(Math.sin(frame * 0.9)) : 0;
+  return (
+    <div style={{position: 'absolute', right: 0, bottom: -20}}>
+      <Presenter size={330} talk={talk} />
+    </div>
+  );
+};
+
 /** Sound cues derived from the scenes: pop on every cut, click on stamps, ding when a counter lands. */
 const buildSfx = (timeline: TimedScene[]): SfxCue[] => {
   const cues: SfxCue[] = [];
@@ -219,10 +242,24 @@ export const makeExplainer = (config: ExplainerConfig) => {
         <Newsprint />
         {timeline.map((ts) => (
           <Sequence key={ts.index} from={f(ts.startMs)} durationInFrames={Math.max(1, f(ts.endMs) - f(ts.startMs))} name={`Rajah ${ts.index + 1}`}>
-            <SceneView ts={ts} maxWords={config.maxWordsPerChunk ?? 3} />
+            <SceneView ts={ts} maxWords={config.maxWordsPerChunk ?? 3} boxed={!!config.frameBox} />
           </Sequence>
         ))}
+        {config.frameBox ? (
+          <div
+            style={{
+              position: 'absolute',
+              left: (WIDTH - BOX) / 2,
+              top: BOX_TOP,
+              width: BOX,
+              height: BOX,
+              border: `8px solid ${INK}`,
+              boxSizing: 'border-box',
+            }}
+          />
+        ) : null}
         <Chrome brand={config.brand} disclaimer={config.disclaimer} />
+        {config.presenter ? <PresenterLayer timeline={timeline} captions={captions} /> : null}
         {config.voiceover && captions ? <Audio src={staticFile(config.voiceover)} /> : null}
         {config.music ? <Audio src={staticFile(config.music)} volume={config.musicVolume ?? 0.12} loop /> : null}
         <SoundEffects cues={sfx} />
