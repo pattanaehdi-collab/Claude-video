@@ -81,6 +81,36 @@ const PATHS: Record<IconName, string[]> = {
   ],
   building: ['M22 92 L22 14 L78 14 L78 92', 'M12 92 L88 92', 'M34 28 L42 28 M58 28 L66 28 M34 44 L42 44 M58 44 L66 44 M34 60 L42 60 M58 60 L66 60', 'M44 92 L44 76 L56 76 L56 92'],
   battery: ['M10 30 L82 30 L82 70 L10 70 Z', 'M82 42 L90 42 L90 58 L82 58', 'M18 38 L30 38 L30 62 L18 62 Z'],
+  chest: [
+    'M14 92 L14 30 C14 20 24 16 34 16 L66 16 C76 16 86 20 86 30 L86 92',
+    'M26 24 C36 20 44 22 50 28 C56 22 64 20 74 24',
+    'M50 32 L50 48',
+    'M20 50 C20 74 46 76 48 56',
+    'M52 56 C54 76 80 74 80 50',
+    'M34 64 L35 64 M65 64 L66 64',
+  ],
+  belly: [
+    'M24 10 L24 30 C8 46 10 76 30 84 L70 84 C90 76 92 46 76 30 L76 10',
+    'M24 30 L76 30',
+    'M50 58 C48 60 48 62 50 64',
+    'M28 84 L28 94 M72 84 L72 94 M28 88 L72 88',
+  ],
+  thinArm: [
+    'M8 76 L44 76 C52 76 56 72 58 66 L64 40',
+    'M8 88 L50 88 C62 88 70 82 72 72 L76 42',
+    'M60 40 C58 30 62 24 70 24 C78 24 82 30 80 42 Z',
+    'M30 70 C34 66 40 66 44 70',
+  ],
+  tired: [
+    'M40 64 L96 64',
+    'M90 64 L90 94',
+    'M50 52 A11 11 0 1 1 72 52 A11 11 0 1 1 50 52',
+    'M28 80 C22 56 32 40 50 46',
+    'M42 60 L80 60',
+    'M28 80 L46 80 L46 94',
+    'M12 94 L12 62 M12 80 L28 80',
+    'M76 10 L88 10 L76 24 L88 24 M90 28 L96 28 L90 36 L96 36',
+  ],
   fish: ['M10 50 C26 26 62 24 80 50 C62 76 26 74 10 50 Z', 'M80 50 L94 34 L94 66 Z', 'M28 44 L29 44', 'M46 36 C52 44 52 56 46 64'],
   calendar: ['M12 22 L88 22 L88 90 L12 90 Z', 'M12 40 L88 40', 'M30 10 L30 30', 'M70 10 L70 30'],
 };
@@ -92,7 +122,9 @@ export const NeonIcon: React.FC<{
   /** frame offset (relative to the current Sequence) when the icon starts drawing */
   delay?: number;
   fill?: string;
-}> = ({name, size, color, delay = 0, fill = 'rgba(0,0,0,0.28)'}) => {
+  /** drawn on a light (white) card: thicker line, soft shadow instead of a glow, no white core */
+  flat?: boolean;
+}> = ({name, size, color, delay = 0, fill = 'rgba(0,0,0,0.28)', flat = false}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const draw = interpolate(frame - delay, [0, 14], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -105,7 +137,7 @@ export const NeonIcon: React.FC<{
       height={size}
       style={{
         overflow: 'visible',
-        filter: glow(color, size / 220),
+        filter: flat ? `drop-shadow(0 4px 10px ${color}55)` : glow(color, size / 220),
         transform: `scale(${interpolate(pop, [0, 1], [0.6, 1])})`,
         opacity: Math.min(1, draw * 3) * flicker,
       }}
@@ -117,7 +149,7 @@ export const NeonIcon: React.FC<{
           pathLength={1}
           fill={i === 0 && /Z\s*$/.test(d) ? fill : 'none'}
           stroke={i === 0 ? color : color}
-          strokeWidth={4.2}
+          strokeWidth={flat ? 6 : 4.2}
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeDasharray={1}
@@ -131,7 +163,7 @@ export const NeonIcon: React.FC<{
           d={d}
           pathLength={1}
           fill="none"
-          stroke="rgba(255,255,255,0.55)"
+          stroke={flat ? 'transparent' : 'rgba(255,255,255,0.55)'}
           strokeWidth={1.4}
           strokeLinecap="round"
           strokeLinejoin="round"

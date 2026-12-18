@@ -44,7 +44,11 @@ export type IconName =
   | 'man'
   | 'sun'
   | 'building'
-  | 'battery';
+  | 'battery'
+  | 'chest'
+  | 'belly'
+  | 'thinArm'
+  | 'tired';
 
 /** Positions are the CENTRE of the element in 1080x1920 pixels. */
 export type S2Item =
@@ -54,7 +58,8 @@ export type S2Item =
   | {type: 'counter'; x: number; y: number; from: number; to: number; atMs: number; durMs: number; caption?: string; color?: string}
   | {type: 'follow'; atMs: number; handle?: string}
   /** still picture (path under public/) in a white rounded frame; pops in, optional label under it */
-  | {type: 'image'; src: string; x: number; y: number; w: number; h: number; atMs: number; endMs?: number; label?: string; tilt?: number};
+  /** picture card: a still (src, path under public/) or one of our own icons (icon) drawn on a white card; optional red stamp */
+  | {type: 'image'; src?: string; icon?: IconName; iconColor?: string; stamp?: string; x: number; y: number; w: number; h: number; atMs: number; endMs?: number; label?: string; tilt?: number};
 
 export type S2Scene = {
   startMs: number;

@@ -15,7 +15,7 @@ const GOLD = '#FFD26A';
 const GREEN = '#7CFF6B';
 const RED = '#FF4D6D';
 
-/** Hook pictures (cropped from the user's reference screenshots, public/hook/). */
+/** Hook pictures: our own line icons on white cards with a LOW T stamp. */
 const HOOK_W = 780;
 const HOOK_H = 566;
 
@@ -28,10 +28,10 @@ const scenes: S2Scene[] = [
     video: 'none',
     items: [
       {type: 'pill', text: 'Low testosterone', x: 540, y: 330, atMs: 0, color: RED, size: 46},
-      {type: 'image', src: 'hook/lowt-1.png', x: 540, y: 760, w: HOOK_W, h: HOOK_H, atMs: 0, endMs: 1450, label: 'Gynecomastia', tilt: -2},
-      {type: 'image', src: 'hook/lowt-2.png', x: 540, y: 760, w: HOOK_W, h: HOOK_H, atMs: 1450, endMs: 2150, label: 'Perut boroi', tilt: 2},
-      {type: 'image', src: 'hook/lowt-3.png', x: 540, y: 760, w: HOOK_W, h: HOOK_H, atMs: 2150, endMs: 2750, label: 'Otot susut', tilt: -2},
-      {type: 'image', src: 'hook/lowt-4.png', x: 540, y: 760, w: HOOK_W, h: HOOK_H, atMs: 2750, label: 'Badan lesu', tilt: 2},
+      {type: 'image', icon: 'chest', iconColor: '#e8543e', stamp: 'LOW T', x: 540, y: 760, w: HOOK_W, h: HOOK_H, atMs: 0, endMs: 1450, label: 'Gynecomastia', tilt: -2},
+      {type: 'image', icon: 'belly', iconColor: '#e8873e', stamp: 'LOW T', x: 540, y: 760, w: HOOK_W, h: HOOK_H, atMs: 1450, endMs: 2150, label: 'Perut boroi', tilt: 2},
+      {type: 'image', icon: 'thinArm', iconColor: '#2f8f83', stamp: 'LOW T', x: 540, y: 760, w: HOOK_W, h: HOOK_H, atMs: 2150, endMs: 2750, label: 'Otot susut', tilt: -2},
+      {type: 'image', icon: 'tired', iconColor: '#c2367a', stamp: 'LOW T', x: 540, y: 760, w: HOOK_W, h: HOOK_H, atMs: 2750, label: 'Badan lesu', tilt: 2},
     ],
   },
   // 2. "Ramai lelaki tak sedar, testosterone menurun tu ada kaitan dengan badan kurang vitamin D."

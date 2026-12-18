@@ -218,7 +218,36 @@ export const SceneItem: React.FC<{item: S2Item; theme: Theme; sceneStartMs: numb
               transform: `scale(${interpolate(pop, [0, 1], [0.6, 1])}) rotate(${(item.tilt ?? 0) * pop}deg)`,
             }}
           >
-            <Img src={staticFile(item.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+            {item.src ? (
+              <Img src={staticFile(item.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+            ) : (
+              <div style={{width: '100%', height: '100%', background: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative'}}>
+                {item.icon ? (
+                  <NeonIcon name={item.icon} size={Math.min(item.w, item.h) * 0.78} color={item.iconColor ?? '#2b3a67'} delay={delay} fill="rgba(255,190,150,0.35)" flat />
+                ) : null}
+                {item.stamp ? (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      right: 30,
+                      bottom: 34,
+                      transform: `rotate(-10deg) scale(${interpolate(spring({frame: frame - delay - 6, fps, config: {damping: 9, stiffness: 220}}), [0, 1], [2.2, 1])})`,
+                      opacity: frame - delay >= 6 ? 0.92 : 0,
+                      border: '7px solid #e8283e',
+                      borderRadius: 10,
+                      padding: '2px 18px',
+                      color: '#e8283e',
+                      fontFamily,
+                      fontWeight: 900,
+                      fontSize: 64,
+                      letterSpacing: 2,
+                    }}
+                  >
+                    {item.stamp}
+                  </div>
+                ) : null}
+              </div>
+            )}
           </div>
           {item.label ? <NeonPill text={item.label} color={theme.accent} delay={delay + 3} size={54} /> : null}
         </div>
