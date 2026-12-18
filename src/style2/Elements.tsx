@@ -216,6 +216,7 @@ export const SceneItem: React.FC<{item: S2Item; theme: Theme; sceneStartMs: numb
               border: '12px solid #ffffff',
               boxShadow: `0 0 0 4px ${theme.glow}, 0 0 50px ${theme.glow}99, 0 24px 60px rgba(0,0,0,0.55)`,
               transform: `scale(${interpolate(pop, [0, 1], [0.6, 1])}) rotate(${(item.tilt ?? 0) * pop}deg)`,
+              position: 'relative',
             }}
           >
             {item.src ? (
@@ -225,7 +226,9 @@ export const SceneItem: React.FC<{item: S2Item; theme: Theme; sceneStartMs: numb
                 {item.icon ? (
                   <NeonIcon name={item.icon} size={Math.min(item.w, item.h) * 0.78} color={item.iconColor ?? '#2b3a67'} delay={delay} fill="rgba(255,190,150,0.35)" flat />
                 ) : null}
-                {item.stamp ? (
+              </div>
+            )}
+            {item.stamp ? (
                   <div
                     style={{
                       position: 'absolute',
@@ -246,8 +249,6 @@ export const SceneItem: React.FC<{item: S2Item; theme: Theme; sceneStartMs: numb
                     {item.stamp}
                   </div>
                 ) : null}
-              </div>
-            )}
           </div>
           {item.label ? <NeonPill text={item.label} color={theme.accent} delay={delay + 3} size={54} /> : null}
         </div>
