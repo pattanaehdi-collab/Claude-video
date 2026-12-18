@@ -103,8 +103,8 @@ export const Root: React.FC = () => (
       defaultProps={{
         ...defaultProps,
         planId: 'k2d3',
-        audioSrc: 'vo/k2d3-pendek-rizq-take1-1.2x.mp3',
-        captionsFile: 'vo/k2d3-pendek-rizq-take1-1.2x.captions.json',
+        audioSrc: 'vo/k2d3-pendek-rizq-take1-hook1x.mp3',
+        captionsFile: 'vo/k2d3-pendek-rizq-take1-hook1x.captions.json',
       }}
       calculateMetadata={calculateVoiceoverMetadata}
     />
