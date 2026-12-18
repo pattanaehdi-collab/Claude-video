@@ -4,10 +4,10 @@ import type {ExplainerConfig} from './types';
  * CURRENT EXPLAINER: Careleaf Shilajit Gummies (1000mg, with Ashwagandha, sugar free, 60 gummies).
  * Audience: men. Owner's script, shortened to ~55 s at the owner's request; line 9 product name
  * fixed by the owner. Layout asked by the owner: black square frame + 2D presenter bottom-right.
- * DRAFT: no voiceover yet (auto timing). Not yet checked against the back label: "80 mineral",
+ * Not yet checked against the back label: "80 mineral",
  * "Habbatussauda", "2 biji sehari".
  *
- * VOICEOVER (to generate):
+ * VOICEOVER (public/explainer/careleaf-shilajit/voiceover.txt):
  *   Ini low testosterone. Ini low testosterone. Dan ini pun low testosterone.
  *   Ramai lelaki tak perasan testosterone jatuh ni berkait rapat dengan stress harian dan badan kurang mineral penting.
  *   Buat dua tiga kerja, tidur tak cukup, makan banyak processed food.
@@ -31,6 +31,9 @@ export const EXPLAINER: ExplainerConfig = {
   wordsPerSecond: 3.8,
   frameBox: true,
   presenter: true,
+
+  voiceover: 'explainer/careleaf-shilajit/voiceover.mp3',
+  captions: 'explainer/careleaf-shilajit/captions.json',
 
   scenes: [
     {

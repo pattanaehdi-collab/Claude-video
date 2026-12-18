@@ -1,5 +1,6 @@
 import React, {useMemo} from 'react';
 import type {Caption} from '@remotion/captions';
+import {useAudioData} from '@remotion/media-utils';
 import {AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {fontFamily} from '../fonts';
 import {HEIGHT, SAFE, WIDTH} from '../safe-zone';
@@ -195,20 +196,44 @@ const Chrome: React.FC<{brand: string; disclaimer?: string}> = ({brand, disclaim
   );
 };
 
-/** The presenter in the bottom-right corner; his mouth moves while a word is being spoken. */
-const PresenterLayer: React.FC<{timeline: TimedScene[]; captions: Caption[] | null}> = ({timeline, captions}) => {
+/** Loudness (0..1) of the voiceover around the current frame, read from the audio samples. */
+const useVoiceLevel = (src: string) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const audio = useAudioData(staticFile(src));
+  return useMemo(() => {
+    if (!audio) return 0;
+    const wave = audio.channelWaveforms[0];
+    const win = Math.round(audio.sampleRate / fps);
+    const start = Math.round((frame / fps) * audio.sampleRate);
+    let sum = 0;
+    let n = 0;
+    for (let i = Math.max(0, start - win / 2); i < Math.min(wave.length, start + win); i++) {
+      sum += wave[i] * wave[i];
+      n++;
+    }
+    const rms = n ? Math.sqrt(sum / n) : 0;
+    // speech after loudnorm sits around 0.05-0.25 RMS; below ~0.02 is silence between words
+    return interpolate(rms, [0.02, 0.16], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  }, [audio, frame, fps]);
+};
+
+const PresenterBox: React.FC<{talk: number}> = ({talk}) => (
+  <div style={{position: 'absolute', right: 0, bottom: -20}}>
+    <Presenter size={330} talk={talk} />
+  </div>
+);
+
+/** Presenter whose mouth follows the loudness of the voiceover (lip sync). */
+const PresenterVoice: React.FC<{src: string}> = ({src}) => <PresenterBox talk={useVoiceLevel(src)} />;
+
+/** Presenter for drafts without a voiceover: mouth flaps while a line would be spoken. */
+const PresenterDraft: React.FC<{timeline: TimedScene[]}> = ({timeline}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const ms = (frame / fps) * 1000;
-  const speaking = captions
-    ? captions.some((c) => ms >= c.startMs && ms <= c.endMs + 60)
-    : timeline.some((t) => ms >= t.startMs + t.spokenStartMs && ms <= t.startMs + t.spokenEndMs + 200);
-  const talk = speaking ? 0.35 + 0.65 * Math.abs(Math.sin(frame * 0.9)) : 0;
-  return (
-    <div style={{position: 'absolute', right: 0, bottom: -20}}>
-      <Presenter size={330} talk={talk} />
-    </div>
-  );
+  const speaking = timeline.some((t) => ms >= t.startMs + t.spokenStartMs && ms <= t.startMs + t.spokenEndMs + 200);
+  return <PresenterBox talk={speaking ? 0.35 + 0.65 * Math.abs(Math.sin(frame * 0.9)) : 0} />;
 };
 
 /** Sound cues derived from the scenes: pop on every cut, click on stamps, ding when a counter lands. */
@@ -259,7 +284,9 @@ export const makeExplainer = (config: ExplainerConfig) => {
           />
         ) : null}
         <Chrome brand={config.brand} disclaimer={config.disclaimer} />
-        {config.presenter ? <PresenterLayer timeline={timeline} captions={captions} /> : null}
+        {config.presenter ? (
+          config.voiceover && captions ? <PresenterVoice src={config.voiceover} /> : <PresenterDraft timeline={timeline} />
+        ) : null}
         {config.voiceover && captions ? <Audio src={staticFile(config.voiceover)} /> : null}
         {config.music ? <Audio src={staticFile(config.music)} volume={config.musicVolume ?? 0.12} loop /> : null}
         <SoundEffects cues={sfx} />

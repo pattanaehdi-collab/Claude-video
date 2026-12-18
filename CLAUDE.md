@@ -16,6 +16,7 @@ re-rendered. The new video's assets go in `public/explainer/<produk>/`.
 - **Subtitles:** at most 3 words on screen at a time. Use `|` in `text` to break at natural phrases
   (`'BRO PERASAN TAK|RAMBUT GUGUR|PENUH SIKAT?'`). `text` must match the spoken words.
 - **Subtitle position:** just above the picture (`TITLE_BOTTOM` 760 in `Explainer.tsx`, 700 for product/clip/meter scenes).
+- **Frame box + presenter (optional, used for Shilajit):** `frameBox: true` draws a black square around the picture; `presenter: true` adds the 2D man (black blazer, yellow tee) bottom-right, his mouth driven by the voiceover loudness.
 - **Background:** cream with the newsprint texture (`Newsprint.tsx`). Don't go back to the grid.
 - **Owner's footage:** if the owner sends product footage, show it muted with `{type: 'clip', width: 500,
   height: 600, startFrom: <s>}` in the product scenes, choosing the seconds where the label is clear.
