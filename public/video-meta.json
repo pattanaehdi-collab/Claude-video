@@ -1,6 +1,6 @@
 {
   "width": 720,
   "height": 1280,
-  "fps": 24,
+  "fps": 24.0,
   "durationInSeconds": 8.042667
 }

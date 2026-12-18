@@ -1,128 +1,149 @@
 [
   {
-    "text": "Makcik,",
-    "startMs": 520,
-    "endMs": 1260,
-    "timestampMs": 700,
-    "confidence": 0.976715
-  },
-  {
-    "text": " saya",
-    "startMs": 1260,
-    "endMs": 1460,
-    "timestampMs": 1340,
-    "confidence": 0.969428
-  },
-  {
-    "text": " nak",
-    "startMs": 1460,
-    "endMs": 1610,
-    "timestampMs": 1500,
-    "confidence": 0.991906
-  },
-  {
-    "text": " pesan",
-    "startMs": 1610,
-    "endMs": 1860,
-    "timestampMs": 1700,
-    "confidence": 0.574625
-  },
-  {
-    "text": " mie",
-    "startMs": 1860,
-    "endMs": 2010,
-    "timestampMs": 1960,
-    "confidence": 0.708665
-  },
-  {
-    "text": " goreng",
-    "startMs": 2010,
-    "endMs": 2310,
-    "timestampMs": 2140,
-    "confidence": 0.972602
-  },
-  {
-    "text": " mamak",
-    "startMs": 2310,
-    "endMs": 2640,
-    "timestampMs": 2440,
-    "confidence": 0.820594
-  },
-  {
-    "text": " dua",
-    "startMs": 2640,
-    "endMs": 2800,
-    "timestampMs": 2780,
-    "confidence": 0.408266
-  },
-  {
-    "text": " bungkus.",
-    "startMs": 2800,
-    "endMs": 3480,
-    "timestampMs": 2980,
-    "confidence": 0.996675
-  },
-  {
-    "text": " Okey,",
-    "startMs": 3480,
-    "endMs": 4190,
-    "timestampMs": 3980,
-    "confidence": 0.714741
-  },
-  {
-    "text": " baik.",
-    "startMs": 4190,
-    "endMs": 4880,
-    "timestampMs": 4280,
-    "confidence": 0.975208
-  },
-  {
-    "text": " Kenapa",
-    "startMs": 4880,
-    "endMs": 5160,
-    "timestampMs": 4960,
-    "confidence": 0.514674
-  },
-  {
-    "text": " lelaki",
-    "startMs": 5160,
-    "endMs": 5500,
-    "timestampMs": 5260,
-    "confidence": 0.960382
+    "text": "Farhan,",
+    "startMs": 738,
+    "endMs": 1232,
+    "timestampMs": 738,
+    "confidence": null
   },
   {
     "text": " kau",
-    "startMs": 5500,
-    "endMs": 5640,
-    "timestampMs": 5580,
-    "confidence": 0.985282
+    "startMs": 1232,
+    "endMs": 1479,
+    "timestampMs": 1232,
+    "confidence": null
   },
   {
-    "text": " rambut",
-    "startMs": 5640,
-    "endMs": 5960,
-    "timestampMs": 5680,
-    "confidence": 0.974416
+    "text": " bagi",
+    "startMs": 1479,
+    "endMs": 1788,
+    "timestampMs": 1479,
+    "confidence": null
   },
   {
-    "text": " macam",
-    "startMs": 5960,
-    "endMs": 6240,
-    "timestampMs": 6060,
-    "confidence": 0.952574
+    "text": " Mak",
+    "startMs": 1788,
+    "endMs": 2035,
+    "timestampMs": 1788,
+    "confidence": null
   },
   {
-    "text": " Maggie",
-    "startMs": 6240,
-    "endMs": 6570,
-    "timestampMs": 6400,
-    "confidence": 0.927101
+    "text": " masa",
+    "startMs": 2035,
+    "endMs": 2344,
+    "timestampMs": 2035,
+    "confidence": null
   },
   {
-    "text": " ni?",
-    "startMs": 6570,
-    "endMs": 6920,
-    "timestampMs": 6600,
-    "confidence": 0.512903
+    "text": " 3",
+    "startMs": 2344,
+    "endMs": 2467,
+    "timestampMs": 2344,
+    "confidence": null
+  },
+  {
+    "text": " bulan,",
+    "startMs": 2467,
+    "endMs": 2900,
+    "timestampMs": 2467,
+    "confidence": null
+  },
+  {
+    "text": " Mak",
+    "startMs": 2900,
+    "endMs": 3147,
+    "timestampMs": 2900,
+    "confidence": null
+  },
+  {
+    "text": " tolong",
+    "startMs": 3147,
+    "endMs": 3579,
+    "timestampMs": 3147,
+    "confidence": null
+  },
+  {
+    "text": " suaian",
+    "startMs": 3579,
+    "endMs": 4011,
+    "timestampMs": 3579,
+    "confidence": null
+  },
+  {
+    "text": " cantik",
+    "startMs": 4011,
+    "endMs": 4444,
+    "timestampMs": 4011,
+    "confidence": null
+  },
+  {
+    "text": " balik.",
+    "startMs": 4444,
+    "endMs": 5026,
+    "timestampMs": 4444,
+    "confidence": null
+  },
+  {
+    "text": " Baik",
+    "startMs": 5410,
+    "endMs": 5679,
+    "timestampMs": 5410,
+    "confidence": null
+  },
+  {
+    "text": " Mak",
+    "startMs": 5679,
+    "endMs": 5894,
+    "timestampMs": 5679,
+    "confidence": null
+  },
+  {
+    "text": " Senah,",
+    "startMs": 5894,
+    "endMs": 6270,
+    "timestampMs": 5894,
+    "confidence": null
+  },
+  {
+    "text": " saya",
+    "startMs": 6270,
+    "endMs": 6538,
+    "timestampMs": 6270,
+    "confidence": null
+  },
+  {
+    "text": " datang",
+    "startMs": 6538,
+    "endMs": 6914,
+    "timestampMs": 6538,
+    "confidence": null
+  },
+  {
+    "text": " balik",
+    "startMs": 6914,
+    "endMs": 7237,
+    "timestampMs": 6914,
+    "confidence": null
+  },
+  {
+    "text": " lepas",
+    "startMs": 7237,
+    "endMs": 7559,
+    "timestampMs": 7237,
+    "confidence": null
+  },
+  {
+    "text": " 3",
+    "startMs": 7559,
+    "endMs": 7667,
+    "timestampMs": 7559,
+    "confidence": null
+  },
+  {
+    "text": " bulan.",
+    "startMs": 7667,
+    "endMs": 8023,
+    "timestampMs": 7667,
+    "confidence": null
   }
 ]
