@@ -1,5 +1,5 @@
 import React from 'react';
-import {interpolate, spring, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
+import {Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import {fontFamily} from '../fonts';
 import {NeonIcon} from './NeonIcon';
 import {PILL_BG, glow, type Theme} from './theme';
@@ -198,6 +198,31 @@ export const SceneItem: React.FC<{item: S2Item; theme: Theme; sceneStartMs: numb
           <NeonIcon name={item.name} size={(item.size ?? 240) * ICON_SCALE} color={color} delay={delay} />
           {item.label ? <NeonPill text={item.label} color={color} delay={delay + 10} size={30} /> : null}
         </div>,
+      );
+    }
+    case 'image': {
+      // hard cut: pictures swap instantly (no fade overlap)
+      if (frame < delay || (endF !== undefined && frame >= endF)) return null;
+      const pop = spring({frame: frame - delay, fps, config: {damping: 13, stiffness: 170}});
+      return (
+        <div style={{position: 'absolute', left: item.x, top: item.y, transform: 'translate(-50%, -50%)'}}>
+        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 26}}>
+          <div
+            style={{
+              width: item.w,
+              height: item.h,
+              borderRadius: 34,
+              overflow: 'hidden',
+              border: '12px solid #ffffff',
+              boxShadow: `0 0 0 4px ${theme.glow}, 0 0 50px ${theme.glow}99, 0 24px 60px rgba(0,0,0,0.55)`,
+              transform: `scale(${interpolate(pop, [0, 1], [0.6, 1])}) rotate(${(item.tilt ?? 0) * pop}deg)`,
+            }}
+          >
+            <Img src={staticFile(item.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+          </div>
+          {item.label ? <NeonPill text={item.label} color={theme.accent} delay={delay + 3} size={54} /> : null}
+        </div>
+        </div>
       );
     }
     case 'pill':

@@ -92,5 +92,21 @@ export const Root: React.FC = () => (
       }}
       calculateMetadata={calculateVoiceoverMetadata}
     />
+    {/* K2 + D3 video: Style 2 + Rizq Khalid voice-over, take 1 at 1.2x (ElevenLabs) */}
+    <Composition
+      id="K2d3Style2"
+      component={Main2}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={30}
+      durationInFrames={1450}
+      defaultProps={{
+        ...defaultProps,
+        planId: 'k2d3',
+        audioSrc: 'vo/k2d3-pendek-rizq-take1-1.2x.mp3',
+        captionsFile: 'vo/k2d3-pendek-rizq-take1-1.2x.captions.json',
+      }}
+      calculateMetadata={calculateVoiceoverMetadata}
+    />
   </>
 );

@@ -12,6 +12,7 @@
     "render:style2": "remotion render Style2 out/final-style2.mp4",
     "render:velto": "remotion render VeltoStyle2 out/velto-style2.mp4",
     "render:vteay": "remotion render VteayStyle2 out/vteay-style2.mp4",
+    "render:k2d3": "remotion render K2d3Style2 out/k2d3-style2.mp4",
     "render:style2:safezone": "remotion render Style2 out/preview-style2-safezone.mp4 --props='{\"showSafeZone\":true}'"
   },
   "dependencies": {
