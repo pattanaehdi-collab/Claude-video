@@ -9,8 +9,8 @@ export type Callout = {
   emoji?: string;
   startMs: number;
   endMs: number;
-  /** vertical position inside the safe area: top or middle */
-  position?: 'top' | 'middle' | 'lower';
+  /** vertical position inside the safe area; 'header' = hook slot, above faces in close-ups */
+  position?: 'header' | 'top' | 'middle' | 'lower';
   color?: string;
 };
 

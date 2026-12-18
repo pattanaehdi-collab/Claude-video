@@ -60,7 +60,7 @@ const Hook: React.FC<{text: string; durationInFrames: number}> = ({text, duratio
 const CalloutView: React.FC<{c: Callout; durationInFrames: number}> = ({c, durationInFrames}) => {
   const {enter, exit, frame} = useInOut(durationInFrames);
   const top =
-    c.position === 'middle' ? SAFE.top + 420 : c.position === 'lower' ? SAFE.top + 640 : SAFE.top + 260;
+    c.position === 'header' ? SAFE.top + 40 : c.position === 'middle' ? SAFE.top + 420 : c.position === 'lower' ? SAFE.top + 640 : SAFE.top + 260;
   return (
     <div
       style={{

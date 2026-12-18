@@ -5,35 +5,36 @@ import type {EditPlan, SfxCue, Zoom} from './types';
  * Hand-tuned edit for this video. Fill this in after reading the transcript
  * (public/captions.json). Anything set here replaces the automatic version.
  */
-// Video: mamak-stall comedy skit (8s). Girl orders mee goreng, camera pans to the
-// makcik, who roasts the husband's curly blonde hair: "rambut macam Maggi".
-// Beats (ms): order 520-3480 | pan ~3300 | "Okey, baik" 3480-4880 |
-// "Kenapa..." 4880 | "Maggi" 6240 | laugh 6900-8040.
-// Graphics sit low (above captions) so they never cover the faces.
+// Video: drama dialogue about marrying Ain (8s, 720x1280, 24fps).
+// Shots: wide two-shot 0-1.4s, push-in to Mak Senah close-up 1.4-4.46s,
+// hard cut to Farhan close-up 4.46-8.04s.
+// Lines (ms): Mak 738-5026 "Farhan, kau bagi Mak masa 3 bulan, Mak tolong siapkan Ain cantik balik."
+//             Farhan 5410-8023 "Baik Mak Senah, saya datang balik lepas 3 bulan."
+// Close-ups fill the frame: 'lower' covers mouths and captions sit below the chin,
+// so callouts use the 'header' slot above the heads (free once the hook ends).
+// NOTE: "siapkan" is a guess: Whisper heard "suaian"/"So'a'in"; "Ain" is certain.
 export const MANUAL_PLAN: Partial<EditPlan> = {
-  wordFixes: {mie: 'mee', maggie: 'Maggi'},
-  hook: {text: 'Bila makcik kedai terlalu jujur 😂', startMs: 0, endMs: 3000},
+  wordFixes: {suaian: 'siapkan Ain'},
+  hook: {text: 'Nak kahwin dengan Ain? 💍', startMs: 0, endMs: 2300},
   callouts: [
-    {text: 'Mee goreng x2', emoji: '🍜', startMs: 2000, endMs: 3500, position: 'lower', color: '#FF8A00'},
-    {text: 'Rambut Maggi?!', emoji: '🍜', startMs: 6240, endMs: 8040, position: 'lower', color: '#FF2D55'},
+    {text: '3 bulan je!', emoji: '⏳', startMs: 2344, endMs: 4400, position: 'header', color: '#FF8A00'},
+    {text: 'Janji 3 bulan', emoji: '🤝', startMs: 6900, endMs: 8040, position: 'header', color: '#2ECC71'},
   ],
   zooms: [
-    {startMs: 4880, endMs: 6200, scale: 1.08, originX: 55, originY: 30},
-    {startMs: 6240, endMs: 8100, scale: 1.2, originX: 55, originY: 30},
+    {startMs: 2900, endMs: 4440, scale: 1.1, originX: 50, originY: 30},
+    {startMs: 5410, endMs: 8100, scale: 1.08, originX: 50, originY: 30},
   ],
-  keywords: ['mee', 'goreng', 'mamak', 'maggi', 'rambut'],
+  keywords: ['3', 'bulan', 'ain', 'farhan', 'cantik'],
   cta: undefined,
-  bursts: [{emoji: '😂', startMs: 6700, endMs: 8040, count: 12}],
+  bursts: [{emoji: '💍', startMs: 7300, endMs: 8040, count: 8}],
   sfx: [
     {sfx: 'impact', atMs: 0, volume: 0.45},
-    {sfx: 'pop', atMs: 2000, volume: 0.6},
-    {sfx: 'pop', atMs: 2640, volume: 0.45},
-    {sfx: 'whoosh', atMs: 3150, volume: 0.4},
-    {sfx: 'click', atMs: 4190, volume: 0.5},
-    {sfx: 'riser', atMs: 5050, volume: 0.25},
-    {sfx: 'impact', atMs: 6240, volume: 0.6},
-    {sfx: 'boing', atMs: 6300, volume: 0.55},
-    {sfx: 'sparkle', atMs: 6900, volume: 0.3},
+    {sfx: 'pop', atMs: 2344, volume: 0.6},
+    {sfx: 'riser', atMs: 3000, volume: 0.2},
+    {sfx: 'whoosh', atMs: 4380, volume: 0.45},
+    {sfx: 'pop', atMs: 6900, volume: 0.5},
+    {sfx: 'ding', atMs: 7559, volume: 0.45},
+    {sfx: 'sparkle', atMs: 7600, volume: 0.3},
   ],
 };
 
