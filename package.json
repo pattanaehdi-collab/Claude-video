@@ -6,9 +6,11 @@
   "scripts": {
     "studio": "remotion studio",
     "sfx": "python3 scripts/generate_sfx.py",
-    "transcribe": "node scripts/transcribe.mjs",
+    "transcribe": "python3 scripts/transcribe_sherpa.py",
     "render": "remotion render Main out/final.mp4",
-    "render:safezone": "remotion render Main out/preview-safezone.mp4 --props='{\"showSafeZone\":true}'"
+    "render:safezone": "remotion render Main out/preview-safezone.mp4 --props='{\"showSafeZone\":true}'",
+    "transcribe:cpp": "node scripts/transcribe.mjs",
+    "setup:models": "bash scripts/setup_models.sh"
   },
   "dependencies": {
     "@remotion/captions": "^4.0.549",

@@ -4,11 +4,14 @@ Vertical 1080×1920 edit built with [Remotion](https://remotion.dev), safe for *
 
 ## Pipeline
 1. Put the source video at `public/input.mp4`.
-2. `npm install`
-3. `npm run transcribe`: local whisper.cpp (`large-v3-turbo`, Bahasa Melayu) → `public/captions.json` (word-level timings) + `public/video-meta.json`.
-   Options: `-- --model medium --lang ms`
-4. (Optional) Tune the edit by hand in `src/plan.ts` → `MANUAL_PLAN` (hook text, callouts, zooms, keywords, CTA, SFX cues).
-5. `npm run studio` to preview, `npm run render:safezone` to check the safe zones, `npm run render` → `out/final.mp4`.
+2. `npm install` and `pip install -r requirements.txt` (sherpa-onnx, auto-editor, yt-dlp). FFmpeg must be on PATH.
+3. `npm run setup:models`: downloads Whisper small + Silero VAD from the k2-fsa/sherpa-onnx GitHub release `asr-models` into `.whisper/`.
+4. `npm run transcribe`: sherpa-onnx Whisper small + Silero VAD, one entry per sentence, with padding so sentence ends are never cut →
+   `public/transcript.json` + `public/transcript.srt` (per sentence), `public/captions.json` (word level), `public/video-meta.json`.
+   Options: `npm run transcribe -- path/to/video.mp4 --lang ms` (`--lang ''` = auto-detect). The old whisper.cpp path is `npm run transcribe:cpp`.
+   Note: this model has no token timestamps, so word times inside a sentence are estimated from word length.
+5. (Optional) Tune the edit by hand in `src/plan.ts` → `MANUAL_PLAN` (hook text, callouts, zooms, keywords, CTA, SFX cues).
+6. `npm run studio` to preview, `npm run render:safezone` to check the safe zones, `npm run render` → `out/final.mp4`.
 
 ## What the edit includes
 - **Captions**: TikTok-style word-by-word, active word highlighted in yellow, numbers/keywords in green.
