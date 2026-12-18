@@ -857,11 +857,11 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
     case 'no-residue':
       return <NoResidueScene ctx={ctx} />;
     case 'man-boobs':
-      return <Jiggly><ManBoobs size={430} /></Jiggly>;
+      return <Jiggly><ManBoobs size={800} /></Jiggly>;
     case 'belly-fat':
-      return <Jiggly><BellyFat size={430} /></Jiggly>;
+      return <Jiggly><BellyFat size={800} /></Jiggly>;
     case 'saggy-arm':
-      return <Jiggly rot={-3}><SaggyArm size={460} /></Jiggly>;
+      return <Jiggly rot={-3}><SaggyArm size={780} /></Jiggly>;
     case 'eye-floaters':
       return <EyeFloaters ctx={ctx} />;
     case 'eye-screen':

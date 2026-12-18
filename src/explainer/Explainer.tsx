@@ -220,7 +220,7 @@ const useVoiceLevel = (src: string) => {
 
 const PresenterBox: React.FC<{talk: number}> = ({talk}) => (
   <div style={{position: 'absolute', right: 0, bottom: -20}}>
-    <Presenter size={330} talk={talk} />
+    <Presenter size={450} talk={talk} />
   </div>
 );
 
