@@ -1,7 +1,7 @@
 # NHA K2 + D3: skrip pendek (45–60s)
 
-Dipendekkan dari skrip asal (~250 perkataan, 1:50 dengan suara Rizq) kepada ~125 perkataan.
-Jangkaan: lebih kurang **55s** pada 1.0x, atau **46s** pada 1.2x.
+Dipendekkan dari skrip asal (~250 perkataan, 1:50 dengan suara Rizq) kepada ~135 perkataan.
+Jangkaan: lebih kurang **60s** pada 1.0x, atau **50s** pada 1.2x.
 
 > Ni low testosterone. Ni pun. Yang ni pun sama.
 > Ramai lelaki tak sedar, testosterone menurun tu ada kaitan dengan badan kurang vitamin D.
