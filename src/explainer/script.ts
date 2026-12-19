@@ -1,28 +1,16 @@
 import type {ExplainerConfig} from './types';
 
 /*
- * CURRENT EXPLAINER: Careleaf Shilajit Gummies (1000mg, with Ashwagandha, sugar free, 60 gummies).
- * Audience: men. Owner's script, shortened to ~55 s at the owner's request; line 9 product name
- * fixed by the owner. Layout asked by the owner: black square frame + 2D presenter bottom-right.
- * Not yet checked against the back label: "80 mineral",
- * "Habbatussauda", "2 biji sehari".
+ * CURRENT EXPLAINER: Oxyenergy Dailybiome (botanical beverage mix, orange, with probiotics), sachets.
+ * STYLE 1 (frame box + presenter), voice Sifupat, 1.3x. Script: owner's (from a Chinese-Malaysian
+ * speaker's video) rewritten into conversational Malay at the owner's request.
+ * Not yet checked against the pack: "kelulusan KKM", "satu sachet sehari". The footage shows the
+ * powder poured into water, while the script says "koyak je terus makan".
  *
- * VOICEOVER (public/explainer/careleaf-shilajit/voiceover.txt):
- *   Ini low testosterone. Ini low testosterone. Dan ini pun low testosterone.
- *   Ramai lelaki tak perasan testosterone jatuh ni berkait rapat dengan stress harian dan badan kurang mineral penting.
- *   Buat dua tiga kerja, tidur tak cukup, makan banyak processed food.
- *   Badan cepat penat, mood swing, otot makin lembik.
- *   Ada satu mineral semula jadi yang ramai lelaki patut tahu, iaitu Shilajit.
- *   Shilajit ni kaya dengan asid fulvik dan lebih lapan puluh mineral.
- *   Mudah faham, dia bantu cas balik tenaga dalam sel badan korang.
- *   Ada kajian tunjuk Shilajit bantu sokong paras testosterone lelaki, bukan sekadar tenaga instant je.
- *   Paling senang, amalkan Careleaf Shilajit Gummies.
- *   Dalam ni ada sekali Ashwagandha dan Habbatussauda yang bantu kawal kortisol dan imun badan.
- *   Dulu orang makan Shilajit resin, tapi pahit, ramai tak boleh telan. Yang ni sedap.
- *   Kunyah dua biji sehari je. Sebotol enam puluh biji, tahan sebulan, dan halal.
- *   Nak jaga hormon dan tenaga jangka panjang, tengok link dekat bawah. Harga tengah turun sebab sale!
+ * VOICEOVER (public/explainer/oxyenergy-probiotik/voiceover.txt; brand spelled "Oksienerji" there)
  */
-const CLIP = 'explainer/careleaf-shilajit/produk.mp4';
+const BOX = 'explainer/oxyenergy-probiotik/produk.mp4';
+const SACHET = 'explainer/oxyenergy-probiotik/sachet.mp4';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -32,114 +20,107 @@ export const EXPLAINER: ExplainerConfig = {
   frameBox: true,
   presenter: true,
 
-  voiceover: 'explainer/careleaf-shilajit/voiceover.mp3',
-  captions: 'explainer/careleaf-shilajit/captions.json',
+  voiceover: 'explainer/oxyenergy-probiotik/voiceover.mp3',
+  captions: 'explainer/oxyenergy-probiotik/captions.json',
 
   scenes: [
     {
-      text: 'INI LOW|TESTOSTERONE',
-      colors: {LOW: 'red', TESTOSTERONE: 'red'},
-      visual: {type: 'illustration', name: 'man-boobs'},
+      text: 'PERUT BUNCIT|MACAM NI|PAKAI BAJU PUN|TAK CANTIK',
+      colors: {BUNCIT: 'red', CANTIK: 'red'},
+      visual: {type: 'illustration', name: 'tight-shirt'},
       glow: 'red',
       sfx: 'whoosh',
     },
     {
-      text: 'INI LOW|TESTOSTERONE',
-      colors: {LOW: 'red', TESTOSTERONE: 'red'},
-      visual: {type: 'illustration', name: 'belly-fat'},
-      glow: 'orange',
-    },
-    {
-      text: 'DAN INI PUN|LOW TESTOSTERONE',
-      colors: {LOW: 'red', TESTOSTERONE: 'red'},
-      visual: {type: 'illustration', name: 'saggy-arm'},
-      glow: 'red',
-    },
-    {
-      text: 'RAMAI LELAKI|TAK PERASAN|TESTOSTERONE JATUH NI|BERKAIT RAPAT|DENGAN STRESS HARIAN|DAN BADAN KURANG|MINERAL PENTING',
-      colors: {JATUH: 'red', STRESS: 'orange', MINERAL: 'green'},
-      marker: ['STRESS', 'HARIAN'],
-      visual: {type: 'emojiRow', items: ['🤯', '📉']},
-      glow: 'orange',
-    },
-    {
-      text: 'BUAT DUA TIGA KERJA|TIDUR TAK CUKUP|MAKAN BANYAK|PROCESSED FOOD',
-      colors: {KERJA: 'blue', TIDUR: 'purple', PROCESSED: 'orange', FOOD: 'orange'},
-      visual: {type: 'emojiRow', items: ['💼', '😴', '🍔']},
+      text: 'TAPI SEBENARNYA|NI BUKAN LEMAK|NI PERUT KEMBUNG|ATAU BLOATED',
+      colors: {LEMAK: 'gray', KEMBUNG: 'blue', BLOATED: 'blue'},
+      marker: ['BLOATED'],
+      visual: {type: 'illustration', name: 'bloated-belly'},
       glow: 'blue',
     },
     {
-      text: 'BADAN CEPAT PENAT|MOOD SWING|OTOT MAKIN LEMBIK',
-      colors: {PENAT: 'red', SWING: 'purple', LEMBIK: 'red'},
-      marker: ['LEMBIK'],
-      visual: {type: 'battery', from: 80, to: 10},
-      label: 'TENAGA',
-      glow: 'red',
-    },
-    {
-      text: 'ADA SATU MINERAL|SEMULA JADI|YANG RAMAI LELAKI|PATUT TAHU|IAITU SHILAJIT',
-      colors: {MINERAL: 'green', SHILAJIT: 'orange'},
-      marker: ['SHILAJIT'],
-      visual: {type: 'emoji', emoji: '🏔️', anim: 'float'},
-      label: 'SHILAJIT',
+      text: 'PUNCANYA SISTEM|PENCERNAAN KITA|DAH JADI PERLAHAN|MAKANAN TERSEKAT|KAT SINI',
+      colors: {PERLAHAN: 'red', TERSEKAT: 'red'},
+      marker: ['TERSEKAT'],
+      visual: {type: 'illustration', name: 'slow-gut'},
       glow: 'orange',
     },
     {
-      text: 'SHILAJIT NI KAYA|DENGAN ASID FULVIK|DAN LEBIH|80 MINERAL',
-      colors: {FULVIK: 'orange', '80': 'green', MINERAL: 'green'},
-      visual: {type: 'counter', to: 80, suffix: '+', color: 'green'},
-      label: 'MINERAL + ASID FULVIK',
-      glow: 'green',
-    },
-    {
-      text: 'MUDAH FAHAM DIA|BANTU CAS BALIK|TENAGA DALAM SEL|BADAN KORANG',
-      colors: {CAS: 'green', TENAGA: 'green'},
-      marker: ['CAS', 'BALIK'],
-      visual: {type: 'battery', from: 15, to: 95},
-      label: 'TENAGA SEL',
-      glow: 'green',
-    },
-    {
-      text: 'ADA KAJIAN TUNJUK|SHILAJIT BANTU SOKONG|PARAS TESTOSTERONE|LELAKI BUKAN SEKADAR|TENAGA INSTANT JE',
-      colors: {KAJIAN: 'blue', TESTOSTERONE: 'orange'},
-      marker: ['KAJIAN'],
-      visual: {type: 'emojiRow', items: ['📄', '🔬', '💪']},
+      text: 'ANGIN PUN TERKUMPUL|DALAM PERUT|PERUT RASA KERAS|NAK BUANG|AIR BESAR PUN|SUSAH',
+      colors: {ANGIN: 'blue', KERAS: 'red', SUSAH: 'red'},
+      visual: {type: 'emojiRow', items: ['💨', '🚽', '😣']},
       glow: 'blue',
     },
     {
-      text: 'PALING SENANG|AMALKAN CARELEAF|SHILAJIT GUMMIES',
-      colors: {CARELEAF: 'orange', SHILAJIT: 'orange', GUMMIES: 'orange'},
-      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 1.0},
-      glow: 'orange',
+      text: 'DALAM USUS KITA|ADA DUA JENIS|BAKTERIA|YANG BAIK|DAN YANG JAHAT|YANG BAIK NI|NAMANYA PROBIOTIK',
+      colors: {BAIK: 'green', JAHAT: 'purple', PROBIOTIK: 'green'},
+      marker: ['PROBIOTIK'],
+      visual: {type: 'illustration', name: 'gut-bacteria'},
+      glow: 'green',
+    },
+    {
+      text: 'KALAU BADAN KURANG|PROBIOTIK|MACAM NILAH JADINYA|PENCERNAAN TAK LANCAR|SUSAH NAK|KE TANDAS|PERUT KEMBUNG',
+      colors: {KURANG: 'red', LANCAR: 'red', KEMBUNG: 'blue'},
+      visual: {type: 'battery', from: 80, to: 12},
+      label: 'PROBIOTIK',
+      glow: 'red',
+    },
+    {
+      text: 'ADA YANG SAMPAI|NAIK JERAWAT|KAT MUKA DAN BADAN|SEBAB TOKSIN|DALAM BADAN|TAK DAPAT DIBUANG',
+      colors: {JERAWAT: 'red', TOKSIN: 'purple'},
+      marker: ['JERAWAT'],
+      visual: {type: 'illustration', name: 'acne-face'},
+      glow: 'pink',
+    },
+    {
+      text: 'SEBAB TU SESUAI|SANGAT AMALKAN|PROBIOTIK',
+      colors: {PROBIOTIK: 'green'},
+      marker: ['PROBIOTIK'],
+      visual: {type: 'emojiRow', items: ['🦠', '💚', '😊']},
+      glow: 'green',
+    },
+    {
+      text: 'SAYA PILIH|PROBIOTIK DARIPADA|OXYENERGY|DAH ADA KELULUSAN|KKM DAN HALAL',
+      colors: {OXYENERGY: 'blue', KKM: 'green', HALAL: 'green'},
+      visual: {type: 'clip', src: BOX, width: 500, height: 600, startFrom: 5.0},
+      label: 'KKM • HALAL',
+      glow: 'blue',
       sfx: 'sparkle',
     },
     {
-      text: 'DALAM NI ADA|SEKALI ASHWAGANDHA|DAN HABBATUSSAUDA|YANG BANTU KAWAL|KORTISOL DAN|IMUN BADAN',
-      colors: {ASHWAGANDHA: 'green', HABBATUSSAUDA: 'purple', IMUN: 'blue'},
-      visual: {type: 'emojiRow', items: ['🌿', '⚫', '🛡️']},
-      label: 'ASHWAGANDHA + HABBATUSSAUDA',
+      text: 'AMBIL SATU SACHET|JE SEHARI|LEPAS MAKAN|DIA DALAM BENTUK|SERBUK|KOYAK JE|TERUS MAKAN',
+      colors: {SATU: 'blue', SACHET: 'blue', SERBUK: 'orange'},
+      marker: ['LEPAS', 'MAKAN'],
+      visual: {type: 'clip', src: SACHET, width: 500, height: 600, startFrom: 0},
+      label: '1 SACHET SEHARI',
+      glow: 'blue',
+    },
+    {
+      text: 'KENAPA LEPAS MAKAN?|SEBAB LEPAS MAKAN|TAHAP ASID|DALAM PERUT|DAH TURUN',
+      colors: {ASID: 'green', TURUN: 'green'},
+      marker: ['TURUN'],
+      visual: {type: 'illustration', name: 'stomach-acid'},
       glow: 'green',
     },
     {
-      text: 'DULU ORANG MAKAN|SHILAJIT RESIN|TAPI PAHIT|RAMAI TAK|BOLEH TELAN|YANG NI SEDAP',
-      colors: {PAHIT: 'red', SEDAP: 'green'},
-      marker: ['SEDAP'],
-      visual: {type: 'emojiRow', items: ['🤢', '➡️', '😋']},
-      glow: 'yellow',
+      text: 'JADI PROBIOTIK|BOLEH DUDUK|LEBIH LAMA|DALAM USUS|LAGI LAMA|LAGI BAGUS',
+      colors: {PROBIOTIK: 'green', LAMA: 'green', BAGUS: 'green'},
+      visual: {type: 'illustration', name: 'gut-good'},
+      glow: 'green',
     },
     {
-      text: 'KUNYAH 2 BIJI|SEHARI JE|SEBOTOL 60 BIJI|TAHAN SEBULAN|DAN HALAL',
-      colors: {'2': 'orange', '60': 'orange', HALAL: 'green'},
-      visual: {type: 'counter', to: 60, color: 'orange'},
-      label: '2 BIJI SEHARI • HALAL',
+      text: 'RASA DIA|MASAM-MASAM MANIS|PERISA OREN|SEDAP|SENANG NAK MAKAN',
+      colors: {MANIS: 'pink', OREN: 'orange', SEDAP: 'green'},
+      marker: ['OREN'],
+      visual: {type: 'emojiRow', items: ['🍊', '😋', '👍']},
       glow: 'orange',
     },
     {
-      text: 'NAK JAGA HORMON|DAN TENAGA|JANGKA PANJANG|TENGOK LINK|DEKAT BAWAH|HARGA TENGAH TURUN|SEBAB SALE',
-      colors: {LINK: 'yellow', TURUN: 'green', SALE: 'red'},
+      text: 'NAK CUBA|TEKAN LINK|KAT BAWAH NI',
+      colors: {LINK: 'yellow'},
       marker: ['LINK'],
-      visual: {type: 'clip', src: CLIP, width: 500, height: 600, startFrom: 4.0},
-      label: 'LINK DEKAT BAWAH 👇',
+      visual: {type: 'clip', src: BOX, width: 500, height: 600, startFrom: 0.2},
+      label: 'LINK KAT BAWAH 👇',
       glow: 'yellow',
     },
   ],

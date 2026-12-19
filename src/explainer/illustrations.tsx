@@ -24,6 +24,7 @@ import {
   wordAt,
 } from './icons';
 import {BellyFat, ManBoobs, SaggyArm} from './icons-men';
+import {AcneFace, BloatedBelly, GutBacteria, SlowGut, StomachAcid, TightShirt} from './icons-gut';
 import {BlurCenter, Eye, Floaters, PainLines} from './icons-eye';
 import {Clock, FingertipMassage, Hearts, NoResidue, OilyHair, PhoneChat, ScalpSebum, SprayDemo} from './icons-hair';
 
@@ -768,6 +769,37 @@ const Jiggly: React.FC<{children: React.ReactNode; rot?: number}> = ({children, 
   return <div style={{filter: SHADOW, transform: `scale(${pop(frame, fps)}) rotate(${rot}deg)`}}>{children}</div>;
 };
 
+/* ───── gut (probiotic) scenes: drawn to fill the Style 1 box ───── */
+
+const GutBacteriaScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  return (
+    <Jiggly>
+      <GutBacteria size={780} badP={popAt(frame, fps, wordAt(ctx, 'JAHAT', 0.4) - 150)} />
+    </Jiggly>
+  );
+};
+
+const AcneScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {ms} = useT();
+  const at = wordAt(ctx, 'JERAWAT', 0.2);
+  return (
+    <Jiggly>
+      <AcneFace size={760} p={interpolate(ms, [at - 200, at + 1600], [0, 1], clamp)} />
+    </Jiggly>
+  );
+};
+
+const StomachAcidScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {ms} = useT();
+  const at = wordAt(ctx, 'TURUN', 0.8);
+  return (
+    <Jiggly>
+      <StomachAcid size={760} level={interpolate(ms, [at - 1200, at + 300], [1, 0.25], clamp)} />
+    </Jiggly>
+  );
+};
+
 export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' | 'week-1' | 'week-2' | 'week-3' | 'week-4' | 'creaky-knee'
   | 'elders-collagen'
   | 'week-1-moist'
@@ -794,7 +826,14 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'blur-center'
   | 'man-boobs'
   | 'belly-fat'
-  | 'saggy-arm';
+  | 'saggy-arm'
+  | 'tight-shirt'
+  | 'bloated-belly'
+  | 'slow-gut'
+  | 'gut-bacteria'
+  | 'gut-good'
+  | 'acne-face'
+  | 'stomach-acid';
 
 export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = ({name, ctx}) => {
   switch (name) {
@@ -856,6 +895,20 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <MassageScene ctx={ctx} />;
     case 'no-residue':
       return <NoResidueScene ctx={ctx} />;
+    case 'tight-shirt':
+      return <Jiggly><TightShirt size={760} /></Jiggly>;
+    case 'bloated-belly':
+      return <Jiggly><BloatedBelly size={720} /></Jiggly>;
+    case 'slow-gut':
+      return <Jiggly><SlowGut size={760} /></Jiggly>;
+    case 'gut-bacteria':
+      return <GutBacteriaScene ctx={ctx} />;
+    case 'gut-good':
+      return <Jiggly><GutBacteria size={780} goodOnly /></Jiggly>;
+    case 'acne-face':
+      return <AcneScene ctx={ctx} />;
+    case 'stomach-acid':
+      return <StomachAcidScene ctx={ctx} />;
     case 'man-boobs':
       return <Jiggly><ManBoobs size={800} /></Jiggly>;
     case 'belly-fat':

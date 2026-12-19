@@ -45,7 +45,8 @@ export type Visual =
    * 'scalp-sebum', 'tudung-tired', 'phone-invite', 'shy-face', 'spray-30cm', 'fingertip-massage',
    * 'no-residue', eye (lutein): 'eye-floaters', 'eye-screen' (red dry eye + phone/laptop),
    * 'eye-glare' (squint at the sun), 'blur-center' (blurry spot over a face and text), men: 'man-boobs', 'belly-fat',
-   * 'saggy-arm'.
+   * 'saggy-arm', gut: 'tight-shirt', 'bloated-belly', 'slow-gut', 'gut-bacteria', 'gut-good',
+   * 'acne-face', 'stomach-acid'.
    */
   | {type: 'illustration'; name: IllustrationName};
 
