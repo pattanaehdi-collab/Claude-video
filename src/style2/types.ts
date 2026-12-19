@@ -52,7 +52,9 @@ export type IconName =
   | 'deodorant'
   | 'mouth'
   | 'armpit'
-  | 'underwear';
+  | 'underwear'
+  | 'soap'
+  | 'toothpaste';
 
 /** Positions are the CENTRE of the element in 1080x1920 pixels. */
 export type S2Item =

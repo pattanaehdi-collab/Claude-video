@@ -143,6 +143,22 @@ const PATHS: Record<IconName, string[]> = {
     'M8 32 L92 32',
     'M42 72 C46 70 54 70 58 72',
   ],
+  /** bar of soap with bubbles */
+  soap: [
+    'M14 48 C14 40 20 36 28 36 L72 36 C80 36 86 40 86 48 L86 78 C86 86 80 90 72 90 L28 90 C20 90 14 86 14 78 Z',
+    'M26 50 C32 46 42 46 48 48',
+    'M28 20 A8 8 0 1 1 44 20 A8 8 0 1 1 28 20',
+    'M52 10 A5 5 0 1 1 62 10 A5 5 0 1 1 52 10',
+    'M64 24 A4 4 0 1 1 72 24 A4 4 0 1 1 64 24',
+  ],
+  /** toothpaste tube with cap and a squeeze of paste */
+  toothpaste: [
+    'M6 24 L62 35 C67 35 70 39 70 44 L70 56 C70 61 67 65 62 65 L6 76 Z',
+    'M13 25.5 L13 74.5',
+    'M70 40 L87 40 L87 60 L70 60 Z',
+    'M89 45 C97 39 91 29 97 21',
+    'M32 41 L32 59 M42 42 L42 58',
+  ],
 };
 
 export const NeonIcon: React.FC<{

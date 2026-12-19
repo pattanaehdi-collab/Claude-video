@@ -83,9 +83,9 @@ const scenes: S2Scene[] = [
     video: 'none',
     items: [
       {type: 'icon', name: 'deodorant', x: 240, y: 560, size: 170, atMs: 20600, label: 'Deodoran'},
-      {type: 'icon', name: 'tooth', x: 540, y: 560, size: 170, atMs: 21270, label: 'Ubat gigi'},
-      {type: 'icon', name: 'drop', x: 840, y: 560, size: 170, atMs: 22030, label: 'Sabun'},
-      {type: 'bar', label: 'LUAR JE', x: 540, y: 950, width: 760, from: 0, to: 50, color: RED, atMs: 23530, durMs: 600},
+      {type: 'icon', name: 'toothpaste', x: 540, y: 560, size: 170, atMs: 21270, label: 'Ubat gigi'},
+      {type: 'icon', name: 'soap', x: 840, y: 560, size: 170, atMs: 22030, label: 'Sabun'},
+      {type: 'bar', label: 'LUAR JE', x: 540, y: 950, width: 760, from: 0, to: 0.5, color: RED, atMs: 23530, durMs: 600},
     ],
   },
   // 6. PRODUCT HERO (B-roll full screen): "Velto ni bantu dari dalam."
@@ -150,7 +150,7 @@ const scenes: S2Scene[] = [
     items: [
       {type: 'icon', name: 'calendar', x: 540, y: 560, size: 230, atMs: 33930},
       {type: 'pill', text: '2–3 minggu', x: 540, y: 850, atMs: 34400, color: GOLD, size: 50},
-      {type: 'bar', label: 'KONSISTEN', x: 540, y: 1000, width: 760, from: 0, to: 100, color: GREEN, atMs: 35570, durMs: 500},
+      {type: 'bar', label: 'KONSISTEN', x: 540, y: 1000, width: 760, from: 0.05, to: 1, color: GREEN, atMs: 35570, durMs: 500},
     ],
   },
   // 11. "Tak payah buang deodoran. Velto bantu dari dalam, deodoran jaga dari luar."
