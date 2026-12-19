@@ -108,5 +108,21 @@ export const Root: React.FC = () => (
       }}
       calculateMetadata={calculateVoiceoverMetadata}
     />
+    {/* Velto v2 "3 tempat bau": Style 2 + Rizq Khalid voice-over, take 1 at 1.2x (ElevenLabs) */}
+    <Composition
+      id="VeltoV2Style2"
+      component={Main2}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={30}
+      durationInFrames={1350}
+      defaultProps={{
+        ...defaultProps,
+        planId: 'velto2',
+        audioSrc: 'vo/velto-v2-rizq-take1-1.2x.mp3',
+        captionsFile: 'vo/velto-v2-rizq-take1-1.2x.json',
+      }}
+      calculateMetadata={calculateVoiceoverMetadata}
+    />
   </>
 );
