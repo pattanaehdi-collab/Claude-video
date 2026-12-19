@@ -2,7 +2,7 @@
 
 **Sudut:** "Beyond Deodorant", ikut label botol (Fresh Underarms, Fresh Intimate Area, Fresher Breath).
 Beza dengan versi 1 (`velto-style2.md`): versi 1 terangkan kenapa ketiak bau (bakteria). Versi 2 guna format senarai "3 tempat" yang deodoran tak dapat jaga, dan Velto bantu dari dalam.
-**Format:** Style 2 (faceless, grafik neon + suara Rizq), lebih kurang 45 saat.
+**Format:** Style 2 (faceless, grafik neon + suara Rizq), lebih kurang 46–55 saat.
 **Frame:** Listicle "3 tempat", kemudian twist "dari luar lawan dari dalam", produk sekitar 50%, bantahan "deodoran masih perlu", CTA.
 
 ---
@@ -22,7 +22,7 @@ Beza dengan versi 1 (`velto-style2.md`): versi 1 terangkan kenapa ketiak bau (ba
 > Tak payah buang deodoran. Velto bantu dari dalam, deodoran jaga dari luar.
 > Nak rasa segar dari ketiak sampai ke mulut, klik beg kuning dekat bawah ni.
 
-(~115 perkataan, lebih kurang 47s pada 1.0x atau 40s pada 1.2x)
+(~125 perkataan, lebih kurang 55s pada 1.0x atau 46s pada 1.2x)
 
 ---
 
