@@ -769,6 +769,47 @@ const Jiggly: React.FC<{children: React.ReactNode; rot?: number}> = ({children, 
   return <div style={{filter: SHADOW, transform: `scale(${pop(frame, fps)}) rotate(${rot}deg)`}}>{children}</div>;
 };
 
+/* ───── "ambil biotin / zinc / folic acid": problem on the left, labelled supplement bottle pops in ───── */
+
+const SupplementBottle: React.FC<{label: string[]; color: string; size?: number}> = ({label, color, size = 420}) => (
+  <svg width={size * 0.66} height={size} viewBox="0 0 200 304" style={{overflow: 'visible'}}>
+    <rect x={22} y={70} width={156} height={226} rx={30} fill="#FFF8EE" stroke={INK} strokeWidth={7} />
+    <rect x={36} y={8} width={128} height={62} rx={12} fill="#FFFFFF" stroke={INK} strokeWidth={7} />
+    {[56, 76, 96, 116, 136].map((x) => (
+      <path key={x} d={`M${x + 4} 20 L${x + 4} 58`} stroke={INK} strokeWidth={4} opacity={0.25} strokeLinecap="round" />
+    ))}
+    <rect x={22} y={124} width={156} height={124} fill={color} stroke={INK} strokeWidth={7} />
+    {label.map((t, i) => (
+      <text key={t} x={100} y={186 + (i - (label.length - 1) / 2) * 38 + 12} textAnchor="middle" fontFamily={fontFamily} fontWeight={900}
+        fontSize={t.length > 6 ? 32 : 38} fill="#FFFFFF" stroke={INK} strokeWidth={1.5}>
+        {t}
+      </text>
+    ))}
+    <path d="M44 96 L44 112 M44 262 L44 278" stroke="#FFFFFF" strokeWidth={10} strokeLinecap="round" opacity={0.9} />
+  </svg>
+);
+
+const HappyHair: React.FC = () => <EmojiIcon e="💇‍♂️" size={360} p={1} />;
+
+const TakeSupplement: React.FC<{ctx: VisualCtx; kind: 'biotin' | 'zinc' | 'folic'}> = ({ctx, kind}) => {
+  const {frame, fps} = useT();
+  const at = wordAt(ctx, 'AMBIL', 0.6);
+  const bottle = popAt(frame, fps, at - 120);
+  const cfg = {
+    biotin: {left: <ThinningHead ctx={ctx} />, s: 1.4, label: ['BIOTIN'], color: '#22B45A'},
+    zinc: {left: <CombShock ctx={ctx} />, s: 0.94, label: ['ZINC'], color: '#3D7BE0'},
+    folic: {left: <div style={{transform: `scale(${pop(frame, fps)})`, filter: SHADOW}}><HappyHair /></div>, s: 1, label: ['FOLIC', 'ACID'], color: '#F28C28'},
+  }[kind];
+  return (
+    <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0, width: 900}}>
+      <div style={{transform: `scale(${cfg.s})`, transformOrigin: '50% 50%'}}>{cfg.left}</div>
+      <div style={{filter: SHADOW, transform: `scale(${bottle}) rotate(${(1 - bottle) * 20 + 6}deg)`, transformOrigin: '50% 90%'}}>
+        <SupplementBottle label={cfg.label} color={cfg.color} size={500} />
+      </div>
+    </div>
+  );
+};
+
 /* ───── gut (probiotic) scenes: drawn to fill the Style 1 box ───── */
 
 const GutBacteriaScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
@@ -872,6 +913,9 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'slow-gut'
   | 'gut-bacteria'
   | 'low-probiotic'
+  | 'take-biotin'
+  | 'take-zinc'
+  | 'take-folic'
   | 'gut-good'
   | 'acne-face'
   | 'stomach-acid';
@@ -944,6 +988,12 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <Jiggly><SlowGut size={760} /></Jiggly>;
     case 'gut-bacteria':
       return <GutBacteriaScene ctx={ctx} />;
+    case 'take-biotin':
+      return <TakeSupplement ctx={ctx} kind="biotin" />;
+    case 'take-zinc':
+      return <TakeSupplement ctx={ctx} kind="zinc" />;
+    case 'take-folic':
+      return <TakeSupplement ctx={ctx} kind="folic" />;
     case 'low-probiotic':
       return <LowProbioticScene ctx={ctx} />;
     case 'gut-good':
