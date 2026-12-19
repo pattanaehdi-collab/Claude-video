@@ -140,7 +140,7 @@ const SceneView: React.FC<{ts: TimedScene; maxWords: number; boxed: boolean}> = 
             justifyContent: 'center',
           }}
         >
-          <div style={{transform: boxed ? 'scale(0.84)' : undefined}}>
+          <div style={{transform: boxed || scene.visualScale ? `scale(${(boxed ? 0.84 : 1) * (scene.visualScale ?? 1)})` : undefined}}>
             <VisualView v={scene.visual} ctx={ctx} />
           </div>
         </div>

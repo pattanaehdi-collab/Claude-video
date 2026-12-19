@@ -75,6 +75,8 @@ export type Scene = {
   visual?: Visual;
   /** White pill label under the picture (e.g. 'TINGGI ZINK') */
   label?: string;
+  /** Enlarge (or shrink) the picture, e.g. 1.7 to make a small icon fill the Style 1 box */
+  visualScale?: number;
   /** Red rotated stamp that slams in near the end (e.g. 'HARI-HARI?') */
   stamp?: string;
   /** Soft background glow colour for this scene */

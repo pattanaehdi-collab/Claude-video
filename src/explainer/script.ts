@@ -1,16 +1,16 @@
 import type {ExplainerConfig} from './types';
 
 /*
- * CURRENT EXPLAINER: Oxyenergy Dailybiome (botanical beverage mix, orange, with probiotics), sachets.
- * STYLE 1 (frame box + presenter), voice Sifupat, 1.3x. Script: owner's (from a Chinese-Malaysian
- * speaker's video) rewritten into conversational Malay at the owner's request.
- * Not yet checked against the pack: "kelulusan KKM", "satu sachet sehari". The footage shows the
- * powder poured into water, while the script says "koyak je terus makan".
+ * CURRENT EXPLAINER: Nature's Key Biotin Gummies (10000 mcg, 60 gummies, orange).
+ * STYLE 1 (frame box + presenter), voice Sifupat, take 1, 1.3x. Script: the owner's, word for word
+ * ("100 ringgit" spoken as "seratus ringgit").
+ * Risky lines flagged to the owner (kept as written): "bertompok, ambil biotin", "lebih tebal dan
+ * lebih kuat"; "dua biji sehari" and "tujuh lagi nutrien" must match the label.
  *
- * VOICEOVER (public/explainer/oxyenergy-probiotik/voiceover.txt; brand spelled "Oksienerji" there)
+ * VOICEOVER (public/explainer/biotin-natureskey/voiceover.txt)
  */
-const BOX = 'explainer/oxyenergy-probiotik/produk.mp4';
-const SACHET = 'explainer/oxyenergy-probiotik/sachet.mp4';
+const BOTOL = 'explainer/biotin-natureskey/produk.mp4';
+const BALANG = 'explainer/biotin-natureskey/produk2.mp4';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -20,105 +20,112 @@ export const EXPLAINER: ExplainerConfig = {
   frameBox: true,
   presenter: true,
 
-  voiceover: 'explainer/oxyenergy-probiotik/voiceover.mp3',
-  captions: 'explainer/oxyenergy-probiotik/captions.json',
+  voiceover: 'explainer/biotin-natureskey/voiceover.mp3',
+  captions: 'explainer/biotin-natureskey/captions.json',
 
   scenes: [
     {
-      text: 'PERUT BUNCIT|MACAM NI|PAKAI BAJU PUN|TAK CANTIK',
-      colors: {BUNCIT: 'red', CANTIK: 'red'},
-      visual: {type: 'illustration', name: 'tight-shirt'},
+      text: 'KALAU RAMBUT KAU|DAH MULA|BERTOMPOK|AMBIL BIOTIN',
+      colors: {BERTOMPOK: 'red', BIOTIN: 'green'},
+      marker: ['BIOTIN'],
+      visual: {type: 'illustration', name: 'thinning-head'},
+      visualScale: 1.9,
+      label: 'BIOTIN',
       glow: 'red',
       sfx: 'whoosh',
     },
     {
-      text: 'TAPI SEBENARNYA|NI BUKAN LEMAK|NI PERUT KEMBUNG|ATAU BLOATED',
-      colors: {LEMAK: 'gray', KEMBUNG: 'blue', BLOATED: 'blue'},
-      marker: ['BLOATED'],
-      visual: {type: 'illustration', name: 'bloated-belly'},
-      glow: 'blue',
-    },
-    {
-      text: 'PUNCANYA SISTEM|PENCERNAAN KITA|DAH JADI PERLAHAN|MAKANAN TERSEKAT|KAT SINI',
-      colors: {PERLAHAN: 'red', TERSEKAT: 'red'},
-      marker: ['TERSEKAT'],
-      visual: {type: 'illustration', name: 'slow-gut'},
+      text: 'KALAU RAMBUT|ASYIK GUGUR|AMBIL ZINC',
+      colors: {GUGUR: 'red', ZINC: 'blue'},
+      marker: ['ZINC'],
+      visual: {type: 'illustration', name: 'comb-shock'},
+      visualScale: 1.32,
+      label: 'ZINC',
       glow: 'orange',
     },
     {
-      text: 'ANGIN PUN TERKUMPUL|DALAM PERUT|PERUT RASA KERAS|NAK BUANG|AIR BESAR PUN|SUSAH',
-      colors: {ANGIN: 'blue', KERAS: 'red', SUSAH: 'red'},
-      visual: {type: 'emojiRow', items: ['💨', '🚽', '😣']},
-      glow: 'blue',
-    },
-    {
-      text: 'DALAM USUS KITA|ADA DUA JENIS|BAKTERIA|YANG BAIK|DAN YANG JAHAT|YANG BAIK NI|NAMANYA PROBIOTIK',
-      colors: {BAIK: 'green', JAHAT: 'purple', PROBIOTIK: 'green'},
-      marker: ['PROBIOTIK'],
-      visual: {type: 'illustration', name: 'gut-bacteria'},
+      text: 'NAK RAMBUT|YANG LEBIH SIHAT|AMBIL FOLIC ACID',
+      colors: {SIHAT: 'green', FOLIC: 'orange', ACID: 'orange'},
+      visual: {type: 'element', symbol: 'B9', number: 9, name: 'FOLIC ACID', badge: 'VITAMIN B', sideEmoji: '💇‍♂️'},
       glow: 'green',
     },
     {
-      text: 'KALAU BADAN KURANG|PROBIOTIK|MACAM NILAH JADINYA|PENCERNAAN TAK LANCAR|SUSAH NAK|KE TANDAS|PERUT KEMBUNG',
-      colors: {KURANG: 'red', LANCAR: 'red', KEMBUNG: 'blue'},
-      visual: {type: 'illustration', name: 'low-probiotic'},
+      text: 'SELALUNYA RAMBUT|GUGUR DAN NIPIS NI|SEBAB BADAN|TAK CUKUP NUTRIEN|YANG SOKONG|KESIHATAN RAMBUT|DARI DALAM',
+      colors: {NIPIS: 'red', NUTRIEN: 'red'},
+      marker: ['NUTRIEN'],
+      visual: {type: 'illustration', name: 'brittle-hair'},
+      visualScale: 1.6,
       glow: 'red',
     },
     {
-      text: 'ADA YANG SAMPAI|NAIK JERAWAT|KAT MUKA DAN BADAN|SEBAB TOKSIN|DALAM BADAN|TAK DAPAT DIBUANG',
-      colors: {JERAWAT: 'red', TOKSIN: 'purple'},
-      marker: ['JERAWAT'],
-      visual: {type: 'illustration', name: 'acne-face'},
-      glow: 'pink',
+      text: 'MASALAHNYA|KALAU NAK BELI|SATU-SATU|BENDA TU TADI|KIRA-KIRA|BOLEH CECAH|LEBIH SERATUS RINGGIT|SEBULAN',
+      colors: {SERATUS: 'red', RINGGIT: 'red'},
+      visual: {type: 'counter', from: 0, to: 100, prefix: 'RM', suffix: '+', color: 'red'},
+      label: 'SEBULAN',
+      glow: 'red',
     },
     {
-      text: 'SEBAB TU SESUAI|SANGAT AMALKAN|PROBIOTIK',
-      colors: {PROBIOTIK: 'green'},
-      marker: ['PROBIOTIK'],
-      visual: {type: 'emojiRow', items: ['🦠', '💚', '😊']},
-      glow: 'green',
-    },
-    {
-      text: 'SAYA PILIH|PROBIOTIK DARIPADA|OXYENERGY|DAH ADA KELULUSAN|KKM DAN HALAL',
-      colors: {OXYENERGY: 'blue', KKM: 'green', HALAL: 'green'},
-      visual: {type: 'clip', src: BOX, startFrom: 5.0, fullscreen: true, shiftX: -110},
-      label: 'KKM • HALAL',
-      glow: 'blue',
-      sfx: 'sparkle',
-    },
-    {
-      text: 'AMBIL SATU SACHET|JE SEHARI|LEPAS MAKAN|DIA DALAM BENTUK|SERBUK|KOYAK JE|TERUS MAKAN',
-      colors: {SATU: 'blue', SACHET: 'blue', SERBUK: 'orange'},
-      marker: ['LEPAS', 'MAKAN'],
-      visual: {type: 'clip', src: SACHET, startFrom: 0, fullscreen: true, shiftX: -170},
-      label: '1 SACHET SEHARI',
-      glow: 'blue',
-    },
-    {
-      text: 'KENAPA LEPAS MAKAN?|SEBAB LEPAS MAKAN|TAHAP ASID|DALAM PERUT|DAH TURUN',
-      colors: {ASID: 'green', TURUN: 'green'},
-      marker: ['TURUN'],
-      visual: {type: 'illustration', name: 'stomach-acid'},
-      glow: 'green',
-    },
-    {
-      text: 'JADI PROBIOTIK|BOLEH DUDUK|LEBIH LAMA|DALAM USUS|LAGI LAMA|LAGI BAGUS',
-      colors: {PROBIOTIK: 'green', LAMA: 'green', BAGUS: 'green'},
-      visual: {type: 'illustration', name: 'gut-good'},
-      glow: 'green',
-    },
-    {
-      text: 'RASA DIA|MASAM-MASAM MANIS|PERISA OREN|SEDAP|SENANG NAK MAKAN',
-      colors: {MANIS: 'pink', OREN: 'orange', SEDAP: 'green'},
-      marker: ['OREN'],
-      visual: {type: 'emojiRow', items: ['🍊', '😋', '👍']},
+      text: 'DAH LAH MAHAL|KENA TELAN|BANYAK PULA|TIAP-TIAP HARI',
+      colors: {MAHAL: 'red', TELAN: 'red'},
+      visual: {type: 'emojiRow', items: ['💊', '💊', '💊']},
+      label: 'TIAP-TIAP HARI',
       glow: 'orange',
     },
     {
-      text: 'NAK CUBA|TEKAN LINK|KAT BAWAH NI',
-      colors: {LINK: 'yellow'},
-      marker: ['LINK'],
-      visual: {type: 'clip', src: BOX, startFrom: 0.2, fullscreen: true, shiftX: -110},
+      text: 'SEBAB TU|NAK SENANG|DAN JIMAT|SEMUA VITAMIN TU|ADA DALAM|BIOTIN GUMMIES|DARI NATURE\'S KEY NI',
+      colors: {JIMAT: 'green', BIOTIN: 'green', GUMMIES: 'green'},
+      marker: ['GUMMIES'],
+      visual: {type: 'clip', src: BOTOL, startFrom: 1.0, fullscreen: true, shiftX: -110},
+      label: '10000 MCG',
+      glow: 'green',
+      sfx: 'sparkle',
+    },
+    {
+      text: 'KUNYAH JE|MACAM GULA-GULA',
+      colors: {'GULA-GULA': 'orange'},
+      visual: {type: 'clip', src: BALANG, startFrom: 2.4, fullscreen: true, shiftX: -110},
+      label: 'RASA OREN 🍊',
+      glow: 'orange',
+    },
+    {
+      text: 'DUA BIJI|JE SEHARI',
+      colors: {DUA: 'orange'},
+      visual: {type: 'emojiRow', items: ['🟠', '🟠']},
+      label: '2 BIJI SEHARI',
+      glow: 'orange',
+    },
+    {
+      text: 'DALAM NI ADA|TUJUH LAGI|NUTRIEN LAIN|YANG PENTING|UNTUK RAMBUT',
+      colors: {TUJUH: 'green'},
+      marker: ['TUJUH'],
+      visual: {type: 'counter', from: 0, to: 7, prefix: '+', color: 'green'},
+      label: 'NUTRIEN LAIN',
+      glow: 'green',
+    },
+    {
+      text: 'KALAU KONSISTEN|AMALKAN|RAMBUT JADI|LEBIH SIHAT|LEBIH TEBAL|DAN LEBIH KUAT',
+      colors: {SIHAT: 'green', TEBAL: 'green', KUAT: 'green'},
+      visual: {type: 'emojiRow', items: ['💇‍♂️', '💪', '✨']},
+      glow: 'green',
+    },
+    {
+      text: 'TAPI ADA|SATU MASALAH',
+      colors: {MASALAH: 'red'},
+      visual: {type: 'emoji', emoji: '⚠️', anim: 'wiggle'},
+      glow: 'red',
+    },
+    {
+      text: 'STOK DIA|KADANG|TAK BANYAK',
+      colors: {STOK: 'red'},
+      visual: {type: 'emoji', emoji: '📦', anim: 'droop'},
+      label: 'STOK TERHAD',
+      glow: 'orange',
+    },
+    {
+      text: 'JADI KALAU ADA|BEG KUNING|DEKAT BAWAH NI|ITU REZEKI|KORANG',
+      colors: {KUNING: 'yellow', REZEKI: 'green'},
+      marker: ['KUNING'],
+      visual: {type: 'clip', src: BOTOL, startFrom: 4.5, fullscreen: true, shiftX: -110},
       label: 'LINK KAT BAWAH 👇',
       glow: 'yellow',
     },
