@@ -794,7 +794,7 @@ const TakeSupplement: React.FC<{ctx: VisualCtx; kind: 'biotin' | 'zinc' | 'folic
   const at = wordAt(ctx, 'AMBIL', 0.6);
   // the fitting icon first, then it shrinks away and the labelled bottle pops in on "ambil"
   const out = interpolate(ms, [at - 220, at], [1, 0], clamp);
-  const bottle = popAt(frame, fps, at - 60);
+  const bottle = popAt(frame, fps, at - 230);
   const wob = Math.sin(frame / 7) * 3;
   // the first icon plays its own animation out before "ambil"
   const early = {...ctx, spokenEndMs: Math.max(ctx.spokenStartMs + 700, at - 150)};
@@ -810,7 +810,7 @@ const TakeSupplement: React.FC<{ctx: VisualCtx; kind: 'biotin' | 'zinc' | 'folic
       ) : null}
       {bottle > 0.01 ? (
         <div style={{position: 'absolute', filter: SHADOW, transform: `scale(${bottle}) rotate(${wob}deg)`, transformOrigin: '50% 90%'}}>
-          <SupplementBottle label={cfg.label} color={cfg.color} size={680} />
+          <SupplementBottle label={cfg.label} color={cfg.color} size={580} />
         </div>
       ) : null}
     </div>
