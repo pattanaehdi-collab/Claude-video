@@ -44,8 +44,10 @@ re-rendered. The new video's assets go in `public/explainer/<produk>/`.
 
 ## Style 1 (when the owner says "style 1")
 The Careleaf Shilajit Gummies video (`out/shilajit.mp4`, config in `src/explainer/videos/careleaf-shilajit.ts`
-once archived) is the approved reference. Everything above still applies (voice, 1.2x pacing, 3-word subtitles,
+once archived) is the approved reference. Everything above still applies (1.2x pacing, 3-word subtitles,
 newsprint background, compliance), plus:
+- **Voice:** the owner's own cloned voice **Sifupat** (`ybasyMeTACqD3y4zRU9s`), model `eleven_v4`, not Ashraf.
+  Same workflow as above (2 takes, tell the owner the credit cost, `finish_voiceover.py --speed 1.2`).
 - `frameBox: true`: a black square outline in the middle of the screen for the whole video; subtitles sit
   above it and every picture sits inside it.
 - `presenter: true`: the 2D man (black blazer, yellow t-shirt) in the bottom-right corner, size 450, pointing
