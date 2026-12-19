@@ -48,7 +48,11 @@ export type IconName =
   | 'chest'
   | 'belly'
   | 'thinArm'
-  | 'tired';
+  | 'tired'
+  | 'deodorant'
+  | 'mouth'
+  | 'armpit'
+  | 'underwear';
 
 /** Positions are the CENTRE of the element in 1080x1920 pixels. */
 export type S2Item =

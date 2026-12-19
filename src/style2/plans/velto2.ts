@@ -41,7 +41,8 @@ const scenes: S2Scene[] = [
     video: 'none',
     items: [
       {type: 'pill', text: '1', x: 540, y: 380, atMs: 4800, color: GOLD, size: 110},
-      {type: 'icon', name: 'smell', x: 540, y: 640, size: 260, atMs: 5400},
+      {type: 'icon', name: 'armpit', x: 400, y: 640, size: 260, atMs: 5400},
+      {type: 'icon', name: 'smell', x: 720, y: 660, size: 170, atMs: 7530, color: RED},
       {type: 'pill', text: 'Ketiak', x: 540, y: 900, atMs: 5400, color: GOLD, size: 48},
       {type: 'pill', text: 'Petang dah tak yakin', x: 540, y: 1020, atMs: 7530},
     ],
@@ -54,8 +55,8 @@ const scenes: S2Scene[] = [
     video: 'none',
     items: [
       {type: 'pill', text: '2', x: 540, y: 380, atMs: 9670, color: GOLD, size: 110},
-      {type: 'icon', name: 'chat', x: 380, y: 640, size: 230, atMs: 10200},
-      {type: 'icon', name: 'smell', x: 720, y: 640, size: 200, atMs: 12400},
+      {type: 'icon', name: 'mouth', x: 400, y: 640, size: 250, atMs: 10200},
+      {type: 'icon', name: 'smell', x: 720, y: 660, size: 170, atMs: 12400, color: RED},
       {type: 'pill', text: 'Mulut', x: 540, y: 900, atMs: 10200, color: GOLD, size: 48},
       {type: 'pill', text: 'Risau bila dekat', x: 540, y: 1020, atMs: 13470},
     ],
@@ -68,7 +69,7 @@ const scenes: S2Scene[] = [
     video: 'none',
     items: [
       {type: 'pill', text: '3', x: 540, y: 380, atMs: 14530, color: GOLD, size: 110},
-      {type: 'icon', name: 'shield', x: 380, y: 640, size: 230, atMs: 15130},
+      {type: 'icon', name: 'underwear', x: 380, y: 640, size: 240, atMs: 15130},
       {type: 'pill', text: 'Kawasan sulit', x: 540, y: 900, atMs: 15130, color: GOLD, size: 48},
       {type: 'pill', text: 'Ramai yang risau', x: 540, y: 1020, atMs: 18070},
       {type: 'icon', name: 'sun', x: 720, y: 640, size: 210, atMs: 19670, label: 'Cuaca panas', color: GOLD},
@@ -81,7 +82,7 @@ const scenes: S2Scene[] = [
     theme: 'rust', lab: true,
     video: 'none',
     items: [
-      {type: 'icon', name: 'shield', x: 240, y: 560, size: 170, atMs: 20600, label: 'Deodoran'},
+      {type: 'icon', name: 'deodorant', x: 240, y: 560, size: 170, atMs: 20600, label: 'Deodoran'},
       {type: 'icon', name: 'tooth', x: 540, y: 560, size: 170, atMs: 21270, label: 'Ubat gigi'},
       {type: 'icon', name: 'drop', x: 840, y: 560, size: 170, atMs: 22030, label: 'Sabun'},
       {type: 'bar', label: 'LUAR JE', x: 540, y: 950, width: 760, from: 0, to: 50, color: RED, atMs: 23530, durMs: 600},
@@ -161,7 +162,7 @@ const scenes: S2Scene[] = [
     items: [
       {type: 'pill', text: 'Tak payah buang deodoran', x: 540, y: 380, atMs: 36200, size: 38},
       {type: 'icon', name: 'capsule', x: 330, y: 650, size: 220, atMs: 37570, label: 'Dalam', color: GREEN},
-      {type: 'icon', name: 'shield', x: 750, y: 650, size: 220, atMs: 38870, label: 'Luar', color: GOLD},
+      {type: 'icon', name: 'deodorant', x: 750, y: 650, size: 220, atMs: 38870, label: 'Luar', color: GOLD},
       {type: 'icon', name: 'check', x: 540, y: 1000, size: 140, atMs: 39870, color: GREEN},
     ],
   },

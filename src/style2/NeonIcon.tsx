@@ -113,6 +113,36 @@ const PATHS: Record<IconName, string[]> = {
   ],
   fish: ['M10 50 C26 26 62 24 80 50 C62 76 26 74 10 50 Z', 'M80 50 L94 34 L94 66 Z', 'M28 44 L29 44', 'M46 36 C52 44 52 56 46 64'],
   calendar: ['M12 22 L88 22 L88 90 L12 90 Z', 'M12 40 L88 40', 'M30 10 L30 30', 'M70 10 L70 30'],
+  /** stick deodorant: body, cap, band, label wave, spray puffs */
+  deodorant: [
+    'M32 40 L68 40 L68 90 C68 93 66 94 63 94 L37 94 C34 94 32 93 32 90 Z',
+    'M35 14 C35 9 38 6 43 6 L57 6 C62 6 65 9 65 14 L65 34 L35 34 Z',
+    'M30 34 L70 34 L70 40 L30 40 Z',
+    'M40 62 C46 56 54 68 60 62',
+    'M78 18 L79 18 M84 28 L85 28 M78 36 L79 36',
+  ],
+  /** lips with a slight smile line */
+  mouth: [
+    'M6 50 C18 30 36 24 50 34 C64 24 82 30 94 50 C80 74 64 82 50 82 C36 82 20 74 6 50 Z',
+    'M6 50 C28 58 72 58 94 50',
+    'M34 40 C38 38 42 38 46 40',
+  ],
+  /** person with one arm raised, armpit highlighted */
+  armpit: [
+    'M24 20 A11 11 0 1 1 46 20 A11 11 0 1 1 24 20',
+    'M12 94 L12 52 C12 42 20 36 30 36 L44 36',
+    'M44 36 C50 36 54 32 57 26 L68 6',
+    'M68 6 C72 2 82 4 84 10',
+    'M84 10 L72 32 C66 42 62 50 60 60',
+    'M60 60 L60 94',
+    'M68 60 C72 56 68 52 72 48 M74 70 C78 66 74 62 78 58',
+  ],
+  /** briefs (spender) */
+  underwear: [
+    'M8 22 L92 22 L92 38 C78 46 66 60 60 82 L40 82 C34 60 22 46 8 38 Z',
+    'M8 32 L92 32',
+    'M42 72 C46 70 54 70 58 72',
+  ],
 };
 
 export const NeonIcon: React.FC<{
