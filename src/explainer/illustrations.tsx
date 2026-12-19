@@ -790,17 +790,29 @@ const SupplementBottle: React.FC<{label: string[]; color: string; size?: number}
 );
 
 const TakeSupplement: React.FC<{ctx: VisualCtx; kind: 'biotin' | 'zinc' | 'folic'}> = ({ctx, kind}) => {
-  const {frame, fps} = useT();
-  const p = pop(frame, fps);
+  const {frame, fps, ms} = useT();
+  const at = wordAt(ctx, 'AMBIL', 0.6);
+  // the fitting icon first, then it shrinks away and the labelled bottle pops in on "ambil"
+  const out = interpolate(ms, [at - 220, at], [1, 0], clamp);
+  const bottle = popAt(frame, fps, at - 60);
   const wob = Math.sin(frame / 7) * 3;
+  // the first icon plays its own animation out before "ambil"
+  const early = {...ctx, spokenEndMs: Math.max(ctx.spokenStartMs + 700, at - 150)};
   const cfg = {
-    biotin: {label: ['BIOTIN'], color: '#22B45A'},
-    zinc: {label: ['ZINC'], color: '#3D7BE0'},
-    folic: {label: ['FOLIC', 'ACID'], color: '#F28C28'},
+    biotin: {first: <ThinningHead ctx={early} />, s: 1.9, label: ['BIOTIN'], color: '#22B45A'},
+    zinc: {first: <CombShock ctx={early} />, s: 1.32, label: ['ZINC'], color: '#3D7BE0'},
+    folic: {first: <LongHair ctx={ctx} />, s: 1, label: ['FOLIC', 'ACID'], color: '#F28C28'},
   }[kind];
   return (
-    <div style={{filter: SHADOW, transform: `scale(${p}) rotate(${wob}deg)`, transformOrigin: '50% 90%'}}>
-      <SupplementBottle label={cfg.label} color={cfg.color} size={680} />
+    <div style={{position: 'relative', width: 760, height: 760, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+      {out > 0 ? (
+        <div style={{position: 'absolute', transform: `scale(${cfg.s * out})`, opacity: out}}>{cfg.first}</div>
+      ) : null}
+      {bottle > 0.01 ? (
+        <div style={{position: 'absolute', filter: SHADOW, transform: `scale(${bottle}) rotate(${wob}deg)`, transformOrigin: '50% 90%'}}>
+          <SupplementBottle label={cfg.label} color={cfg.color} size={680} />
+        </div>
+      ) : null}
     </div>
   );
 };
