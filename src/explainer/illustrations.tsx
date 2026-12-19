@@ -789,23 +789,62 @@ const SupplementBottle: React.FC<{label: string[]; color: string; size?: number}
   </svg>
 );
 
-const HappyHair: React.FC = () => <EmojiIcon e="💇‍♂️" size={360} p={1} />;
-
 const TakeSupplement: React.FC<{ctx: VisualCtx; kind: 'biotin' | 'zinc' | 'folic'}> = ({ctx, kind}) => {
   const {frame, fps} = useT();
-  const at = wordAt(ctx, 'AMBIL', 0.6);
-  const bottle = popAt(frame, fps, at - 120);
+  const p = pop(frame, fps);
+  const wob = Math.sin(frame / 7) * 3;
   const cfg = {
-    biotin: {left: <ThinningHead ctx={ctx} />, s: 1.4, label: ['BIOTIN'], color: '#22B45A'},
-    zinc: {left: <CombShock ctx={ctx} />, s: 0.94, label: ['ZINC'], color: '#3D7BE0'},
-    folic: {left: <div style={{transform: `scale(${pop(frame, fps)})`, filter: SHADOW}}><HappyHair /></div>, s: 1, label: ['FOLIC', 'ACID'], color: '#F28C28'},
+    biotin: {label: ['BIOTIN'], color: '#22B45A'},
+    zinc: {label: ['ZINC'], color: '#3D7BE0'},
+    folic: {label: ['FOLIC', 'ACID'], color: '#F28C28'},
   }[kind];
   return (
-    <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0, width: 900}}>
-      <div style={{transform: `scale(${cfg.s})`, transformOrigin: '50% 50%'}}>{cfg.left}</div>
-      <div style={{filter: SHADOW, transform: `scale(${bottle}) rotate(${(1 - bottle) * 20 + 6}deg)`, transformOrigin: '50% 90%'}}>
-        <SupplementBottle label={cfg.label} color={cfg.color} size={500} />
-      </div>
+    <div style={{filter: SHADOW, transform: `scale(${p}) rotate(${wob}deg)`, transformOrigin: '50% 90%'}}>
+      <SupplementBottle label={cfg.label} color={cfg.color} size={680} />
+    </div>
+  );
+};
+
+/** Long, shiny, healthy hair (front view), with sparkles popping on SIHAT / TEBAL / KUAT. */
+const LongHair: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  const sway = Math.sin(frame / 10) * 6;
+  const HAIR = '#3B2A20';
+  const sparks: [number, number, number, string][] = [
+    [70, 120, popAt(frame, fps, wordAt(ctx, 'SIHAT', 0.55) - 100), '#FFC83D'],
+    [440, 200, popAt(frame, fps, wordAt(ctx, 'TEBAL', 0.75) - 100), '#FFC83D'],
+    [90, 400, popAt(frame, fps, wordAt(ctx, 'KUAT', 0.92) - 100), '#FFC83D'],
+  ];
+  const star = (x: number, y: number, s: number, c: string, k: number) => (
+    <path key={k} transform={`translate(${x} ${y}) scale(${s})`} d="M0 -34 Q6 -6 34 0 Q6 6 0 34 Q-6 6 -34 0 Q-6 -6 0 -34 Z" fill={c} stroke={INK} strokeWidth={5} />
+  );
+  return (
+    <div style={{filter: SHADOW, transform: `scale(${pop(frame, fps)})`}}>
+      <svg width={700} height={700} viewBox="0 0 500 500" style={{overflow: 'visible'}}>
+        {/* hair behind the head, falling past the shoulders */}
+        <path d={`M130 170 Q120 60 250 50 Q380 60 370 170 L${392 + sway} 420 Q${330 + sway} 450 300 420 L200 420 Q${170 + sway} 450 ${108 + sway} 420 Z`} fill={HAIR} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+        {/* shoulders */}
+        <path d="M110 500 Q120 400 250 395 Q380 400 390 500 Z" fill="#F4C542" stroke={INK} strokeWidth={8} />
+        {/* neck + face */}
+        <rect x={222} y={290} width={56} height={70} fill={SKIN} stroke={INK} strokeWidth={8} />
+        <ellipse cx={250} cy={210} rx={92} ry={108} fill={SKIN} stroke={INK} strokeWidth={8} />
+        {/* front hair strands over the shoulders */}
+        <path d={`M160 150 Q150 260 ${150 + sway} 400 L${185 + sway} 405 Q190 270 200 160 Z`} fill={HAIR} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <path d={`M340 150 Q350 260 ${350 + sway} 400 L${315 + sway} 405 Q310 270 300 160 Z`} fill={HAIR} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        {/* fringe */}
+        <path d="M152 170 Q160 92 250 88 Q340 92 348 170 Q300 120 250 140 Q200 118 152 170 Z" fill={HAIR} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        {/* shine */}
+        <path d="M195 110 Q230 96 268 102" stroke="#FFFFFF" strokeWidth={9} strokeLinecap="round" fill="none" opacity={0.8} />
+        <path d={`M166 220 Q160 290 ${164 + sway} 360`} stroke="#FFFFFF" strokeWidth={7} strokeLinecap="round" fill="none" opacity={0.6} />
+        <path d={`M334 220 Q340 290 ${336 + sway} 360`} stroke="#FFFFFF" strokeWidth={7} strokeLinecap="round" fill="none" opacity={0.6} />
+        {/* face */}
+        <circle cx={215} cy={210} r={9} fill={INK} />
+        <circle cx={285} cy={210} r={9} fill={INK} />
+        <path d="M218 255 Q250 282 282 255" stroke={INK} strokeWidth={8} fill="none" strokeLinecap="round" />
+        <circle cx={196} cy={245} r={12} fill="#F28C8C" opacity={0.5} />
+        <circle cx={304} cy={245} r={12} fill="#F28C8C" opacity={0.5} />
+        {sparks.map(([x, y, sp, c], i) => star(x, y, sp * (1 + Math.sin(frame / 5 + i) * 0.08), c, i))}
+      </svg>
     </div>
   );
 };
@@ -916,6 +955,7 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'take-biotin'
   | 'take-zinc'
   | 'take-folic'
+  | 'long-hair'
   | 'gut-good'
   | 'acne-face'
   | 'stomach-acid';
@@ -994,6 +1034,8 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <TakeSupplement ctx={ctx} kind="zinc" />;
     case 'take-folic':
       return <TakeSupplement ctx={ctx} kind="folic" />;
+    case 'long-hair':
+      return <LongHair ctx={ctx} />;
     case 'low-probiotic':
       return <LowProbioticScene ctx={ctx} />;
     case 'gut-good':

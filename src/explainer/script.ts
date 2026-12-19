@@ -101,7 +101,7 @@ export const EXPLAINER: ExplainerConfig = {
     {
       text: 'KALAU KONSISTEN|AMALKAN|RAMBUT JADI|LEBIH SIHAT|LEBIH TEBAL|DAN LEBIH KUAT',
       colors: {SIHAT: 'green', TEBAL: 'green', KUAT: 'green'},
-      visual: {type: 'emojiRow', items: ['💇‍♂️', '💪', '✨']},
+      visual: {type: 'illustration', name: 'long-hair'},
       glow: 'green',
     },
     {
