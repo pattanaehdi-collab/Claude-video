@@ -1,7 +1,7 @@
 import React, {useMemo} from 'react';
 import type {Caption} from '@remotion/captions';
 import {useAudioData} from '@remotion/media-utils';
-import {AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {fontFamily} from '../fonts';
 import {HEIGHT, SAFE, WIDTH} from '../safe-zone';
 import {SoundEffects} from '../components/SoundEffects';
@@ -53,6 +53,33 @@ const Glow: React.FC<{c: string}> = ({c}) => {
   );
 };
 
+/** Full-screen B-roll: muted footage filling the frame, slow push-in, cream fade at the top for the subtitles. */
+const FullClip: React.FC<{src: string; startFrom: number; shiftX: number}> = ({src, startFrom, shiftX}) => {
+  const frame = useCurrentFrame();
+  const {fps, durationInFrames} = useVideoConfig();
+  // enough zoom that the sideways shift never shows an edge
+  const base = 1.04 + (2 * Math.abs(shiftX)) / WIDTH;
+  const zoom = interpolate(frame, [0, durationInFrames], [base, base + 0.06]);
+  const fade = interpolate(frame, [0, 6], [0, 1], {extrapolateRight: 'clamp'});
+  return (
+    <AbsoluteFill style={{opacity: fade}}>
+      <AbsoluteFill style={{transform: `translateX(${shiftX}px) scale(${zoom})`}}>
+        <OffthreadVideo src={staticFile(src)} muted startFrom={Math.round(startFrom * fps)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+      </AbsoluteFill>
+      <div
+        style={{
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          top: 0,
+          height: 760,
+          background: `linear-gradient(to bottom, ${CREAM} 0%, ${CREAM}E6 45%, ${CREAM}00 100%)`,
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
 const SceneView: React.FC<{ts: TimedScene; maxWords: number; boxed: boolean}> = ({ts, maxWords, boxed}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -73,15 +100,34 @@ const SceneView: React.FC<{ts: TimedScene; maxWords: number; boxed: boolean}> = 
   const footer =
     scene.footer ?? `RAJAH ${String(ts.index + 1).padStart(2, '0')} · ${(scene.visual?.type ?? 'TEKS').toUpperCase()}`;
 
+  const full = scene.visual?.type === 'clip' && scene.visual.fullscreen ? scene.visual : null;
+
   return (
     <AbsoluteFill>
-      <Glow c={color(scene.glow, '#9AA3B5')} />
+      {full ? (
+        <FullClip src={full.src} startFrom={full.startFrom ?? 0} shiftX={full.shiftX ?? 0} />
+      ) : (
+        <Glow c={color(scene.glow, '#9AA3B5')} />
+      )}
+      {boxed && !full ? (
+        <div
+          style={{
+            position: 'absolute',
+            left: (WIDTH - BOX) / 2,
+            top: BOX_TOP,
+            width: BOX,
+            height: BOX,
+            border: `8px solid ${INK}`,
+            boxSizing: 'border-box',
+          }}
+        />
+      ) : null}
       <div
         style={{position: 'absolute', bottom: HEIGHT - (boxed ? TITLE_BOTTOM_BOXED : scene.visual?.type === 'product' || scene.visual?.type === 'clip' || scene.visual?.type === 'meter' ? TITLE_BOTTOM_TALL : TITLE_BOTTOM), left: SAFE.left, right: SAFE.left, display: 'flex', justifyContent: 'center', alignItems: 'flex-end'}}
       >
         <KaraokeTitle lines={ts.lines} colors={scene.colors} marker={scene.marker} maxWords={maxWords} />
       </div>
-      {scene.visual ? (
+      {scene.visual && !full ? (
         <div
           style={{
             position: 'absolute',
@@ -218,14 +264,33 @@ const useVoiceLevel = (src: string) => {
   }, [audio, frame, fps]);
 };
 
-const PresenterBox: React.FC<{talk: number}> = ({talk}) => (
-  <div style={{position: 'absolute', right: 0, bottom: -20}}>
-    <Presenter size={450} talk={talk} />
-  </div>
-);
+/** Which side the presenter stands on right now (scene.presenter), or null to hide him. */
+const usePresenterSide = (timeline: TimedScene[]) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const ms = (frame / fps) * 1000;
+  const ts = timeline.find((t) => ms >= t.startMs && ms < t.endMs) ?? timeline[timeline.length - 1];
+  const side = ts?.scene.presenter ?? 'right';
+  const v = ts?.scene.visual;
+  const full = v?.type === 'clip' && !!v.fullscreen;
+  return side === 'hide' ? null : {side, full};
+};
+
+const PresenterBox: React.FC<{talk: number; timeline: TimedScene[]}> = ({talk, timeline}) => {
+  const where = usePresenterSide(timeline);
+  if (!where) return null;
+  return (
+    <div style={{position: 'absolute', bottom: -20, ...(where.side === 'left' ? {left: 0, transform: 'scaleX(-1)'} : {right: 0})}}>
+      {/* smaller over full-screen B-roll so the product stays clear */}
+      <Presenter size={where.full ? 340 : 450} talk={talk} />
+    </div>
+  );
+};
 
 /** Presenter whose mouth follows the loudness of the voiceover (lip sync). */
-const PresenterVoice: React.FC<{src: string}> = ({src}) => <PresenterBox talk={useVoiceLevel(src)} />;
+const PresenterVoice: React.FC<{src: string; timeline: TimedScene[]}> = ({src, timeline}) => (
+  <PresenterBox talk={useVoiceLevel(src)} timeline={timeline} />
+);
 
 /** Presenter for drafts without a voiceover: mouth flaps while a line would be spoken. */
 const PresenterDraft: React.FC<{timeline: TimedScene[]}> = ({timeline}) => {
@@ -233,7 +298,7 @@ const PresenterDraft: React.FC<{timeline: TimedScene[]}> = ({timeline}) => {
   const {fps} = useVideoConfig();
   const ms = (frame / fps) * 1000;
   const speaking = timeline.some((t) => ms >= t.startMs + t.spokenStartMs && ms <= t.startMs + t.spokenEndMs + 200);
-  return <PresenterBox talk={speaking ? 0.35 + 0.65 * Math.abs(Math.sin(frame * 0.9)) : 0} />;
+  return <PresenterBox talk={speaking ? 0.35 + 0.65 * Math.abs(Math.sin(frame * 0.9)) : 0} timeline={timeline} />;
 };
 
 /** Sound cues derived from the scenes: pop on every cut, click on stamps, ding when a counter lands. */
@@ -270,22 +335,9 @@ export const makeExplainer = (config: ExplainerConfig) => {
             <SceneView ts={ts} maxWords={config.maxWordsPerChunk ?? 3} boxed={!!config.frameBox} />
           </Sequence>
         ))}
-        {config.frameBox ? (
-          <div
-            style={{
-              position: 'absolute',
-              left: (WIDTH - BOX) / 2,
-              top: BOX_TOP,
-              width: BOX,
-              height: BOX,
-              border: `8px solid ${INK}`,
-              boxSizing: 'border-box',
-            }}
-          />
-        ) : null}
         <Chrome brand={config.brand} disclaimer={config.disclaimer} />
         {config.presenter ? (
-          config.voiceover && captions ? <PresenterVoice src={config.voiceover} /> : <PresenterDraft timeline={timeline} />
+          config.voiceover && captions ? <PresenterVoice src={config.voiceover} timeline={timeline} /> : <PresenterDraft timeline={timeline} />
         ) : null}
         {config.voiceover && captions ? <Audio src={staticFile(config.voiceover)} /> : null}
         {config.music ? <Audio src={staticFile(config.music)} volume={config.musicVolume ?? 0.12} loop /> : null}

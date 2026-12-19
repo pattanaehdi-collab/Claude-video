@@ -32,7 +32,18 @@ export type Visual =
    * frame. startFrom = seconds to skip at the start of the clip. If the clip is shorter than the
    * scene it holds its last frame.
    */
-  | {type: 'clip'; src: string; startFrom?: number; width?: number; height?: number; rotate?: number}
+  | {
+      type: 'clip';
+      src: string;
+      startFrom?: number;
+      width?: number;
+      height?: number;
+      rotate?: number;
+      /** Fill the whole screen (B-roll) instead of a sticker frame. */
+      fullscreen?: boolean;
+      /** Fullscreen only: slide the footage sideways (px, negative = left) to clear room for the presenter. */
+      shiftX?: number;
+    }
   /**
    * Built-in animated drawings: 'comb-shock' (shocked man + comb full of fallen hair),
    * 'thinning-head' (hair on top of the head thinning out), 'brittle-hair' (hair snapping
@@ -72,6 +83,8 @@ export type Scene = {
   durationMs?: number;
   /** Sound when the scene starts. null = silent. Default 'pop' */
   sfx?: SfxName | null;
+  /** Where the presenter stands in this scene (Style 1). Default 'right'. */
+  presenter?: 'left' | 'right' | 'hide';
   /** Small footer text, default 'RAJAH 01 · EMOJI' */
   footer?: string;
 };
