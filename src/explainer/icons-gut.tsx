@@ -162,7 +162,8 @@ const Bug: React.FC<{x: number; y: number; good: boolean; s?: number; t: number}
   </g>
 );
 
-export const GutBacteria: React.FC<{size?: number; goodOnly?: boolean; badP?: number}> = ({size = 440, goodOnly = false, badP = 1}) => {
+/** goodLeft (0..1): share of good bugs still there; the rest shrink away one by one. */
+export const GutBacteria: React.FC<{size?: number; goodOnly?: boolean; badP?: number; goodLeft?: number}> = ({size = 440, goodOnly = false, badP = 1, goodLeft = 1}) => {
   const {frame} = useT();
   const t = frame / 12;
   const good = [
@@ -183,7 +184,7 @@ export const GutBacteria: React.FC<{size?: number; goodOnly?: boolean; badP?: nu
       <rect x={10} y={40} width={380} height={330} rx={60} fill="#FCE3E0" stroke={INK} strokeWidth={9} />
       {!goodOnly ? <path d="M200 60 L200 350" stroke={INK} strokeWidth={5} strokeDasharray="14 12" opacity={0.4} /> : null}
       {(goodOnly ? [...good, [270, 120], [330, 220], [250, 290], [320, 320]] : good).map(([x, y], i) => (
-        <Bug key={`g${i}`} x={x} y={y} good t={t + i} s={goodOnly ? 1.1 : 1} />
+        <Bug key={`g${i}`} x={x} y={y} good t={t + i} s={(goodOnly ? 1.1 : 1) * interpolate(goodLeft * 5, [i, i + 1], [0, 1], clamp)} />
       ))}
       {!goodOnly ? bad.map(([x, y], i) => <Bug key={`b${i}`} x={x} y={y} good={false} t={t + i * 2} s={badP} />) : null}
       {!goodOnly ? (

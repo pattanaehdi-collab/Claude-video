@@ -61,8 +61,7 @@ export const EXPLAINER: ExplainerConfig = {
     {
       text: 'KALAU BADAN KURANG|PROBIOTIK|MACAM NILAH JADINYA|PENCERNAAN TAK LANCAR|SUSAH NAK|KE TANDAS|PERUT KEMBUNG',
       colors: {KURANG: 'red', LANCAR: 'red', KEMBUNG: 'blue'},
-      visual: {type: 'battery', from: 80, to: 12},
-      label: 'PROBIOTIK',
+      visual: {type: 'illustration', name: 'low-probiotic'},
       glow: 'red',
     },
     {

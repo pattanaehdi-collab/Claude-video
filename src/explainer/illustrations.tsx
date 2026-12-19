@@ -790,6 +790,46 @@ const AcneScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   );
 };
 
+const LowProbioticScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {ms, frame, fps} = useT();
+  const kurang = wordAt(ctx, 'KURANG', 0.1);
+  const macam = wordAt(ctx, 'MACAM', 0.3);
+  // good bugs vanish (one stays) and bad bugs swell while "kurang probiotik" is said
+  const goodLeft = interpolate(ms, [kurang, kurang + 1400], [1, 0.2], clamp);
+  const badP = interpolate(ms, [kurang, kurang + 1400], [1, 1.3], clamp);
+  // then the gut shrinks into the top-left tile and the three results pop in, one per phrase
+  const g = interpolate(ms, [macam, macam + 450], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  const Q = 195;
+  const tiles: [React.ReactNode, number, number, number][] = [
+    [<SlowGut key="s" size={350} />, wordAt(ctx, 'PENCERNAAN', 0.55), Q, -Q],
+    [<NoToilet key="t" />, wordAt(ctx, 'TANDAS', 0.75), -Q, Q],
+    [<BloatedBelly key="b" size={330} />, wordAt(ctx, 'KEMBUNG', 0.92), Q, Q],
+  ];
+  return (
+    <div style={{width: 780, height: 780, position: 'relative', filter: SHADOW, transform: `scale(${pop(frame, fps)})`}}>
+      <div style={{position: 'absolute', left: 0, top: 0, transform: `translate(${-Q * g}px, ${-Q * g}px) scale(${1 - 0.52 * g})`}}>
+        <GutBacteria size={780} goodLeft={goodLeft} badP={badP} />
+      </div>
+      {tiles.map(([node, at, x, y], i) => (
+        <div key={i} style={{position: 'absolute', left: 390 + x - 180, top: 390 + y - 180, width: 360, height: 360, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${popAt(frame, fps, at - 150)})`}}>
+          {node}
+        </div>
+      ))}
+    </div>
+  );
+};
+
+/** Toilet with a red "no" sign: susah nak ke tandas. */
+const NoToilet: React.FC = () => (
+  <div style={{position: 'relative', width: 340, height: 340, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+    <EmojiIcon e="🚽" size={250} p={1} />
+    <svg width={340} height={340} viewBox="0 0 340 340" style={{position: 'absolute', left: 0, top: 0}}>
+      <circle cx={170} cy={170} r={140} fill="none" stroke="#E5362F" strokeWidth={22} opacity={0.9} />
+      <path d="M71 71 L269 269" stroke="#E5362F" strokeWidth={22} strokeLinecap="round" opacity={0.9} />
+    </svg>
+  </div>
+);
+
 const StomachAcidScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const at = wordAt(ctx, 'TURUN', 0.8);
@@ -831,6 +871,7 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'bloated-belly'
   | 'slow-gut'
   | 'gut-bacteria'
+  | 'low-probiotic'
   | 'gut-good'
   | 'acne-face'
   | 'stomach-acid';
@@ -903,6 +944,8 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <Jiggly><SlowGut size={760} /></Jiggly>;
     case 'gut-bacteria':
       return <GutBacteriaScene ctx={ctx} />;
+    case 'low-probiotic':
+      return <LowProbioticScene ctx={ctx} />;
     case 'gut-good':
       return <Jiggly><GutBacteria size={780} goodOnly /></Jiggly>;
     case 'acne-face':
