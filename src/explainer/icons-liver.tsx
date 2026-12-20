@@ -123,3 +123,74 @@ export const Liver: React.FC<{size?: number; mood?: 'work' | 'tired' | 'happy'}>
     </svg>
   );
 };
+
+/* ───────── man gulping from a water bottle; green bad-breath wisps can still come out ───────── */
+
+const SKIN_M = '#F2C49B';
+
+export const DrinkingMan: React.FC<{size?: number; drain?: number; stink?: number}> = ({size = 440, drain = 0, stink = 0}) => {
+  const {frame} = useT();
+  const t = frame / 30;
+  const gulp = Math.sin(t * 9) * 2;
+  const level = 1 - drain * 0.8; // water left in the bottle
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      {/* shoulders + t-shirt */}
+      <path d="M70 400 Q76 300 200 292 Q324 300 330 400 Z" fill="#3D7BE0" stroke={INK} strokeWidth={8} />
+      <path d="M170 296 Q200 318 230 296" stroke={INK} strokeWidth={6} fill="none" />
+      {/* neck */}
+      <rect x={176} y={240} width={48} height={60} fill={SKIN_M} stroke={INK} strokeWidth={7} />
+      {/* head, tilted back while drinking */}
+      <g transform={`rotate(-14 200 170) translate(0 ${gulp})`}>
+        <ellipse cx={200} cy={168} rx={78} ry={88} fill={SKIN_M} stroke={INK} strokeWidth={8} />
+        <path d="M122 150 Q118 76 200 70 Q282 76 278 150 Q250 112 200 116 Q150 112 122 150 Z" fill="#2A211C" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <ellipse cx={122} cy={176} rx={12} ry={18} fill={SKIN_M} stroke={INK} strokeWidth={6} />
+        {/* eyes squeezed shut */}
+        <path d="M160 160 Q172 152 184 160" stroke={INK} strokeWidth={7} fill="none" strokeLinecap="round" />
+        <path d="M218 160 Q230 152 242 160" stroke={INK} strokeWidth={7} fill="none" strokeLinecap="round" />
+        <path d="M150 140 L180 146 M220 146 L250 140" stroke={INK} strokeWidth={6} strokeLinecap="round" />
+        {/* mouth around the bottle */}
+        <ellipse cx={214} cy={214} rx={16} ry={12} fill="#7A2E2E" stroke={INK} strokeWidth={6} />
+      </g>
+      {/* bottle tipped into the mouth */}
+      <g transform="translate(230 208) rotate(-128) scale(1.35)">
+        <rect x={-6} y={-18} width={22} height={18} rx={3} fill="#3D7BE0" stroke={INK} strokeWidth={5} />
+        <path d="M-2 0 L12 0 L22 26 L22 150 Q22 166 6 166 L4 166 Q-12 166 -12 150 L-12 26 Z" fill="#E8F6FF" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <clipPath id="bottleWater">
+          <path d="M-2 0 L12 0 L22 26 L22 150 Q22 166 6 166 L4 166 Q-12 166 -12 150 L-12 26 Z" />
+        </clipPath>
+        <rect x={-14} y={166 - 140 * level} width={40} height={140 * level} fill="#7CC6F2" clipPath="url(#bottleWater)" opacity={0.85} />
+        <rect x={-12} y={70} width={34} height={36} fill="#FFFFFF" stroke={INK} strokeWidth={4} opacity={0.9} />
+        <path d="M-4 40 L-4 140" stroke="#FFFFFF" strokeWidth={5} strokeLinecap="round" opacity={0.8} />
+      </g>
+      {/* arm: short sleeve, then bare forearm up to the hand on the bottle */}
+      <path d="M300 330 Q326 270 296 206" stroke={INK} strokeWidth={36} fill="none" strokeLinecap="round" />
+      <path d="M300 330 Q326 270 296 206" stroke={SKIN_M} strokeWidth={24} fill="none" strokeLinecap="round" />
+      <path d="M262 318 Q300 300 336 330 L340 400 L270 400 Z" fill="#3D7BE0" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+      <circle cx={290} cy={196} r={24} fill={SKIN_M} stroke={INK} strokeWidth={6} />
+      <path d="M276 186 Q290 180 304 188 M274 198 Q290 192 306 200" stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round" />
+      {/* splash drops */}
+      {[0, 1, 2].map((i) => {
+        const p = (t * 1.6 + i / 3) % 1;
+        return <circle key={i} cx={196 - p * 30 - i * 8} cy={232 + p * 50} r={6} fill="#7CC6F2" stroke={INK} strokeWidth={3} opacity={interpolate(p, [0, 0.2, 0.8, 1], [0, 1, 1, 0])} />;
+      })}
+      {/* bad-breath wisps still coming out */}
+      {[0, 1, 2].map((i) => {
+        const p = (t * 0.5 + i / 3) % 1;
+        const x = 120 - i * 26 - p * 30;
+        const y = 220 - p * 120;
+        return (
+          <path
+            key={`s${i}`}
+            d={`M${x} ${y} q-16 -18 0 -36 q16 -18 0 -36`}
+            stroke="#7FB33D"
+            strokeWidth={12}
+            fill="none"
+            strokeLinecap="round"
+            opacity={stink * interpolate(p, [0, 0.2, 0.8, 1], [0, 0.9, 0.9, 0])}
+          />
+        );
+      })}
+    </svg>
+  );
+};

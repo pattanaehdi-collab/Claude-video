@@ -26,7 +26,7 @@ import {
 import {BellyFat, ManBoobs, SaggyArm} from './icons-men';
 import {AcneFace, BloatedBelly, GutBacteria, SlowGut, StomachAcid, TightShirt} from './icons-gut';
 import {BlurCenter, Eye, Floaters, PainLines} from './icons-eye';
-import {Liver} from './icons-liver';
+import {DrinkingMan, Liver} from './icons-liver';
 import {Clock, FingertipMassage, Hearts, NoResidue, OilyHair, PhoneChat, ScalpSebum, SprayDemo} from './icons-hair';
 
 /*
@@ -923,6 +923,18 @@ const NoToilet: React.FC = () => (
   </div>
 );
 
+const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {ms} = useT();
+  const hilang = wordAt(ctx, 'HILANG', 0.7);
+  const drain = interpolate(ms, [ctx.spokenStartMs, hilang], [0, 1], clamp);
+  const stink = interpolate(ms, [hilang - 300, hilang + 200], [0, 1], clamp);
+  return (
+    <Jiggly>
+      <DrinkingMan size={760} drain={drain} stink={stink} />
+    </Jiggly>
+  );
+};
+
 const StomachAcidScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const at = wordAt(ctx, 'TURUN', 0.8);
@@ -969,6 +981,7 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'take-zinc'
   | 'take-folic'
   | 'long-hair'
+  | 'drink-water'
   | 'liver-work'
   | 'liver-tired'
   | 'liver-happy'
@@ -1050,6 +1063,8 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <TakeSupplement ctx={ctx} kind="zinc" />;
     case 'take-folic':
       return <TakeSupplement ctx={ctx} kind="folic" />;
+    case 'drink-water':
+      return <DrinkWaterScene ctx={ctx} />;
     case 'liver-work':
       return <Jiggly><Liver size={760} mood="work" /></Jiggly>;
     case 'liver-tired':

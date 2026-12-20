@@ -37,7 +37,8 @@ export const EXPLAINER: ExplainerConfig = {
     {
       text: 'MINUM AIR|BANYAK-BANYAK PUN|TAK HILANG JUGA',
       colors: {HILANG: 'red'},
-      visual: {type: 'emojiRow', items: ['💧', '💧', '💧'], cross: true},
+      visual: {type: 'illustration', name: 'drink-water'},
+      visualScale: 1.18,
       glow: 'blue',
     },
     {
