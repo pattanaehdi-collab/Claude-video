@@ -7,11 +7,13 @@ import type {ExplainerConfig} from './types';
  * were left out. Not yet checked against the pack: 80% extract, 30 tablets, 2 a day after meals,
  * KKM, and the "beli 3 percuma 1" promo.
  * Hook picture: 3D render made with ElevenLabs (gpt-image-2.5-sunburst), cropped square.
- * Product scenes use a placeholder until the owner sends footage.
+ * Product: owner's pack video (muted, fullscreen) and pack photo cut out (pek.png).
  *
  * VOICEOVER (public/explainer/milkthistle-hkka/voiceover.txt; brand spoken "H. K. K. A.")
  */
 const HOOK = 'explainer/milkthistle-hkka/hook.jpg';
+const PEK = 'explainer/milkthistle-hkka/pek.png';
+const VIDEO = 'explainer/milkthistle-hkka/produk.mp4';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -75,7 +77,8 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'CARA SENANG:|LEMON MILK THISTLE|DARI HKKA',
       colors: {LEMON: 'yellow', MILK: 'green', THISTLE: 'green', HKKA: 'green'},
       marker: ['HKKA'],
-      visual: {type: 'product', name: 'LEMON MILK THISTLE', caption: 'HKKA'},
+      visual: {type: 'clip', src: VIDEO, startFrom: 1.0, fullscreen: true, shiftX: -110},
+      label: 'LEMON MILK THISTLE',
       glow: 'green',
       sfx: 'sparkle',
     },
@@ -96,7 +99,8 @@ export const EXPLAINER: ExplainerConfig = {
     {
       text: 'SATU PEK ADA|TIGA PULUH BIJI|DUA BIJI SEHARI|LEPAS MAKAN',
       colors: {TIGA: 'green', DUA: 'orange'},
-      visual: {type: 'counter', from: 0, to: 30, suffix: ' BIJI', color: 'green'},
+      visual: {type: 'product', src: PEK, rays: false},
+      visualScale: 1.5,
       label: '2 BIJI SEHARI',
       glow: 'green',
     },
@@ -132,7 +136,7 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'TEKAN BEG KUNING|SEBELUM HABIS STOK!',
       colors: {KUNING: 'yellow'},
       marker: ['KUNING'],
-      visual: {type: 'product', name: 'LEMON MILK THISTLE', caption: 'HKKA'},
+      visual: {type: 'clip', src: VIDEO, startFrom: 4.0, fullscreen: true, shiftX: -110},
       label: 'LINK KAT BAWAH 👇',
       glow: 'yellow',
     },
