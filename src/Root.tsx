@@ -27,7 +27,7 @@ export const Root: React.FC = () => (
     fps={30}
     durationInFrames={Math.ceil((BIOTIN_DURATION_MS / 1000) * 30)}
     defaultProps={{
-      watermark: '@namaakaun',
+      watermark: '@sifupat',
       disclaimer: 'Disclaimer ⚠️ dramatized for creative purpose. Individual result may vary.',
     }}
   />
