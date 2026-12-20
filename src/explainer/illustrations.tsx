@@ -941,6 +941,20 @@ const NoGlassesScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   );
 };
 
+/** Bloodshot eye: veins and sore pink rims grow in on "MAKIN TERUK". */
+const RedEyeScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {ms} = useT();
+  const at = wordAt(ctx, 'TERUK', 0.3);
+  const red = interpolate(ms, [ctx.spokenStartMs, at], [0.35, 1], clamp);
+  return (
+    <Jiggly>
+      <div style={{filter: SHADOW}}>
+        <Eye size={680} squint={0.25 * red} red={red} dry={red > 0.7} bloodshot={red} />
+      </div>
+    </Jiggly>
+  );
+};
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1012,6 +1026,7 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'drink-water'
   | 'cone-rod'
   | 'no-glasses'
+  | 'red-eye'
   | 'liver-work'
   | 'liver-tired'
   | 'liver-happy'
@@ -1093,6 +1108,8 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <TakeSupplement ctx={ctx} kind="zinc" />;
     case 'take-folic':
       return <TakeSupplement ctx={ctx} kind="folic" />;
+    case 'red-eye':
+      return <RedEyeScene ctx={ctx} />;
     case 'no-glasses':
       return <NoGlassesScene ctx={ctx} />;
     case 'cone-rod':

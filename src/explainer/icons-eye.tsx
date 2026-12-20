@@ -17,8 +17,9 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
  * Big almond eye. squint 0..1 closes it to a slit, red 0..1 draws veins, dry shows cracked
  * pink rims, look = pupil offset in px.
  */
-export const Eye: React.FC<{size?: number; squint?: number; red?: number; dry?: boolean; look?: number}> = ({
+export const Eye: React.FC<{size?: number; squint?: number; red?: number; dry?: boolean; look?: number; bloodshot?: number}> = ({
   size = 420,
+  bloodshot = 0,
   squint = 0,
   red = 0,
   dry = false,
@@ -54,6 +55,18 @@ export const Eye: React.FC<{size?: number; squint?: number; red?: number; dry?: 
           <path d="M28 130 Q70 120 95 100 M60 128 Q85 140 110 150" />
           <path d="M372 130 Q330 118 305 96 M340 132 Q318 146 292 158" />
           <path d="M40 132 Q60 150 84 160 M360 128 Q338 108 318 112" />
+        </g>
+        {/* bloodshot: pink-red sclera + thick branching veins */}
+        <g opacity={bloodshot}>
+          <path d={almond} fill="#F7A9A0" />
+          <g stroke="#C81E1E" strokeWidth={7} fill="none" strokeLinecap="round">
+            <path d="M24 130 Q60 112 92 96 L110 80 M70 112 L78 90" />
+            <path d="M30 136 Q70 150 112 168 L128 186 M84 156 L80 178" />
+            <path d="M376 130 Q340 112 308 94 L292 78 M330 106 L322 86" />
+            <path d="M370 136 Q330 152 290 170 L276 188 M318 160 L324 182" />
+            <path d="M120 70 Q128 96 124 112 M280 68 Q272 94 278 112" />
+            <path d="M126 196 Q132 176 128 160 M274 196 Q268 176 272 160" />
+          </g>
         </g>
         <circle cx={200 + look} cy={130} r={78} fill={INK} />
         <circle cx={200 + look} cy={130} r={70} fill={IRIS} />

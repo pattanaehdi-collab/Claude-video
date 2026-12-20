@@ -35,7 +35,7 @@ export const OXYENERGY_LUTEIN_V2: ExplainerConfig = {
     {
       text: 'KORANG INGAT|IA MEMBANTU?|SEBENARNYA MATA KORANG|MAKIN TERUK',
       colors: {TERUK: 'red'},
-      visual: {type: 'emojiRow', items: ['🤔', '👁️', '📉']},
+      visual: {type: 'illustration', name: 'red-eye'},
       glow: 'orange',
     },
     {
