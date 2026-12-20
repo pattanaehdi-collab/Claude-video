@@ -6,6 +6,7 @@ import {VELTO_PLAN} from './plans/velto';
 import {VTEAY_PLAN} from './plans/vteay';
 import {K2D3_PLAN} from './plans/k2d3';
 import {VELTO2_PLAN} from './plans/velto2';
+import {SINOCARE_PLAN} from './plans/sinocare';
 import type {S2Scene, Style2Plan} from './types';
 
 /**
@@ -103,7 +104,7 @@ export const buildAutoPlan2 = (captions: Caption[], durationMs: number): Style2P
 };
 
 /** Named plans that a composition can pick with the planId prop. */
-export const PLANS: Record<string, Partial<Style2Plan>> = {velto: VELTO_PLAN, vteay: VTEAY_PLAN, k2d3: K2D3_PLAN, velto2: VELTO2_PLAN};
+export const PLANS: Record<string, Partial<Style2Plan>> = {velto: VELTO_PLAN, vteay: VTEAY_PLAN, k2d3: K2D3_PLAN, velto2: VELTO2_PLAN, sinocare: SINOCARE_PLAN};
 
 export const resolvePlan2 = (captions: Caption[], durationMs: number, planId?: string): Style2Plan => ({
   ...buildAutoPlan2(captions, durationMs),

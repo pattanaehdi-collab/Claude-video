@@ -124,5 +124,21 @@ export const Root: React.FC = () => (
       }}
       calculateMetadata={calculateVoiceoverMetadata}
     />
+    {/* Sinocare M101: Style 2 + Rizq Khalid voice-over, take 1 at 1.2x (ElevenLabs) */}
+    <Composition
+      id="SinocareStyle2"
+      component={Main2}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={30}
+      durationInFrames={1300}
+      defaultProps={{
+        ...defaultProps,
+        planId: 'sinocare',
+        audioSrc: 'vo/sinocare-rizq-take1-1.2x.mp3',
+        captionsFile: 'vo/sinocare-rizq-take1-1.2x.json',
+      }}
+      calculateMetadata={calculateVoiceoverMetadata}
+    />
   </>
 );

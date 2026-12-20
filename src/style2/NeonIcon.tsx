@@ -159,6 +159,8 @@ const PATHS: Record<IconName, string[]> = {
     'M89 45 C97 39 91 29 97 21',
     'M32 41 L32 59 M42 42 L42 58',
   ],
+  house: ['M12 48 L50 14 L88 48', 'M22 40 L22 88 L78 88 L78 40', 'M42 88 L42 64 L58 64 L58 88'],
+  clock: ['M10 50 A40 40 0 1 1 90 50 A40 40 0 1 1 10 50 Z', 'M50 24 L50 50 L68 60'],
 };
 
 export const NeonIcon: React.FC<{

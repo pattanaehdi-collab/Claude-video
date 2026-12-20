@@ -54,7 +54,9 @@ export type IconName =
   | 'armpit'
   | 'underwear'
   | 'soap'
-  | 'toothpaste';
+  | 'toothpaste'
+  | 'house'
+  | 'clock';
 
 /** Positions are the CENTRE of the element in 1080x1920 pixels. */
 export type S2Item =
