@@ -46,14 +46,14 @@ export const EXPLAINER: ExplainerConfig = {
       colors: {HATI: 'red', KERAS: 'orange'},
       marker: ['HATI'],
       visual: {type: 'illustration', name: 'liver-work'},
-      visualScale: 1.22,
+      visualScale: 1.1,
       glow: 'orange',
     },
     {
       text: 'BILA HATI PENAT|BADAN PUN RASA|TAK SEGAR',
       colors: {PENAT: 'red', SEGAR: 'gray'},
       visual: {type: 'illustration', name: 'liver-tired'},
-      visualScale: 1.22,
+      visualScale: 1.1,
       glow: 'purple',
     },
     {
@@ -130,7 +130,7 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'MULA JAGA HATI|DARI SEKARANG',
       colors: {HATI: 'green'},
       visual: {type: 'illustration', name: 'liver-happy'},
-      visualScale: 1.22,
+      visualScale: 1.1,
       glow: 'green',
     },
     {
