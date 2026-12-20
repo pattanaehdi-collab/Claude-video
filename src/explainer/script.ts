@@ -28,7 +28,7 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'STOP PAKAI|CERMIN MATA',
       colors: {STOP: 'red'},
       marker: ['STOP'],
-      visual: {type: 'image', src: 'explainer/lutein-v2/hook.jpg', height: 870},
+      visual: {type: 'illustration', name: 'no-glasses'},
       glow: 'red',
       sfx: 'whoosh',
     },
