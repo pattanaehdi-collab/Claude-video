@@ -181,3 +181,36 @@ export const BlurCenter: React.FC<{blur: number; size?: number}> = ({blur, size 
     </text>
   </svg>
 );
+
+/* ───────── retina cells: rods (tall) and cones (short, pointed); damaged ones crack and fade ───────── */
+
+export const ConeRod: React.FC<{size?: number; damage?: number}> = ({size = 440, damage = 0}) => {
+  const cells = Array.from({length: 9}, (_, i) => ({x: 40 + i * 40, cone: i % 2 === 1}));
+  const broken = [1, 4, 6, 7];
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      <rect x={10} y={300} width={380} height={40} rx={14} fill="#F4A7A0" stroke={INK} strokeWidth={8} />
+      {cells.map(({x, cone}, i) => {
+        const hurt = broken.includes(i) ? damage : 0;
+        const tilt = hurt * (i % 2 ? 14 : -12);
+        const fill = cone ? '#F2A33A' : '#7B5BD6';
+        return (
+          <g key={i} transform={`rotate(${tilt} ${x} 300)`} opacity={1 - hurt * 0.55}>
+            {cone ? (
+              <path d={`M${x - 15} 300 L${x - 15} 200 Q${x} 150 ${x + 15} 200 L${x + 15} 300 Z`} fill={fill} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+            ) : (
+              <rect x={x - 13} y={110} width={26} height={190} rx={13} fill={fill} stroke={INK} strokeWidth={6} />
+            )}
+            <circle cx={x} cy={276} r={7} fill="#FFFFFF" stroke={INK} strokeWidth={3} />
+            {hurt > 0.05 ? (
+              <path d={`M${x - 10} ${cone ? 215 : 150} L${x + 4} ${cone ? 235 : 175} L${x - 6} ${cone ? 250 : 200} L${x + 8} ${cone ? 268 : 230}`} stroke={INK} strokeWidth={4} fill="none" opacity={hurt} strokeLinecap="round" />
+            ) : null}
+          </g>
+        );
+      })}
+      {/* labels */}
+      <text x={60} y={80} fontFamily="sans-serif" fontWeight={900} fontSize={30} fill="#7B5BD6" stroke={INK} strokeWidth={1}>ROD</text>
+      <text x={270} y={80} fontFamily="sans-serif" fontWeight={900} fontSize={30} fill="#F2A33A" stroke={INK} strokeWidth={1}>CONE</text>
+    </svg>
+  );
+};

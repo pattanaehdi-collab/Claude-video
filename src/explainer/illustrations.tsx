@@ -25,7 +25,7 @@ import {
 } from './icons';
 import {BellyFat, ManBoobs, SaggyArm} from './icons-men';
 import {AcneFace, BloatedBelly, GutBacteria, SlowGut, StomachAcid, TightShirt} from './icons-gut';
-import {BlurCenter, Eye, Floaters, PainLines} from './icons-eye';
+import {BlurCenter, ConeRod, Eye, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
 import {Clock, FingertipMassage, Hearts, NoResidue, OilyHair, PhoneChat, ScalpSebum, SprayDemo} from './icons-hair';
 
@@ -912,16 +912,34 @@ const LowProbioticScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   );
 };
 
-/** Toilet with a red "no" sign: susah nak ke tandas. */
-const NoToilet: React.FC = () => (
-  <div style={{position: 'relative', width: 340, height: 340, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-    <EmojiIcon e="🚽" size={250} p={1} />
-    <svg width={340} height={340} viewBox="0 0 340 340" style={{position: 'absolute', left: 0, top: 0}}>
+/** An emoji under a red "no" sign (e.g. toilet: susah nak ke tandas; glasses: stop pakai cermin mata). */
+const NoSign: React.FC<{e: string; size?: number}> = ({e, size = 340}) => (
+  <div style={{position: 'relative', width: size, height: size, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+    <EmojiIcon e={e} size={size * 0.72} p={1} />
+    <svg width={size} height={size} viewBox="0 0 340 340" style={{position: 'absolute', left: 0, top: 0}}>
       <circle cx={170} cy={170} r={140} fill="none" stroke="#E5362F" strokeWidth={22} opacity={0.9} />
       <path d="M71 71 L269 269" stroke="#E5362F" strokeWidth={22} strokeLinecap="round" opacity={0.9} />
     </svg>
   </div>
 );
+const NoToilet: React.FC = () => <NoSign e="🚽" />;
+
+/** Big glasses; the red "no" sign pops in on STOP. */
+const NoGlassesScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  const sign = popAt(frame, fps, wordAt(ctx, 'STOP', 0.1) + 120);
+  return (
+    <div style={{position: 'relative', width: 640, height: 640, display: 'flex', alignItems: 'center', justifyContent: 'center', filter: SHADOW}}>
+      <Jiggly>
+        <EmojiIcon e="👓" size={440} p={1} />
+      </Jiggly>
+      <svg width={640} height={640} viewBox="0 0 340 340" style={{position: 'absolute', left: 0, top: 0, transform: `scale(${sign})`}}>
+        <circle cx={170} cy={170} r={140} fill="none" stroke="#E5362F" strokeWidth={22} opacity={0.9} />
+        <path d="M71 71 L269 269" stroke="#E5362F" strokeWidth={22} strokeLinecap="round" opacity={0.9} />
+      </svg>
+    </div>
+  );
+};
 
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
@@ -931,6 +949,16 @@ const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   return (
     <Jiggly>
       <DrinkingMan size={760} drain={drain} stink={stink} />
+    </Jiggly>
+  );
+};
+
+const ConeRodScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {ms} = useT();
+  const at = wordAt(ctx, 'HANCUR', 0.55);
+  return (
+    <Jiggly>
+      <ConeRod size={740} damage={interpolate(ms, [at - 300, at + 900], [0, 1], clamp)} />
     </Jiggly>
   );
 };
@@ -982,6 +1010,8 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'take-folic'
   | 'long-hair'
   | 'drink-water'
+  | 'cone-rod'
+  | 'no-glasses'
   | 'liver-work'
   | 'liver-tired'
   | 'liver-happy'
@@ -1063,6 +1093,10 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <TakeSupplement ctx={ctx} kind="zinc" />;
     case 'take-folic':
       return <TakeSupplement ctx={ctx} kind="folic" />;
+    case 'no-glasses':
+      return <NoGlassesScene ctx={ctx} />;
+    case 'cone-rod':
+      return <ConeRodScene ctx={ctx} />;
     case 'drink-water':
       return <DrinkWaterScene ctx={ctx} />;
     case 'liver-work':
