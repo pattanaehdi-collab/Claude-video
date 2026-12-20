@@ -3,3 +3,5 @@ node_modules
 out
 public/input.mp4
 public/*.mov
+public/biotin/raw
+public/biotin/edited.mp4

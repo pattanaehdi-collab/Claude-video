@@ -1,0 +1,14 @@
+{
+  "speed": 1.3,
+  "clips": [
+    {"file": "raw/c1.mp4", "line": "Kalau rambut abang dah mula bertompok, ambil biotin!"},
+    {"file": "raw/c2.mp4", "line": "Kalau rambut abang asyik gugur, ambil zinc."},
+    {"file": "raw/c3.mp4", "line": "Nak rambut abang lebih sihat, ambil folic acid."},
+    {"file": "raw/c4.mp4", "line": "Selalunya rambut gugur dan nipis ni sebab badan tak cukup nutrien yang sokong kesihatan rambut dari dalam!"},
+    {"file": "raw/c5.mp4", "line": "Masalahnya, kalau nak beli satu-satu benda tu tadi, kira-kira boleh cecah lebih 100 ringgit sebulan. Dah lah mahal, kena telan banyak pula tiap-tiap hari."},
+    {"file": "raw/c6.mp4", "line": "Sebab tu, nak senang dan jimat, semua vitamin tu ada dalam Biotin Gummies dari Nature's Key ni. Kunyah je macam gula-gula. Dua biji je sehari."},
+    {"file": "raw/c7.mp4", "line": "Dalam ni ada tujuh lagi nutrien lain yang penting untuk rambut. Kalau konsisten amalkan, rambut jadi lebih sihat, lebih tebal dan lebih kuat."},
+    {"file": "raw/c8.mp4", "line": "Tapi ada satu masalah. Stok dia kadang tak banyak. Jadi kalau ada beg kuning dekat bawah ni, itu rezeki korang."}
+  ],
+  "broll": "raw/c9.mp4"
+}

@@ -6,6 +6,7 @@ import {HEIGHT, WIDTH} from './safe-zone';
 import type {MainProps, VideoMeta} from './types';
 import {StillScene} from './scenes/StillScene';
 import {scene01} from './scenes/scene01';
+import {Biotin, BIOTIN_DURATION_MS} from './biotin/Biotin';
 
 const fetchJson = async <T,>(file: string): Promise<T | null> => {
   try {
@@ -18,6 +19,18 @@ const fetchJson = async <T,>(file: string): Promise<T | null> => {
 
 export const Root: React.FC = () => (
   <>
+  <Composition
+    id="Biotin"
+    component={Biotin}
+    width={WIDTH}
+    height={HEIGHT}
+    fps={30}
+    durationInFrames={Math.ceil((BIOTIN_DURATION_MS / 1000) * 30)}
+    defaultProps={{
+      watermark: '@namaakaun',
+      disclaimer: 'Disclaimer ⚠️ dramatized for creative purpose. Individual result may vary.',
+    }}
+  />
   <Composition
     id="Scene01"
     component={StillScene}

@@ -1,0 +1,804 @@
+{
+  "c1.mp4": [
+    {
+      "text": "Kalau",
+      "startMs": 840,
+      "endMs": 460,
+      "dtwMs": 1460
+    },
+    {
+      "text": "rambut",
+      "startMs": 460,
+      "endMs": 1000,
+      "dtwMs": 1640
+    },
+    {
+      "text": "abang",
+      "startMs": 1000,
+      "endMs": 1450,
+      "dtwMs": 2020
+    },
+    {
+      "text": "dah",
+      "startMs": 1450,
+      "endMs": 1720,
+      "dtwMs": 2240
+    },
+    {
+      "text": "mula",
+      "startMs": 1720,
+      "endMs": 2080,
+      "dtwMs": 2360
+    },
+    {
+      "text": "bertumpuk,",
+      "startMs": 2080,
+      "endMs": 3160,
+      "dtwMs": 2720
+    },
+    {
+      "text": "ambil",
+      "startMs": 3160,
+      "endMs": 3600,
+      "dtwMs": 3760
+    },
+    {
+      "text": "biotin.",
+      "startMs": 3600,
+      "endMs": 4420,
+      "dtwMs": 4040
+    }
+  ],
+  "c2.mp4": [
+    {
+      "text": "Kalau",
+      "startMs": 1000,
+      "endMs": 530,
+      "dtwMs": 1820
+    },
+    {
+      "text": "rambut",
+      "startMs": 530,
+      "endMs": 1160,
+      "dtwMs": 1980
+    },
+    {
+      "text": "abang",
+      "startMs": 1160,
+      "endMs": 1690,
+      "dtwMs": 2360
+    },
+    {
+      "text": "asyik",
+      "startMs": 1690,
+      "endMs": 2210,
+      "dtwMs": 2620
+    },
+    {
+      "text": "gugur,",
+      "startMs": 2210,
+      "endMs": 3000,
+      "dtwMs": 2860
+    },
+    {
+      "text": "ambil",
+      "startMs": 3000,
+      "endMs": 3700,
+      "dtwMs": 3880
+    },
+    {
+      "text": "zinc.",
+      "startMs": 3700,
+      "endMs": 4320,
+      "dtwMs": 4240
+    }
+  ],
+  "c3.mp4": [
+    {
+      "text": "Nak",
+      "startMs": 960,
+      "endMs": 370,
+      "dtwMs": 1500
+    },
+    {
+      "text": "rambut",
+      "startMs": 370,
+      "endMs": 1100,
+      "dtwMs": 1660
+    },
+    {
+      "text": "abang",
+      "startMs": 1100,
+      "endMs": 1720,
+      "dtwMs": 2020
+    },
+    {
+      "text": "lebih",
+      "startMs": 1720,
+      "endMs": 2340,
+      "dtwMs": 2300
+    },
+    {
+      "text": "sihat?",
+      "startMs": 2340,
+      "endMs": 3000,
+      "dtwMs": 2520
+    },
+    {
+      "text": "Ambil",
+      "startMs": 3000,
+      "endMs": 3720,
+      "dtwMs": 3580
+    },
+    {
+      "text": "folic",
+      "startMs": 3720,
+      "endMs": 4440,
+      "dtwMs": 4000
+    },
+    {
+      "text": "acid.",
+      "startMs": 4440,
+      "endMs": 5040,
+      "dtwMs": 4460
+    }
+  ],
+  "c4.mp4": [
+    {
+      "text": "Selalunya",
+      "startMs": 760,
+      "endMs": 950,
+      "dtwMs": 1000
+    },
+    {
+      "text": "rambut",
+      "startMs": 950,
+      "endMs": 1580,
+      "dtwMs": 1500
+    },
+    {
+      "text": "gugur",
+      "startMs": 1580,
+      "endMs": 2100,
+      "dtwMs": 1840
+    },
+    {
+      "text": "dan",
+      "startMs": 2100,
+      "endMs": 2470,
+      "dtwMs": 2180
+    },
+    {
+      "text": "nipis",
+      "startMs": 2470,
+      "endMs": 3090,
+      "dtwMs": 2340
+    },
+    {
+      "text": "ni",
+      "startMs": 3090,
+      "endMs": 3090,
+      "dtwMs": 2780
+    },
+    {
+      "text": "sebab",
+      "startMs": 3090,
+      "endMs": 3320,
+      "dtwMs": 3180
+    },
+    {
+      "text": "badan",
+      "startMs": 3320,
+      "endMs": 3720,
+      "dtwMs": 3540
+    },
+    {
+      "text": "tak",
+      "startMs": 3720,
+      "endMs": 3860,
+      "dtwMs": 3780
+    },
+    {
+      "text": "cukup",
+      "startMs": 3860,
+      "endMs": 4010,
+      "dtwMs": 4000
+    },
+    {
+      "text": "nutrien",
+      "startMs": 4010,
+      "endMs": 4760,
+      "dtwMs": 4340
+    },
+    {
+      "text": "yang",
+      "startMs": 4760,
+      "endMs": 5040,
+      "dtwMs": 4920
+    },
+    {
+      "text": "sokong",
+      "startMs": 5040,
+      "endMs": 5420,
+      "dtwMs": 5240
+    },
+    {
+      "text": "kesihatan",
+      "startMs": 5420,
+      "endMs": 6010,
+      "dtwMs": 5560
+    },
+    {
+      "text": "rambut",
+      "startMs": 6010,
+      "endMs": 6400,
+      "dtwMs": 5940
+    },
+    {
+      "text": "dari",
+      "startMs": 6400,
+      "endMs": 6660,
+      "dtwMs": 6300
+    },
+    {
+      "text": "dalam.",
+      "startMs": 6660,
+      "endMs": 7040,
+      "dtwMs": 6620
+    }
+  ],
+  "c5.mp4": [
+    {
+      "text": "Masalahnya",
+      "startMs": 150,
+      "endMs": 610,
+      "dtwMs": 320
+    },
+    {
+      "text": "kalau",
+      "startMs": 610,
+      "endMs": 920,
+      "dtwMs": 1160
+    },
+    {
+      "text": "nak",
+      "startMs": 920,
+      "endMs": 1100,
+      "dtwMs": 1300
+    },
+    {
+      "text": "beli",
+      "startMs": 1100,
+      "endMs": 1330,
+      "dtwMs": 1480
+    },
+    {
+      "text": "satu-satu",
+      "startMs": 1330,
+      "endMs": 1950,
+      "dtwMs": 1720
+    },
+    {
+      "text": "benda",
+      "startMs": 1950,
+      "endMs": 2200,
+      "dtwMs": 2080
+    },
+    {
+      "text": "itu",
+      "startMs": 2200,
+      "endMs": 2380,
+      "dtwMs": 2400
+    },
+    {
+      "text": "tadi,",
+      "startMs": 2380,
+      "endMs": 2840,
+      "dtwMs": 2640
+    },
+    {
+      "text": "kira-kira",
+      "startMs": 2840,
+      "endMs": 3330,
+      "dtwMs": 3100
+    },
+    {
+      "text": "boleh",
+      "startMs": 3330,
+      "endMs": 3610,
+      "dtwMs": 3600
+    },
+    {
+      "text": "cecah",
+      "startMs": 3610,
+      "endMs": 3880,
+      "dtwMs": 3760
+    },
+    {
+      "text": "lebih",
+      "startMs": 3880,
+      "endMs": 4180,
+      "dtwMs": 4080
+    },
+    {
+      "text": "RM100",
+      "startMs": 4180,
+      "endMs": 4780,
+      "dtwMs": 4260
+    },
+    {
+      "text": "sebulan.",
+      "startMs": 4780,
+      "endMs": 5280,
+      "dtwMs": 4760
+    },
+    {
+      "text": "Dah",
+      "startMs": 5280,
+      "endMs": 5510,
+      "dtwMs": 5580
+    },
+    {
+      "text": "lah",
+      "startMs": 5510,
+      "endMs": 5740,
+      "dtwMs": 5720
+    },
+    {
+      "text": "mahal,",
+      "startMs": 5740,
+      "endMs": 6330,
+      "dtwMs": 5960
+    },
+    {
+      "text": "kena",
+      "startMs": 6330,
+      "endMs": 6490,
+      "dtwMs": 6400
+    },
+    {
+      "text": "telan",
+      "startMs": 6490,
+      "endMs": 6750,
+      "dtwMs": 6680
+    },
+    {
+      "text": "banyak",
+      "startMs": 6750,
+      "endMs": 7070,
+      "dtwMs": 7120
+    },
+    {
+      "text": "pula",
+      "startMs": 7070,
+      "endMs": 7280,
+      "dtwMs": 7220
+    },
+    {
+      "text": "tiap-tiap",
+      "startMs": 7280,
+      "endMs": 7740,
+      "dtwMs": 7420
+    },
+    {
+      "text": "hari.",
+      "startMs": 7740,
+      "endMs": 8040,
+      "dtwMs": 7800
+    }
+  ],
+  "c6.mp4": [
+    {
+      "text": "Sebab",
+      "startMs": 170,
+      "endMs": 510,
+      "dtwMs": 260
+    },
+    {
+      "text": "tu,",
+      "startMs": 510,
+      "endMs": 680,
+      "dtwMs": 600
+    },
+    {
+      "text": "nak",
+      "startMs": 680,
+      "endMs": 910,
+      "dtwMs": 880
+    },
+    {
+      "text": "senang",
+      "startMs": 910,
+      "endMs": 1370,
+      "dtwMs": 1140
+    },
+    {
+      "text": "dan",
+      "startMs": 1370,
+      "endMs": 1600,
+      "dtwMs": 1380
+    },
+    {
+      "text": "jimat,",
+      "startMs": 1600,
+      "endMs": 2100,
+      "dtwMs": 1520
+    },
+    {
+      "text": "semua",
+      "startMs": 2100,
+      "endMs": 2360,
+      "dtwMs": 2260
+    },
+    {
+      "text": "vitamin",
+      "startMs": 2360,
+      "endMs": 2760,
+      "dtwMs": 2620
+    },
+    {
+      "text": "tu",
+      "startMs": 2760,
+      "endMs": 2840,
+      "dtwMs": 2800
+    },
+    {
+      "text": "ada",
+      "startMs": 2840,
+      "endMs": 3080,
+      "dtwMs": 3040
+    },
+    {
+      "text": "dalam",
+      "startMs": 3080,
+      "endMs": 3320,
+      "dtwMs": 3300
+    },
+    {
+      "text": "biotin",
+      "startMs": 3320,
+      "endMs": 3760,
+      "dtwMs": 3480
+    },
+    {
+      "text": "gamis",
+      "startMs": 3760,
+      "endMs": 4060,
+      "dtwMs": 3840
+    },
+    {
+      "text": "dari",
+      "startMs": 4060,
+      "endMs": 4260,
+      "dtwMs": 4220
+    },
+    {
+      "text": "Nature",
+      "startMs": 4260,
+      "endMs": 4700,
+      "dtwMs": 4500
+    },
+    {
+      "text": "Ski",
+      "startMs": 4700,
+      "endMs": 4840,
+      "dtwMs": 4640
+    },
+    {
+      "text": "ni.",
+      "startMs": 4840,
+      "endMs": 5000,
+      "dtwMs": 4960
+    },
+    {
+      "text": "Kunyah",
+      "startMs": 5000,
+      "endMs": 5520,
+      "dtwMs": 5740
+    },
+    {
+      "text": "je",
+      "startMs": 5520,
+      "endMs": 5570,
+      "dtwMs": 6000
+    },
+    {
+      "text": "macam",
+      "startMs": 5570,
+      "endMs": 5870,
+      "dtwMs": 6180
+    },
+    {
+      "text": "gula-gula,",
+      "startMs": 5870,
+      "endMs": 6590,
+      "dtwMs": 6340
+    },
+    {
+      "text": "dua",
+      "startMs": 6590,
+      "endMs": 6940,
+      "dtwMs": 7080
+    },
+    {
+      "text": "biji",
+      "startMs": 6940,
+      "endMs": 7050,
+      "dtwMs": 7340
+    },
+    {
+      "text": "je",
+      "startMs": 7050,
+      "endMs": 7180,
+      "dtwMs": 7520
+    },
+    {
+      "text": "sehari.",
+      "startMs": 7180,
+      "endMs": 7920,
+      "dtwMs": 7700
+    }
+  ],
+  "c7.mp4": [
+    {
+      "text": "Dalam",
+      "startMs": 150,
+      "endMs": 380,
+      "dtwMs": 320
+    },
+    {
+      "text": "ni",
+      "startMs": 380,
+      "endMs": 530,
+      "dtwMs": 580
+    },
+    {
+      "text": "ada",
+      "startMs": 530,
+      "endMs": 760,
+      "dtwMs": 800
+    },
+    {
+      "text": "tujuh",
+      "startMs": 760,
+      "endMs": 1130,
+      "dtwMs": 1060
+    },
+    {
+      "text": "lagi",
+      "startMs": 1130,
+      "endMs": 1460,
+      "dtwMs": 1440
+    },
+    {
+      "text": "nutrien",
+      "startMs": 1460,
+      "endMs": 1850,
+      "dtwMs": 1700
+    },
+    {
+      "text": "lain",
+      "startMs": 1850,
+      "endMs": 2080,
+      "dtwMs": 2040
+    },
+    {
+      "text": "yang",
+      "startMs": 2080,
+      "endMs": 2340,
+      "dtwMs": 2240
+    },
+    {
+      "text": "penting",
+      "startMs": 2340,
+      "endMs": 2680,
+      "dtwMs": 2560
+    },
+    {
+      "text": "untuk",
+      "startMs": 2680,
+      "endMs": 2930,
+      "dtwMs": 2840
+    },
+    {
+      "text": "rambut.",
+      "startMs": 2930,
+      "endMs": 3240,
+      "dtwMs": 2980
+    },
+    {
+      "text": "Kalau",
+      "startMs": 3240,
+      "endMs": 3620,
+      "dtwMs": 3780
+    },
+    {
+      "text": "konsisten",
+      "startMs": 3620,
+      "endMs": 4250,
+      "dtwMs": 4060
+    },
+    {
+      "text": "amalkan,",
+      "startMs": 4250,
+      "endMs": 4920,
+      "dtwMs": 4520
+    },
+    {
+      "text": "rambut",
+      "startMs": 4920,
+      "endMs": 5280,
+      "dtwMs": 5200
+    },
+    {
+      "text": "jadi",
+      "startMs": 5280,
+      "endMs": 5520,
+      "dtwMs": 5540
+    },
+    {
+      "text": "lebih",
+      "startMs": 5520,
+      "endMs": 5820,
+      "dtwMs": 5760
+    },
+    {
+      "text": "sihat,",
+      "startMs": 5820,
+      "endMs": 6360,
+      "dtwMs": 6000
+    },
+    {
+      "text": "lebih",
+      "startMs": 6360,
+      "endMs": 6550,
+      "dtwMs": 6540
+    },
+    {
+      "text": "tebal",
+      "startMs": 6550,
+      "endMs": 6830,
+      "dtwMs": 6740
+    },
+    {
+      "text": "dan",
+      "startMs": 6830,
+      "endMs": 7000,
+      "dtwMs": 7160
+    },
+    {
+      "text": "lebih",
+      "startMs": 7000,
+      "endMs": 7290,
+      "dtwMs": 7380
+    },
+    {
+      "text": "kuat.",
+      "startMs": 7290,
+      "endMs": 7740,
+      "dtwMs": 7620
+    }
+  ],
+  "c8.mp4": [
+    {
+      "text": "Tapi",
+      "startMs": 960,
+      "endMs": 550,
+      "dtwMs": 1260
+    },
+    {
+      "text": "ada",
+      "startMs": 550,
+      "endMs": 1060,
+      "dtwMs": 1520
+    },
+    {
+      "text": "satu",
+      "startMs": 1060,
+      "endMs": 1510,
+      "dtwMs": 1740
+    },
+    {
+      "text": "masalah,",
+      "startMs": 1510,
+      "endMs": 2600,
+      "dtwMs": 1940
+    },
+    {
+      "text": "stok",
+      "startMs": 2600,
+      "endMs": 2850,
+      "dtwMs": 2780
+    },
+    {
+      "text": "dia",
+      "startMs": 2850,
+      "endMs": 3080,
+      "dtwMs": 3020
+    },
+    {
+      "text": "kadang",
+      "startMs": 3080,
+      "endMs": 3400,
+      "dtwMs": 3180
+    },
+    {
+      "text": "tak",
+      "startMs": 3400,
+      "endMs": 3590,
+      "dtwMs": 3380
+    },
+    {
+      "text": "banyak.",
+      "startMs": 3590,
+      "endMs": 4040,
+      "dtwMs": 3720
+    },
+    {
+      "text": "Jadi",
+      "startMs": 4040,
+      "endMs": 4350,
+      "dtwMs": 4360
+    },
+    {
+      "text": "kalau",
+      "startMs": 4350,
+      "endMs": 4740,
+      "dtwMs": 4640
+    },
+    {
+      "text": "ada",
+      "startMs": 4740,
+      "endMs": 4970,
+      "dtwMs": 4900
+    },
+    {
+      "text": "beg",
+      "startMs": 4970,
+      "endMs": 5260,
+      "dtwMs": 5140
+    },
+    {
+      "text": "kuning",
+      "startMs": 5260,
+      "endMs": 5660,
+      "dtwMs": 5440
+    },
+    {
+      "text": "dekat",
+      "startMs": 5660,
+      "endMs": 6040,
+      "dtwMs": 5740
+    },
+    {
+      "text": "bawah",
+      "startMs": 6040,
+      "endMs": 6430,
+      "dtwMs": 6000
+    },
+    {
+      "text": "ni,",
+      "startMs": 6430,
+      "endMs": 6790,
+      "dtwMs": 6300
+    },
+    {
+      "text": "itu",
+      "startMs": 6790,
+      "endMs": 6980,
+      "dtwMs": 7020
+    },
+    {
+      "text": "rezeki",
+      "startMs": 6980,
+      "endMs": 7490,
+      "dtwMs": 7220
+    },
+    {
+      "text": "korang.",
+      "startMs": 7490,
+      "endMs": 8040,
+      "dtwMs": 7580
+    }
+  ]
+}
