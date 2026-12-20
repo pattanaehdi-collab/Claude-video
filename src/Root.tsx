@@ -13,6 +13,7 @@ import {VITACENSE} from './explainer/videos/vitacense';
 import {LUTEIN} from './explainer/videos/lutein';
 import {CARELEAF_SHILAJIT} from './explainer/videos/careleaf-shilajit';
 import {OXYENERGY_PROBIOTIK} from './explainer/videos/oxyenergy-probiotik';
+import {NATURESKEY_BIOTIN} from './explainer/videos/natureskey-biotin';
 import type {ExplainerConfig} from './explainer/types';
 import {buildTimeline} from './explainer/timing';
 
@@ -26,6 +27,7 @@ const EXPLAINER_CONFIGS: {id: string; config: ExplainerConfig}[] = [
   {id: 'Explainer-Lutein', config: LUTEIN},
   {id: 'Explainer-Shilajit', config: CARELEAF_SHILAJIT},
   {id: 'Explainer-Probiotik', config: OXYENERGY_PROBIOTIK},
+  {id: 'Explainer-BiotinNK', config: NATURESKEY_BIOTIN},
 ];
 const EXPLAINERS = EXPLAINER_CONFIGS.map((e) => ({...e, component: makeExplainer(e.config)}));
 

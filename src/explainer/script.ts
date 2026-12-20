@@ -1,16 +1,17 @@
 import type {ExplainerConfig} from './types';
 
 /*
- * CURRENT EXPLAINER: Nature's Key Biotin Gummies (10000 mcg, 60 gummies, orange).
- * STYLE 1 (frame box + presenter), voice Sifupat, take 1, 1.3x. Script: the owner's, word for word
- * ("100 ringgit" spoken as "seratus ringgit").
- * Risky lines flagged to the owner (kept as written): "bertompok, ambil biotin", "lebih tebal dan
- * lebih kuat"; "dua biji sehari" and "tujuh lagi nutrien" must match the label.
+ * CURRENT EXPLAINER: HKKA Lemon Milk Thistle (chewable tablets, liver support), pack.
+ * STYLE 1 (frame box + presenter), voice Sifupat, take 1, 1.3x. Script written by Claude after a
+ * reference video the owner sent; medical claims from that video ("hati rosak", "pulihkan", "FDA")
+ * were left out. Not yet checked against the pack: 80% extract, 30 tablets, 2 a day after meals,
+ * KKM, and the "beli 3 percuma 1" promo.
+ * Hook picture: 3D render made with ElevenLabs (gpt-image-2.5-sunburst), cropped square.
+ * Product scenes use a placeholder until the owner sends footage.
  *
- * VOICEOVER (public/explainer/biotin-natureskey/voiceover.txt)
+ * VOICEOVER (public/explainer/milkthistle-hkka/voiceover.txt; brand spoken "H. K. K. A.")
  */
-const BOTOL = 'explainer/biotin-natureskey/produk.mp4';
-const BALANG = 'explainer/biotin-natureskey/produk2.mp4';
+const HOOK = 'explainer/milkthistle-hkka/hook.jpg';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -20,108 +21,118 @@ export const EXPLAINER: ExplainerConfig = {
   frameBox: true,
   presenter: true,
 
-  voiceover: 'explainer/biotin-natureskey/voiceover.mp3',
-  captions: 'explainer/biotin-natureskey/captions.json',
+  voiceover: 'explainer/milkthistle-hkka/voiceover.mp3',
+  captions: 'explainer/milkthistle-hkka/captions.json',
 
   scenes: [
     {
-      text: 'KALAU RAMBUT KAU|DAH MULA|BERTOMPOK|AMBIL BIOTIN',
-      colors: {BERTOMPOK: 'red', BIOTIN: 'green'},
-      marker: ['BIOTIN'],
-      visual: {type: 'illustration', name: 'take-biotin'},
+      text: 'BANGUN PAGI JE|MULUT RASA KERING|PAHIT|NAFAS PUN BERBAU?',
+      colors: {KERING: 'red', PAHIT: 'red', BERBAU: 'red'},
+      visual: {type: 'image', src: HOOK, height: 870},
       glow: 'red',
       sfx: 'whoosh',
     },
     {
-      text: 'KALAU RAMBUT|ASYIK GUGUR|AMBIL ZINC',
-      colors: {GUGUR: 'red', ZINC: 'blue'},
-      marker: ['ZINC'],
-      visual: {type: 'illustration', name: 'take-zinc'},
+      text: 'MINUM AIR|BANYAK-BANYAK PUN|TAK HILANG JUGA',
+      colors: {HILANG: 'red'},
+      visual: {type: 'emojiRow', items: ['💧', '💧', '💧'], cross: true},
+      glow: 'blue',
+    },
+    {
+      text: 'RAMAI TAK TAHU|HATI NI|KERJA KERAS|SETIAP HARI|UNTUK PROSES|SISA DALAM BADAN',
+      colors: {HATI: 'red', KERAS: 'orange'},
+      marker: ['HATI'],
+      visual: {type: 'illustration', name: 'liver-work'},
+      visualScale: 1.22,
       glow: 'orange',
     },
     {
-      text: 'NAK RAMBUT|YANG LEBIH SIHAT|AMBIL FOLIC ACID',
-      colors: {SIHAT: 'green', FOLIC: 'orange', ACID: 'orange'},
-      visual: {type: 'illustration', name: 'take-folic'},
+      text: 'BILA HATI PENAT|BADAN PUN RASA|TAK SEGAR',
+      colors: {PENAT: 'red', SEGAR: 'gray'},
+      visual: {type: 'illustration', name: 'liver-tired'},
+      visualScale: 1.22,
+      glow: 'purple',
+    },
+    {
+      text: 'MAKAN TIMUN|MINUM AIR|LIDAH BUAYA|KADANG-KADANG|RASA TAK CUKUP',
+      colors: {TIMUN: 'green', BUAYA: 'green', CUKUP: 'red'},
+      visual: {type: 'emojiRow', items: ['🥒', '🪴', '🤷‍♂️']},
       glow: 'green',
     },
     {
-      text: 'SELALUNYA RAMBUT|GUGUR DAN NIPIS NI|SEBAB BADAN|TAK CUKUP NUTRIEN|YANG SOKONG|KESIHATAN RAMBUT|DARI DALAM',
-      colors: {NIPIS: 'red', NUTRIEN: 'red'},
-      marker: ['NUTRIEN'],
-      visual: {type: 'illustration', name: 'brittle-hair'},
-      visualScale: 1.6,
-      glow: 'red',
+      text: 'ORANG DULU-DULU|AMALKAN|MILK THISTLE|KUNYIT|DAN AKAR KUDZU|REBUS DAN MINUM|SETIAP HARI',
+      colors: {MILK: 'purple', THISTLE: 'purple', KUNYIT: 'orange', KUDZU: 'green'},
+      visual: {type: 'emojiRow', items: ['🪻', '🫚', '🍵']},
+      glow: 'purple',
     },
     {
-      text: 'MASALAHNYA|KALAU NAK BELI|SATU-SATU|BENDA TU TADI|KIRA-KIRA|BOLEH CECAH|LEBIH SERATUS RINGGIT|SEBULAN',
-      colors: {SERATUS: 'red', RINGGIT: 'red'},
-      visual: {type: 'counter', from: 0, to: 100, prefix: 'RM', suffix: '+', color: 'red'},
-      label: 'SEBULAN',
-      glow: 'red',
-    },
-    {
-      text: 'DAH LAH MAHAL|KENA TELAN|BANYAK PULA|TIAP-TIAP HARI',
-      colors: {MAHAL: 'red', TELAN: 'red'},
-      visual: {type: 'emojiRow', items: ['💊', '💊', '💊']},
-      label: 'TIAP-TIAP HARI',
+      text: 'TAPI TAKKAN NAK|REBUS SENDIRI|HARI-HARI?',
+      colors: {'HARI-HARI': 'red'},
+      visual: {type: 'emojiRow', items: ['🍲', '⏰', '😩']},
       glow: 'orange',
     },
     {
-      text: 'SEBAB TU|NAK SENANG|DAN JIMAT|SEMUA VITAMIN TU|ADA DALAM|BIOTIN GUMMIES|DARI NATURE\'S KEY NI',
-      colors: {JIMAT: 'green', BIOTIN: 'green', GUMMIES: 'green'},
-      marker: ['GUMMIES'],
-      visual: {type: 'clip', src: BOTOL, startFrom: 1.0, fullscreen: true, shiftX: -110},
-      label: '10000 MCG',
+      text: 'CARA SENANG:|LEMON MILK THISTLE|DARI HKKA',
+      colors: {LEMON: 'yellow', MILK: 'green', THISTLE: 'green', HKKA: 'green'},
+      marker: ['HKKA'],
+      visual: {type: 'product', name: 'LEMON MILK THISTLE', caption: 'HKKA'},
       glow: 'green',
       sfx: 'sparkle',
     },
     {
-      text: 'KUNYAH JE|MACAM GULA-GULA',
-      colors: {'GULA-GULA': 'orange'},
-      visual: {type: 'clip', src: BALANG, startFrom: 2.4, fullscreen: true, shiftX: -110},
-      label: 'RASA OREN 🍊',
-      glow: 'orange',
+      text: 'SETIAP TABLET ADA|LAPAN PULUH PERATUS|EKSTRAK MILK THISTLE',
+      colors: {LAPAN: 'green', PULUH: 'green', PERATUS: 'green'},
+      marker: ['PERATUS'],
+      visual: {type: 'counter', from: 0, to: 80, suffix: '%', color: 'green'},
+      label: 'EKSTRAK MILK THISTLE',
+      glow: 'green',
     },
     {
-      text: 'DUA BIJI|JE SEHARI',
-      colors: {DUA: 'orange'},
-      visual: {type: 'emojiRow', items: ['🟠', '🟠']},
+      text: 'DIGABUNGKAN DENGAN|LEMON|KUNYIT|DAN AKAR KUDZU',
+      colors: {LEMON: 'yellow', KUNYIT: 'orange', KUDZU: 'green'},
+      visual: {type: 'emojiRow', items: ['🍋', '🫚', '🌿']},
+      glow: 'yellow',
+    },
+    {
+      text: 'SATU PEK ADA|TIGA PULUH BIJI|DUA BIJI SEHARI|LEPAS MAKAN',
+      colors: {TIGA: 'green', DUA: 'orange'},
+      visual: {type: 'counter', from: 0, to: 30, suffix: ' BIJI', color: 'green'},
       label: '2 BIJI SEHARI',
-      glow: 'orange',
-    },
-    {
-      text: 'DALAM NI ADA|TUJUH LAGI|NUTRIEN LAIN|YANG PENTING|UNTUK RAMBUT',
-      colors: {TUJUH: 'green'},
-      marker: ['TUJUH'],
-      visual: {type: 'counter', from: 0, to: 7, prefix: '+', color: 'green'},
-      label: 'NUTRIEN LAIN',
       glow: 'green',
     },
     {
-      text: 'KALAU KONSISTEN|AMALKAN|RAMBUT JADI|LEBIH SIHAT|LEBIH TEBAL|DAN LEBIH KUAT',
-      colors: {SIHAT: 'green', TEBAL: 'green', KUAT: 'green'},
-      visual: {type: 'illustration', name: 'long-hair'},
+      text: 'RASA LEMON MANIS|KUNYAH JE|SENANG NAK|KONSISTEN',
+      colors: {LEMON: 'yellow', MANIS: 'yellow'},
+      visual: {type: 'emojiRow', items: ['🍋', '😋', '👍']},
+      glow: 'yellow',
+    },
+    {
+      text: 'DAH ADA|KELULUSAN KKM|DAN HALAL',
+      colors: {KKM: 'green', HALAL: 'green'},
+      visual: {type: 'emojiRow', items: ['🛡️', '✅']},
+      label: 'KKM • HALAL',
       glow: 'green',
     },
     {
-      text: 'TAPI ADA|SATU MASALAH',
-      colors: {MASALAH: 'red'},
-      visual: {type: 'emoji', emoji: '⚠️', anim: 'wiggle'},
+      text: 'SEKARANG TENGAH PROMO|BELI TIGA|PERCUMA SATU',
+      colors: {PROMO: 'red', PERCUMA: 'red'},
+      marker: ['PERCUMA'],
+      visual: {type: 'emojiRow', items: ['🛍️', '🛍️', '🛍️', '🎁']},
+      label: 'BELI 3 FREE 1',
       glow: 'red',
     },
     {
-      text: 'STOK DIA|KADANG|TAK BANYAK',
-      colors: {STOK: 'red'},
-      visual: {type: 'emoji', emoji: '📦', anim: 'droop'},
-      label: 'STOK TERHAD',
-      glow: 'orange',
+      text: 'MULA JAGA HATI|DARI SEKARANG',
+      colors: {HATI: 'green'},
+      visual: {type: 'illustration', name: 'liver-happy'},
+      visualScale: 1.22,
+      glow: 'green',
     },
     {
-      text: 'JADI KALAU ADA|BEG KUNING|DEKAT BAWAH NI|ITU REZEKI|KORANG',
-      colors: {KUNING: 'yellow', REZEKI: 'green'},
+      text: 'TEKAN BEG KUNING|SEBELUM HABIS STOK!',
+      colors: {KUNING: 'yellow'},
       marker: ['KUNING'],
-      visual: {type: 'clip', src: BOTOL, startFrom: 4.5, fullscreen: true, shiftX: -110},
+      visual: {type: 'product', name: 'LEMON MILK THISTLE', caption: 'HKKA'},
       label: 'LINK KAT BAWAH 👇',
       glow: 'yellow',
     },

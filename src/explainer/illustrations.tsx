@@ -26,6 +26,7 @@ import {
 import {BellyFat, ManBoobs, SaggyArm} from './icons-men';
 import {AcneFace, BloatedBelly, GutBacteria, SlowGut, StomachAcid, TightShirt} from './icons-gut';
 import {BlurCenter, Eye, Floaters, PainLines} from './icons-eye';
+import {Liver} from './icons-liver';
 import {Clock, FingertipMassage, Hearts, NoResidue, OilyHair, PhoneChat, ScalpSebum, SprayDemo} from './icons-hair';
 
 /*
@@ -968,6 +969,9 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'take-zinc'
   | 'take-folic'
   | 'long-hair'
+  | 'liver-work'
+  | 'liver-tired'
+  | 'liver-happy'
   | 'gut-good'
   | 'acne-face'
   | 'stomach-acid';
@@ -1046,6 +1050,12 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <TakeSupplement ctx={ctx} kind="zinc" />;
     case 'take-folic':
       return <TakeSupplement ctx={ctx} kind="folic" />;
+    case 'liver-work':
+      return <Jiggly><Liver size={760} mood="work" /></Jiggly>;
+    case 'liver-tired':
+      return <Jiggly><Liver size={760} mood="tired" /></Jiggly>;
+    case 'liver-happy':
+      return <Jiggly><Liver size={760} mood="happy" /></Jiggly>;
     case 'long-hair':
       return <LongHair ctx={ctx} />;
     case 'low-probiotic':
