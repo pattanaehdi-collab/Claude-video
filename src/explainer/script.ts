@@ -92,7 +92,7 @@ export const EXPLAINER: ExplainerConfig = {
     {
       text: 'SEBIJI SEHARI JE',
       colors: {SEBIJI: 'orange'},
-      visual: {type: 'clip', src: CLIP, startFrom: 9.0, fullscreen: true},
+      visual: {type: 'clip', src: CLIP, startFrom: 9.0, fullscreen: true, shiftY: 360},
       label: '1 BIJI SEHARI',
     },
     {

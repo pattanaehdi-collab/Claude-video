@@ -54,16 +54,16 @@ const Glow: React.FC<{c: string}> = ({c}) => {
 };
 
 /** Full-screen B-roll: muted footage filling the frame, slow push-in, cream fade at the top for the subtitles. */
-const FullClip: React.FC<{src: string; startFrom: number; shiftX: number}> = ({src, startFrom, shiftX}) => {
+const FullClip: React.FC<{src: string; startFrom: number; shiftX: number; shiftY?: number}> = ({src, startFrom, shiftX, shiftY = 0}) => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
   // enough zoom that the sideways shift never shows an edge
-  const base = 1.04 + (2 * Math.abs(shiftX)) / WIDTH;
+  const base = 1.04 + Math.max((2 * Math.abs(shiftX)) / WIDTH, (2 * Math.abs(shiftY)) / HEIGHT);
   const zoom = interpolate(frame, [0, durationInFrames], [base, base + 0.06]);
   const fade = interpolate(frame, [0, 6], [0, 1], {extrapolateRight: 'clamp'});
   return (
     <AbsoluteFill style={{opacity: fade}}>
-      <AbsoluteFill style={{transform: `translateX(${shiftX}px) scale(${zoom})`}}>
+      <AbsoluteFill style={{transform: `translate(${shiftX}px, ${shiftY}px) scale(${zoom})`}}>
         <OffthreadVideo src={staticFile(src)} muted startFrom={Math.round(startFrom * fps)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
       </AbsoluteFill>
       <div
@@ -105,7 +105,7 @@ const SceneView: React.FC<{ts: TimedScene; maxWords: number; boxed: boolean}> = 
   return (
     <AbsoluteFill>
       {full ? (
-        <FullClip src={full.src} startFrom={full.startFrom ?? 0} shiftX={full.shiftX ?? 0} />
+        <FullClip src={full.src} startFrom={full.startFrom ?? 0} shiftX={full.shiftX ?? 0} shiftY={full.shiftY ?? 0} />
       ) : (
         <Glow c={color(scene.glow, '#9AA3B5')} />
       )}

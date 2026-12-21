@@ -43,6 +43,8 @@ export type Visual =
       fullscreen?: boolean;
       /** Fullscreen only: slide the footage sideways (px, negative = left) to clear room for the presenter. */
       shiftX?: number;
+      /** Fullscreen only: slide the footage up/down (px, positive = down), e.g. to centre the product. */
+      shiftY?: number;
     }
   /**
    * Built-in animated drawings: 'comb-shock' (shocked man + comb full of fallen hair),
