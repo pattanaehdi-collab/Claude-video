@@ -10,7 +10,7 @@ import type {ExplainerConfig} from './types';
  *   0-1 s front label, 9-11 s tablets inside, 14-21 s front label + tablet in hand.
  * Hook: 3D testes render (ElevenLabs image), public/explainer/pentavite-men/hook.jpg.
  *
- * DRAFT: no voiceover yet (timing from word count).
+ * VOICEOVER: Sifupat take 1 at 1.3x (public/explainer/pentavite-men/voiceover.txt).
  */
 const CLIP = 'explainer/pentavite-men/produk.mp4';
 const HOOK = 'explainer/pentavite-men/hook.jpg';
@@ -22,6 +22,9 @@ export const EXPLAINER: ExplainerConfig = {
   wordsPerSecond: 3.8,
   frameBox: true,
   presenter: true,
+
+  voiceover: 'explainer/pentavite-men/voiceover.mp3',
+  captions: 'explainer/pentavite-men/captions.json',
 
   scenes: [
     {
