@@ -25,6 +25,7 @@ import {
 } from './icons';
 import {BellyFat, ManBoobs, SaggyArm} from './icons-men';
 import {AcneFace, BloatedBelly, GutBacteria, SlowGut, StomachAcid, TightShirt} from './icons-gut';
+import {CouchMan, TiredMan, ZincTank} from './icons-energy';
 import {BlurCenter, ConeRod, Eye, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
 import {Clock, FingertipMassage, Hearts, NoResidue, OilyHair, PhoneChat, ScalpSebum, SprayDemo} from './icons-hair';
@@ -955,6 +956,39 @@ const RedEyeScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   );
 };
 
+/** Tired man: battery drains as he says PENAT. */
+const TiredManScene: React.FC<{ctx: VisualCtx; from: number; to: number; word: string}> = ({ctx, from, to, word}) => {
+  const {ms} = useT();
+  const at = wordAt(ctx, word, 0.5);
+  return (
+    <Jiggly>
+      <div style={{filter: SHADOW}}>
+        <TiredMan size={720} energy={interpolate(ms, [ctx.spokenStartMs, at], [from, to], clamp)} />
+      </div>
+    </Jiggly>
+  );
+};
+
+const ZincEmptyScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {ms} = useT();
+  const at = wordAt(ctx, 'KOSONG', 0.5);
+  return (
+    <Jiggly>
+      <div style={{filter: SHADOW}}>
+        <ZincTank size={700} level={interpolate(ms, [ctx.spokenStartMs, at], [0.85, 0], clamp)} />
+      </div>
+    </Jiggly>
+  );
+};
+
+const CouchScene: React.FC = () => (
+  <Jiggly>
+    <div style={{filter: SHADOW}}>
+      <CouchMan size={760} />
+    </div>
+  </Jiggly>
+);
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1027,6 +1061,11 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'cone-rod'
   | 'no-glasses'
   | 'red-eye'
+  | 'tired-man'
+  | 'lemau-man'
+  | 'couch-man'
+  | 'zinc-empty'
+  | 'energy-man'
   | 'liver-work'
   | 'liver-tired'
   | 'liver-happy'
@@ -1108,6 +1147,16 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <TakeSupplement ctx={ctx} kind="zinc" />;
     case 'take-folic':
       return <TakeSupplement ctx={ctx} kind="folic" />;
+    case 'tired-man':
+      return <TiredManScene ctx={ctx} from={0.45} to={0.2} word="PENAT" />;
+    case 'lemau-man':
+      return <TiredManScene ctx={ctx} from={0.3} to={0} word="LEMAU" />;
+    case 'couch-man':
+      return <CouchScene />;
+    case 'zinc-empty':
+      return <ZincEmptyScene ctx={ctx} />;
+    case 'energy-man':
+      return <TiredManScene ctx={ctx} from={0.15} to={1} word="NAIK" />;
     case 'red-eye':
       return <RedEyeScene ctx={ctx} />;
     case 'no-glasses':
