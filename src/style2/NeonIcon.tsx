@@ -181,6 +181,38 @@ const PATHS: Record<IconName, string[]> = {
     'M74 -4 C84 0 90 8 94 18',
     'M18 30 L19 30 M82 30 L83 30 M30 10 L31 10 M70 10 L71 10 M4 4 L5 4 M96 4 L97 4 M38 22 L39 22 M62 22 L63 22 M14 52 L15 52 M86 52 L87 52 M24 42 L25 42 M76 42 L77 42 M44 -14 L45 -14 M56 -14 L57 -14 M20 -8 L21 -8 M80 -8 L81 -8 M6 60 L7 60 M94 60 L95 60 M32 50 L33 50 M68 50 L69 50',
   ],
+  /** closed fizzy drink bottle with cap and shake marks */
+  soda: [
+    'M38 96 L38 64 C38 56 42 52 44 48 L44 36 L56 36 L56 48 C58 52 62 56 62 64 L62 96 Z',
+    'M43 36 L43 27 L57 27 L57 36 Z',
+    'M38 74 L62 74 M38 86 L62 86',
+    'M48 66 L49 66 M54 80 L55 80 M46 92 L47 92',
+    'M30 58 L22 54 M30 68 L20 68 M30 78 L22 82 M70 58 L78 54 M70 68 L80 68 M70 78 L78 82',
+  ],
+  /** the same bottle, cap off */
+  sodaOpen: [
+    'M38 96 L38 64 C38 56 42 52 44 48 L44 36 L56 36 L56 48 C58 52 62 56 62 64 L62 96 Z',
+    'M38 74 L62 74 M38 86 L62 86',
+    'M48 66 L49 66 M54 80 L55 80 M46 92 L47 92',
+  ],
+  /** only the spray bursting out of sodaOpen (same grid), plus the cap flying off */
+  sodaJet: [
+    'M50 32 C46 18 38 8 26 -4',
+    'M50 32 C48 16 46 6 40 -8',
+    'M50 32 C50 16 50 4 50 -10',
+    'M50 32 C52 16 54 6 60 -8',
+    'M50 32 C54 18 62 8 74 -4',
+    'M50 32 C40 22 24 16 8 14',
+    'M50 32 C60 22 76 16 92 14',
+    'M50 32 C36 26 18 28 0 34',
+    'M50 32 C64 26 82 28 100 34',
+    'M8 14 C2 20 0 30 2 44',
+    'M92 14 C98 20 100 30 98 44',
+    'M26 -4 C16 0 10 8 6 18',
+    'M74 -4 C84 0 90 8 94 18',
+    'M18 30 L19 30 M82 30 L83 30 M30 10 L31 10 M70 10 L71 10 M4 4 L5 4 M96 4 L97 4 M38 22 L39 22 M62 22 L63 22 M14 52 L15 52 M86 52 L87 52 M24 42 L25 42 M76 42 L77 42 M44 -14 L45 -14 M56 -14 L57 -14 M20 -8 L21 -8 M80 -8 L81 -8 M6 60 L7 60 M94 60 L95 60 M32 50 L33 50 M68 50 L69 50',
+    'M62 -22 L71 -17 L67 -10 L58 -15 Z',
+  ],
 };
 
 export const NeonIcon: React.FC<{
@@ -192,11 +224,13 @@ export const NeonIcon: React.FC<{
   fill?: string;
   /** drawn on a light (white) card: thicker line, soft shadow instead of a glow, no white core */
   flat?: boolean;
-}> = ({name, size, color, delay = 0, fill = 'rgba(0,0,0,0.28)', flat = false}) => {
+  /** skip the draw-on and pop: fully drawn from the first frame */
+  instant?: boolean;
+}> = ({name, size, color, delay = 0, fill = 'rgba(0,0,0,0.28)', flat = false, instant = false}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const draw = interpolate(frame - delay, [0, 14], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const pop = spring({frame: frame - delay, fps, config: {damping: 12, stiffness: 180}});
+  const draw = instant ? (frame >= delay ? 1 : 0) : interpolate(frame - delay, [0, 14], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const pop = instant ? 1 : spring({frame: frame - delay, fps, config: {damping: 12, stiffness: 180}});
   const flicker = 0.92 + 0.08 * Math.sin((frame + delay) / 3.1);
   return (
     <svg

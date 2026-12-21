@@ -191,13 +191,19 @@ export const SceneItem: React.FC<{item: S2Item; theme: Theme; sceneStartMs: numb
   switch (item.type) {
     case 'icon': {
       const color = item.color ?? theme.glow;
-      return at(
-        item.x,
-        item.y,
-        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18}}>
-          <NeonIcon name={item.name} size={(item.size ?? 240) * ICON_SCALE} color={color} delay={delay} />
+      const hardCut = item.shake || item.instant;
+      if (hardCut && (frame < delay || (endF !== undefined && frame >= endF))) return null;
+      // shaken bottle: jiggle that gets stronger until the cut
+      const t = frame - delay;
+      const amp = item.shake ? Math.min(1, 0.35 + t / 30) : 0;
+      const jiggle = item.shake ? `rotate(${Math.sin(t * 1.9) * 9 * amp}deg) translateX(${Math.sin(t * 2.7) * 10 * amp}px)` : undefined;
+      return (
+        <div style={{position: 'absolute', left: item.x, top: item.y, transform: 'translate(-50%, -50%)', opacity: hardCut ? 1 : life}}>
+        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, transform: jiggle}}>
+          <NeonIcon name={item.name} size={(item.size ?? 240) * ICON_SCALE} color={color} delay={delay} instant={item.instant} />
           {item.label ? <NeonPill text={item.label} color={color} delay={delay + 10} size={30} /> : null}
-        </div>,
+        </div>
+        </div>
       );
     }
     case 'image': {

@@ -24,7 +24,10 @@ const scenes: S2Scene[] = [
     video: 'none',
     items: [
       {type: 'pill', text: 'Abu!', x: 540, y: 330, atMs: 0, color: RED, size: 60},
-      {type: 'icon', name: 'sodaSpray', x: 540, y: 650, size: 320, atMs: 1900, color: '#86DDFF'},
+      // air belum keluar: closed bottle shaking, then the cap pops and it sprays on "air adik"
+      {type: 'icon', name: 'soda', x: 540, y: 650, size: 320, atMs: 730, endMs: 1900, color: '#86DDFF', shake: true},
+      {type: 'icon', name: 'sodaOpen', x: 540, y: 650, size: 320, atMs: 1900, color: '#86DDFF', instant: true},
+      {type: 'icon', name: 'sodaJet', x: 540, y: 650, size: 320, atMs: 1900, color: '#86DDFF'},
       {type: 'pill', text: 'Kortisol tinggi!', x: 540, y: 1000, atMs: 2530, color: RED, size: 46},
     ],
   },
@@ -153,6 +156,7 @@ scenes.forEach((s, i) => {
     if (it.type === 'image') sfx.push({sfx: 'whoosh', atMs: it.atMs, volume: 0.3});
     if (it.type === 'icon') sfx.push({sfx: 'sparkle', atMs: it.atMs, volume: 0.18});
     if (it.type === 'counter' || it.type === 'bar') sfx.push({sfx: 'riser', atMs: it.atMs, volume: 0.25});
+    if (it.type === 'icon' && it.name === 'sodaJet') sfx.push({sfx: 'impact', atMs: it.atMs, volume: 0.5});
     if (it.type === 'icon' && it.name === 'bag') sfx.push({sfx: 'ding', atMs: it.atMs + 200, volume: 0.45});
   });
 });
