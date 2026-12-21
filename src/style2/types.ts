@@ -56,7 +56,8 @@ export type IconName =
   | 'soap'
   | 'toothpaste'
   | 'house'
-  | 'clock';
+  | 'clock'
+  | 'sodaSpray';
 
 /** Positions are the CENTRE of the element in 1080x1920 pixels. */
 export type S2Item =

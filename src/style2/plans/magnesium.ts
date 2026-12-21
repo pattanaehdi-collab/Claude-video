@@ -24,7 +24,7 @@ const scenes: S2Scene[] = [
     video: 'none',
     items: [
       {type: 'pill', text: 'Abu!', x: 540, y: 330, atMs: 0, color: RED, size: 60},
-      {type: 'icon', name: 'drop', x: 540, y: 660, size: 280, atMs: 1900, color: '#86DDFF'},
+      {type: 'icon', name: 'sodaSpray', x: 540, y: 650, size: 320, atMs: 1900, color: '#86DDFF'},
       {type: 'pill', text: 'Kortisol tinggi!', x: 540, y: 1000, atMs: 2530, color: RED, size: 46},
     ],
   },
