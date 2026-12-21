@@ -15,6 +15,7 @@
     "render:k2d3": "remotion render K2d3Style2 out/k2d3-style2.mp4",
     "render:velto2": "remotion render VeltoV2Style2 out/velto-v2-style2.mp4",
     "render:sinocare": "remotion render SinocareStyle2 out/sinocare-style2.mp4",
+    "render:magnesium": "remotion render MagnesiumStyle2 out/magnesium-style2.mp4",
     "render:style2:safezone": "remotion render Style2 out/preview-style2-safezone.mp4 --props='{\"showSafeZone\":true}'"
   },
   "dependencies": {
