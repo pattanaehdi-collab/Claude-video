@@ -7,7 +7,7 @@ import type {S2Item, S2Scene, Style2Plan} from '../types';
  * Timings match the Aisyah voice-over take 2 at 1.2x
  * (public/vo/shilajit-aisyah-take2-1.2x.mp3, captions in public/vo/shilajit-aisyah-take2-1.2x.json).
  * Render with: npm run render:shilajit  (composition "ShilajitStyle2").
- * Product moments use the Careleaf B-roll; no words on screen except the subtitles.
+ * Product moments use the Careleaf bottle photo; no words on screen except the subtitles.
  */
 const GOLD = '#FFD26A';
 const GREEN = '#7CFF6B';
@@ -19,8 +19,12 @@ const AQUA = '#86DDFF';
 const SHILAJIT = 'hook/sj-shilajit.png';
 const ASHWA = 'hook/sj-ashwagandha.png';
 const HABBA = 'hook/sj-habbatussauda.png';
-/** Careleaf B-roll: bottle in hand 0-3.5s, opening 3.5-5s, gummy picked out and held 5-8s. */
-const PRODUCT_CLIP = 'broll/shilajit-product.mp4';
+/** Careleaf bottle photo (from the user) and the generated testes picture for hook 1. */
+const BOTTLE = 'hook/careleaf-bottle.png';
+const TESTES = 'hook/sj-testes.png';
+const bottle = (atMs: number, x = CX, y = CY, w = 540, h = 960): S2Item => ({
+  type: 'image', src: BOTTLE, x, y, w, h, atMs, tilt: 0,
+});
 
 /** Visuals fill the middle of the screen; the only words on screen are the subtitles. */
 const CX = 540;
@@ -41,16 +45,14 @@ const trio = (atMs: number, step = 0): S2Item[] => [
 ];
 
 const scenes: S2Scene[] = [
-  // 1. HOOK 1: "Abang Hisyam, kalau nak air banyak, ambil shilajit."  (shaken soda bottle pops, then shilajit)
+  // 1. HOOK 1: "Abang Hisyam, kalau nak air banyak, ambil shilajit."  (testes picture, then shilajit)
   {
     startMs: 0,
     endMs: 3370,
     theme: 'red',
     video: 'none',
     items: [
-      {type: 'icon', name: 'soda', x: CX, y: CY, size: ICON, atMs: 0, endMs: 1500, color: AQUA, shake: true},
-      {type: 'icon', name: 'sodaOpen', x: CX, y: CY, size: ICON, atMs: 1500, endMs: 2450, color: AQUA, instant: true},
-      {type: 'icon', name: 'sodaJet', x: CX, y: CY, size: ICON, atMs: 1500, endMs: 2450, color: AQUA},
+      big(TESTES, 0, 2450, 2),
       big(SHILAJIT, 2450),
     ],
   },
@@ -87,14 +89,13 @@ const scenes: S2Scene[] = [
       ...trio(10700, 250),
     ],
   },
-  // 5. "Abang ambil shilajit gummies ni je, dah ada semua bahan tadi."  (Careleaf bottle in hand)
+  // 5. "Abang ambil shilajit gummies ni je, dah ada semua bahan tadi."  (Careleaf bottle photo)
   {
     startMs: 14430,
     endMs: 17870,
     theme: 'amber',
-    video: 'full',
-    src: PRODUCT_CLIP,
-    srcStartMs: 0,
+    video: 'none',
+    items: [bottle(14450)],
   },
   // 6. "Atuk nenek kita dulu ambil shilajit resin, pekat, bau macam kambing. Pahit, tak sedap."
   {
@@ -108,14 +109,17 @@ const scenes: S2Scene[] = [
       {type: 'icon', name: 'cross', x: CX, y: CY, size: 560, atMs: 22200, color: RED},
     ],
   },
-  // 7. "Zaman sekarang ada bentuk gummies. Kemam sehari 2 biji."  (opening the bottle, gummy picked out)
+  // 7. "Zaman sekarang ada bentuk gummies. Kemam sehari 2 biji."  (bottle + 2 gummies)
   {
     startMs: 23650,
     endMs: 27250,
     theme: 'amber',
-    video: 'full',
-    src: PRODUCT_CLIP,
-    srcStartMs: 4400,
+    video: 'none',
+    items: [
+      bottle(23700, 330, CY, 420, 747),
+      {type: 'icon', name: 'gummy', x: 790, y: 640, size: 300, atMs: 24970, color: GOLD},
+      {type: 'icon', name: 'gummy', x: 790, y: 940, size: 300, atMs: 26530, color: GOLD},
+    ],
   },
   // 8. "InsyaAllah abang akan rasa lebih sharp, tenaga mencanak, dan badan lebih ringan."
   {
@@ -134,17 +138,15 @@ const scenes: S2Scene[] = [
     startMs: 31650,
     endMs: 36800,
     theme: 'amber',
-    video: 'card',
-    card: {x: CX, y: 640, w: 560, h: 760},
-    src: PRODUCT_CLIP,
-    srcStartMs: 300,
+    video: 'none',
     items: [
+      bottle(31700, CX, 640, 460, 818),
       {type: 'icon', name: 'bag', x: CX, y: 1130, size: 210, atMs: 34400, color: YELLOW},
     ],
   },
 ];
 
-// SFX: whoosh on scene changes, whoosh on pictures, sparkle on icons, impact on the soda pop, ding on the CTA.
+// SFX: whoosh on scene changes, whoosh on pictures, sparkle on icons, ding on the CTA.
 const sfx: SfxCue[] = [{sfx: 'riser', atMs: 0, volume: 0.22}];
 scenes.forEach((s, i) => {
   if (i > 0) sfx.push({sfx: 'whoosh', atMs: Math.max(0, s.startMs - 120), volume: 0.35});
@@ -152,7 +154,6 @@ scenes.forEach((s, i) => {
     if (it.type === 'pill') sfx.push({sfx: 'pop', atMs: it.atMs, volume: 0.4});
     if (it.type === 'image') sfx.push({sfx: 'whoosh', atMs: it.atMs, volume: 0.25});
     if (it.type === 'icon') sfx.push({sfx: 'sparkle', atMs: it.atMs, volume: 0.18});
-    if (it.type === 'icon' && it.name === 'sodaJet') sfx.push({sfx: 'impact', atMs: it.atMs, volume: 0.5});
     if (it.type === 'icon' && it.name === 'bag') sfx.push({sfx: 'ding', atMs: it.atMs + 200, volume: 0.45});
   });
 });
