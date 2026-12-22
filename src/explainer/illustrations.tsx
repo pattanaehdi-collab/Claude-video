@@ -1,5 +1,5 @@
 import React from 'react';
-import {Easing, interpolate, random, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Easing, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {fontFamily} from '../fonts';
 import {INK} from './theme';
 import type {VisualCtx} from './visuals';
@@ -1025,6 +1025,34 @@ const ArmScene: React.FC<{ctx: VisualCtx; mode: 'repair' | 'grow' | 'defined'}> 
   );
 };
 
+/** Side-profile photo with a double chin; a red dashed "ideal jawline" draws in on JAWLINE. */
+const JawlineScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {ms} = useT();
+  const at = wordAt(ctx, 'JAWLINE', 0.3);
+  const draw = interpolate(ms, [at - 100, at + 700], [0, 1], clamp);
+  const len = 330;
+  return (
+    <Jiggly>
+      <div style={{position: 'relative', width: 660, height: 660, filter: SHADOW}}>
+        <Img src={staticFile('explainer/nhf-magnesium/hook.jpg')} style={{width: 660, height: 660, borderRadius: 18}} />
+        <svg width={660} height={660} viewBox="0 0 720 720" style={{position: 'absolute', left: 0, top: 0}}>
+          <path
+            d="M168 494 Q300 474 428 384"
+            fill="none"
+            stroke="#FF2D2D"
+            strokeWidth={9}
+            strokeLinecap="round"
+            strokeDasharray="22 16"
+            style={{clipPath: `inset(0 ${100 - draw * 100}% 0 0)`}}
+          />
+          <circle cx={168} cy={494} r={9} fill="#FF2D2D" opacity={draw > 0 ? 1 : 0} />
+          <circle cx={428} cy={384} r={9} fill="#FF2D2D" opacity={draw > 0.98 ? 1 : 0} />
+        </svg>
+      </div>
+    </Jiggly>
+  );
+};
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1103,6 +1131,7 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'zinc-empty'
   | 'energy-man'
   | 'brain-focus'
+  | 'jawline'
   | 'brain-oxygen'
   | 'brain-fog'
   | 'muscle-repair'
@@ -1197,6 +1226,8 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <CouchScene />;
     case 'zinc-empty':
       return <ZincEmptyScene ctx={ctx} />;
+    case 'jawline':
+      return <JawlineScene ctx={ctx} />;
     case 'brain-focus':
       return <BrainScene ctx={ctx} mode="focus" />;
     case 'brain-oxygen':

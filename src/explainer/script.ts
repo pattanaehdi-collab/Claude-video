@@ -1,18 +1,17 @@
 import type {ExplainerConfig} from './types';
 
 /*
- * CURRENT EXPLAINER: Careleaf Shilajit Gummies, second video ("dua minggu" timeline).
- * STYLE 1 (frame box + presenter), voice Sifupat, 1.3x. Script: the owner's, timeline part reworded into
- * everyday Malay at their request (meaning unchanged); "budak bawah 20 tahun" -> "lelaki bawah 30 tahun".
- * Risky lines flagged to the owner: muscle repair / growth, dopamine, oxygen to the brain, memory,
- * "tenaga mencanak". Not yet checked: "kemam sehari dua biji".
- * B-roll: the old Careleaf Shilajit footage (public/explainer/careleaf-shilajit/produk.mp4, 720x1280, 8 s,
- * front label throughout; about 3 s it turns slightly).
+ * CURRENT EXPLAINER: NHF magnesium (owner's script, word for word; addressed to "Adib").
+ * STYLE 1 (frame box + presenter), voice Sifupat, 1.3x.
+ * Risky lines flagged to the owner: fat "sebab kortisol tinggi", heartbeat as a sign to take magnesium,
+ * "kurangkan selera makan manis".
+ * WARNING flagged to the owner: the footage they sent (public/explainer/nhf-magnesium/produk.mp4, 720x1280,
+ * 8 s) shows an NHF "K2 + D3" bottle, not magnesium. Front label: 0-1 s, 3-4 s, 5.5-8 s.
+ * Hook: 3D side-profile head with a double chin (ElevenLabs image) + a red dashed jawline drawn in.
  *
- * Script shortened at the owner's request (~110 words).
- * VOICEOVER: Sifupat, 1.3x (public/explainer/shilajit-v2/voiceover.txt).
+ * DRAFT: no voiceover yet (timing from word count).
  */
-const CLIP = 'explainer/careleaf-shilajit/produk.mp4';
+const CLIP = 'explainer/nhf-magnesium/produk.mp4';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -22,95 +21,91 @@ export const EXPLAINER: ExplainerConfig = {
   frameBox: true,
   presenter: true,
 
-  voiceover: 'explainer/shilajit-v2/voiceover.mp3',
-  captions: 'explainer/shilajit-v2/captions.json',
-
   scenes: [
     {
-      text: 'APA JADI KALAU|LELAKI BAWAH|TIGA PULUH TAHUN|AMALKAN SHILAJIT|DUA MINGGU?',
-      colors: {SHILAJIT: 'orange', DUA: 'red', MINGGU: 'red'},
-      visual: {type: 'image', src: 'explainer/shilajit-v2/hook.jpg', height: 870},
-      glow: 'orange',
+      text: 'ADIB|JAWLINE KAU|TAK NAMPAK',
+      colors: {JAWLINE: 'red'},
+      marker: ['TAK', 'NAMPAK'],
+      visual: {type: 'illustration', name: 'jawline'},
+      visualScale: 1.12,
+      glow: 'red',
       sfx: 'whoosh',
     },
     {
-      text: 'HARI PERTAMA|BADAN LEBIH BERTENAGA|SEBAB SERAP|MINERAL TINGGI|DALAM SHILAJIT',
-      colors: {BERTENAGA: 'green', MINERAL: 'orange'},
-      marker: ['HARI', 'PERTAMA'],
-      visual: {type: 'illustration', name: 'energy-man'},
-      label: 'HARI 1',
-      glow: 'green',
-    },
-    {
-      text: 'HARI KETIGA|OTAK LEBIH FOKUS|DAN INGATAN|MAKIN KUAT',
-      colors: {FOKUS: 'orange', KUAT: 'green'},
-      marker: ['HARI', 'KETIGA'],
-      visual: {type: 'illustration', name: 'brain-focus'},
-      label: 'HARI 3',
-      glow: 'yellow',
-    },
-    {
-      text: 'SEBAB SHILAJIT|BANTU SOKONG DOPAMIN|DAN ALIRAN OKSIGEN|KE OTAK',
-      colors: {DOPAMIN: 'orange', OKSIGEN: 'blue'},
-      visual: {type: 'illustration', name: 'brain-oxygen'},
-      glow: 'blue',
-    },
-    {
-      text: 'MINGGU PERTAMA|BADAN MULA BAIKI|SEL OTOT|YANG ROSAK',
-      colors: {ROSAK: 'red'},
-      marker: ['MINGGU', 'PERTAMA'],
-      visual: {type: 'illustration', name: 'muscle-repair'},
-      visualScale: 1.15,
-      label: 'MINGGU 1',
-      glow: 'red',
-    },
-    {
-      text: 'OTOT BERTAMBAH|BADAN CEPAT PULIH',
-      colors: {BERTAMBAH: 'green', PULIH: 'green'},
-      visual: {type: 'illustration', name: 'muscle-grow'},
-      visualScale: 1.15,
-      glow: 'green',
-    },
-    {
-      text: 'LEPAS DUA MINGGU|STAMINA MAKIN NAIK|SEBAB ASID FULVIK',
-      colors: {STAMINA: 'green', NAIK: 'green', FULVIK: 'orange'},
-      marker: ['DUA', 'MINGGU'],
-      visual: {type: 'battery', from: 40, to: 100},
-      label: 'MINGGU 2',
-      glow: 'green',
-    },
-    {
-      text: 'BRAIN FOG|MAKIN KURANG',
-      colors: {FOG: 'gray'},
-      visual: {type: 'illustration', name: 'brain-fog'},
-      glow: 'blue',
-    },
-    {
-      text: 'OTOT PUN NAMPAK|LEBIH TERBENTUK',
-      colors: {TERBENTUK: 'green'},
-      visual: {type: 'illustration', name: 'muscle-defined'},
-      visualScale: 1.15,
+      text: 'PINGGANG DAN PEHA|BERLEMAK|SEMUA NI SEBAB|KORTISOL TINGGI',
+      colors: {BERLEMAK: 'red', KORTISOL: 'orange'},
+      marker: ['KORTISOL', 'TINGGI'],
+      visual: {type: 'illustration', name: 'belly-fat'},
       glow: 'orange',
     },
     {
-      text: 'ATUK NENEK KITA|DULU AMBIL|SHILAJIT RESIN|BAU MACAM KAMBING|PAHIT TAK SEDAP',
-      colors: {KAMBING: 'red', PAHIT: 'red'},
-      visual: {type: 'emojiRow', items: ['👴', '🐐', '🤢']},
+      text: 'KAU JOGGING|EXERCISE|MACAM MANA PUN|MEMANG SUSAH|NAK TURUN',
+      colors: {SUSAH: 'red'},
+      visual: {type: 'emojiRow', items: ['🏃', '😩', '⚖️']},
       glow: 'red',
     },
     {
-      text: 'SEKARANG ADA|BENTUK GUMMIES|KEMAM SEHARI|DUA BIJI JE|INSYAALLAH ABANG RASA|LEBIH SHARP|TENAGA MENCANAK|BADAN LEBIH RINGAN',
-      colors: {GUMMIES: 'orange', DUA: 'orange', SHARP: 'green', MENCANAK: 'green'},
-      marker: ['GUMMIES'],
-      visual: {type: 'clip', src: CLIP, startFrom: 0.0, fullscreen: true, shiftX: -60},
-      label: 'CARELEAF SHILAJIT GUMMIES',
+      text: 'JANTUNG BERDEGUP|TAK MENENTU',
+      colors: {JANTUNG: 'red'},
+      visual: {type: 'emoji', emoji: '💓', anim: 'bounce'},
+      glow: 'red',
+    },
+    {
+      text: 'BAWAH MATA|BERGERAK SENDIRI',
+      colors: {BERGERAK: 'orange'},
+      visual: {type: 'emoji', emoji: '👁️', anim: 'wiggle'},
+      glow: 'orange',
+    },
+    {
+      text: 'KAKI KEBAS|WAKTU TIDUR NI|PUN TANDA|KORTISOL TINGGI',
+      colors: {KEBAS: 'red', KORTISOL: 'orange'},
+      visual: {type: 'emojiRow', items: ['🦵', '⚡', '🛌']},
+      glow: 'blue',
+    },
+    {
+      text: 'KALAU KAU ADA|TANDA NI ADIB|AMBIL MAGNESIUM|SATU BIJI|SETIAP MALAM|SEBELUM TIDUR',
+      colors: {MAGNESIUM: 'green', SATU: 'orange'},
+      marker: ['MAGNESIUM'],
+      visual: {type: 'element', symbol: 'Mg', number: 12, name: 'MAGNESIUM', sideEmoji: '🌙'},
+      glow: 'green',
+    },
+    {
+      text: 'BILA KAU STRESS|NAK TIDUR PUN SUSAH|PUKUL TIGA PAGI|TERJAGA',
+      colors: {STRESS: 'red', TERJAGA: 'red'},
+      visual: {type: 'emojiRow', items: ['😰', '🕒', '🛏️']},
+      glow: 'purple',
+    },
+    {
+      text: 'BANGUN PAGI|BADAN KAU|RASA RABAK GILA',
+      colors: {RABAK: 'red'},
+      visual: {type: 'illustration', name: 'tired-man'},
+      glow: 'red',
+    },
+    {
+      text: 'INI MAGNESIUM|DARIPADA NHF|ADA HALAL|DAN KKM',
+      colors: {NHF: 'green', HALAL: 'green', KKM: 'green'},
+      marker: ['NHF'],
+      visual: {type: 'clip', src: CLIP, startFrom: 5.5, fullscreen: true, shiftX: -60},
+      label: 'HALAL • KKM',
       sfx: 'ding',
     },
     {
-      text: 'NAK BADAN|BERTENAGA?|BEG KUNING|ADA KAT BAWAH',
-      colors: {BERTENAGA: 'green', KUNING: 'yellow'},
+      text: 'DALAM NI ADA|ENAM PULUH BIJI|BANTU KURANGKAN|SELERA MAKAN MANIS|DAN BANTU|TIDUR LENA',
+      colors: {ENAM: 'orange', PULUH: 'orange', LENA: 'green'},
+      visual: {type: 'clip', src: CLIP, startFrom: 3.0, fullscreen: true, shiftX: -60},
+      label: '60 BIJI',
+    },
+    {
+      text: 'INSYAALLAH BANTU|REHAT CUKUP|BANGUN PAGI|LEBIH BERTENAGA',
+      colors: {CUKUP: 'green', BERTENAGA: 'green'},
+      visual: {type: 'illustration', name: 'energy-man'},
+      glow: 'green',
+    },
+    {
+      text: 'MASALAHNYA|STOK CEPAT HABIS|BOLEH CUBA|SEBOTOL DULU|TEKAN BEG KUNING|KAT BAWAH!',
+      colors: {HABIS: 'red', KUNING: 'yellow'},
       marker: ['BEG', 'KUNING'],
-      visual: {type: 'clip', src: CLIP, startFrom: 4.0, fullscreen: true, shiftX: -60},
+      visual: {type: 'clip', src: CLIP, startFrom: 6.0, fullscreen: true, shiftX: -60},
       label: 'LINK KAT BAWAH 👇',
       sfx: 'pop',
     },
