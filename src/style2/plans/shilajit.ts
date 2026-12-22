@@ -7,7 +7,7 @@ import type {S2Item, S2Scene, Style2Plan} from '../types';
  * Timings match the Aisyah voice-over take 2 at 1.2x
  * (public/vo/shilajit-aisyah-take2-1.2x.mp3, captions in public/vo/shilajit-aisyah-take2-1.2x.json).
  * Render with: npm run render:shilajit  (composition "ShilajitStyle2").
- * No product B-roll yet: the product moments use a neon gummy icon as a placeholder.
+ * Product moments use the Careleaf B-roll; no words on screen except the subtitles.
  */
 const GOLD = '#FFD26A';
 const GREEN = '#7CFF6B';
@@ -19,14 +19,25 @@ const AQUA = '#86DDFF';
 const SHILAJIT = 'hook/sj-shilajit.png';
 const ASHWA = 'hook/sj-ashwagandha.png';
 const HABBA = 'hook/sj-habbatussauda.png';
-const ING_W = 640;
-const ING_H = 427;
+/** Careleaf B-roll: bottle in hand 0-3.5s, opening 3.5-5s, gummy picked out and held 5-8s. */
+const PRODUCT_CLIP = 'broll/shilajit-product.mp4';
 
-/** the three ingredients side by side, small */
-const trio = (atMs: number, y: number, step = 0): S2Item[] => [
-  {type: 'image', src: SHILAJIT, x: 200, y, w: 290, h: 194, atMs, tilt: -2},
-  {type: 'image', src: ASHWA, x: 540, y, w: 290, h: 194, atMs: atMs + step, tilt: 1},
-  {type: 'image', src: HABBA, x: 880, y, w: 290, h: 194, atMs: atMs + step * 2, tilt: -1},
+/** Visuals fill the middle of the screen; the only words on screen are the subtitles. */
+const CX = 540;
+const CY = 740;
+const BIG_W = 980;
+const BIG_H = 653;
+const ICON = 640;
+
+const big = (src: string, atMs: number, endMs?: number, tilt = -2): S2Item => ({
+  type: 'image', src, x: CX, y: CY, w: BIG_W, h: BIG_H, atMs, endMs, tilt,
+});
+
+/** the three ingredients stacked down the middle */
+const trio = (atMs: number, step = 0): S2Item[] => [
+  {type: 'image', src: SHILAJIT, x: CX, y: 420, w: 480, h: 320, atMs, tilt: -2},
+  {type: 'image', src: ASHWA, x: CX, y: 750, w: 480, h: 320, atMs: atMs + step, tilt: 2},
+  {type: 'image', src: HABBA, x: CX, y: 1080, w: 480, h: 320, atMs: atMs + step * 2, tilt: -2},
 ];
 
 const scenes: S2Scene[] = [
@@ -37,11 +48,10 @@ const scenes: S2Scene[] = [
     theme: 'red',
     video: 'none',
     items: [
-      {type: 'pill', text: 'Abang Hisyam!', x: 540, y: 330, atMs: 0, color: RED, size: 52},
-      {type: 'icon', name: 'soda', x: 540, y: 680, size: 320, atMs: 300, endMs: 1500, color: AQUA, shake: true},
-      {type: 'icon', name: 'sodaOpen', x: 540, y: 680, size: 320, atMs: 1500, endMs: 2450, color: AQUA, instant: true},
-      {type: 'icon', name: 'sodaJet', x: 540, y: 680, size: 320, atMs: 1500, endMs: 2450, color: AQUA, instant: false},
-      {type: 'image', src: SHILAJIT, x: 540, y: 720, w: ING_W, h: ING_H, atMs: 2450, label: 'Shilajit', tilt: -2},
+      {type: 'icon', name: 'soda', x: CX, y: CY, size: ICON, atMs: 0, endMs: 1500, color: AQUA, shake: true},
+      {type: 'icon', name: 'sodaOpen', x: CX, y: CY, size: ICON, atMs: 1500, endMs: 2450, color: AQUA, instant: true},
+      {type: 'icon', name: 'sodaJet', x: CX, y: CY, size: ICON, atMs: 1500, endMs: 2450, color: AQUA},
+      big(SHILAJIT, 2450),
     ],
   },
   // 2. HOOK 2: "Abang Hisyam, kalau tak boleh stop tengok hamster, ambil ashwagandha."
@@ -51,9 +61,9 @@ const scenes: S2Scene[] = [
     theme: 'rust',
     video: 'none',
     items: [
-      {type: 'pill', text: 'Abang Hisyam!', x: 540, y: 330, atMs: 3400, color: RED, size: 52},
-      {type: 'image', src: 'hook/mg-hamster.png', x: 540, y: 720, w: 560, h: 467, atMs: 4800, endMs: 6350, tilt: 2},
-      {type: 'image', src: ASHWA, x: 540, y: 720, w: ING_W, h: ING_H, atMs: 6350, label: 'Ashwagandha', tilt: -2},
+      {type: 'icon', name: 'man', x: CX, y: CY, size: ICON, atMs: 3400, endMs: 4800, color: GOLD},
+      {type: 'image', src: 'hook/mg-hamster.png', x: CX, y: CY, w: 900, h: 750, atMs: 4800, endMs: 6350, tilt: 2},
+      big(ASHWA, 6350),
     ],
   },
   // 3. HOOK 3: "Abang Hisyam, kalau selalu demam, ambil Habbatussauda."
@@ -63,9 +73,8 @@ const scenes: S2Scene[] = [
     theme: 'red',
     video: 'none',
     items: [
-      {type: 'pill', text: 'Abang Hisyam!', x: 540, y: 330, atMs: 7330, color: RED, size: 52},
-      {type: 'icon', name: 'tired', x: 540, y: 680, size: 300, atMs: 8800, endMs: 9650, label: 'Selalu demam', color: GOLD},
-      {type: 'image', src: HABBA, x: 540, y: 720, w: ING_W, h: ING_H, atMs: 9650, label: 'Habbatussauda', tilt: 2},
+      {type: 'icon', name: 'tired', x: CX, y: CY, size: ICON, atMs: 7330, endMs: 9650, color: GOLD},
+      big(HABBA, 9650, undefined, 2),
     ],
   },
   // 4. "Tapi masalahnya, nak beli semua ni mahal weh."
@@ -75,49 +84,38 @@ const scenes: S2Scene[] = [
     theme: 'ember',
     video: 'none',
     items: [
-      ...trio(11630, 620, 180),
-      {type: 'pill', text: 'Beli semua?', x: 540, y: 380, atMs: 12800, color: GOLD},
-      {type: 'pill', text: 'Mahal weh!', x: 540, y: 960, atMs: 13500, color: RED, size: 52},
+      ...trio(10700, 250),
     ],
   },
-  // 5. "Abang ambil shilajit gummies ni je, dah ada semua bahan tadi."  (product placeholder: neon gummy)
+  // 5. "Abang ambil shilajit gummies ni je, dah ada semua bahan tadi."  (Careleaf bottle in hand)
   {
     startMs: 14430,
     endMs: 17870,
     theme: 'amber',
-    video: 'none',
-    items: [
-      {type: 'icon', name: 'gummy', x: 540, y: 520, size: 270, atMs: 15000, label: 'Shilajit Gummies', color: GOLD},
-      ...trio(16930, 950),
-      {type: 'pill', text: 'Semua dalam 1', x: 540, y: 1150, atMs: 17100, color: GREEN, size: 40},
-    ],
+    video: 'full',
+    src: PRODUCT_CLIP,
+    srcStartMs: 0,
   },
   // 6. "Atuk nenek kita dulu ambil shilajit resin, pekat, bau macam kambing. Pahit, tak sedap."
   {
     startMs: 17870,
     endMs: 23650,
-    theme: 'rust', lab: true,
+    theme: 'rust',
     video: 'none',
     items: [
-      {type: 'pill', text: 'Zaman atuk nenek', x: 540, y: 330, atMs: 17930, color: GOLD},
-      {type: 'image', src: SHILAJIT, x: 540, y: 640, w: 560, h: 373, atMs: 19330, stamp: 'RESIN', label: 'Pekat', tilt: -2},
-      {type: 'icon', name: 'smell', x: 830, y: 450, size: 150, atMs: 21130, color: RED},
-      {type: 'pill', text: 'Bau kambing', x: 540, y: 960, atMs: 21530, color: RED},
-      {type: 'pill', text: 'Pahit, tak sedap', x: 540, y: 1080, atMs: 22200, color: RED},
+      big(SHILAJIT, 17930),
+      {type: 'icon', name: 'smell', x: CX, y: CY, size: 560, atMs: 21130, endMs: 22200, color: RED},
+      {type: 'icon', name: 'cross', x: CX, y: CY, size: 560, atMs: 22200, color: RED},
     ],
   },
-  // 7. "Zaman sekarang ada bentuk gummies. Kemam sehari 2 biji."
+  // 7. "Zaman sekarang ada bentuk gummies. Kemam sehari 2 biji."  (opening the bottle, gummy picked out)
   {
     startMs: 23650,
     endMs: 27250,
     theme: 'amber',
-    video: 'none',
-    items: [
-      {type: 'pill', text: 'Zaman sekarang', x: 540, y: 330, atMs: 23790, color: GREEN},
-      {type: 'icon', name: 'gummy', x: 400, y: 640, size: 240, atMs: 24970, color: GOLD},
-      {type: 'icon', name: 'gummy', x: 680, y: 640, size: 240, atMs: 26530, color: '#FF9BE8'},
-      {type: 'pill', text: 'Kemam 2 biji sehari', x: 540, y: 990, atMs: 25670, color: GOLD, size: 44},
-    ],
+    video: 'full',
+    src: PRODUCT_CLIP,
+    srcStartMs: 4400,
   },
   // 8. "InsyaAllah abang akan rasa lebih sharp, tenaga mencanak, dan badan lebih ringan."
   {
@@ -126,10 +124,9 @@ const scenes: S2Scene[] = [
     theme: 'green', lab: true,
     video: 'none',
     items: [
-      {type: 'pill', text: 'InsyaAllah', x: 540, y: 380, atMs: 27330, color: GREEN},
-      {type: 'icon', name: 'bulb', x: 240, y: 640, size: 190, atMs: 28600, label: 'Lebih sharp', color: GOLD},
-      {type: 'icon', name: 'battery', x: 540, y: 640, size: 190, atMs: 29400, label: 'Tenaga', color: GREEN},
-      {type: 'icon', name: 'man', x: 840, y: 640, size: 190, atMs: 30470, label: 'Badan ringan'},
+      {type: 'icon', name: 'bulb', x: CX, y: CY, size: ICON, atMs: 27400, endMs: 29400, color: GOLD},
+      {type: 'icon', name: 'battery', x: CX, y: CY, size: ICON, atMs: 29400, endMs: 30470, color: GREEN},
+      {type: 'icon', name: 'man', x: CX, y: CY, size: ICON, atMs: 30470, color: GREEN},
     ],
   },
   // 9. CTA: "Kalau korang nak badan bertenaga, boleh cuba produk ni. Beg kuning ada kat bawah."
@@ -137,18 +134,17 @@ const scenes: S2Scene[] = [
     startMs: 31650,
     endMs: 36800,
     theme: 'amber',
-    video: 'none',
+    video: 'card',
+    card: {x: CX, y: 640, w: 560, h: 760},
+    src: PRODUCT_CLIP,
+    srcStartMs: 300,
     items: [
-      {type: 'pill', text: 'Badan bertenaga', x: 540, y: 330, atMs: 32570, color: GREEN, size: 46},
-      {type: 'icon', name: 'gummy', x: 330, y: 650, size: 230, atMs: 33470, label: 'Cuba produk ni', color: GOLD},
-      {type: 'icon', name: 'bag', x: 760, y: 620, size: 230, atMs: 34400, color: YELLOW},
-      {type: 'pill', text: 'Beg kuning', x: 760, y: 870, atMs: 34530, color: YELLOW, size: 40},
-      {type: 'icon', name: 'arrowDown', x: 760, y: 1000, size: 110, atMs: 34800, color: YELLOW},
+      {type: 'icon', name: 'bag', x: CX, y: 1130, size: 210, atMs: 34400, color: YELLOW},
     ],
   },
 ];
 
-// SFX: whoosh on scene changes, pop on labels, whoosh on pictures, sparkle on icons, impact on the soda pop, ding on the CTA.
+// SFX: whoosh on scene changes, whoosh on pictures, sparkle on icons, impact on the soda pop, ding on the CTA.
 const sfx: SfxCue[] = [{sfx: 'riser', atMs: 0, volume: 0.22}];
 scenes.forEach((s, i) => {
   if (i > 0) sfx.push({sfx: 'whoosh', atMs: Math.max(0, s.startMs - 120), volume: 0.35});
