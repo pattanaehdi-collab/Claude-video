@@ -26,7 +26,7 @@ export const EXPLAINER: ExplainerConfig = {
     {
       text: 'APA JADI KALAU|LELAKI BAWAH|TIGA PULUH TAHUN|AMALKAN SHILAJIT|DUA MINGGU?',
       colors: {SHILAJIT: 'orange', DUA: 'red', MINGGU: 'red'},
-      visual: {type: 'counter', from: 0, to: 14, suffix: ' HARI', color: 'orange'},
+      visual: {type: 'image', src: 'explainer/shilajit-v2/hook.jpg', height: 870},
       glow: 'orange',
       sfx: 'whoosh',
     },
