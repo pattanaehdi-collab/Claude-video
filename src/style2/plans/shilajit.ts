@@ -12,7 +12,6 @@ import type {S2Item, S2Scene, Style2Plan} from '../types';
 const GOLD = '#FFD26A';
 const GREEN = '#7CFF6B';
 const RED = '#FF4D6D';
-const YELLOW = '#FFD21E';
 const AQUA = '#86DDFF';
 
 /** 2D ingredient pictures generated for this video (public/hook/). */
@@ -22,6 +21,8 @@ const HABBA = 'hook/sj-habbatussauda.png';
 /** Careleaf bottle photo (from the user) and the generated testes picture for hook 1. */
 const BOTTLE = 'hook/careleaf-bottle.png';
 const TESTES = 'hook/sj-testes.png';
+/** Careleaf B-roll (bottle in hand, then a gummy picked out), used for the closing CTA only. */
+const PRODUCT_CLIP = 'broll/shilajit-product.mp4';
 const bottle = (atMs: number, x = CX, y = CY, w = 540, h = 960): S2Item => ({
   type: 'image', src: BOTTLE, x, y, w, h, atMs, tilt: 0,
 });
@@ -133,16 +134,14 @@ const scenes: S2Scene[] = [
       {type: 'icon', name: 'man', x: CX, y: CY, size: ICON, atMs: 30470, color: GREEN},
     ],
   },
-  // 9. CTA: "Kalau korang nak badan bertenaga, boleh cuba produk ni. Beg kuning ada kat bawah."
+  // 9. CTA: "Kalau korang nak badan bertenaga, boleh cuba produk ni. Beg kuning ada kat bawah."  (Careleaf B-roll)
   {
     startMs: 31650,
     endMs: 36800,
     theme: 'amber',
-    video: 'none',
-    items: [
-      bottle(31700, CX, 640, 460, 818),
-      {type: 'icon', name: 'bag', x: CX, y: 1130, size: 210, atMs: 34400, color: YELLOW},
-    ],
+    video: 'full',
+    src: PRODUCT_CLIP,
+    srcStartMs: 0,
   },
 ];
 
@@ -154,9 +153,9 @@ scenes.forEach((s, i) => {
     if (it.type === 'pill') sfx.push({sfx: 'pop', atMs: it.atMs, volume: 0.4});
     if (it.type === 'image') sfx.push({sfx: 'whoosh', atMs: it.atMs, volume: 0.25});
     if (it.type === 'icon') sfx.push({sfx: 'sparkle', atMs: it.atMs, volume: 0.18});
-    if (it.type === 'icon' && it.name === 'bag') sfx.push({sfx: 'ding', atMs: it.atMs + 200, volume: 0.45});
   });
 });
+sfx.push({sfx: 'ding', atMs: 34600, volume: 0.45});
 
 export const SHILAJIT_PLAN: Partial<Style2Plan> = {
   scenes,
