@@ -55,7 +55,7 @@ export const EXPLAINER: ExplainerConfig = {
     {
       text: 'BAWAH MATA|BERGERAK SENDIRI',
       colors: {BERGERAK: 'orange'},
-      visual: {type: 'emoji', emoji: '👁️', anim: 'wiggle'},
+      visual: {type: 'illustration', name: 'eye-twitch'},
       glow: 'orange',
     },
     {

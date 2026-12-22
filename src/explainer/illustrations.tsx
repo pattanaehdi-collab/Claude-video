@@ -27,7 +27,7 @@ import {BellyFat, ManBoobs, SaggyArm, ThighFat} from './icons-men';
 import {AcneFace, BloatedBelly, GutBacteria, SlowGut, StomachAcid, TightShirt} from './icons-gut';
 import {Brain, FlexArm} from './icons-brain';
 import {CouchMan, TiredMan, ZincTank} from './icons-energy';
-import {BlurCenter, ConeRod, Eye, Floaters, PainLines} from './icons-eye';
+import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
 import {Clock, FingertipMassage, Hearts, NoResidue, OilyHair, PhoneChat, ScalpSebum, SprayDemo} from './icons-hair';
 
@@ -1145,6 +1145,7 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'eye-twitch'
   | 'waist-thigh'
   | 'brain-oxygen'
   | 'brain-fog'
@@ -1242,6 +1243,8 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <ZincEmptyScene ctx={ctx} />;
     case 'waist-thigh':
       return <WaistThighScene ctx={ctx} />;
+    case 'eye-twitch':
+      return <Jiggly><div style={{filter: SHADOW}}><EyeTwitch size={720} /></div></Jiggly>;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':

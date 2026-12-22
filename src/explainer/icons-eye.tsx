@@ -227,3 +227,48 @@ export const ConeRod: React.FC<{size?: number; damage?: number}> = ({size = 440,
     </svg>
   );
 };
+
+/**
+ * Eye twitch: close-up eye whose lower lid flutters fast (twitch 0..1 = strength), with
+ * zig-zag motion marks and a highlight circle under the eye.
+ */
+export const EyeTwitch: React.FC<{size?: number; twitch?: number}> = ({size = 600, twitch = 1}) => {
+  const {frame} = useT();
+  // bursts of fast flutter: on for ~14 frames, off for ~10
+  const on = frame % 24 < 14 ? 1 : 0.15;
+  const f = Math.sin(frame * 2.6) * 7 * twitch * on;
+  const lidY = 196 + f;
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      {/* skin patch */}
+      <rect x={10} y={40} width={380} height={320} rx={60} fill={SKIN} stroke={INK} strokeWidth={9} />
+      {/* brow */}
+      <path d="M90 72 Q200 40 310 76" stroke={INK} strokeWidth={16} strokeLinecap="round" fill="none" />
+      {/* eye */}
+      <path d={`M60 170 Q200 70 340 170 Q200 ${lidY + 34} 60 170 Z`} fill="white" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+      <clipPath id="twitchclip">
+        <path d={`M60 170 Q200 70 340 170 Q200 ${lidY + 34} 60 170 Z`} />
+      </clipPath>
+      <g clipPath="url(#twitchclip)">
+        <circle cx={200} cy={160} r={52} fill={INK} />
+        <circle cx={200} cy={160} r={45} fill={IRIS} />
+        <circle cx={200} cy={160} r={21} fill={INK} />
+        <circle cx={216} cy={144} r={10} fill="white" />
+      </g>
+      {[100, 150, 200, 250, 300].map((x, i) => (
+        <path key={i} d={`M${x} ${118 - (i === 2 ? 14 : i % 4 === 0 ? 0 : 10)} L${x + (x - 200) * 0.12} ${92 - (i === 2 ? 14 : i % 4 === 0 ? 0 : 10)}`} stroke={INK} strokeWidth={8} strokeLinecap="round" />
+      ))}
+      {/* fluttering lower lid fold */}
+      <path d={`M90 ${lidY + 22} Q200 ${lidY + 62} 310 ${lidY + 22}`} stroke="#C98F6A" strokeWidth={8} fill="none" strokeLinecap="round" />
+      <path d={`M120 ${lidY + 50} Q200 ${lidY + 80} 280 ${lidY + 50}`} stroke="#C98F6A" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.7} />
+      {/* highlight circle under the eye */}
+      <ellipse cx={200} cy={262} rx={120} ry={46} fill="none" stroke={RED} strokeWidth={7} strokeDasharray="16 12" opacity={twitch} />
+      {/* zig-zag twitch marks */}
+      <g stroke={RED} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" fill="none" opacity={twitch * on}>
+        <path d="M40 250 L58 238 L52 262 L72 250" />
+        <path d="M360 250 L342 238 L348 262 L328 250" />
+        <path d="M170 330 L184 316 L196 334 L210 318 L224 334" />
+      </g>
+    </svg>
+  );
+};
