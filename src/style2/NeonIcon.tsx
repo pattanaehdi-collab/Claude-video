@@ -224,6 +224,16 @@ const PATHS: Record<IconName, string[]> = {
     'M44 28 L45 28 M55 28 L56 28',
     'M45 35 C48 38 52 38 55 35',
   ],
+  /** sick face: thermometer in the mouth, sweat drop, droopy eyes */
+  sick: [
+    'M18 52 A32 32 0 1 1 82 52 A32 32 0 1 1 18 52 Z',
+    'M34 44 C37 48 41 48 44 44',
+    'M56 44 C59 48 63 48 66 44',
+    'M40 64 C46 60 54 60 60 64',
+    'M56 66 L86 84 A5 5 0 0 1 81 92 L52 72',
+    'M84 88 L84 88',
+    'M22 30 C17 37 17 42 22 42 C27 42 27 37 22 30 Z',
+  ],
 };
 
 export const NeonIcon: React.FC<{

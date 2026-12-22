@@ -76,7 +76,7 @@ const scenes: S2Scene[] = [
     theme: 'red',
     video: 'none',
     items: [
-      {type: 'icon', name: 'tired', x: CX, y: CY, size: ICON, atMs: 7330, endMs: 9650, color: GOLD},
+      {type: 'icon', name: 'sick', x: CX, y: CY, size: ICON, atMs: 7330, endMs: 9650, color: RED},
       big(HABBA, 9650, undefined, 2),
     ],
   },
@@ -110,7 +110,7 @@ const scenes: S2Scene[] = [
       {type: 'icon', name: 'cross', x: CX, y: CY, size: 560, atMs: 22200, color: RED},
     ],
   },
-  // 7. "Zaman sekarang ada bentuk gummies. Kemam sehari 2 biji."  (bottle + 2 gummies)
+  // 7. "Zaman sekarang ada bentuk gummies. Kemam sehari 2 biji."  (bottle + number 2)
   {
     startMs: 23650,
     endMs: 27250,
@@ -118,8 +118,7 @@ const scenes: S2Scene[] = [
     video: 'none',
     items: [
       bottle(23700, 330, CY, 420, 747),
-      {type: 'icon', name: 'gummy', x: 790, y: 640, size: 300, atMs: 24970, color: GOLD},
-      {type: 'icon', name: 'gummy', x: 790, y: 940, size: 300, atMs: 26530, color: GOLD},
+      {type: 'counter', x: 790, y: CY, from: 0, to: 2, atMs: 25670, durMs: 860, size: 340, color: GOLD},
     ],
   },
   // 8. "InsyaAllah abang akan rasa lebih sharp, tenaga mencanak, dan badan lebih ringan."

@@ -107,7 +107,8 @@ export const NeonBar: React.FC<{
   );
 };
 
-const Counter: React.FC<{from: number; to: number; delay: number; durF: number; caption?: string; color: string}> = ({
+const Counter: React.FC<{from: number; to: number; delay: number; durF: number; caption?: string; color: string; size?: number}> = ({
+  size = 200,
   from,
   to,
   delay,
@@ -122,9 +123,9 @@ const Counter: React.FC<{from: number; to: number; delay: number; durF: number; 
   return (
     <div
       style={{
-        width: 200,
-        height: 200,
-        borderRadius: 26,
+        width: size,
+        height: size,
+        borderRadius: 26 * (size / 200),
         border: `6px solid ${color}`,
         boxShadow: `0 0 18px ${color}, inset 0 0 16px ${color}66`,
         background: 'rgba(20,5,15,0.7)',
@@ -137,7 +138,7 @@ const Counter: React.FC<{from: number; to: number; delay: number; durF: number; 
       }}
     >
       {caption ? <div style={{fontSize: 24, fontWeight: 800, letterSpacing: 2}}>{caption}</div> : null}
-      <div style={{fontSize: 92, fontWeight: 900, lineHeight: 1}}>{v}</div>
+      <div style={{fontSize: 92 * (size / 200), fontWeight: 900, lineHeight: 1}}>{v}</div>
     </div>
   );
 };
@@ -281,7 +282,7 @@ export const SceneItem: React.FC<{item: S2Item; theme: Theme; sceneStartMs: numb
       return at(
         item.x,
         item.y,
-        <Counter from={item.from} to={item.to} delay={delay} durF={msToF(item.durMs, fps)} caption={item.caption} color={item.color ?? theme.glow} />,
+        <Counter from={item.from} to={item.to} delay={delay} durF={msToF(item.durMs, fps)} caption={item.caption} color={item.color ?? theme.glow} size={item.size} />,
       );
     case 'follow':
       return <FollowCta theme={theme} delay={delay} handle={item.handle} />;

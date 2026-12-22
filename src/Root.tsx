@@ -167,7 +167,7 @@ export const Root: React.FC = () => (
       defaultProps={{
         ...defaultProps,
         planId: 'shilajit',
-        audioSrc: 'vo/shilajit-aisyah-take2-1.2x.mp3',
+        audioSrc: 'vo/shilajit-aisyah-take2-1.2x-loud.mp3',
         captionsFile: 'vo/shilajit-aisyah-take2-1.2x.json',
       }}
       calculateMetadata={calculateVoiceoverMetadata}
