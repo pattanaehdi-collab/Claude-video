@@ -22,6 +22,9 @@ export const EXPLAINER: ExplainerConfig = {
   frameBox: true,
   presenter: true,
 
+  voiceover: 'explainer/shilajit-v2/voiceover.mp3',
+  captions: 'explainer/shilajit-v2/captions.json',
+
   scenes: [
     {
       text: 'APA JADI KALAU|LELAKI BAWAH|TIGA PULUH TAHUN|AMALKAN SHILAJIT|DUA MINGGU?',

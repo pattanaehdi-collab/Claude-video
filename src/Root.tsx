@@ -17,6 +17,7 @@ import {NATURESKEY_BIOTIN} from './explainer/videos/natureskey-biotin';
 import {HKKA_MILKTHISTLE} from './explainer/videos/hkka-milkthistle';
 import {OXYENERGY_LUTEIN_V2} from './explainer/videos/oxyenergy-lutein-v2';
 import {PENTAVITE_MEN} from './explainer/videos/pentavite-men';
+import {CARELEAF_SHILAJIT_V2} from './explainer/videos/careleaf-shilajit-v2';
 import type {ExplainerConfig} from './explainer/types';
 import {buildTimeline} from './explainer/timing';
 
@@ -34,6 +35,7 @@ const EXPLAINER_CONFIGS: {id: string; config: ExplainerConfig}[] = [
   {id: 'Explainer-MilkThistle', config: HKKA_MILKTHISTLE},
   {id: 'Explainer-LuteinV2', config: OXYENERGY_LUTEIN_V2},
   {id: 'Explainer-PentaviteMen', config: PENTAVITE_MEN},
+  {id: 'Explainer-ShilajitV2', config: CARELEAF_SHILAJIT_V2},
 ];
 const EXPLAINERS = EXPLAINER_CONFIGS.map((e) => ({...e, component: makeExplainer(e.config)}));
 
