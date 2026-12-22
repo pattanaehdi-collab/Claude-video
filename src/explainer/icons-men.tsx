@@ -210,3 +210,52 @@ export const Presenter: React.FC<{size?: number; talk?: number; point?: number}>
     </svg>
   );
 };
+
+/* ───────── chubby thighs rubbing together under short trousers ───────── */
+
+export const ThighFat: React.FC<{size?: number}> = ({size = 440}) => {
+  const {frame} = useT();
+  const j = jiggle(frame + 12, 36, 0.05);
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      {/* thighs, wobble */}
+      {[0, 1].map((i) => {
+        const cx = i ? 262 : 138;
+        return (
+          <g key={i} transform={`translate(${cx} 230) scale(${1 + j} ${1 - j * 0.5}) translate(${-cx} -230)`}>
+            <path
+              d={i ? 'M200 120 Q300 110 352 150 Q372 250 320 330 Q300 390 250 390 Q214 390 206 330 Q196 250 200 120 Z' : 'M200 120 Q100 110 48 150 Q28 250 80 330 Q100 390 150 390 Q186 390 194 330 Q204 250 200 120 Z'}
+              fill={SKIN}
+              stroke={INK}
+              strokeWidth={9}
+              strokeLinejoin="round"
+            />
+            {/* cellulite dimples */}
+            {[
+              [i ? 290 : 110, 240],
+              [i ? 312 : 88, 276],
+              [i ? 276 : 124, 300],
+              [i ? 300 : 100, 320],
+            ].map(([x, y], k) => (
+              <path key={k} d={`M${x - 8} ${y} Q${x} ${y + 6} ${x + 8} ${y}`} stroke={SKIN_DARK} strokeWidth={5} fill="none" strokeLinecap="round" />
+            ))}
+            <path d={i ? 'M330 180 Q342 200 340 230' : 'M70 180 Q58 200 60 230'} stroke="white" strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.55} />
+          </g>
+        );
+      })}
+      {/* shorts */}
+      <path d="M44 40 L356 40 L362 170 Q300 196 214 176 L200 150 L186 176 Q100 196 38 170 Z" fill="#3B4A6B" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+      <path d="M44 40 L356 40 L356 66 L44 66 Z" fill="#2E3A55" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+      <path d="M200 66 L200 150" stroke={INK} strokeWidth={6} />
+      {/* rubbing marks between the thighs */}
+      <g stroke={RED} strokeWidth={7} strokeLinecap="round">
+        <path d="M186 228 L214 236 M186 256 L214 248" />
+      </g>
+      {/* strain lines */}
+      <g stroke={RED} strokeWidth={8} strokeLinecap="round">
+        <path d="M18 230 L-12 222 M22 262 L-10 270" />
+        <path d="M382 230 L412 222 M378 262 L410 270" />
+      </g>
+    </svg>
+  );
+};

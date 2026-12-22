@@ -5,13 +5,14 @@ import type {ExplainerConfig} from './types';
  * STYLE 1 (frame box + presenter), voice Sifupat, 1.3x.
  * Risky lines flagged to the owner: fat "sebab kortisol tinggi", heartbeat as a sign to take magnesium,
  * "kurangkan selera makan manis".
- * WARNING flagged to the owner: the footage they sent (public/explainer/nhf-magnesium/produk.mp4, 720x1280,
- * 8 s) shows an NHF "K2 + D3" bottle, not magnesium. Front label: 0-1 s, 3-4 s, 5.5-8 s.
+ * B-roll (owner's): produk.mp4 = NHF Magnesium Bisglycinate 500mg Plus bottle (720x1280, 8 s, front label
+ * 0-1 s and 3-8 s); kapsul.mp4 = capsule held over the open bottle (8 s).
  * Hook: 3D side-profile head with a double chin (ElevenLabs image) + a red dashed jawline drawn in.
  *
  * DRAFT: no voiceover yet (timing from word count).
  */
 const CLIP = 'explainer/nhf-magnesium/produk.mp4';
+const KAPSUL = 'explainer/nhf-magnesium/kapsul.mp4';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -35,7 +36,8 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'PINGGANG DAN PEHA|BERLEMAK|SEMUA NI SEBAB|KORTISOL TINGGI',
       colors: {BERLEMAK: 'red', KORTISOL: 'orange'},
       marker: ['KORTISOL', 'TINGGI'],
-      visual: {type: 'illustration', name: 'belly-fat'},
+      visual: {type: 'illustration', name: 'waist-thigh'},
+      visualScale: 1.15,
       glow: 'orange',
     },
     {
@@ -86,13 +88,13 @@ export const EXPLAINER: ExplainerConfig = {
       colors: {NHF: 'green', HALAL: 'green', KKM: 'green'},
       marker: ['NHF'],
       visual: {type: 'clip', src: CLIP, startFrom: 5.5, fullscreen: true, shiftX: -60},
-      label: 'HALAL • KKM',
+      label: 'MAGNESIUM BISGLYCINATE',
       sfx: 'ding',
     },
     {
       text: 'DALAM NI ADA|ENAM PULUH BIJI|BANTU KURANGKAN|SELERA MAKAN MANIS|DAN BANTU|TIDUR LENA',
       colors: {ENAM: 'orange', PULUH: 'orange', LENA: 'green'},
-      visual: {type: 'clip', src: CLIP, startFrom: 3.0, fullscreen: true, shiftX: -60},
+      visual: {type: 'clip', src: KAPSUL, startFrom: 3.0, fullscreen: true, shiftX: -60},
       label: '60 BIJI',
     },
     {

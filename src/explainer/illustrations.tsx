@@ -23,7 +23,7 @@ import {
   popAt,
   wordAt,
 } from './icons';
-import {BellyFat, ManBoobs, SaggyArm} from './icons-men';
+import {BellyFat, ManBoobs, SaggyArm, ThighFat} from './icons-men';
 import {AcneFace, BloatedBelly, GutBacteria, SlowGut, StomachAcid, TightShirt} from './icons-gut';
 import {Brain, FlexArm} from './icons-brain';
 import {CouchMan, TiredMan, ZincTank} from './icons-energy';
@@ -1053,6 +1053,19 @@ const JawlineScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   );
 };
 
+/** Belly (PINGGANG) and thighs (PEHA) side by side, each popping in on its word. */
+const WaistThighScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  const a = popAt(frame, fps, wordAt(ctx, 'PINGGANG', 0.1) - 100);
+  const b = popAt(frame, fps, wordAt(ctx, 'PEHA', 0.25) - 100);
+  return (
+    <div style={{display: 'flex', alignItems: 'center', gap: 10, filter: SHADOW}}>
+      <div style={{transform: `scale(${a})`}}><BellyFat size={380} /></div>
+      <div style={{transform: `scale(${b})`}}><ThighFat size={380} /></div>
+    </div>
+  );
+};
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1132,6 +1145,7 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'waist-thigh'
   | 'brain-oxygen'
   | 'brain-fog'
   | 'muscle-repair'
@@ -1226,6 +1240,8 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <CouchScene />;
     case 'zinc-empty':
       return <ZincEmptyScene ctx={ctx} />;
+    case 'waist-thigh':
+      return <WaistThighScene ctx={ctx} />;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':
