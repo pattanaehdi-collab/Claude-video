@@ -1,19 +1,17 @@
 import type {ExplainerConfig} from './types';
 
 /*
- * CURRENT EXPLAINER: Pentavite Men's Multi (zinc + taurine multivitamin for men).
- * STYLE 1 (frame box + presenter), voice Sifupat, 1.3x. Script: the owner's, tidied at their request
- * ("air mani" -> "air adik"), meaning unchanged.
- * Risky lines flagged to the owner: "air adik lebih banyak dan pekat", "fungsi lelaki pun ikut drop",
- * "tenaga naik balik". Not yet checked: "sebiji sehari".
- * B-roll: owner's bottle footage (public/explainer/pentavite-men/produk.mp4, 368x656, 21.8 s):
- *   0-1 s front label, 9-11 s tablets inside, 14-21 s front label + tablet in hand.
- * Hook: 3D testes render (ElevenLabs image), public/explainer/pentavite-men/hook.jpg.
+ * CURRENT EXPLAINER: Careleaf Shilajit Gummies, second video ("dua minggu" timeline).
+ * STYLE 1 (frame box + presenter), voice Sifupat, 1.3x. Script: the owner's, timeline part reworded into
+ * everyday Malay at their request (meaning unchanged); "budak bawah 20 tahun" -> "lelaki bawah 30 tahun".
+ * Risky lines flagged to the owner: muscle repair / growth, dopamine, oxygen to the brain, memory,
+ * "tenaga mencanak". Not yet checked: "kemam sehari dua biji".
+ * B-roll: the old Careleaf Shilajit footage (public/explainer/careleaf-shilajit/produk.mp4, 720x1280, 8 s,
+ * front label throughout; about 3 s it turns slightly).
  *
- * VOICEOVER: Sifupat take 1 at 1.3x (public/explainer/pentavite-men/voiceover.txt).
+ * DRAFT: no voiceover yet (timing from word count).
  */
-const CLIP = 'explainer/pentavite-men/produk.mp4';
-const HOOK = 'explainer/pentavite-men/hook.jpg';
+const CLIP = 'explainer/careleaf-shilajit/produk.mp4';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -23,92 +21,98 @@ export const EXPLAINER: ExplainerConfig = {
   frameBox: true,
   presenter: true,
 
-  voiceover: 'explainer/pentavite-men/voiceover.mp3',
-  captions: 'explainer/pentavite-men/captions.json',
-
   scenes: [
     {
-      text: 'KALAU KORANG NAK|AIR ADIK|LEBIH BANYAK|DAN PEKAT',
-      colors: {BANYAK: 'yellow', PEKAT: 'yellow'},
-      visual: {type: 'image', src: HOOK, height: 870},
-      glow: 'blue',
+      text: 'APA JADI KALAU|LELAKI BAWAH|TIGA PULUH TAHUN|AMALKAN SHILAJIT|DUA MINGGU?',
+      colors: {SHILAJIT: 'orange', DUA: 'red', MINGGU: 'red'},
+      visual: {type: 'counter', from: 0, to: 14, suffix: ' HARI', color: 'orange'},
+      glow: 'orange',
       sfx: 'whoosh',
     },
     {
-      text: 'TAPI BADAN|ASYIK CEPAT PENAT|INI PUNCANYA',
-      colors: {PENAT: 'red'},
-      marker: ['PUNCANYA'],
-      visual: {type: 'illustration', name: 'tired-man'},
-      glow: 'red',
-    },
-    {
-      text: 'ZINC DALAM|BADAN KORANG|DAH LAMA KOSONG',
-      colors: {ZINC: 'blue', KOSONG: 'red'},
-      visual: {type: 'illustration', name: 'zinc-empty'},
-      glow: 'blue',
-    },
-    {
-      text: 'BILA ZINC DROP|BUKAN TENAGA JE|YANG JATUH|FUNGSI LELAKI|PUN IKUT DROP',
-      colors: {DROP: 'red', JATUH: 'red'},
-      visual: {type: 'battery', from: 80, to: 10},
-      glow: 'red',
-    },
-    {
-      text: 'MULA-MULA|RASA PENAT JE|LEPAS TU|BADAN MAKIN LEMAU',
-      colors: {LEMAU: 'red'},
-      visual: {type: 'illustration', name: 'lemau-man'},
-      glow: 'orange',
-    },
-    {
-      text: 'BALIK KERJA|TERUS BARING|NAK BUAT APA PUN|TAK ADA TENAGA',
-      colors: {BARING: 'red', TENAGA: 'red'},
-      visual: {type: 'illustration', name: 'couch-man'},
-      glow: 'orange',
-    },
-    {
-      text: 'MASALAHNYA|ZINC NI|HILANG|SETIAP HARI',
-      colors: {HILANG: 'red'},
-      marker: ['SETIAP', 'HARI'],
-      visual: {type: 'meter', label: 'ZINC', from: 70, to: 15, drops: true},
-      glow: 'blue',
-    },
-    {
-      text: 'MELALUI PELUH|DAN CUACA PANAS|BADAN TAK SEMPAT|GANTI BALIK',
-      colors: {PELUH: 'blue', PANAS: 'red'},
-      visual: {type: 'emojiRow', items: ['☀️', '🥵', '💦']},
-      glow: 'orange',
-    },
-    {
-      text: 'LAGI LAMA DIBIAR|LAGI TERUK|JADINYA',
-      colors: {TERUK: 'red'},
-      visual: {type: 'emojiRow', items: ['⏳', '📉']},
-      glow: 'red',
-    },
-    {
-      text: "PENTAVITE MEN'S MULTI|BANTU ISI SEMULA|ZINC, TAURINE|DAN NUTRIEN PENTING|UNTUK SISTEM LELAKI",
-      colors: {PENTAVITE: 'blue', ZINC: 'blue', TAURINE: 'blue'},
-      marker: ['PENTAVITE'],
-      visual: {type: 'clip', src: CLIP, startFrom: 14.0, fullscreen: true, shiftX: -60},
-      label: "PENTAVITE MEN'S MULTI",
-      sfx: 'ding',
-    },
-    {
-      text: 'SEBIJI SEHARI JE',
-      colors: {SEBIJI: 'orange'},
-      visual: {type: 'clip', src: CLIP, startFrom: 9.0, fullscreen: true, shiftY: 360},
-      label: '1 BIJI SEHARI',
-    },
-    {
-      text: 'BILA ZINC CUKUP|TENAGA NAIK BALIK|BADAN RASA|LEBIH RINGAN|LEBIH BERTENAGA',
-      colors: {CUKUP: 'green', NAIK: 'green', BERTENAGA: 'green'},
+      text: 'HARI PERTAMA|DIA AKAN RASA|LEBIH BERTENAGA|SEBAB BADAN|MULA SERAP|MINERAL YANG TINGGI|DALAM SHILAJIT',
+      colors: {BERTENAGA: 'green', MINERAL: 'orange'},
+      marker: ['HARI', 'PERTAMA'],
       visual: {type: 'illustration', name: 'energy-man'},
+      label: 'HARI 1',
       glow: 'green',
     },
     {
-      text: 'JANGAN TUNGGU|SAMPAI BADAN|MAKIN DROP|TEKAN BEG KUNING|SEKARANG!',
-      colors: {DROP: 'red', KUNING: 'yellow'},
+      text: 'TU YANG BADAN|TAK CEPAT PENAT',
+      colors: {PENAT: 'red'},
+      visual: {type: 'battery', from: 30, to: 90},
+      glow: 'green',
+    },
+    {
+      text: 'HARI KETIGA|OTAK MULA|LEBIH FOKUS|DAN INGATAN|PUN MAKIN KUAT',
+      colors: {FOKUS: 'orange', KUAT: 'green'},
+      marker: ['HARI', 'KETIGA'],
+      visual: {type: 'illustration', name: 'brain-focus'},
+      label: 'HARI 3',
+      glow: 'yellow',
+    },
+    {
+      text: 'SEBAB SHILAJIT|BANTU SOKONG|PENGHASILAN DOPAMIN|DAN BANTU OKSIGEN|SAMPAI KE OTAK|DENGAN LEBIH LANCAR',
+      colors: {DOPAMIN: 'orange', OKSIGEN: 'blue'},
+      visual: {type: 'illustration', name: 'brain-oxygen'},
+      glow: 'blue',
+    },
+    {
+      text: 'MASUK MINGGU PERTAMA|BADAN MULA BAIKI|SEL OTOT|YANG ROSAK|DAN GANTI|DENGAN YANG BARU',
+      colors: {ROSAK: 'red', BARU: 'green'},
+      marker: ['MINGGU', 'PERTAMA'],
+      visual: {type: 'illustration', name: 'muscle-repair'},
+      visualScale: 1.15,
+      label: 'MINGGU 1',
+      glow: 'red',
+    },
+    {
+      text: 'TU YANG OTOT|MAKIN BERTAMBAH|DAN BADAN|CEPAT PULIH',
+      colors: {BERTAMBAH: 'green', PULIH: 'green'},
+      visual: {type: 'illustration', name: 'muscle-grow'},
+      visualScale: 1.15,
+      glow: 'green',
+    },
+    {
+      text: 'LEPAS DUA MINGGU|KESANNYA LAGI NAMPAK|STAMINA MAKIN NAIK|SEBAB ADA|ASID FULVIK|DALAM SHILAJIT',
+      colors: {STAMINA: 'green', NAIK: 'green', FULVIK: 'orange'},
+      marker: ['DUA', 'MINGGU'],
+      visual: {type: 'battery', from: 40, to: 100},
+      label: 'MINGGU 2',
+      glow: 'green',
+    },
+    {
+      text: 'OTAK PUN|KERJA LEBIH LAJU|DAN BRAIN FOG|MAKIN KURANG',
+      colors: {LAJU: 'green', FOG: 'gray'},
+      visual: {type: 'illustration', name: 'brain-fog'},
+      glow: 'blue',
+    },
+    {
+      text: 'PADA MASA|YANG SAMA|OTOT PUN MULA|NAMPAK LEBIH TERBENTUK',
+      colors: {TERBENTUK: 'green'},
+      visual: {type: 'illustration', name: 'muscle-defined'},
+      visualScale: 1.15,
+      glow: 'orange',
+    },
+    {
+      text: 'ATUK NENEK KITA|DULU AMBIL|SHILAJIT RESIN|PEKAT BAU|MACAM KAMBING|PAHIT TAK SEDAP',
+      colors: {KAMBING: 'red', PAHIT: 'red'},
+      visual: {type: 'emojiRow', items: ['👴', '🐐', '🤢']},
+      glow: 'red',
+    },
+    {
+      text: 'ZAMAN SEKARANG|ADA BENTUK GUMMIES|KEMAM SEHARI|DUA BIJI|INSYAALLAH ABANG|AKAN RASA|LEBIH SHARP|TENAGA MENCANAK|DAN BADAN|LEBIH RINGAN',
+      colors: {GUMMIES: 'orange', DUA: 'orange', SHARP: 'green', MENCANAK: 'green'},
+      marker: ['GUMMIES'],
+      visual: {type: 'clip', src: CLIP, startFrom: 0.0, fullscreen: true, shiftX: -60},
+      label: 'CARELEAF SHILAJIT GUMMIES',
+      sfx: 'ding',
+    },
+    {
+      text: 'KALAU KORANG NAK|BADAN BERTENAGA|BOLEH CUBA|PRODUK NI|BEG KUNING|ADA KAT BAWAH',
+      colors: {BERTENAGA: 'green', KUNING: 'yellow'},
       marker: ['BEG', 'KUNING'],
-      visual: {type: 'clip', src: CLIP, startFrom: 19.0, fullscreen: true, shiftX: -60},
+      visual: {type: 'clip', src: CLIP, startFrom: 4.0, fullscreen: true, shiftX: -60},
       label: 'LINK KAT BAWAH 👇',
       sfx: 'pop',
     },

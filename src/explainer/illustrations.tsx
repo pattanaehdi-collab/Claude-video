@@ -25,6 +25,7 @@ import {
 } from './icons';
 import {BellyFat, ManBoobs, SaggyArm} from './icons-men';
 import {AcneFace, BloatedBelly, GutBacteria, SlowGut, StomachAcid, TightShirt} from './icons-gut';
+import {Brain, FlexArm} from './icons-brain';
 import {CouchMan, TiredMan, ZincTank} from './icons-energy';
 import {BlurCenter, ConeRod, Eye, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -989,6 +990,41 @@ const CouchScene: React.FC = () => (
   </Jiggly>
 );
 
+/** Brain scenes: focus (HARI KETIGA), oxygen + dopamine, fog clearing. */
+const BrainScene: React.FC<{ctx: VisualCtx; mode: 'focus' | 'oxygen' | 'fog'}> = ({ctx, mode}) => {
+  const {ms} = useT();
+  const ramp = (word: string, frac: number) =>
+    interpolate(ms, [ctx.spokenStartMs, wordAt(ctx, word, frac)], [0, 1], clamp);
+  const focus = mode === 'focus' ? ramp('FOKUS', 0.4) : mode === 'fog' ? ramp('KURANG', 0.8) : 0.6;
+  const o2 = mode === 'oxygen' ? ramp('OKSIGEN', 0.6) : 0;
+  const dopamine = mode === 'oxygen' ? ramp('DOPAMIN', 0.35) : 0;
+  const fog = mode === 'fog' ? 1 - ramp('KURANG', 0.8) : 0;
+  return (
+    <Jiggly>
+      <div style={{filter: SHADOW}}>
+        <Brain size={720} focus={focus} o2={o2} dopamine={dopamine} fog={fog} />
+      </div>
+    </Jiggly>
+  );
+};
+
+/** Arm scenes: fibres repair, muscle grows, muscle defined. */
+const ArmScene: React.FC<{ctx: VisualCtx; mode: 'repair' | 'grow' | 'defined'}> = ({ctx, mode}) => {
+  const {ms} = useT();
+  const ramp = (word: string, frac: number) =>
+    interpolate(ms, [ctx.spokenStartMs, wordAt(ctx, word, frac)], [0, 1], clamp);
+  const repair = mode === 'repair' ? ramp('BARU', 0.85) : 1;
+  const grow = mode === 'repair' ? 0 : mode === 'grow' ? ramp('BERTAMBAH', 0.4) : 0.6 + 0.4 * ramp('TERBENTUK', 0.8);
+  const defined = mode === 'defined' ? ramp('TERBENTUK', 0.8) : 0;
+  return (
+    <Jiggly>
+      <div style={{filter: SHADOW}}>
+        <FlexArm size={720} repair={repair} grow={grow} defined={defined} />
+      </div>
+    </Jiggly>
+  );
+};
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1066,6 +1102,12 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'couch-man'
   | 'zinc-empty'
   | 'energy-man'
+  | 'brain-focus'
+  | 'brain-oxygen'
+  | 'brain-fog'
+  | 'muscle-repair'
+  | 'muscle-grow'
+  | 'muscle-defined'
   | 'liver-work'
   | 'liver-tired'
   | 'liver-happy'
@@ -1155,6 +1197,18 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <CouchScene />;
     case 'zinc-empty':
       return <ZincEmptyScene ctx={ctx} />;
+    case 'brain-focus':
+      return <BrainScene ctx={ctx} mode="focus" />;
+    case 'brain-oxygen':
+      return <BrainScene ctx={ctx} mode="oxygen" />;
+    case 'brain-fog':
+      return <BrainScene ctx={ctx} mode="fog" />;
+    case 'muscle-repair':
+      return <ArmScene ctx={ctx} mode="repair" />;
+    case 'muscle-grow':
+      return <ArmScene ctx={ctx} mode="grow" />;
+    case 'muscle-defined':
+      return <ArmScene ctx={ctx} mode="defined" />;
     case 'energy-man':
       return <TiredManScene ctx={ctx} from={0.15} to={1} word="NAIK" />;
     case 'red-eye':
