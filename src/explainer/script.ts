@@ -9,7 +9,7 @@ import type {ExplainerConfig} from './types';
  * 0-1 s and 3-8 s); kapsul.mp4 = capsule held over the open bottle (8 s).
  * Hook: 3D side-profile head with a double chin (ElevenLabs image) + a red dashed jawline drawn in.
  *
- * DRAFT: no voiceover yet (timing from word count).
+ * VOICEOVER: Sifupat take 1 at 1.3x (NHF spoken "N. H. F.", merged to NHF in captions).
  */
 const CLIP = 'explainer/nhf-magnesium/produk.mp4';
 const KAPSUL = 'explainer/nhf-magnesium/kapsul.mp4';
@@ -21,6 +21,9 @@ export const EXPLAINER: ExplainerConfig = {
   wordsPerSecond: 3.8,
   frameBox: true,
   presenter: true,
+
+  voiceover: 'explainer/nhf-magnesium/voiceover.mp3',
+  captions: 'explainer/nhf-magnesium/captions.json',
 
   scenes: [
     {
