@@ -64,7 +64,7 @@ export const NHF_MAGNESIUM: ExplainerConfig = {
     {
       text: 'KAKI KEBAS|WAKTU TIDUR NI|PUN TANDA|KORTISOL TINGGI',
       colors: {KEBAS: 'red', KORTISOL: 'orange'},
-      visual: {type: 'emojiRow', items: ['🦵', '⚡', '🛌']},
+      visual: {type: 'illustration', name: 'numb-leg'},
       glow: 'blue',
     },
     {
@@ -77,7 +77,7 @@ export const NHF_MAGNESIUM: ExplainerConfig = {
     {
       text: 'BILA KAU STRESS|NAK TIDUR PUN SUSAH|PUKUL TIGA PAGI|TERJAGA',
       colors: {STRESS: 'red', TERJAGA: 'red'},
-      visual: {type: 'emojiRow', items: ['😰', '🕒', '🛏️']},
+      visual: {type: 'illustration', name: 'cant-sleep'},
       glow: 'purple',
     },
     {
