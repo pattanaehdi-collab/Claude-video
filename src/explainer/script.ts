@@ -9,7 +9,8 @@ import type {ExplainerConfig} from './types';
  * B-roll: the old Careleaf Shilajit footage (public/explainer/careleaf-shilajit/produk.mp4, 720x1280, 8 s,
  * front label throughout; about 3 s it turns slightly).
  *
- * DRAFT: no voiceover yet (timing from word count).
+ * Script shortened at the owner's request (~110 words).
+ * VOICEOVER: Sifupat, 1.3x (public/explainer/shilajit-v2/voiceover.txt).
  */
 const CLIP = 'explainer/careleaf-shilajit/produk.mp4';
 
@@ -30,7 +31,7 @@ export const EXPLAINER: ExplainerConfig = {
       sfx: 'whoosh',
     },
     {
-      text: 'HARI PERTAMA|DIA AKAN RASA|LEBIH BERTENAGA|SEBAB BADAN|MULA SERAP|MINERAL YANG TINGGI|DALAM SHILAJIT',
+      text: 'HARI PERTAMA|BADAN LEBIH BERTENAGA|SEBAB SERAP|MINERAL TINGGI|DALAM SHILAJIT',
       colors: {BERTENAGA: 'green', MINERAL: 'orange'},
       marker: ['HARI', 'PERTAMA'],
       visual: {type: 'illustration', name: 'energy-man'},
@@ -38,13 +39,7 @@ export const EXPLAINER: ExplainerConfig = {
       glow: 'green',
     },
     {
-      text: 'TU YANG BADAN|TAK CEPAT PENAT',
-      colors: {PENAT: 'red'},
-      visual: {type: 'battery', from: 30, to: 90},
-      glow: 'green',
-    },
-    {
-      text: 'HARI KETIGA|OTAK MULA|LEBIH FOKUS|DAN INGATAN|PUN MAKIN KUAT',
+      text: 'HARI KETIGA|OTAK LEBIH FOKUS|DAN INGATAN|MAKIN KUAT',
       colors: {FOKUS: 'orange', KUAT: 'green'},
       marker: ['HARI', 'KETIGA'],
       visual: {type: 'illustration', name: 'brain-focus'},
@@ -52,14 +47,14 @@ export const EXPLAINER: ExplainerConfig = {
       glow: 'yellow',
     },
     {
-      text: 'SEBAB SHILAJIT|BANTU SOKONG|PENGHASILAN DOPAMIN|DAN BANTU OKSIGEN|SAMPAI KE OTAK|DENGAN LEBIH LANCAR',
+      text: 'SEBAB SHILAJIT|BANTU SOKONG DOPAMIN|DAN ALIRAN OKSIGEN|KE OTAK',
       colors: {DOPAMIN: 'orange', OKSIGEN: 'blue'},
       visual: {type: 'illustration', name: 'brain-oxygen'},
       glow: 'blue',
     },
     {
-      text: 'MASUK MINGGU PERTAMA|BADAN MULA BAIKI|SEL OTOT|YANG ROSAK|DAN GANTI|DENGAN YANG BARU',
-      colors: {ROSAK: 'red', BARU: 'green'},
+      text: 'MINGGU PERTAMA|BADAN MULA BAIKI|SEL OTOT|YANG ROSAK',
+      colors: {ROSAK: 'red'},
       marker: ['MINGGU', 'PERTAMA'],
       visual: {type: 'illustration', name: 'muscle-repair'},
       visualScale: 1.15,
@@ -67,14 +62,14 @@ export const EXPLAINER: ExplainerConfig = {
       glow: 'red',
     },
     {
-      text: 'TU YANG OTOT|MAKIN BERTAMBAH|DAN BADAN|CEPAT PULIH',
+      text: 'OTOT BERTAMBAH|BADAN CEPAT PULIH',
       colors: {BERTAMBAH: 'green', PULIH: 'green'},
       visual: {type: 'illustration', name: 'muscle-grow'},
       visualScale: 1.15,
       glow: 'green',
     },
     {
-      text: 'LEPAS DUA MINGGU|KESANNYA LAGI NAMPAK|STAMINA MAKIN NAIK|SEBAB ADA|ASID FULVIK|DALAM SHILAJIT',
+      text: 'LEPAS DUA MINGGU|STAMINA MAKIN NAIK|SEBAB ASID FULVIK',
       colors: {STAMINA: 'green', NAIK: 'green', FULVIK: 'orange'},
       marker: ['DUA', 'MINGGU'],
       visual: {type: 'battery', from: 40, to: 100},
@@ -82,26 +77,26 @@ export const EXPLAINER: ExplainerConfig = {
       glow: 'green',
     },
     {
-      text: 'OTAK PUN|KERJA LEBIH LAJU|DAN BRAIN FOG|MAKIN KURANG',
-      colors: {LAJU: 'green', FOG: 'gray'},
+      text: 'BRAIN FOG|MAKIN KURANG',
+      colors: {FOG: 'gray'},
       visual: {type: 'illustration', name: 'brain-fog'},
       glow: 'blue',
     },
     {
-      text: 'PADA MASA|YANG SAMA|OTOT PUN MULA|NAMPAK LEBIH TERBENTUK',
+      text: 'OTOT PUN NAMPAK|LEBIH TERBENTUK',
       colors: {TERBENTUK: 'green'},
       visual: {type: 'illustration', name: 'muscle-defined'},
       visualScale: 1.15,
       glow: 'orange',
     },
     {
-      text: 'ATUK NENEK KITA|DULU AMBIL|SHILAJIT RESIN|PEKAT BAU|MACAM KAMBING|PAHIT TAK SEDAP',
+      text: 'ATUK NENEK KITA|DULU AMBIL|SHILAJIT RESIN|BAU MACAM KAMBING|PAHIT TAK SEDAP',
       colors: {KAMBING: 'red', PAHIT: 'red'},
       visual: {type: 'emojiRow', items: ['👴', '🐐', '🤢']},
       glow: 'red',
     },
     {
-      text: 'ZAMAN SEKARANG|ADA BENTUK GUMMIES|KEMAM SEHARI|DUA BIJI|INSYAALLAH ABANG|AKAN RASA|LEBIH SHARP|TENAGA MENCANAK|DAN BADAN|LEBIH RINGAN',
+      text: 'SEKARANG ADA|BENTUK GUMMIES|KEMAM SEHARI|DUA BIJI JE|INSYAALLAH ABANG RASA|LEBIH SHARP|TENAGA MENCANAK|BADAN LEBIH RINGAN',
       colors: {GUMMIES: 'orange', DUA: 'orange', SHARP: 'green', MENCANAK: 'green'},
       marker: ['GUMMIES'],
       visual: {type: 'clip', src: CLIP, startFrom: 0.0, fullscreen: true, shiftX: -60},
@@ -109,7 +104,7 @@ export const EXPLAINER: ExplainerConfig = {
       sfx: 'ding',
     },
     {
-      text: 'KALAU KORANG NAK|BADAN BERTENAGA|BOLEH CUBA|PRODUK NI|BEG KUNING|ADA KAT BAWAH',
+      text: 'NAK BADAN|BERTENAGA?|BEG KUNING|ADA KAT BAWAH',
       colors: {BERTENAGA: 'green', KUNING: 'yellow'},
       marker: ['BEG', 'KUNING'],
       visual: {type: 'clip', src: CLIP, startFrom: 4.0, fullscreen: true, shiftX: -60},
