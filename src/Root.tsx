@@ -156,5 +156,21 @@ export const Root: React.FC = () => (
       }}
       calculateMetadata={calculateVoiceoverMetadata}
     />
+    {/* Careleaf Shilajit Gummies "Abang Hisyam": Style 2 + Aisyah voice-over, take 2 at 1.2x (ElevenLabs) */}
+    <Composition
+      id="ShilajitStyle2"
+      component={Main2}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={30}
+      durationInFrames={1105}
+      defaultProps={{
+        ...defaultProps,
+        planId: 'shilajit',
+        audioSrc: 'vo/shilajit-aisyah-take2-1.2x.mp3',
+        captionsFile: 'vo/shilajit-aisyah-take2-1.2x.json',
+      }}
+      calculateMetadata={calculateVoiceoverMetadata}
+    />
   </>
 );
