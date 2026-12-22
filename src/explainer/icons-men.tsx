@@ -259,3 +259,104 @@ export const ThighFat: React.FC<{size?: number}> = ({size = 440}) => {
     </svg>
   );
 };
+
+/* ───────── numb leg: bare leg glowing red with pins-and-needles sparks ───────── */
+
+export const NumbLeg: React.FC<{size?: number}> = ({size = 500}) => {
+  const {frame} = useT();
+  const pulse = 0.5 + 0.5 * Math.sin(frame * 0.25);
+  const flick = frame % 10 < 6 ? 1 : 0.35;
+  const LEG_RED = '#F0584E';
+  const sparks: [number, number, number][] = [
+    [70, 120, 0], [330, 150, 3], [40, 250, 6], [360, 280, 2], [120, 360, 5], [300, 60, 8], [210, 30, 4],
+  ];
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      {/* red aura */}
+      <ellipse cx={200} cy={220} rx={150} ry={170} fill={RED} opacity={0.12 + 0.12 * pulse} />
+      {/* leg: thigh at top, knee, shin, foot pointing right */}
+      <path
+        d="M126 10 L266 10 Q262 100 246 160 Q240 178 244 196 Q250 250 236 300 L240 326 Q300 326 340 344 Q364 358 350 380 L178 382 Q156 378 160 350 Q164 316 156 290 Q120 250 126 200 Q130 178 136 160 Q118 90 126 10 Z"
+        fill={LEG_RED}
+        stroke={INK}
+        strokeWidth={9}
+        strokeLinejoin="round"
+      />
+      {/* knee and ankle creases */}
+      <path d="M168 168 Q196 152 226 168 Q196 186 168 168" stroke="#B8322B" strokeWidth={6} fill="none" strokeLinecap="round" />
+      <path d="M176 322 Q200 332 224 324" stroke="#B8322B" strokeWidth={5} fill="none" strokeLinecap="round" />
+      {/* toes */}
+      <path d="M296 340 L300 380 M318 346 L322 380 M338 354 L340 380" stroke="#B8322B" strokeWidth={5} strokeLinecap="round" />
+      {/* shine */}
+      <path d="M160 60 Q150 110 156 150" stroke="white" strokeWidth={9} fill="none" strokeLinecap="round" opacity={0.5} />
+      {/* pins-and-needles dots inside the leg */}
+      <g fill="white" opacity={0.85 * flick}>
+        {[[180, 90], [210, 130], [170, 230], [205, 260], [190, 300], [260, 350], [215, 60]].map(([x, y], i) => (
+          <circle key={i} cx={x + ((frame + i * 3) % 6) - 3} cy={y} r={5} />
+        ))}
+      </g>
+      {/* electric sparks around the leg */}
+      <g stroke={RED} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" fill="none">
+        {sparks.map(([x, y, ph], i) => (
+          <path key={i} d={`M${x - 14} ${y - 12} L${x + 4} ${y - 2} L${x - 6} ${y + 4} L${x + 14} ${y + 14}`} opacity={(frame + ph) % 10 < 6 ? 1 : 0.2} />
+        ))}
+      </g>
+    </svg>
+  );
+};
+
+/* ───────── can't sleep: man in bed, eyes wide open, clock at 3:00, moon outside ───────── */
+
+export const CantSleep: React.FC<{size?: number}> = ({size = 560}) => {
+  const {frame} = useT();
+  const blink = frame % 70 < 3 ? 0.2 : 1;
+  const toss = Math.sin(frame * 0.12) * 3;
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      {/* night window */}
+      <rect x={20} y={20} width={130} height={110} rx={10} fill="#2B3A67" stroke={INK} strokeWidth={8} />
+      <path d="M85 20 L85 130 M20 75 L150 75" stroke={INK} strokeWidth={6} />
+      <path d="M118 36 A20 20 0 1 0 136 64 A15 15 0 1 1 118 36 Z" fill="#FFD84D" stroke={INK} strokeWidth={4} />
+      <circle cx={42} cy={44} r={3} fill="white" />
+      <circle cx={60} cy={100} r={3} fill="white" />
+      {/* wall clock 3:00 */}
+      <g transform="translate(300 78)">
+        <circle r={58} fill="white" stroke={INK} strokeWidth={9} />
+        {[0, 90, 180, 270].map((a) => (
+          <path key={a} d="M0 -46 L0 -36" stroke={INK} strokeWidth={6} strokeLinecap="round" transform={`rotate(${a})`} />
+        ))}
+        <path d="M0 0 L0 -36" stroke={INK} strokeWidth={7} strokeLinecap="round" />
+        <path d="M0 0 L28 0" stroke={RED} strokeWidth={8} strokeLinecap="round" />
+        <circle r={6} fill={INK} />
+      </g>
+      {/* bed */}
+      <rect x={20} y={300} width={360} height={60} rx={10} fill="#8B5A3C" stroke={INK} strokeWidth={9} />
+      <rect x={20} y={230} width={26} height={150} rx={8} fill="#8B5A3C" stroke={INK} strokeWidth={8} />
+      <g transform={`translate(0 ${toss})`}>
+        {/* pillow */}
+        <rect x={48} y={228} width={130} height={60} rx={28} fill="white" stroke={INK} strokeWidth={8} />
+        {/* head */}
+        <circle cx={112} cy={232} r={50} fill={SKIN} stroke={INK} strokeWidth={9} />
+        <path d="M64 222 Q74 172 120 178 Q160 184 162 222 Q140 200 112 200 Q86 200 64 222 Z" fill={INK} />
+        {/* wide open eyes */}
+        {[92, 132].map((x) => (
+          <g key={x}>
+            <ellipse cx={x} cy={234} rx={13} ry={15 * blink} fill="white" stroke={INK} strokeWidth={5} />
+            <circle cx={x} cy={236} r={5 * blink} fill={INK} />
+            <path d={`M${x - 13} 256 Q${x} 264 ${x + 13} 256`} stroke="#8E6AA8" strokeWidth={5} fill="none" strokeLinecap="round" />
+          </g>
+        ))}
+        <path d="M100 274 Q112 268 124 274" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />
+        {/* blanket */}
+        <path d="M150 262 Q260 236 372 262 L372 312 L150 312 Q140 290 150 262 Z" fill="#4A7BD0" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+        <path d="M200 270 L200 310 M260 256 L260 310 M320 258 L320 310" stroke="#3A63AD" strokeWidth={5} />
+      </g>
+      {/* crossed-out Zzz */}
+      <g transform="translate(170 196)">
+        <text x={0} y={0} fontSize={46} fontWeight={900} fill="#8E6AA8" stroke={INK} strokeWidth={3} fontFamily="Arial Black, sans-serif">Zzz</text>
+        <path d="M-6 -42 L104 6" stroke={RED} strokeWidth={10} strokeLinecap="round" />
+      </g>
+      <Sweat x={58} y={196} s={1.1} />
+    </svg>
+  );
+};

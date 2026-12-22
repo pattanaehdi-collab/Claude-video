@@ -23,7 +23,7 @@ import {
   popAt,
   wordAt,
 } from './icons';
-import {BellyFat, ManBoobs, SaggyArm, ThighFat} from './icons-men';
+import {BellyFat, CantSleep, ManBoobs, NumbLeg, SaggyArm, ThighFat} from './icons-men';
 import {AcneFace, BloatedBelly, GutBacteria, SlowGut, StomachAcid, TightShirt} from './icons-gut';
 import {Brain, FlexArm} from './icons-brain';
 import {CouchMan, TiredMan, ZincTank} from './icons-energy';
@@ -1145,6 +1145,8 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'numb-leg'
+  | 'cant-sleep'
   | 'eye-twitch'
   | 'waist-thigh'
   | 'brain-oxygen'
@@ -1245,6 +1247,10 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <WaistThighScene ctx={ctx} />;
     case 'eye-twitch':
       return <Jiggly><div style={{filter: SHADOW}}><EyeTwitch size={720} /></div></Jiggly>;
+    case 'numb-leg':
+      return <Jiggly><div style={{filter: SHADOW}}><NumbLeg size={820} /></div></Jiggly>;
+    case 'cant-sleep':
+      return <Jiggly><div style={{filter: SHADOW}}><CantSleep size={760} /></div></Jiggly>;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':
