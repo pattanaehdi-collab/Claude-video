@@ -1108,17 +1108,19 @@ const StopwatchScene: React.FC<{ctx: VisualCtx; from: number; to: number; word: 
   );
 };
 
-/** Tired body, mood swing, weak lift: each pops in on its word. */
+/** Tired body, then mood swing, then weak lift: one at a time, each filling the box, switching on its word. */
 const TiredMoodLiftScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
-  const {frame, fps} = useT();
-  const a = popAt(frame, fps, wordAt(ctx, 'PENAT', 0.1) - 100);
-  const b = popAt(frame, fps, wordAt(ctx, 'MOOD', 0.4) - 100);
-  const c = popAt(frame, fps, wordAt(ctx, 'OTOT', 0.7) - 100);
+  const {frame, fps, ms} = useT();
+  const tMood = wordAt(ctx, 'MOOD', 0.4);
+  const tOtot = wordAt(ctx, 'OTOT', 0.7);
+  const idx = ms < tMood - 80 ? 0 : ms < tOtot - 80 ? 1 : 2;
+  const start = [0, tMood - 80, tOtot - 80][idx];
+  const pop = idx === 0 ? 1 : popAt(frame, fps, start);
   return (
-    <div style={{position: 'relative', width: 760, height: 720, filter: SHADOW}}>
-      <div style={{position: 'absolute', left: 0, top: 0, transform: `scale(${a})`}}><TiredMan size={340} energy={0.12} /></div>
-      <div style={{position: 'absolute', right: 10, top: 0, transform: `scale(${b})`}}><MoodSwing size={340} /></div>
-      <div style={{position: 'absolute', left: 190, top: 340, transform: `scale(${c})`}}><WeakLift size={380} /></div>
+    <div style={{width: 760, height: 760, display: 'flex', alignItems: 'center', justifyContent: 'center', filter: SHADOW}}>
+      <div style={{transform: `scale(${pop})`}}>
+        {idx === 0 ? <TiredMan size={740} energy={0.12} /> : idx === 1 ? <MoodSwing size={700} /> : <WeakLift size={760} />}
+      </div>
     </div>
   );
 };

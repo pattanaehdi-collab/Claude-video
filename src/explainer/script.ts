@@ -65,7 +65,6 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'BADAN CEPAT PENAT|MOOD SWING|OTOT MAKIN LEMBIK',
       colors: {PENAT: 'red', LEMBIK: 'red'},
       visual: {type: 'illustration', name: 'tired-mood-lift'},
-      visualScale: 1.22,
       glow: 'blue',
     },
     {
