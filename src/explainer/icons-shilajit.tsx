@@ -350,3 +350,41 @@ export const WeakLift: React.FC<{size?: number}> = ({size = 600}) => {
     </svg>
   );
 };
+
+/** Mood swing: a face swinging like a pendulum, flipping between happy and angry. */
+export const MoodSwing: React.FC<{size?: number}> = ({size = 360}) => {
+  const {frame} = useT();
+  const ang = Math.sin(frame * 0.14) * 28;
+  const happy = Math.sin(frame * 0.14) > 0;
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      {/* curved swing arrows */}
+      <path d="M70 250 Q60 330 130 370" fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" />
+      <path d="M118 356 L132 372 L112 380" fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M330 250 Q340 330 270 370" fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" />
+      <path d="M282 356 L268 372 L288 380" fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+      {/* pivot */}
+      <circle cx={200} cy={30} r={12} fill={INK} />
+      <g transform={`rotate(${ang} 200 30)`}>
+        <path d="M200 30 L200 120" stroke={INK} strokeWidth={8} />
+        <circle cx={200} cy={220} r={100} fill={happy ? '#FFD84D' : '#F0584E'} stroke={INK} strokeWidth={10} />
+        {happy ? (
+          <g>
+            <path d="M150 200 Q165 182 180 200" stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" />
+            <path d="M220 200 Q235 182 250 200" stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" />
+            <path d="M150 244 Q200 296 250 244 Z" fill={INK} />
+          </g>
+        ) : (
+          <g>
+            <path d="M142 182 L182 198" stroke={INK} strokeWidth={10} strokeLinecap="round" />
+            <path d="M258 182 L218 198" stroke={INK} strokeWidth={10} strokeLinecap="round" />
+            <circle cx={165} cy={212} r={10} fill={INK} />
+            <circle cx={235} cy={212} r={10} fill={INK} />
+            <path d="M156 270 Q200 236 244 270" stroke={INK} strokeWidth={10} fill="none" strokeLinecap="round" />
+            <path d="M262 136 L276 150 L262 156 L276 170" fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        )}
+      </g>
+    </svg>
+  );
+};

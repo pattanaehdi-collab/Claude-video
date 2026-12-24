@@ -27,7 +27,7 @@ import {BellyFat, CantSleep, ManBoobs, NumbLeg, SaggyArm, ThighFat} from './icon
 import {AcneFace, BloatedBelly, GutBacteria, SlowGut, StomachAcid, TightShirt} from './icons-gut';
 import {Brain, FlexArm} from './icons-brain';
 import {CouchMan, TiredMan, ZincTank} from './icons-energy';
-import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
+import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
 import {Clock, FingertipMassage, Hearts, NoResidue, OilyHair, PhoneChat, ScalpSebum, SprayDemo} from './icons-hair';
@@ -1108,6 +1108,21 @@ const StopwatchScene: React.FC<{ctx: VisualCtx; from: number; to: number; word: 
   );
 };
 
+/** Tired body, mood swing, weak lift: each pops in on its word. */
+const TiredMoodLiftScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  const a = popAt(frame, fps, wordAt(ctx, 'PENAT', 0.1) - 100);
+  const b = popAt(frame, fps, wordAt(ctx, 'MOOD', 0.4) - 100);
+  const c = popAt(frame, fps, wordAt(ctx, 'OTOT', 0.7) - 100);
+  return (
+    <div style={{position: 'relative', width: 760, height: 720, filter: SHADOW}}>
+      <div style={{position: 'absolute', left: 0, top: 0, transform: `scale(${a})`}}><TiredMan size={340} energy={0.12} /></div>
+      <div style={{position: 'absolute', right: 10, top: 0, transform: `scale(${b})`}}><MoodSwing size={340} /></div>
+      <div style={{position: 'absolute', left: 190, top: 340, transform: `scale(${c})`}}><WeakLift size={380} /></div>
+    </div>
+  );
+};
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1187,6 +1202,7 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'tired-mood-lift'
   | 'weak-lift'
   | 'stopwatch-5'
   | 'stopwatch-10'
@@ -1314,6 +1330,8 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <StopwatchScene ctx={ctx} from={10} to={30} word="SETENGAH" color="#E5362F" />;
     case 'weak-lift':
       return <Jiggly><div style={{filter: SHADOW}}><WeakLift size={760} /></div></Jiggly>;
+    case 'tired-mood-lift':
+      return <TiredMoodLiftScene ctx={ctx} />;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':
