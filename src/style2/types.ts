@@ -62,7 +62,11 @@ export type IconName =
   | 'sodaOpen'
   | 'sodaJet'
   | 'gummy'
-  | 'sick';
+  | 'sick'
+  | 'bra'
+  | 'moon'
+  | 'stomach'
+  | 'cramp';
 
 /** Positions are the CENTRE of the element in 1080x1920 pixels. */
 export type S2Item =

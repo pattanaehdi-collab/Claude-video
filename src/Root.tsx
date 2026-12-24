@@ -172,5 +172,21 @@ export const Root: React.FC = () => (
       }}
       calculateMetadata={calculateVoiceoverMetadata}
     />
+    {/* VTEAY Magnesium, women's version: Style 2 + Aisyah voice-over, take 1 at 1.2x (ElevenLabs) */}
+    <Composition
+      id="MagnesiumWanitaStyle2"
+      component={Main2}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={30}
+      durationInFrames={1396}
+      defaultProps={{
+        ...defaultProps,
+        planId: 'magnesiumWanita',
+        audioSrc: 'vo/mgw-aisyah-take1-1.2x.mp3',
+        captionsFile: 'vo/mgw-aisyah-take1-1.2x.json',
+      }}
+      calculateMetadata={calculateVoiceoverMetadata}
+    />
   </>
 );
