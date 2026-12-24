@@ -292,3 +292,61 @@ export const CoupleHug: React.FC<{size?: number; hearts?: number}> = ({size = 42
     </svg>
   );
 };
+
+/** Man in the gym who can't lift a dumbbell: arm trembles, dumbbell stays low, sweat and wavy strain marks. */
+export const WeakLift: React.FC<{size?: number}> = ({size = 600}) => {
+  const {frame} = useT();
+  const t = frame % 60;
+  // tries to curl up a little, then drops back
+  const lift = t < 36 ? Math.sin((t / 36) * Math.PI) * 18 : 0;
+  const shake = Math.sin(frame * 2.4) * 3;
+  const hy = 300 - lift;
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      {/* gym floor + wall weight plates */}
+      <path d="M0 390 L400 390" stroke={INK} strokeWidth={8} strokeLinecap="round" />
+      {[[40, 60, 34], [40, 140, 26], [360, 60, 30]].map(([x, y, r], i) => (
+        <g key={i}>
+          <circle cx={x} cy={y} r={r} fill="#3B4A6B" stroke={INK} strokeWidth={6} />
+          <circle cx={x} cy={y} r={r * 0.3} fill="white" stroke={INK} strokeWidth={4} />
+        </g>
+      ))}
+      {/* legs */}
+      <path d="M140 300 L130 388 M200 300 L212 388" stroke="#2E3A55" strokeWidth={38} strokeLinecap="round" />
+      <path d="M110 390 L150 390 M196 390 L236 390" stroke={INK} strokeWidth={16} strokeLinecap="round" />
+      {/* tank top body */}
+      <path d="M110 170 Q170 150 230 170 L224 310 L116 310 Z" fill="#E5362F" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+      {/* left arm hanging, hand on knee */}
+      <path d="M114 182 Q86 240 118 300" stroke={INK} strokeWidth={30} fill="none" strokeLinecap="round" />
+      <path d="M114 182 Q86 240 118 300" stroke={SKIN} strokeWidth={18} fill="none" strokeLinecap="round" />
+      {/* right arm: thin, trembling, dumbbell low */}
+      <g transform={`translate(${shake} 0)`}>
+        <path d={`M226 182 Q270 230 262 ${hy - 6}`} stroke={INK} strokeWidth={28} fill="none" strokeLinecap="round" />
+        <path d={`M226 182 Q270 230 262 ${hy - 6}`} stroke={SKIN} strokeWidth={16} fill="none" strokeLinecap="round" />
+        {/* dumbbell */}
+        <g transform={`translate(262 ${hy})`}>
+          <rect x={-40} y={-6} width={80} height={12} rx={4} fill="#8F96A6" stroke={INK} strokeWidth={5} />
+          <rect x={-60} y={-26} width={26} height={52} rx={6} fill="#1C1A2B" stroke={INK} strokeWidth={5} />
+          <rect x={34} y={-26} width={26} height={52} rx={6} fill="#1C1A2B" stroke={INK} strokeWidth={5} />
+          <circle cx={0} cy={0} r={14} fill={SKIN} stroke={INK} strokeWidth={5} />
+        </g>
+        {/* strain marks */}
+        <g stroke={RED} strokeWidth={6} strokeLinecap="round" fill="none">
+          <path d={`M300 ${hy - 50} q8 -8 16 0 t16 0`} />
+          <path d={`M206 ${hy - 70} q8 -8 16 0 t16 0`} />
+        </g>
+      </g>
+      {/* head */}
+      <circle cx={170} cy={110} r={58} fill={SKIN} stroke={INK} strokeWidth={9} />
+      <path d="M112 104 Q118 46 172 46 Q224 48 228 100 Q204 76 170 76 Q136 76 112 104 Z" fill={INK} />
+      {/* exhausted face: tight eyes, open mouth */}
+      <path d="M140 108 L158 116 L140 124" stroke={INK} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M202 108 L184 116 L202 124" stroke={INK} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <ellipse cx={171} cy={146} rx={16} ry={10} fill={INK} />
+      {/* sweat */}
+      {[[108, 92, 1.2], [236, 96, 1], [226, 150, 0.9]].map(([x, y, s], i) => (
+        <path key={i} transform={`translate(${x} ${y + ((frame + i * 10) % 30) * 0.6}) scale(${s})`} d="M0 -16 C7 -5 11 2 11 7 A11 11 0 0 1 -11 7 C-11 2 -7 -5 0 -16 Z" fill={SWEAT} stroke={INK} strokeWidth={4} />
+      ))}
+    </svg>
+  );
+};

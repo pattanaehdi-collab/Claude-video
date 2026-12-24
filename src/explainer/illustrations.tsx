@@ -27,7 +27,7 @@ import {BellyFat, CantSleep, ManBoobs, NumbLeg, SaggyArm, ThighFat} from './icon
 import {AcneFace, BloatedBelly, GutBacteria, SlowGut, StomachAcid, TightShirt} from './icons-gut';
 import {Brain, FlexArm} from './icons-brain';
 import {CouchMan, TiredMan, ZincTank} from './icons-energy';
-import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, Stopwatch, StressHead} from './icons-shilajit';
+import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
 import {Clock, FingertipMassage, Hearts, NoResidue, OilyHair, PhoneChat, ScalpSebum, SprayDemo} from './icons-hair';
@@ -1187,6 +1187,7 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'weak-lift'
   | 'stopwatch-5'
   | 'stopwatch-10'
   | 'stopwatch-30'
@@ -1311,6 +1312,8 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <StopwatchScene ctx={ctx} from={5} to={10} word="SEPULUH" color="#F2902B" />;
     case 'stopwatch-30':
       return <StopwatchScene ctx={ctx} from={10} to={30} word="SETENGAH" color="#E5362F" />;
+    case 'weak-lift':
+      return <Jiggly><div style={{filter: SHADOW}}><WeakLift size={760} /></div></Jiggly>;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':
