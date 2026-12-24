@@ -39,7 +39,14 @@ const hook = (img: string, startMs: number, botAtMs: number, bottles: {text: str
 
 const scenes: S2Scene[] = [
   // 1. "Kalau lepas buka bra, buah dada korang kendur sampai nak jatuh, korang perlukan kolagen."
-  {startMs: 0, endMs: 5600, theme: 'purple', video: 'none', items: hook('mgw-bra', 0, 3733, [{text: 'KOLAGEN', color: PINK}])},
+  {
+    startMs: 0, endMs: 5600, theme: 'purple', video: 'none',
+    items: [
+      // bra picture on "lepas buka bra", then the sagging-chest picture on "buah dada ... jatuh"
+      {type: 'image', src: 'hook/mgw-bra.png', x: CX, y: CY, w: IMG_W, h: IMG_H, atMs: 0, endMs: 1333, tilt: -2},
+      ...hook('mgw-sag', 1333, 3733, [{text: 'KOLAGEN', color: PINK}]),
+    ],
+  },
   // 2. "Kalau kawasan intim berbau, korang perlukan zinc."
   {startMs: 5600, endMs: 8533, theme: 'red', video: 'none', items: hook('mgw-intim', 5650, 7133, [{text: 'ZINC', color: SILVER}])},
   // 3. "Kalau perut buncit macam mengandung, korang perlukan vitamin D3."
