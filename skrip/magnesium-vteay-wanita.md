@@ -8,17 +8,16 @@ Kalau pencernaan awak lambat, sampai rasa makanan dalam badan jadi pekat dan ber
 Kalau awak selalu kejang otot, awak perlukan magnesium.
 
 Tak payah beli semua suplemen ni asing-asing. Dah la mahal, menyusahkan, leceh pulak nak urus dan makan hari-hari.
-Sekarang awak tak perlu beli banyak produk lain-lain lagi, sebab semua nutrien penting ni dah digabungkan dalam satu formula lengkap, iaitu suplemen gabungan vitamin dan magnesium.
-Setiap kapsul ada magnesium glisinat, vitamin B6, vitamin D, magnesium dan macam-macam nutrien penting lain yang badan perlukan.
+Awak ambil je supplement magnesium daripada VTEAY ni. Dalam ni ada 120 softgels. Sehari ambil 2 softgels. Satu botol tahan 2 bulan.
 
-Cuba la tiga minggu, tengok sendiri perubahannya.
-Sebotol boleh tahan sampai dua bulan. Produk macam ni selalunya cepat habis. So, klik sekarang, check stok masih ada ke tak pada harga sekarang.
+Tapi harga promosi dekat beg kuning ni, saya tak tahu sampai bila tau. So klik sekarang!
+
+(Bahagian produk + CTA diambil dari skrip VTEAY "Abu! Kortisol tinggi", skrip/magnesium-vteay-kortisol.md.)
 
 ## Perlu disahkan
-- Label: ada kolagen, zinc dan vitamin C? Skrip kata "semua nutrien penting ni dah digabungkan", tapi senarai kapsul cuma sebut magnesium glisinat, B6, vitamin D dan magnesium.
-- Sebotol tahan 2 bulan (video magnesium sebelum ni: 120 softgel, 2 biji sehari).
+- Hook sebut kolagen, zinc, D3, B6, vitamin C, tapi bahagian produk cuma VTEAY magnesium. Pastikan produk memang cover semua tu, atau buang hook yang tak berkaitan.
 
 ## Nota compliance
 - Hook buah dada lepas buka bra dan bau kawasan intim: unsur seksual/aurat, risiko flag TikTok.
 - "Perut macam mengandung, perlukan D3" dan "cuba 3 minggu, tengok perubahan": claim hasil.
-- "Selalunya cepat habis": scarcity, guna hanya kalau betul.
+- "Harga promosi, tak tahu sampai bila": guna hanya kalau promo betul.
