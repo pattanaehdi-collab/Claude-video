@@ -260,6 +260,12 @@ const PATHS: Record<IconName, string[]> = {
     'M74 22 L62 44 L72 44 L60 66',
     'M20 34 L26 38 M18 48 L26 48 M20 62 L26 58',
   ],
+  /** supplement bottle with a blank label (text drawn on top by the icon item) */
+  bottle: [
+    'M36 6 L64 6 L64 18 L36 18 Z',
+    'M38 18 L38 24 C26 26 22 32 22 40 L22 88 C22 92 25 95 29 95 L71 95 C75 95 78 92 78 88 L78 40 C78 32 74 26 62 24 L62 18',
+    'M26 46 L74 46 L74 80 L26 80 Z',
+  ],
 };
 
 export const NeonIcon: React.FC<{

@@ -24,42 +24,47 @@ const SILVER = '#E6EEF5';
 const GREEN = '#7CFF6B';
 const YELLOW = '#FFD21E';
 
-/** one symptom hook: the symptom icon, then a capsule in the nutrient's colour on "korang perlukan ..." */
-const hook = (sym: S2Item[], capAtMs: number, capColor: string): S2Item[] => [
-  ...sym.map((it) => ({...it, endMs: capAtMs}) as S2Item),
-  {type: 'icon', name: 'capsule', x: CX, y: CY, size: ICON, atMs: capAtMs, color: capColor},
+/** one symptom hook: the symptom picture, then labelled supplement bottle(s) on "korang perlukan ..." */
+const IMG_W = 980;
+const IMG_H = 653;
+const hook = (img: string, startMs: number, botAtMs: number, bottles: {text: string; color: string}[]): S2Item[] => [
+  {type: 'image', src: `hook/${img}.png`, x: CX, y: CY, w: IMG_W, h: IMG_H, atMs: startMs, endMs: botAtMs, tilt: -2},
+  ...bottles.map(
+    (b, i): S2Item => ({
+      type: 'icon', name: 'bottle', text: b.text, color: b.color, atMs: botAtMs + i * 150,
+      x: bottles.length === 1 ? CX : i === 0 ? 290 : 790, y: CY, size: bottles.length === 1 ? ICON : 440,
+    }),
+  ),
 ];
-const icon = (name: string, atMs: number, color: string, extra: Partial<S2Item> = {}): S2Item =>
-  ({type: 'icon', name, x: CX, y: CY, size: ICON, atMs, color, ...extra}) as S2Item;
 
 const scenes: S2Scene[] = [
   // 1. "Kalau lepas buka bra, buah dada korang kendur sampai nak jatuh, korang perlukan kolagen."
-  {startMs: 0, endMs: 5600, theme: 'purple', video: 'none', items: hook([icon('bra', 0, PINK)], 3733, PINK)},
+  {startMs: 0, endMs: 5600, theme: 'purple', video: 'none', items: hook('mgw-bra', 0, 3733, [{text: 'KOLAGEN', color: PINK}])},
   // 2. "Kalau kawasan intim berbau, korang perlukan zinc."
-  {
-    startMs: 5600, endMs: 8533, theme: 'red', video: 'none',
-    items: hook([
-      icon('underwear', 5650, PINK, {size: 520}),
-      {type: 'icon', name: 'smell', x: 800, y: 470, size: 260, atMs: 6500, color: RED},
-    ], 7133, SILVER),
-  },
+  {startMs: 5600, endMs: 8533, theme: 'red', video: 'none', items: hook('mgw-intim', 5650, 7133, [{text: 'ZINC', color: SILVER}])},
   // 3. "Kalau perut buncit macam mengandung, korang perlukan vitamin D3."
-  {startMs: 8533, endMs: 12533, theme: 'purple', video: 'none', items: hook([icon('belly', 8550, PINK)], 10367, GOLD)},
+  {startMs: 8533, endMs: 12533, theme: 'purple', video: 'none', items: hook('mgw-perut', 8550, 10367, [{text: 'VITAMIN D3', color: GOLD}])},
   // 4. "Kalau susah nak tidur, korang perlukan magnesium glisinat dan vitamin B6."
-  {startMs: 12533, endMs: 17133, theme: 'blue', video: 'none', items: hook([icon('moon', 12550, AQUA)], 13867, PURPLE)},
+  {
+    startMs: 12533, endMs: 17133, theme: 'blue', video: 'none',
+    items: hook('mgw-tidur', 12550, 13867, [{text: 'MAGNESIUM GLISINAT', color: AQUA}, {text: 'VITAMIN B6', color: PURPLE}]),
+  },
   // 5. "Kalau pencernaan lambat, perut rasa berat, korang perlukan vitamin D dan vitamin C."
-  {startMs: 17133, endMs: 22067, theme: 'rust', video: 'none', items: hook([icon('stomach', 17150, ORANGE)], 19467, ORANGE)},
+  {
+    startMs: 17133, endMs: 22067, theme: 'rust', video: 'none',
+    items: hook('mgw-cerna', 17150, 19467, [{text: 'VITAMIN D', color: GOLD}, {text: 'VITAMIN C', color: ORANGE}]),
+  },
   // 6. "Kalau selalu kejang otot, korang perlukan magnesium."
-  {startMs: 22067, endMs: 25267, theme: 'red', video: 'none', items: hook([icon('cramp', 22100, GOLD, {shake: true})], 23633, AQUA)},
+  {startMs: 22067, endMs: 25267, theme: 'red', video: 'none', items: hook('mgw-kejang', 22100, 23633, [{text: 'MAGNESIUM', color: AQUA}])},
   // 7. "Tak payah beli semua suplemen ni asing-asing. Dah la mahal, leceh pulak nak makan hari-hari."
   {
     startMs: 25267, endMs: 30933, theme: 'ember', video: 'none',
     items: [
-      {type: 'icon', name: 'capsule', x: 300, y: 420, size: 300, atMs: 25700, color: PINK},
-      {type: 'icon', name: 'capsule', x: 780, y: 420, size: 300, atMs: 25900, color: SILVER},
-      {type: 'icon', name: 'capsule', x: 540, y: 740, size: 300, atMs: 26100, color: GOLD},
-      {type: 'icon', name: 'capsule', x: 300, y: 1060, size: 300, atMs: 26300, color: PURPLE},
-      {type: 'icon', name: 'capsule', x: 780, y: 1060, size: 300, atMs: 26500, color: ORANGE},
+      {type: 'icon', name: 'bottle', text: 'KOLAGEN', x: 300, y: 430, size: 340, atMs: 25700, color: PINK},
+      {type: 'icon', name: 'bottle', text: 'ZINC', x: 780, y: 430, size: 340, atMs: 25900, color: SILVER},
+      {type: 'icon', name: 'bottle', text: 'D3', x: 540, y: 750, size: 340, atMs: 26100, color: GOLD},
+      {type: 'icon', name: 'bottle', text: 'B6', x: 300, y: 1070, size: 340, atMs: 26300, color: PURPLE},
+      {type: 'icon', name: 'bottle', text: 'VITAMIN C', x: 780, y: 1070, size: 340, atMs: 26500, color: ORANGE},
     ],
   },
   // 8. "Korang ambil je supplement magnesium daripada VTEAY ni."  (full B-roll)
@@ -95,15 +100,15 @@ const scenes: S2Scene[] = [
   },
 ];
 
-// SFX: whoosh on scene changes, pop on capsules and counters, sparkle on icons, impact on the cramp, ding on the bag.
+// SFX: whoosh on scene changes, pop on bottles and capsules, whoosh on pictures, click on counters, sparkle on icons, ding on the bag.
 const sfx: SfxCue[] = [{sfx: 'riser', atMs: 0, volume: 0.22}];
 scenes.forEach((s, i) => {
   if (i > 0) sfx.push({sfx: 'whoosh', atMs: Math.max(0, s.startMs - 120), volume: 0.35});
   (s.items ?? []).forEach((it) => {
-    if (it.type === 'icon' && it.name === 'capsule') sfx.push({sfx: 'pop', atMs: it.atMs, volume: 0.4});
+    if (it.type === 'icon' && (it.name === 'capsule' || it.name === 'bottle')) sfx.push({sfx: 'pop', atMs: it.atMs, volume: 0.4});
     else if (it.type === 'icon') sfx.push({sfx: 'sparkle', atMs: it.atMs, volume: 0.18});
     if (it.type === 'counter') sfx.push({sfx: 'click', atMs: it.atMs, volume: 0.35});
-    if (it.type === 'icon' && it.name === 'cramp') sfx.push({sfx: 'impact', atMs: it.atMs, volume: 0.45});
+    if (it.type === 'image') sfx.push({sfx: 'whoosh', atMs: it.atMs, volume: 0.25});
     if (it.type === 'icon' && it.name === 'bag') sfx.push({sfx: 'ding', atMs: it.atMs + 200, volume: 0.45});
   });
 });

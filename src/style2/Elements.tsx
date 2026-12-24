@@ -201,7 +201,30 @@ export const SceneItem: React.FC<{item: S2Item; theme: Theme; sceneStartMs: numb
       return (
         <div style={{position: 'absolute', left: item.x, top: item.y, transform: 'translate(-50%, -50%)', opacity: hardCut ? 1 : life}}>
         <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, transform: jiggle}}>
-          <NeonIcon name={item.name} size={(item.size ?? 240) * ICON_SCALE} color={color} delay={delay} instant={item.instant} />
+          <div style={{position: 'relative'}}>
+            <NeonIcon name={item.name} size={(item.size ?? 240) * ICON_SCALE} color={color} delay={delay} instant={item.instant} />
+            {item.text ? (
+              <div
+                style={{
+                  position: 'absolute',
+                  left: '26%',
+                  width: '48%',
+                  top: '63%',
+                  transform: 'translateY(-50%)',
+                  textAlign: 'center',
+                  fontFamily,
+                  fontWeight: 900,
+                  lineHeight: 1.05,
+                  fontSize: (item.size ?? 240) * ICON_SCALE * (item.text.length > 8 ? 0.068 : 0.095),
+                  color: 'white',
+                  textShadow: `0 0 10px ${color}, 0 0 22px ${color}`,
+                  opacity: interpolate(frame - delay, [10, 18], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
+                }}
+              >
+                {item.text}
+              </div>
+            ) : null}
+          </div>
           {item.label ? <NeonPill text={item.label} color={color} delay={delay + 10} size={30} /> : null}
         </div>
         </div>
