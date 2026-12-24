@@ -27,6 +27,7 @@ import {BellyFat, CantSleep, ManBoobs, NumbLeg, SaggyArm, ThighFat} from './icon
 import {AcneFace, BloatedBelly, GutBacteria, SlowGut, StomachAcid, TightShirt} from './icons-gut';
 import {Brain, FlexArm} from './icons-brain';
 import {CouchMan, TiredMan, ZincTank} from './icons-energy';
+import {BlueLightShield, Blueberries, BlurChart, Goji, HappyEye, LuteinFromFood, MaculaEye, Marigold, PromoBottles, ScreenTime, ThickGlasses, VegBowl, VitaminC} from './icons-lutein';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1125,6 +1126,50 @@ const TiredMoodLiftScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   );
 };
 
+/** One full-box picture at a time, switching (with a pop) when each word is spoken. */
+const SeqScene: React.FC<{ctx: VisualCtx; items: {word?: string; frac: number; node: React.ReactNode}[]}> = ({ctx, items}) => {
+  const {frame, fps, ms} = useT();
+  const starts = items.map((it, i) => (i === 0 ? -1e9 : (it.word ? wordAt(ctx, it.word, it.frac) : ctx.spokenStartMs + (ctx.spokenEndMs - ctx.spokenStartMs) * it.frac) - 80));
+  let idx = 0;
+  starts.forEach((st, i) => {
+    if (ms >= st) idx = i;
+  });
+  const pop = idx === 0 ? 1 : popAt(frame, fps, starts[idx]);
+  return (
+    <div style={{width: 760, height: 760, display: 'flex', alignItems: 'center', justifyContent: 'center', filter: SHADOW}}>
+      <div style={{transform: `scale(${pop})`}}>{items[idx].node}</div>
+    </div>
+  );
+};
+
+/** Value 0..1 that ramps in around a spoken word. */
+const useRamp = (ctx: VisualCtx, word: string, frac: number, len = 700) => {
+  const {ms} = useT();
+  const at = wordAt(ctx, word, frac);
+  return interpolate(ms, [at - 150, at + len], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+};
+
+const ThickGlassesScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const t = useRamp(ctx, 'TEBAL', 0.4, 1200);
+  return <div style={{filter: SHADOW}}><ThickGlasses size={720} thick={t} /></div>;
+};
+const MaculaScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const g = useRamp(ctx, 'MAKULA', 0.6);
+  return <div style={{filter: SHADOW}}><MaculaEye size={720} glow={g} /></div>;
+};
+const BlueShieldScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const g = useRamp(ctx, 'LINDUNGI', 0.4, 400);
+  return <div style={{filter: SHADOW}}><BlueLightShield size={720} shield={g} /></div>;
+};
+const LuteinFoodScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const g = useRamp(ctx, 'MAKANAN', 0.8, 400);
+  return <div style={{filter: SHADOW}}><LuteinFromFood size={720} food={g} /></div>;
+};
+const PromoScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const g = useRamp(ctx, 'FREE', 0.7, 400);
+  return <div style={{filter: SHADOW}}><PromoBottles size={720} gift={g} /></div>;
+};
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1204,6 +1249,17 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'thick-glasses'
+  | 'screen-time'
+  | 'tired-dry-blur'
+  | 'macula'
+  | 'blue-shield'
+  | 'lutein-food'
+  | 'veg-bowl'
+  | 'lutein-ingredients'
+  | 'vitamin-c'
+  | 'happy-eye'
+  | 'promo-bottles'
   | 'tired-mood-lift'
   | 'weak-lift'
   | 'stopwatch-5'
@@ -1334,6 +1390,46 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <Jiggly><div style={{filter: SHADOW}}><WeakLift size={760} /></div></Jiggly>;
     case 'tired-mood-lift':
       return <TiredMoodLiftScene ctx={ctx} />;
+    case 'thick-glasses':
+      return <ThickGlassesScene ctx={ctx} />;
+    case 'screen-time':
+      return <Jiggly><div style={{filter: SHADOW}}><ScreenTime size={720} /></div></Jiggly>;
+    case 'tired-dry-blur':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <Eye size={680} squint={0.45} bloodshot={0.7} />},
+            {word: 'KERING', frac: 0.35, node: <Eye size={680} dry red={0.4} />},
+            {word: 'TULISAN', frac: 0.6, node: <BlurChart size={800} />},
+          ]}
+        />
+      );
+    case 'macula':
+      return <MaculaScene ctx={ctx} />;
+    case 'blue-shield':
+      return <BlueShieldScene ctx={ctx} />;
+    case 'lutein-food':
+      return <LuteinFoodScene ctx={ctx} />;
+    case 'veg-bowl':
+      return <Jiggly><div style={{filter: SHADOW}}><VegBowl size={720} /></div></Jiggly>;
+    case 'lutein-ingredients':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <Marigold size={680} />},
+            {word: 'BLUEBERRY', frac: 0.5, node: <Blueberries size={680} />},
+            {word: 'GOJI', frac: 0.85, node: <Goji size={680} />},
+          ]}
+        />
+      );
+    case 'vitamin-c':
+      return <Jiggly><div style={{filter: SHADOW}}><VitaminC size={720} /></div></Jiggly>;
+    case 'happy-eye':
+      return <Jiggly><div style={{filter: SHADOW}}><HappyEye size={720} /></div></Jiggly>;
+    case 'promo-bottles':
+      return <PromoScene ctx={ctx} />;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':

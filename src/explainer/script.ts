@@ -1,15 +1,15 @@
 import type {ExplainerConfig} from './types';
 
 /*
- * CURRENT EXPLAINER: Careleaf Shilajit Gummies, third video ("setengah jam" hook + testosterone).
- * STYLE 1 (frame box + presenter), voice Sifupat, 1.3x. Script: the owner's new hook (line 1) merged with
- * the earlier testosterone script, NHF CTA, approved by the owner. Dropped as unverified: "80 mineral",
- * "Habbatussauda". Flagged: the "setengah jam" hook (sexual performance), "ada kajian tunjuk",
- * "kelulusan KKM" (not in this script). Label facts: 1000mg, ashwagandha, sugar free, 2 a day.
- * B-roll: the old Careleaf Shilajit footage (public/explainer/careleaf-shilajit/produk.mp4, 8 s).
- * VOICEOVER: Sifupat take emo2 (emotion tags, eleven_v4), 1.3x.
+ * CURRENT EXPLAINER: Oxyenergy Lutein, third video ("cermin mata makin tebal" hook).
+ * STYLE 1 (frame box + presenter), voice Sifupat with emotion tags, take emo2, 1.3x (brand spoken
+ * "Oksienerji", subtitles OXYENERGY). Script written by Claude, approved by the owner; CTA is the
+ * owner's old Lutein CTA (promo "empat botol free satu vitamin C": owner to confirm it is still on).
+ * Label: lutein 5mg (per tablet or per serving: to check), blueberry + goji extract, vitamin C,
+ * 60 chewable tablets, 2 a day. All pictures are custom icons (owner asked for no emoji).
+ * B-roll: public/explainer/lutein/produk.mp4 (front label at 7, 11-13, 17-19 s).
  */
-const CLIP = 'explainer/careleaf-shilajit/produk.mp4';
+const CLIP = 'explainer/lutein/produk.mp4';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -19,102 +19,113 @@ export const EXPLAINER: ExplainerConfig = {
   frameBox: true,
   presenter: true,
 
-  voiceover: 'explainer/shilajit3/voiceover.mp3',
-  captions: 'explainer/shilajit3/captions.json',
+  voiceover: 'explainer/lutein3/voiceover.mp3',
+  captions: 'explainer/lutein3/captions.json',
 
   scenes: [
     {
-      text: 'LIMA MINIT|TU BIASA',
-      colors: {LIMA: 'green'},
-      visual: {type: 'illustration', name: 'stopwatch-5'},
-      visualScale: 1.4,
+      text: 'CERMIN MATA|KORANG MAKIN TEBAL|SETIAP TAHUN?',
+      colors: {TEBAL: 'red'},
+      marker: ['MAKIN', 'TEBAL'],
+      visual: {type: 'illustration', name: 'thick-glasses'},
+      visualScale: 1.1,
+      glow: 'red',
       sfx: 'whoosh',
     },
     {
-      text: 'SEPULUH MINIT|PUN BIASA',
-      colors: {SEPULUH: 'orange'},
-      visual: {type: 'illustration', name: 'stopwatch-10'},
-      visualScale: 1.4,
-      sfx: 'click',
-    },
-    {
-      text: 'TAPI KALAU|SETENGAH JAM?',
-      colors: {SETENGAH: 'red', JAM: 'red'},
-      marker: ['SETENGAH', 'JAM?'],
-      visual: {type: 'illustration', name: 'stopwatch-30'},
-      visualScale: 1.4,
-      glow: 'red',
-      sfx: 'impact',
-    },
-    {
-      text: 'RAMAI LELAKI|TAK PERASAN|STAMINA JATUH NI|BERKAIT RAPAT|DENGAN TESTOSTERONE|RENDAH',
-      colors: {JATUH: 'red', TESTOSTERONE: 'orange', RENDAH: 'red'},
-      marker: ['TESTOSTERONE'],
-      visual: {type: 'meter', label: 'TESTOSTERONE', from: 80, to: 25, drops: true},
-      visualScale: 1.35,
-      glow: 'red',
-    },
-    {
-      text: 'STRESS HARIAN|TIDUR TAK CUKUP|MAKAN BANYAK|PROCESSED FOOD',
-      colors: {STRESS: 'red', PROCESSED: 'orange'},
-      visual: {type: 'illustration', name: 'stress-life'},
-      visualScale: 1.22,
-      glow: 'orange',
-    },
-    {
-      text: 'BADAN CEPAT PENAT|MOOD SWING|OTOT MAKIN LEMBIK',
-      colors: {PENAT: 'red', LEMBIK: 'red'},
-      visual: {type: 'illustration', name: 'tired-mood-lift'},
+      text: 'DUDUK DEPAN|PHONE DAN LAPTOP|BERJAM-JAM|SETIAP HARI|MEMANG DAH BIASA',
+      colors: {PHONE: 'blue', LAPTOP: 'blue', 'BERJAM-JAM': 'orange'},
+      visual: {type: 'illustration', name: 'screen-time'},
+      visualScale: 1.3,
       glow: 'blue',
     },
     {
-      text: 'ADA SATU MINERAL|SEMULA JADI|YANG RAMAI LELAKI|PATUT TAHU|IAITU SHILAJIT',
-      colors: {MINERAL: 'orange', SHILAJIT: 'orange'},
-      marker: ['SHILAJIT'],
-      visual: {type: 'illustration', name: 'shilajit-rock'},
+      text: 'TAPI LAMA-LAMA|MATA CEPAT LETIH|KERING DAN|TULISAN KECIL|MAKIN KABUR',
+      colors: {LETIH: 'red', KERING: 'orange', KABUR: 'red'},
+      visual: {type: 'illustration', name: 'tired-dry-blur'},
+      glow: 'red',
+    },
+    {
+      text: 'DALAM MATA KITA|ADA SATU|KAWASAN KECIL|NAMANYA MAKULA|YANG BANTU KITA|NAMPAK DENGAN JELAS',
+      colors: {MAKULA: 'orange', JELAS: 'green'},
+      marker: ['MAKULA'],
+      visual: {type: 'illustration', name: 'macula'},
+      label: 'MAKULA',
       glow: 'orange',
+    },
+    {
+      text: 'MAKULA NI PERLUKAN|LUTEIN UNTUK|BANTU LINDUNGI MATA|DARIPADA|CAHAYA BIRU SKRIN',
+      colors: {LUTEIN: 'orange', BIRU: 'blue'},
+      marker: ['LUTEIN'],
+      visual: {type: 'illustration', name: 'blue-shield'},
+      visualScale: 1.3,
+      glow: 'blue',
       sfx: 'sparkle',
     },
     {
-      text: 'SHILAJIT KAYA|DENGAN ASID FULVIK|BANTU CAS BALIK|TENAGA DALAM|SEL BADAN',
-      colors: {FULVIK: 'orange', TENAGA: 'green'},
-      visual: {type: 'battery', from: 15, to: 100},
-      glow: 'green',
-    },
-    {
-      text: 'ADA KAJIAN TUNJUK|SHILAJIT BANTU SOKONG|PARAS TESTOSTERONE|LELAKI',
-      colors: {SOKONG: 'green', TESTOSTERONE: 'orange'},
-      visual: {type: 'meter', label: 'TESTOSTERONE', from: 30, to: 75},
-      visualScale: 1.35,
-      glow: 'green',
-    },
-    {
-      text: 'PALING SENANG|AMALKAN CARELEAF|SHILAJIT GUMMIES|HIMALAYAN SHILAJIT|SERIBU MILIGRAM',
-      colors: {CARELEAF: 'green', SERIBU: 'orange', MILIGRAM: 'orange'},
-      marker: ['SERIBU', 'MILIGRAM'],
-      visual: {type: 'clip', src: CLIP, startFrom: 0.0, fullscreen: true, shiftX: -60},
-      label: 'SHILAJIT 1000MG',
-      sfx: 'ding',
-    },
-    {
-      text: 'ADA SEKALI|ASHWAGANDHA|YANG BANTU REDAKAN|STRESS DAN JAGA|KUALITI TIDUR',
-      colors: {ASHWAGANDHA: 'green', TIDUR: 'blue'},
-      marker: ['ASHWAGANDHA'],
-      visual: {type: 'illustration', name: 'ashwa-sleep'},
+      text: 'MASALAHNYA BADAN|TAK BOLEH HASILKAN|LUTEIN SENDIRI|KENA DAPAT|DARI MAKANAN',
+      colors: {TAK: 'red', MAKANAN: 'green'},
+      visual: {type: 'illustration', name: 'lutein-food'},
       visualScale: 1.3,
       glow: 'green',
     },
     {
-      text: 'TAK ADA GULA|TAK PAHIT|KUNYAH SATU|WAKTU PAGI|SATU SEBELUM TIDUR',
-      colors: {GULA: 'green', PAHIT: 'green', SATU: 'orange'},
-      visual: {type: 'clip', src: CLIP, startFrom: 2.0, fullscreen: true, shiftX: -60},
-      label: 'TANPA GULA • 2 SEHARI',
+      text: 'TAKKAN NAK MAKAN|SAYUR HIJAU|DENGAN BLUEBERRY|SEMANGKUK|HARI-HARI?',
+      colors: {HIJAU: 'green', BLUEBERRY: 'purple', 'HARI-HARI?': 'red'},
+      visual: {type: 'illustration', name: 'veg-bowl'},
+      visualScale: 1.3,
+      glow: 'purple',
+      sfx: 'boing',
     },
     {
-      text: 'MASALAHNYA|STOK CEPAT|SANGAT HABIS|CUBA SEBOTOL DULU|TEKAN BEG KUNING|KAT BAWAH!',
-      colors: {HABIS: 'red', KUNING: 'yellow'},
+      text: 'CARA SENANG|OXYENERGY LUTEIN',
+      colors: {OXYENERGY: 'purple', LUTEIN: 'purple'},
+      marker: ['OXYENERGY', 'LUTEIN'],
+      visual: {type: 'clip', src: CLIP, startFrom: 11.8, fullscreen: true, shiftX: -60},
+      label: 'OXYENERGY LUTEIN',
+      sfx: 'ding',
+    },
+    {
+      text: 'DALAM NI ADA|LUTEIN LIMA MILIGRAM|EKSTRAK BLUEBERRY|DAN EKSTRAK GOJI',
+      colors: {LIMA: 'orange', MILIGRAM: 'orange', BLUEBERRY: 'purple', GOJI: 'red'},
+      visual: {type: 'illustration', name: 'lutein-ingredients'},
+      glow: 'orange',
+    },
+    {
+      text: 'SIAP ADA|VITAMIN C SEKALI',
+      colors: {VITAMIN: 'orange', C: 'orange'},
+      marker: ['VITAMIN', 'C'],
+      visual: {type: 'illustration', name: 'vitamin-c'},
+      glow: 'orange',
+      sfx: 'pop',
+    },
+    {
+      text: 'TABLET KUNYAH|DUA BIJI SEHARI JE|SEBOTOL|ENAM PULUH BIJI',
+      colors: {DUA: 'orange', ENAM: 'purple', PULUH: 'purple'},
+      visual: {type: 'clip', src: CLIP, startFrom: 17.5, fullscreen: true, shiftX: -60},
+      label: '2 SEHARI • 60 TABLET',
+    },
+    {
+      text: 'MULA JAGA|MATA KORANG|DARI SEKARANG',
+      colors: {JAGA: 'green'},
+      visual: {type: 'illustration', name: 'happy-eye'},
+      glow: 'green',
+      sfx: 'sparkle',
+    },
+    {
+      text: 'TAPI ADA|SATU MASALAH|OXYENERGY LUTEIN NI|SELALU HABIS STOK|SEBAB ADA PROMOSI|EMPAT BOTOL|FREE SATU|VITAMIN C',
+      colors: {HABIS: 'red', STOK: 'red', FREE: 'green'},
+      marker: ['FREE'],
+      visual: {type: 'illustration', name: 'promo-bottles'},
+      visualScale: 1.3,
+      label: '4 BOTOL + FREE VITAMIN C',
+      glow: 'orange',
+    },
+    {
+      text: 'JADI KALAU KORANG|MASIH ADA REZEKI|BEG KUNING|DEKAT BAWAH TU|BOLEH TOLONG KORANG',
+      colors: {REZEKI: 'green', KUNING: 'yellow'},
       marker: ['BEG', 'KUNING'],
-      visual: {type: 'clip', src: CLIP, startFrom: 4.0, fullscreen: true, shiftX: -60},
+      visual: {type: 'clip', src: CLIP, startFrom: 17.0, fullscreen: true, shiftX: -60},
       label: 'LINK KAT BAWAH 👇',
       sfx: 'pop',
     },
