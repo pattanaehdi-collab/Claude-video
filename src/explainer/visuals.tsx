@@ -244,11 +244,13 @@ const MeterVisual: React.FC<{v: Extract<Visual, {type: 'meter'}>; ctx: VisualCtx
             justifyContent: 'center',
             fontFamily: MONO_FONT,
             fontWeight: 700,
+            flexDirection: 'column',
             fontSize: 50,
             color: INK,
           }}
         >
-          {v.label} {Math.round(value)}%
+          <div style={{fontSize: Math.min(50, Math.floor(520 / Math.max(1, v.label.length)))}}>{v.label}</div>
+          <div style={{fontSize: 64}}>{Math.round(value)}%</div>
         </div>
       </div>
       {v.drops ? (

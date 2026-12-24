@@ -1,18 +1,15 @@
 import type {ExplainerConfig} from './types';
 
 /*
- * CURRENT EXPLAINER: NHF magnesium (owner's script, word for word; addressed to "Adib").
- * STYLE 1 (frame box + presenter), voice Sifupat, 1.3x.
- * Risky lines flagged to the owner: fat "sebab kortisol tinggi", heartbeat as a sign to take magnesium,
- * "kurangkan selera makan manis".
- * B-roll (owner's): produk.mp4 = NHF Magnesium Bisglycinate 500mg Plus bottle (720x1280, 8 s, front label
- * 0-1 s and 3-8 s); kapsul.mp4 = capsule held over the open bottle (8 s).
- * Hook: 3D side-profile head with a double chin (ElevenLabs image) + a red dashed jawline drawn in.
- *
- * VOICEOVER: Sifupat take 1 at 1.3x (NHF spoken "N. H. F.", merged to NHF in captions).
+ * CURRENT EXPLAINER: Careleaf Shilajit Gummies, third video ("setengah jam" hook + testosterone).
+ * STYLE 1 (frame box + presenter), voice Sifupat, 1.3x. Script: the owner's new hook (line 1) merged with
+ * the earlier testosterone script, NHF CTA, approved by the owner. Dropped as unverified: "80 mineral",
+ * "Habbatussauda". Flagged: the "setengah jam" hook (sexual performance), "ada kajian tunjuk",
+ * "kelulusan KKM" (not in this script). Label facts: 1000mg, ashwagandha, sugar free, 2 a day.
+ * B-roll: the old Careleaf Shilajit footage (public/explainer/careleaf-shilajit/produk.mp4, 8 s).
+ * DRAFT: no voiceover yet.
  */
-const CLIP = 'explainer/nhf-magnesium/produk.mp4';
-const KAPSUL = 'explainer/nhf-magnesium/kapsul.mp4';
+const CLIP = 'explainer/careleaf-shilajit/produk.mp4';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -22,95 +19,94 @@ export const EXPLAINER: ExplainerConfig = {
   frameBox: true,
   presenter: true,
 
-  voiceover: 'explainer/nhf-magnesium/voiceover.mp3',
-  captions: 'explainer/nhf-magnesium/captions.json',
-
   scenes: [
     {
-      text: 'ADIB|JAWLINE KAU|TAK NAMPAK',
-      colors: {JAWLINE: 'red'},
-      marker: ['TAK', 'NAMPAK'],
-      visual: {type: 'illustration', name: 'jawline'},
-      visualScale: 1.12,
-      glow: 'red',
+      text: 'LIMA MINIT|TU BIASA',
+      colors: {LIMA: 'green'},
+      visual: {type: 'counter', from: 0, to: 5, suffix: ' MINIT', color: 'green'},
       sfx: 'whoosh',
     },
     {
-      text: 'PINGGANG DAN PEHA|BERLEMAK|SEMUA NI SEBAB|KORTISOL TINGGI',
-      colors: {BERLEMAK: 'red', KORTISOL: 'orange'},
-      marker: ['KORTISOL', 'TINGGI'],
-      visual: {type: 'illustration', name: 'waist-thigh'},
-      visualScale: 1.15,
-      glow: 'orange',
+      text: 'SEPULUH MINIT|PUN BIASA',
+      colors: {SEPULUH: 'orange'},
+      visual: {type: 'counter', from: 5, to: 10, suffix: ' MINIT', color: 'orange'},
+      sfx: 'click',
     },
     {
-      text: 'KAU JOGGING|EXERCISE|MACAM MANA PUN|MEMANG SUSAH|NAK TURUN',
-      colors: {SUSAH: 'red'},
-      visual: {type: 'emojiRow', items: ['🏃', '😩', '⚖️']},
+      text: 'TAPI KALAU|SETENGAH JAM?',
+      colors: {SETENGAH: 'red', JAM: 'red'},
+      marker: ['SETENGAH', 'JAM?'],
+      visual: {type: 'counter', from: 10, to: 30, suffix: ' MINIT', color: 'red'},
+      glow: 'red',
+      sfx: 'impact',
+    },
+    {
+      text: 'RAMAI LELAKI|TAK PERASAN|STAMINA JATUH NI|BERKAIT RAPAT|DENGAN TESTOSTERONE|RENDAH',
+      colors: {JATUH: 'red', TESTOSTERONE: 'orange', RENDAH: 'red'},
+      marker: ['TESTOSTERONE'],
+      visual: {type: 'meter', label: 'TESTOSTERONE', from: 80, to: 25, drops: true},
+      visualScale: 1.35,
       glow: 'red',
     },
     {
-      text: 'JANTUNG BERDEGUP|TAK MENENTU',
-      colors: {JANTUNG: 'red'},
-      visual: {type: 'emoji', emoji: '💓', anim: 'bounce'},
-      glow: 'red',
-    },
-    {
-      text: 'BAWAH MATA|BERGERAK SENDIRI',
-      colors: {BERGERAK: 'orange'},
-      visual: {type: 'illustration', name: 'eye-twitch'},
+      text: 'STRESS HARIAN|TIDUR TAK CUKUP|MAKAN BANYAK|PROCESSED FOOD',
+      colors: {STRESS: 'red', PROCESSED: 'orange'},
+      visual: {type: 'emojiRow', items: ['😰', '😴', '🍔']},
       glow: 'orange',
     },
     {
-      text: 'KAKI KEBAS|WAKTU TIDUR NI|PUN TANDA|KORTISOL TINGGI',
-      colors: {KEBAS: 'red', KORTISOL: 'orange'},
-      visual: {type: 'illustration', name: 'numb-leg'},
+      text: 'BADAN CEPAT PENAT|MOOD SWING|OTOT MAKIN LEMBIK',
+      colors: {PENAT: 'red', LEMBIK: 'red'},
+      visual: {type: 'illustration', name: 'tired-man'},
       glow: 'blue',
     },
     {
-      text: 'KALAU KAU ADA|TANDA NI ADIB|AMBIL MAGNESIUM|SATU BIJI|SETIAP MALAM|SEBELUM TIDUR',
-      colors: {MAGNESIUM: 'green', SATU: 'orange'},
-      marker: ['MAGNESIUM'],
-      visual: {type: 'element', symbol: 'Mg', number: 12, name: 'MAGNESIUM', sideEmoji: '🌙'},
+      text: 'ADA SATU MINERAL|SEMULA JADI|YANG RAMAI LELAKI|PATUT TAHU|IAITU SHILAJIT',
+      colors: {MINERAL: 'orange', SHILAJIT: 'orange'},
+      marker: ['SHILAJIT'],
+      visual: {type: 'emoji', emoji: '🏔️', anim: 'float'},
+      glow: 'orange',
+      sfx: 'sparkle',
+    },
+    {
+      text: 'SHILAJIT KAYA|DENGAN ASID FULVIK|BANTU CAS BALIK|TENAGA DALAM|SEL BADAN',
+      colors: {FULVIK: 'orange', TENAGA: 'green'},
+      visual: {type: 'battery', from: 15, to: 100},
       glow: 'green',
     },
     {
-      text: 'BILA KAU STRESS|NAK TIDUR PUN SUSAH|PUKUL TIGA PAGI|TERJAGA',
-      colors: {STRESS: 'red', TERJAGA: 'red'},
-      visual: {type: 'illustration', name: 'cant-sleep'},
-      glow: 'purple',
+      text: 'ADA KAJIAN TUNJUK|SHILAJIT BANTU SOKONG|PARAS TESTOSTERONE|LELAKI',
+      colors: {SOKONG: 'green', TESTOSTERONE: 'orange'},
+      visual: {type: 'meter', label: 'TESTOSTERONE', from: 30, to: 75},
+      visualScale: 1.35,
+      glow: 'green',
     },
     {
-      text: 'BANGUN PAGI|BADAN KAU|RASA RABAK GILA',
-      colors: {RABAK: 'red'},
-      visual: {type: 'illustration', name: 'tired-man'},
-      glow: 'red',
-    },
-    {
-      text: 'INI MAGNESIUM|DARIPADA NHF|ADA HALAL|DAN KKM',
-      colors: {NHF: 'green', HALAL: 'green', KKM: 'green'},
-      marker: ['NHF'],
-      visual: {type: 'clip', src: CLIP, startFrom: 5.5, fullscreen: true, shiftX: -60},
-      label: 'MAGNESIUM BISGLYCINATE',
+      text: 'PALING SENANG|AMALKAN CARELEAF|SHILAJIT GUMMIES|HIMALAYAN SHILAJIT|SERIBU MILIGRAM',
+      colors: {CARELEAF: 'green', SERIBU: 'orange', MILIGRAM: 'orange'},
+      marker: ['SERIBU', 'MILIGRAM'],
+      visual: {type: 'clip', src: CLIP, startFrom: 0.0, fullscreen: true, shiftX: -60},
+      label: 'SHILAJIT 1000MG',
       sfx: 'ding',
     },
     {
-      text: 'DALAM NI ADA|ENAM PULUH BIJI|BANTU KURANGKAN|SELERA MAKAN MANIS|DAN BANTU|TIDUR LENA',
-      colors: {ENAM: 'orange', PULUH: 'orange', LENA: 'green'},
-      visual: {type: 'clip', src: KAPSUL, startFrom: 3.0, fullscreen: true, shiftX: -60},
-      label: '60 BIJI',
-    },
-    {
-      text: 'INSYAALLAH BANTU|REHAT CUKUP|BANGUN PAGI|LEBIH BERTENAGA',
-      colors: {CUKUP: 'green', BERTENAGA: 'green'},
-      visual: {type: 'illustration', name: 'energy-man'},
+      text: 'ADA SEKALI|ASHWAGANDHA|YANG BANTU REDAKAN|STRESS DAN JAGA|KUALITI TIDUR',
+      colors: {ASHWAGANDHA: 'green', TIDUR: 'blue'},
+      marker: ['ASHWAGANDHA'],
+      visual: {type: 'emojiRow', items: ['🌿', '😌', '🛌']},
       glow: 'green',
     },
     {
-      text: 'MASALAHNYA|STOK CEPAT HABIS|BOLEH CUBA|SEBOTOL DULU|TEKAN BEG KUNING|KAT BAWAH!',
+      text: 'TAK ADA GULA|TAK PAHIT|KUNYAH SATU|WAKTU PAGI|SATU SEBELUM TIDUR',
+      colors: {GULA: 'green', PAHIT: 'green', SATU: 'orange'},
+      visual: {type: 'clip', src: CLIP, startFrom: 2.0, fullscreen: true, shiftX: -60},
+      label: 'TANPA GULA • 2 SEHARI',
+    },
+    {
+      text: 'MASALAHNYA|STOK CEPAT|SANGAT HABIS|CUBA SEBOTOL DULU|TEKAN BEG KUNING|KAT BAWAH!',
       colors: {HABIS: 'red', KUNING: 'yellow'},
       marker: ['BEG', 'KUNING'],
-      visual: {type: 'clip', src: CLIP, startFrom: 6.0, fullscreen: true, shiftX: -60},
+      visual: {type: 'clip', src: CLIP, startFrom: 4.0, fullscreen: true, shiftX: -60},
       label: 'LINK KAT BAWAH 👇',
       sfx: 'pop',
     },
