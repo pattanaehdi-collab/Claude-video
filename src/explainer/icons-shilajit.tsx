@@ -207,3 +207,88 @@ export const CalmSleeper: React.FC<{size?: number}> = ({size = 380}) => {
     </svg>
   );
 };
+
+/** Stopwatch: red sweep arc from `from` to `to` minutes (out of 60) with the minutes in the middle. */
+export const Stopwatch: React.FC<{size?: number; from?: number; to: number; progress?: number; color?: string}> = ({
+  size = 420,
+  from = 0,
+  to,
+  progress = 1,
+  color = RED,
+}) => {
+  const {frame} = useT();
+  const m = from + (to - from) * progress;
+  const a = (m / 60) * 2 * Math.PI;
+  const r = 128;
+  const x = 200 + r * Math.sin(a);
+  const y = 230 - r * Math.cos(a);
+  const large = m > 30 ? 1 : 0;
+  const tick = frame % 30 < 15 ? 0 : 4;
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      {/* crown + side button */}
+      <rect x={176} y={40} width={48} height={30} rx={8} fill="#C9CDD6" stroke={INK} strokeWidth={8} />
+      <rect x={188} y={66} width={24} height={22} fill="#C9CDD6" stroke={INK} strokeWidth={7} />
+      <rect x={300} y={88} width={36} height={22} rx={6} fill="#C9CDD6" stroke={INK} strokeWidth={7} transform={`rotate(40 318 99) translate(0 ${-tick})`} />
+      <circle cx={200} cy={230} r={160} fill="#3B4A6B" stroke={INK} strokeWidth={10} />
+      <circle cx={200} cy={230} r={140} fill="white" stroke={INK} strokeWidth={7} />
+      {m > 0.05 && (
+        <path d={`M200 230 L200 ${230 - r} A${r} ${r} 0 ${large} 1 ${x} ${y} Z`} fill={color} opacity={0.85} />
+      )}
+      {Array.from({length: 12}).map((_, i) => (
+        <path key={i} d="M200 96 L200 110" stroke={INK} strokeWidth={i % 3 === 0 ? 8 : 5} strokeLinecap="round" transform={`rotate(${i * 30} 200 230)`} />
+      ))}
+      <path d={`M200 230 L${x} ${y}`} stroke={INK} strokeWidth={9} strokeLinecap="round" />
+      <circle cx={200} cy={230} r={12} fill={INK} />
+      {/* minutes label */}
+      <rect x={130} y={300} width={140} height={56} rx={14} fill="white" stroke={INK} strokeWidth={6} />
+      <text x={200} y={342} textAnchor="middle" fontSize={40} fontWeight={900} fill={INK} fontFamily="Arial Black, sans-serif">
+        {Math.round(m)} MIN
+      </text>
+    </svg>
+  );
+};
+
+/** Husband and wife (hijab) hugging, with floating hearts. */
+export const CoupleHug: React.FC<{size?: number; hearts?: number}> = ({size = 420, hearts = 1}) => {
+  const {frame} = useT();
+  const sway = Math.sin(frame * 0.1) * 2;
+  const h = (i: number) => ((frame + i * 25) % 75) / 75;
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      <g transform={`rotate(${sway} 200 380)`}>
+        {/* man body (left) */}
+        <path d="M40 400 Q50 250 150 240 Q210 236 232 290 L240 400 Z" fill="#3B6FD6" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+        {/* woman body (right) */}
+        <path d="M360 400 Q356 270 270 250 Q200 240 180 300 L176 400 Z" fill="#E86FA0" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+        {/* man head */}
+        <circle cx={150} cy={170} r={66} fill={SKIN} stroke={INK} strokeWidth={9} />
+        <path d="M86 160 Q92 98 152 98 Q210 100 216 156 Q190 128 150 128 Q110 128 86 160 Z" fill={INK} />
+        <path d="M168 176 Q180 188 192 176" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+        <path d="M150 210 Q170 222 190 208" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+        <circle cx={196} cy={198} r={10} fill="#F4A3A3" opacity={0.8} />
+        {/* woman head with hijab */}
+        <path d="M200 260 Q186 150 262 128 Q336 130 330 220 Q326 270 300 290 Z" fill="#F5C542" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+        <ellipse cx={262} cy={192} rx={48} ry={54} fill={SKIN} stroke={INK} strokeWidth={7} />
+        <path d="M222 188 Q234 200 246 188" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+        <path d="M232 222 Q248 234 264 222" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+        <circle cx={226} cy={210} r={9} fill="#F4A3A3" opacity={0.8} />
+        {/* man's arm around her */}
+        <path d="M120 300 Q200 330 300 300" stroke={INK} strokeWidth={34} fill="none" strokeLinecap="round" />
+        <path d="M120 300 Q200 330 300 300" stroke="#3B6FD6" strokeWidth={20} fill="none" strokeLinecap="round" />
+        <circle cx={304} cy={298} r={18} fill={SKIN} stroke={INK} strokeWidth={6} />
+        {/* her hand on his shoulder */}
+        <circle cx={112} cy={262} r={18} fill={SKIN} stroke={INK} strokeWidth={6} />
+      </g>
+      {/* hearts */}
+      {[0, 1, 2].map((i) => (
+        <path
+          key={i}
+          transform={`translate(${120 + i * 80} ${110 - h(i) * 100}) scale(${(0.8 + i * 0.2) * hearts})`}
+          d="M0 10 C-22 -6 -14 -26 0 -14 C14 -26 22 -6 0 10 Z"
+          fill={RED} stroke={INK} strokeWidth={4} opacity={(1 - h(i)) * hearts}
+        />
+      ))}
+    </svg>
+  );
+};

@@ -27,7 +27,7 @@ import {BellyFat, CantSleep, ManBoobs, NumbLeg, SaggyArm, ThighFat} from './icon
 import {AcneFace, BloatedBelly, GutBacteria, SlowGut, StomachAcid, TightShirt} from './icons-gut';
 import {Brain, FlexArm} from './icons-brain';
 import {CouchMan, TiredMan, ZincTank} from './icons-energy';
-import {AshwagandhaPlant, CalmSleeper, JunkFood, ShilajitRock, SleeplessClock, StressHead} from './icons-shilajit';
+import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, Stopwatch, StressHead} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
 import {Clock, FingertipMassage, Hearts, NoResidue, OilyHair, PhoneChat, ScalpSebum, SprayDemo} from './icons-hair';
@@ -1095,6 +1095,19 @@ const AshwaSleepScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   );
 };
 
+/** Hook: couple hugging beside a stopwatch that sweeps from `from` to `to` minutes. */
+const StopwatchScene: React.FC<{ctx: VisualCtx; from: number; to: number; word: string; color: string}> = ({ctx, from, to, word, color}) => {
+  const {ms} = useT();
+  const at = wordAt(ctx, word, 0.2);
+  const p = interpolate(ms, [at - 150, at + 700], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+  return (
+    <div style={{display: 'flex', alignItems: 'center', gap: 0, filter: SHADOW}}>
+      <CoupleHug size={380} hearts={to >= 30 ? 1.3 : 1} />
+      <Stopwatch size={380} from={from} to={to} progress={p} color={color} />
+    </div>
+  );
+};
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1174,6 +1187,9 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'stopwatch-5'
+  | 'stopwatch-10'
+  | 'stopwatch-30'
   | 'stress-life'
   | 'shilajit-rock'
   | 'ashwa-sleep'
@@ -1289,6 +1305,12 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <Jiggly><div style={{filter: SHADOW}}><ShilajitRock size={760} /></div></Jiggly>;
     case 'ashwa-sleep':
       return <AshwaSleepScene ctx={ctx} />;
+    case 'stopwatch-5':
+      return <StopwatchScene ctx={ctx} from={0} to={5} word="LIMA" color="#3DAE4F" />;
+    case 'stopwatch-10':
+      return <StopwatchScene ctx={ctx} from={5} to={10} word="SEPULUH" color="#F2902B" />;
+    case 'stopwatch-30':
+      return <StopwatchScene ctx={ctx} from={10} to={30} word="SETENGAH" color="#E5362F" />;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':
