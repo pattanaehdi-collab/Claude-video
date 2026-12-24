@@ -64,7 +64,7 @@ export const CARELEAF_SHILAJIT_V3: ExplainerConfig = {
     {
       text: 'BADAN CEPAT PENAT|MOOD SWING|OTOT MAKIN LEMBIK',
       colors: {PENAT: 'red', LEMBIK: 'red'},
-      visual: {type: 'illustration', name: 'weak-lift'},
+      visual: {type: 'illustration', name: 'tired-mood-lift'},
       glow: 'blue',
     },
     {
