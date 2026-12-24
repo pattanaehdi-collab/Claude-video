@@ -19,6 +19,7 @@ import {OXYENERGY_LUTEIN_V2} from './explainer/videos/oxyenergy-lutein-v2';
 import {PENTAVITE_MEN} from './explainer/videos/pentavite-men';
 import {CARELEAF_SHILAJIT_V2} from './explainer/videos/careleaf-shilajit-v2';
 import {NHF_MAGNESIUM} from './explainer/videos/nhf-magnesium';
+import {CARELEAF_SHILAJIT_V3} from './explainer/videos/careleaf-shilajit-v3';
 import type {ExplainerConfig} from './explainer/types';
 import {buildTimeline} from './explainer/timing';
 
@@ -38,6 +39,7 @@ const EXPLAINER_CONFIGS: {id: string; config: ExplainerConfig}[] = [
   {id: 'Explainer-PentaviteMen', config: PENTAVITE_MEN},
   {id: 'Explainer-ShilajitV2', config: CARELEAF_SHILAJIT_V2},
   {id: 'Explainer-NHFMagnesium', config: NHF_MAGNESIUM},
+  {id: 'Explainer-ShilajitV3', config: CARELEAF_SHILAJIT_V3},
 ];
 const EXPLAINERS = EXPLAINER_CONFIGS.map((e) => ({...e, component: makeExplainer(e.config)}));
 
