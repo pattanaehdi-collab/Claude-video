@@ -27,6 +27,7 @@ import {BellyFat, CantSleep, ManBoobs, NumbLeg, SaggyArm, ThighFat} from './icon
 import {AcneFace, BloatedBelly, GutBacteria, SlowGut, StomachAcid, TightShirt} from './icons-gut';
 import {Brain, FlexArm} from './icons-brain';
 import {CouchMan, TiredMan, ZincTank} from './icons-energy';
+import {AshwagandhaPlant, CalmSleeper, JunkFood, ShilajitRock, SleeplessClock, StressHead} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
 import {Clock, FingertipMassage, Hearts, NoResidue, OilyHair, PhoneChat, ScalpSebum, SprayDemo} from './icons-hair';
@@ -1066,6 +1067,34 @@ const WaistThighScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   );
 };
 
+/** Stress (head), not enough sleep (clock), processed food: each pops in on its word. */
+const StressLifeScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  const a = popAt(frame, fps, wordAt(ctx, 'STRESS', 0.05) - 100);
+  const b = popAt(frame, fps, wordAt(ctx, 'TIDUR', 0.35) - 100);
+  const c = popAt(frame, fps, wordAt(ctx, 'PROCESSED', 0.7) - 100);
+  return (
+    <div style={{position: 'relative', width: 760, height: 700, filter: SHADOW}}>
+      <div style={{position: 'absolute', left: 10, top: 0, transform: `scale(${a})`}}><StressHead size={360} /></div>
+      <div style={{position: 'absolute', right: 10, top: 0, transform: `scale(${b})`}}><SleeplessClock size={360} /></div>
+      <div style={{position: 'absolute', left: 200, top: 340, transform: `scale(${c})`}}><JunkFood size={360} /></div>
+    </div>
+  );
+};
+
+/** Ashwagandha plant, then a calm sleeper when "tidur" is said. */
+const AshwaSleepScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  const a = popAt(frame, fps, wordAt(ctx, 'ASHWAGANDHA', 0.1) - 100);
+  const b = popAt(frame, fps, wordAt(ctx, 'STRESS', 0.6) - 100);
+  return (
+    <div style={{display: 'flex', alignItems: 'center', gap: 10, filter: SHADOW}}>
+      <div style={{transform: `scale(${a})`}}><AshwagandhaPlant size={390} /></div>
+      <div style={{transform: `scale(${b})`}}><CalmSleeper size={390} /></div>
+    </div>
+  );
+};
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1145,6 +1174,9 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'stress-life'
+  | 'shilajit-rock'
+  | 'ashwa-sleep'
   | 'numb-leg'
   | 'cant-sleep'
   | 'eye-twitch'
@@ -1251,6 +1283,12 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <Jiggly><div style={{filter: SHADOW}}><NumbLeg size={820} /></div></Jiggly>;
     case 'cant-sleep':
       return <Jiggly><div style={{filter: SHADOW}}><CantSleep size={760} /></div></Jiggly>;
+    case 'stress-life':
+      return <StressLifeScene ctx={ctx} />;
+    case 'shilajit-rock':
+      return <Jiggly><div style={{filter: SHADOW}}><ShilajitRock size={760} /></div></Jiggly>;
+    case 'ashwa-sleep':
+      return <AshwaSleepScene ctx={ctx} />;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':

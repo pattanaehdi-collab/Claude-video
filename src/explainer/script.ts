@@ -7,7 +7,7 @@ import type {ExplainerConfig} from './types';
  * "Habbatussauda". Flagged: the "setengah jam" hook (sexual performance), "ada kajian tunjuk",
  * "kelulusan KKM" (not in this script). Label facts: 1000mg, ashwagandha, sugar free, 2 a day.
  * B-roll: the old Careleaf Shilajit footage (public/explainer/careleaf-shilajit/produk.mp4, 8 s).
- * DRAFT: no voiceover yet.
+ * VOICEOVER: Sifupat take emo2 (emotion tags, eleven_v4), 1.3x.
  */
 const CLIP = 'explainer/careleaf-shilajit/produk.mp4';
 
@@ -18,6 +18,9 @@ export const EXPLAINER: ExplainerConfig = {
   wordsPerSecond: 3.8,
   frameBox: true,
   presenter: true,
+
+  voiceover: 'explainer/shilajit3/voiceover.mp3',
+  captions: 'explainer/shilajit3/captions.json',
 
   scenes: [
     {
@@ -51,7 +54,8 @@ export const EXPLAINER: ExplainerConfig = {
     {
       text: 'STRESS HARIAN|TIDUR TAK CUKUP|MAKAN BANYAK|PROCESSED FOOD',
       colors: {STRESS: 'red', PROCESSED: 'orange'},
-      visual: {type: 'emojiRow', items: ['😰', '😴', '🍔']},
+      visual: {type: 'illustration', name: 'stress-life'},
+      visualScale: 1.22,
       glow: 'orange',
     },
     {
@@ -64,7 +68,7 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'ADA SATU MINERAL|SEMULA JADI|YANG RAMAI LELAKI|PATUT TAHU|IAITU SHILAJIT',
       colors: {MINERAL: 'orange', SHILAJIT: 'orange'},
       marker: ['SHILAJIT'],
-      visual: {type: 'emoji', emoji: '🏔️', anim: 'float'},
+      visual: {type: 'illustration', name: 'shilajit-rock'},
       glow: 'orange',
       sfx: 'sparkle',
     },
@@ -93,7 +97,8 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'ADA SEKALI|ASHWAGANDHA|YANG BANTU REDAKAN|STRESS DAN JAGA|KUALITI TIDUR',
       colors: {ASHWAGANDHA: 'green', TIDUR: 'blue'},
       marker: ['ASHWAGANDHA'],
-      visual: {type: 'emojiRow', items: ['🌿', '😌', '🛌']},
+      visual: {type: 'illustration', name: 'ashwa-sleep'},
+      visualScale: 1.3,
       glow: 'green',
     },
     {
