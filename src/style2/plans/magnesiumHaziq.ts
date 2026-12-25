@@ -25,13 +25,12 @@ const icon = (name: string, atMs: number, color: string, extra: Partial<S2Item> 
   ({type: 'icon', name, x: CX, y: CY, size: ICON, atMs, color, sticker: true, ...extra}) as S2Item;
 
 const scenes: S2Scene[] = [
-  // 1. "Haziq! Kalau selalu keluarkan air adik, kortisol tinggi!"  (shaken soda pops on "air adik", then the gauge hits red)
+  // 1. "Haziq! Kalau selalu keluarkan air adik, kortisol tinggi!"  (man holding a shaken soda, it sprays on "air adik", then the gauge hits red)
   {
     startMs: 0, endMs: 3867, theme: 'red', video: 'none',
     items: [
-      icon('soda', 0, AQUA, {endMs: 1800, shake: true}),
-      icon('sodaOpen', 1800, AQUA, {endMs: 2467, instant: true}),
-      icon('sodaJet', 1800, AQUA, {endMs: 2467}),
+      icon('manSoda', 0, AQUA, {x: 500, endMs: 1800, shake: true}),
+      icon('manSodaOpen', 1800, AQUA, {x: 500, endMs: 2467}),
       icon('gaugeHigh', 2467, RED),
     ],
   },
@@ -111,7 +110,7 @@ scenes.forEach((s, i) => {
   if (i > 0) sfx.push({sfx: 'whoosh', atMs: Math.max(0, s.startMs - 120), volume: 0.35});
   (s.items ?? []).forEach((it) => {
     if (it.type === 'icon') sfx.push({sfx: it.name === 'gaugeHigh' ? 'pop' : 'sparkle', atMs: it.atMs, volume: it.name === 'gaugeHigh' ? 0.4 : 0.18});
-    if (it.type === 'icon' && it.name === 'sodaJet') sfx.push({sfx: 'impact', atMs: it.atMs, volume: 0.5});
+    if (it.type === 'icon' && it.name === 'manSodaOpen') sfx.push({sfx: 'impact', atMs: it.atMs, volume: 0.5});
     if (it.type === 'counter') sfx.push({sfx: 'click', atMs: it.atMs, volume: 0.35});
     if (it.type === 'icon' && it.name === 'bag') sfx.push({sfx: 'ding', atMs: it.atMs + 200, volume: 0.45});
   });

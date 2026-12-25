@@ -299,7 +299,13 @@ const PATHS: Record<IconName, string[]> = {
     'M8 26 L8 86 M4 26 L4 40 C4 44 12 44 12 40 L12 26',
     'M92 26 L92 86 M92 26 C84 32 84 50 92 54',
   ],
+  /** sticker-only icons; neon fallback is the plain soda bottle */
+  manSoda: [],
+  manSodaOpen: [],
 };
+
+PATHS.manSoda = PATHS.soda;
+PATHS.manSodaOpen = PATHS.sodaOpen;
 
 export const NeonIcon: React.FC<{
   name: IconName;

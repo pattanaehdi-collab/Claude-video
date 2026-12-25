@@ -19,6 +19,10 @@ type Shape = {
   sw?: number;
   /** leave this shape out of the white border */
   noBorder?: boolean;
+  /** placement: translate then scale (outline widths stay the same on screen) */
+  dx?: number;
+  dy?: number;
+  k?: number;
 };
 
 const INK = '#2B1030';
@@ -62,6 +66,31 @@ const GAUGE: Shape[] = [
   {d: 'M6 70 L94 70 L94 80 L6 80 Z', fill: INK},
 ];
 
+const place = (shapes: Shape[], dx: number, dy: number, k: number): Shape[] => shapes.map((x) => ({...x, dx, dy, k}));
+const SKIN = '#F2C29B';
+const SHIRT = '#FF8A3D';
+/** a young man, head and shoulders, right arm raised to hold something at about (74, 60) */
+const MAN: Shape[] = [
+  {d: 'M6 100 C6 80 18 70 36 70 C54 70 66 80 66 100 Z', fill: SHIRT},
+  {d: 'M30 58 L42 58 L42 72 L30 72 Z', fill: SKIN},
+  {circle: [18, 44, 4.5], fill: SKIN},
+  {circle: [54, 44, 4.5], fill: SKIN},
+  {circle: [36, 42, 18], fill: SKIN},
+  {d: 'M18 41 C15 22 30 17 38 19 C49 17 59 26 54 41 C50 32 44 30 38 32 C30 28 22 32 18 41 Z', fill: INK},
+  {d: 'M26 37 L33 35.5 M40 35.5 L47 37', fill: 'none', sw: 2.4, noBorder: true},
+  {circle: [30, 44, 2.4], fill: INK, stroke: 'none', noBorder: true},
+  {circle: [43, 44, 2.4], fill: INK, stroke: 'none', noBorder: true},
+  {circle: [25, 50, 3], fill: '#FF9BB8', stroke: 'none', noBorder: true},
+  {circle: [48, 50, 3], fill: '#FF9BB8', stroke: 'none', noBorder: true},
+  {d: 'M29 51 C33 58 41 58 45 51 Z', fill: W, sw: 2, noBorder: true},
+  {d: 'M48 77 C58 76 66 70 69 62 L80 64 C76 77 66 86 52 89 Z', fill: SHIRT},
+];
+const HAND: Shape[] = [
+  {d: 'M65 55 C65 50 83 50 83 55 L83 64 C83 68 65 68 65 64 Z', fill: SKIN},
+  {d: 'M65 58.5 L83 58.5 M65 62 L83 62', fill: 'none', sw: 1.6, noBorder: true},
+];
+const BOTTLE_AT = (shapes: Shape[]) => place(shapes, 54, 22, 0.46);
+
 export const STICKERS: Record<string, Shape[]> = {
   soda: [{d: BOTTLE_BODY, fill: AQUA}, ...bottleInside, {d: 'M37 14 L63 14 L63 25 L37 25 Z', fill: RED}],
   sodaOpen: [{d: BOTTLE_BODY, fill: AQUA}, ...bottleInside],
@@ -76,6 +105,8 @@ export const STICKERS: Record<string, Shape[]> = {
     {circle: [34, -6, 2.8], fill: '#BFF3FF'},
     {d: 'M70 -10 L84 -4 L79 6 L65 0 Z', fill: RED},
   ],
+  manSoda: [] as Shape[],
+  manSodaOpen: [] as Shape[],
   hamster: [
     {circle: [28, 30, 11], fill: '#F4B26B'},
     {circle: [72, 30, 11], fill: '#F4B26B'},
@@ -136,10 +167,19 @@ export const STICKERS: Record<string, Shape[]> = {
   ],
 };
 
+STICKERS.manSoda = [...MAN, ...BOTTLE_AT(STICKERS.soda), ...HAND];
+STICKERS.manSodaOpen = [...MAN, ...BOTTLE_AT(STICKERS.sodaOpen), ...HAND, ...place(STICKERS.sodaJet, 42, 16, 0.7)];
+
 const render = (s: Shape, i: number, border: boolean) => {
+  const el = renderShape(s, i, border);
+  if (!el || s.k === undefined) return el;
+  return <g key={i} transform={`translate(${s.dx ?? 0} ${s.dy ?? 0}) scale(${s.k})`}>{el}</g>;
+};
+
+const renderShape = (s: Shape, i: number, border: boolean) => {
   const fill = border ? W : s.fill ?? 'none';
   const stroke = border ? W : s.stroke === 'none' ? 'none' : s.stroke ?? INK;
-  const sw = border ? 12 + (s.sw ?? 3) : s.sw ?? 3;
+  const sw = (border ? 12 + (s.sw ?? 3) : s.sw ?? 3) / (s.k ?? 1);
   if (s.text !== undefined) {
     if (border) return null;
     return (
