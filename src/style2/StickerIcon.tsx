@@ -1,0 +1,164 @@
+import React from 'react';
+import {fontFamily} from '../fonts';
+
+/**
+ * Sticker-style icons: flat filled shapes, a dark outline and a thick white
+ * "die-cut" border with a drop shadow, like a WhatsApp sticker.
+ * Shapes live on a 100x100 grid (they may poke outside it).
+ */
+type Shape = {
+  d?: string;
+  circle?: [number, number, number];
+  text?: string;
+  x?: number;
+  y?: number;
+  size?: number;
+  fill?: string;
+  /** outline colour; 'none' for no outline */
+  stroke?: string;
+  sw?: number;
+  /** leave this shape out of the white border */
+  noBorder?: boolean;
+};
+
+const INK = '#2B1030';
+const W = '#FFFFFF';
+const PINK = '#FF8FB8';
+const PINK_DK = '#D9558A';
+const RED = '#FF4D6D';
+const YEL = '#FFD21E';
+const AQUA = '#7CE0FF';
+const BLUE = '#3BA9FF';
+const GREEN = '#7CFF6B';
+const PURPLE = '#6B2BD9';
+
+const BRAIN =
+  'M50 18 C42 10 26 12 24 26 C12 28 8 42 16 50 C8 58 12 74 26 74 C28 86 44 90 50 80 C56 90 72 86 74 74 C88 74 92 58 84 50 C92 42 88 28 76 26 C74 12 58 10 50 18 Z';
+const BRAIN_LINES: Shape[] = [
+  {d: 'M50 20 L50 78', fill: 'none', sw: 2.4, noBorder: true},
+  {d: 'M30 40 C36 40 40 44 40 50 M70 40 C64 40 60 44 60 50 M30 62 C36 62 40 58 40 54 M70 62 C64 62 60 58 60 54', fill: 'none', stroke: PINK_DK, sw: 2.6, noBorder: true},
+];
+const bubble = (x: number, y: number, r: number, fill: string, t = '?'): Shape[] => [
+  {circle: [x, y, r], fill},
+  {text: t, x, y: y + r * 0.42, size: r * 1.25, fill: INK},
+];
+const star = (x: number, y: number, r: number, fill = YEL): Shape => ({
+  d: `M${x} ${y - r} L${x + r * 0.3} ${y - r * 0.3} L${x + r} ${y} L${x + r * 0.3} ${y + r * 0.3} L${x} ${y + r} L${x - r * 0.3} ${y + r * 0.3} L${x - r} ${y} L${x - r * 0.3} ${y - r * 0.3} Z`,
+  fill,
+});
+const BOTTLE_BODY = 'M40 30 L40 24 L60 24 L60 30 C70 36 72 44 72 52 L72 88 C72 92 70 94 66 94 L34 94 C30 94 28 92 28 88 L28 52 C28 44 30 36 40 30 Z';
+const bottleInside: Shape[] = [
+  {d: 'M30 62 L70 62 L70 88 C70 91 68 92 66 92 L34 92 C32 92 30 91 30 88 Z', fill: BLUE, stroke: 'none', noBorder: true},
+  {d: 'M30 46 L70 46 L70 58 L30 58 Z', fill: YEL, sw: 2, noBorder: true},
+  {circle: [42, 76, 3], fill: W, stroke: 'none', noBorder: true},
+  {circle: [56, 70, 2.2], fill: W, stroke: 'none', noBorder: true},
+  {circle: [52, 84, 2.6], fill: W, stroke: 'none', noBorder: true},
+];
+const GAUGE: Shape[] = [
+  {d: 'M50 70 L10 70 A40 40 0 0 1 30 35.4 Z', fill: GREEN},
+  {d: 'M50 70 L30 35.4 A40 40 0 0 1 70 35.4 Z', fill: YEL},
+  {d: 'M50 70 L70 35.4 A40 40 0 0 1 90 70 Z', fill: RED},
+  {d: 'M28 70 A22 22 0 0 1 72 70 Z', fill: INK, stroke: 'none', noBorder: true},
+  {d: 'M6 70 L94 70 L94 80 L6 80 Z', fill: INK},
+];
+
+export const STICKERS: Record<string, Shape[]> = {
+  soda: [{d: BOTTLE_BODY, fill: AQUA}, ...bottleInside, {d: 'M37 14 L63 14 L63 25 L37 25 Z', fill: RED}],
+  sodaOpen: [{d: BOTTLE_BODY, fill: AQUA}, ...bottleInside],
+  sodaJet: [
+    {d: 'M46 24 C43 12 45 2 50 -6 C55 2 57 12 54 24 Z', fill: '#BFF3FF'},
+    {d: 'M43 26 C32 16 18 12 4 16 C16 22 30 26 41 30 Z', fill: '#BFF3FF'},
+    {d: 'M57 26 C68 16 82 12 96 16 C84 22 70 26 59 30 Z', fill: '#BFF3FF'},
+    {circle: [20, 2, 4], fill: '#BFF3FF'},
+    {circle: [82, 0, 3.4], fill: '#BFF3FF'},
+    {circle: [6, 30, 3], fill: '#BFF3FF'},
+    {circle: [94, 32, 3.6], fill: '#BFF3FF'},
+    {circle: [34, -6, 2.8], fill: '#BFF3FF'},
+    {d: 'M70 -10 L84 -4 L79 6 L65 0 Z', fill: RED},
+  ],
+  hamster: [
+    {circle: [28, 30, 11], fill: '#F4B26B'},
+    {circle: [72, 30, 11], fill: '#F4B26B'},
+    {circle: [28, 30, 5.5], fill: '#FF9BB8', stroke: 'none', noBorder: true},
+    {circle: [72, 30, 5.5], fill: '#FF9BB8', stroke: 'none', noBorder: true},
+    {d: 'M18 58 C18 34 34 24 50 24 C66 24 82 34 82 58 C82 80 66 90 50 90 C34 90 18 80 18 58 Z', fill: '#F4B26B'},
+    {d: 'M32 68 C32 56 68 56 68 68 C68 80 32 80 32 68 Z', fill: '#FFF1DE', stroke: 'none', noBorder: true},
+    {circle: [25, 66, 6], fill: '#FF9BB8', stroke: 'none', noBorder: true},
+    {circle: [75, 66, 6], fill: '#FF9BB8', stroke: 'none', noBorder: true},
+    {circle: [38, 50, 5], fill: INK, stroke: 'none', noBorder: true},
+    {circle: [62, 50, 5], fill: INK, stroke: 'none', noBorder: true},
+    {circle: [39.6, 48.4, 1.7], fill: W, stroke: 'none', noBorder: true},
+    {circle: [63.6, 48.4, 1.7], fill: W, stroke: 'none', noBorder: true},
+    {d: 'M46 60 L54 60 L50 64 Z', fill: '#FF6F9C', sw: 1.6, noBorder: true},
+    {d: 'M50 64 L50 67 M43 67 C46 70 50 69 50 67 C50 69 54 70 57 67', fill: 'none', sw: 1.8, noBorder: true},
+    {d: 'M46.5 68.5 L53.5 68.5 L53.5 75 L46.5 75 Z', fill: W, sw: 1.6, noBorder: true},
+  ],
+  brain: [{d: BRAIN, fill: PINK}, ...BRAIN_LINES, star(14, 16, 8), star(88, 22, 6), star(86, 86, 5)],
+  brainFog: [
+    {d: BRAIN, fill: PINK},
+    ...BRAIN_LINES,
+    {d: 'M50 50 C50 45 57 45 57 50 C57 57 43 57 43 50 C43 39 64 39 64 50 C64 64 36 64 36 50', fill: 'none', stroke: PURPLE, sw: 3.4, noBorder: true},
+    ...bubble(86, 14, 10, YEL),
+    ...bubble(14, 18, 8, AQUA),
+  ],
+  brainCrack: [
+    {d: BRAIN, fill: '#B9A2B0'},
+    {d: 'M30 40 C36 40 40 44 40 50 M70 40 C64 40 60 44 60 50', fill: 'none', stroke: '#8C7684', sw: 2.6, noBorder: true},
+    {d: 'M47 14 L55 32 L43 48 L57 64 L47 84', fill: 'none', sw: 3.4, noBorder: true},
+    {d: 'M24 82 C24 82 19 90 24 93 C29 90 24 82 24 82 Z', fill: AQUA},
+    {d: 'M76 82 C76 82 71 90 76 93 C81 90 76 82 76 82 Z', fill: AQUA},
+  ],
+  gaugeHigh: [...GAUGE, {d: 'M46.5 67 L84 50 L53.5 73 Z', fill: W}, {circle: [50, 70, 6], fill: W}],
+  gaugeLow: [...GAUGE, {d: 'M53.5 67 L16 50 L46.5 73 Z', fill: W}, {circle: [50, 70, 6], fill: W}],
+  capsule: [
+    {d: 'M38 38 L48 28 C56 20 70 16 78 24 C86 32 82 46 74 52 L62 62 Z', fill: AQUA},
+    {d: 'M38 38 L28 48 C20 54 14 66 24 76 C34 86 46 80 54 72 L62 62 Z', fill: W},
+    {d: 'M56 28 C62 24 70 24 74 28', fill: 'none', stroke: W, sw: 3, noBorder: true},
+  ],
+  plate: [
+    {d: 'M6 24 L12 24 L12 40 C12 44 11 46 10.5 46 L10.5 88 L7.5 88 L7.5 46 C7 46 6 44 6 40 Z', fill: '#C9D3DD'},
+    {d: 'M90 22 C82 30 82 48 89 52 L89 88 L93 88 L93 22 Z', fill: '#C9D3DD'},
+    {circle: [50, 56, 32], fill: W},
+    {circle: [50, 56, 21], fill: '#EAF6FF', sw: 1.6},
+    {d: 'M38 58 C34 48 46 42 52 46 C60 42 66 52 60 60 C58 68 42 68 38 58 Z', fill: W, sw: 1.8, noBorder: true},
+    {circle: [50, 55, 6], fill: YEL, sw: 1.6, noBorder: true},
+  ],
+  cross: [{d: 'M20 30 L30 20 L50 40 L70 20 L80 30 L60 50 L80 70 L70 80 L50 60 L30 80 L20 70 L40 50 Z', fill: RED}],
+  calendar: [
+    {d: 'M14 22 L86 22 L86 90 L14 90 Z', fill: W},
+    {d: 'M14 22 L86 22 L86 40 L14 40 Z', fill: RED, noBorder: true},
+    {d: 'M30 12 L36 12 L36 30 L30 30 Z M64 12 L70 12 L70 30 L64 30 Z', fill: '#C9D3DD', noBorder: true},
+  ],
+  bag: [
+    {d: 'M36 36 C36 12 64 12 64 36', fill: 'none', sw: 7},
+    {d: 'M18 36 L82 36 L76 90 L24 90 Z', fill: YEL},
+    {d: 'M36 36 C36 14 64 14 64 36', fill: 'none', stroke: '#E0A800', sw: 4, noBorder: true},
+  ],
+};
+
+const render = (s: Shape, i: number, border: boolean) => {
+  const fill = border ? W : s.fill ?? 'none';
+  const stroke = border ? W : s.stroke === 'none' ? 'none' : s.stroke ?? INK;
+  const sw = border ? 12 + (s.sw ?? 3) : s.sw ?? 3;
+  if (s.text !== undefined) {
+    if (border) return null;
+    return (
+      <text key={i} x={s.x} y={s.y} textAnchor="middle" fontFamily={fontFamily} fontWeight={900} fontSize={s.size} fill={s.fill ?? INK}>
+        {s.text}
+      </text>
+    );
+  }
+  const common = {fill: border && s.fill === 'none' ? 'none' : fill, stroke, strokeWidth: sw, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
+  if (s.circle) return <circle key={i} cx={s.circle[0]} cy={s.circle[1]} r={s.circle[2]} {...common} />;
+  return <path key={i} d={s.d} {...common} />;
+};
+
+export const StickerIcon: React.FC<{name: string; size: number}> = ({name, size}) => {
+  const shapes = STICKERS[name] ?? [];
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" style={{overflow: 'visible', filter: 'drop-shadow(0 14px 14px rgba(0,0,0,0.45))'}}>
+      <g>{shapes.filter((s) => !s.noBorder).map((s, i) => render(s, i, true))}</g>
+      <g>{shapes.map((s, i) => render(s, i, false))}</g>
+    </svg>
+  );
+};

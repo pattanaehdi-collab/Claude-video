@@ -1,6 +1,7 @@
 import React from 'react';
 import {Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import {fontFamily} from '../fonts';
+import {StickerIcon, STICKERS} from './StickerIcon';
 import {NeonIcon} from './NeonIcon';
 import {PILL_BG, glow, type Theme} from './theme';
 import type {S2Item} from './types';
@@ -192,6 +193,22 @@ export const SceneItem: React.FC<{item: S2Item; theme: Theme; sceneStartMs: numb
   switch (item.type) {
     case 'icon': {
       const color = item.color ?? theme.glow;
+      if (item.sticker && STICKERS[item.name]) {
+        // sticker: hard cut in/out, springy pop with overshoot, then a gentle wobble and bob
+        if (frame < delay || (endF !== undefined && frame >= endF)) return null;
+        const st = frame - delay;
+        const pop = spring({frame: st, fps, config: {damping: 9, stiffness: 180, mass: 0.7}});
+        const amp = item.shake ? Math.min(1, 0.35 + st / 30) : 0;
+        const rot = item.shake ? Math.sin(st * 1.9) * 9 * amp : Math.sin(st / 9) * 3;
+        const dx = item.shake ? Math.sin(st * 2.7) * 10 * amp : 0;
+        const dy = item.shake ? 0 : Math.sin(st / 11) * 8;
+        const sz = (item.size ?? 240) * ICON_SCALE;
+        return (
+          <div style={{position: 'absolute', left: item.x, top: item.y, transform: `translate(-50%, -50%) translate(${dx}px, ${dy}px) rotate(${rot}deg) scale(${interpolate(pop, [0, 1], [0.3, 1])})`}}>
+            <StickerIcon name={item.name} size={sz} />
+          </div>
+        );
+      }
       const hardCut = item.shake || item.instant;
       if (hardCut && (frame < delay || (endF !== undefined && frame >= endF))) return null;
       // shaken bottle: jiggle that gets stronger until the cut

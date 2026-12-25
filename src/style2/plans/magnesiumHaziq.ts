@@ -7,7 +7,7 @@ import type {S2Item, S2Scene, Style2Plan} from '../types';
  * Timings match the Aisyah voice-over take 1 at 1.2x
  * (public/vo/haziq-aisyah-take1-1.2x.mp3, captions in public/vo/haziq-aisyah-take1-1.2x.json).
  * Render with: npm run render:magnesium-haziq  (composition "MagnesiumHaziqStyle2").
- * Every visual is our own neon drawing, big in the middle; the only words on screen are the subtitles.
+ * Every visual is our own sticker-style drawing, big in the middle; the only words on screen are the subtitles.
  */
 /** 8s B-roll: bottle opened (0–3s), softgels poured (4s), softgels in the palm (5–8s). */
 const PRODUCT_CLIP = 'broll/magnesium-product.mp4';
@@ -22,7 +22,7 @@ const GREEN = '#7CFF6B';
 const YELLOW = '#FFD21E';
 
 const icon = (name: string, atMs: number, color: string, extra: Partial<S2Item> = {}): S2Item =>
-  ({type: 'icon', name, x: CX, y: CY, size: ICON, atMs, color, ...extra}) as S2Item;
+  ({type: 'icon', name, x: CX, y: CY, size: ICON, atMs, color, sticker: true, ...extra}) as S2Item;
 
 const scenes: S2Scene[] = [
   // 1. "Haziq! Kalau selalu keluarkan air adik, kortisol tinggi!"  (shaken soda pops on "air adik", then the gauge hits red)
@@ -76,8 +76,8 @@ const scenes: S2Scene[] = [
   {
     startMs: 28400, endMs: 30067, theme: 'teal', video: 'none',
     items: [
-      {type: 'icon', name: 'capsule', x: 250, y: CY, size: 280, atMs: 28450, color: AQUA},
-      {type: 'icon', name: 'capsule', x: 830, y: CY, size: 280, atMs: 28450, color: AQUA},
+      {type: 'icon', sticker: true, name: 'capsule', x: 250, y: CY, size: 280, atMs: 28450, color: AQUA},
+      {type: 'icon', sticker: true, name: 'capsule', x: 830, y: CY, size: 280, atMs: 28450, color: AQUA},
       {type: 'counter', x: CX, y: CY, from: 0, to: 2, atMs: 28850, durMs: 280, size: 340, color: GOLD},
     ],
   },
@@ -85,7 +85,7 @@ const scenes: S2Scene[] = [
   {
     startMs: 30067, endMs: 31800, theme: 'green', video: 'none',
     items: [
-      {type: 'icon', name: 'calendar', x: CX, y: 560, size: 380, atMs: 30100, color: GREEN},
+      {type: 'icon', sticker: true, name: 'calendar', x: CX, y: 560, size: 380, atMs: 30100, color: GREEN},
       {type: 'counter', x: CX, y: 1020, from: 0, to: 2, atMs: 30700, durMs: 280, size: 260, color: GOLD},
     ],
   },
@@ -99,8 +99,8 @@ const scenes: S2Scene[] = [
     startMs: 36200, endMs: 44000, theme: 'amber', video: 'card',
     card: {x: CX, y: 640, w: 560, h: 760}, src: PRODUCT_CLIP, srcStartMs: 3000,
     items: [
-      {type: 'icon', name: 'bag', x: CX, y: 1130, size: 210, atMs: 37600, endMs: 41567, color: YELLOW},
-      {type: 'icon', name: 'gaugeHigh', x: CX, y: 1130, size: 230, atMs: 41567, color: RED},
+      {type: 'icon', sticker: true, name: 'bag', x: CX, y: 1130, size: 210, atMs: 37600, endMs: 41567, color: YELLOW},
+      {type: 'icon', sticker: true, name: 'gaugeHigh', x: CX, y: 1130, size: 230, atMs: 41567, color: RED},
     ],
   },
 ];

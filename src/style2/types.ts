@@ -77,7 +77,7 @@ export type IconName =
 
 /** Positions are the CENTRE of the element in 1080x1920 pixels. */
 export type S2Item =
-  | {type: 'icon'; name: IconName; x: number; y: number; size?: number; color?: string; atMs: number; endMs?: number; label?: string; /** text printed on the icon itself (e.g. a bottle label) */ text?: string; /** jiggle in place (e.g. a shaken bottle); hard cut at endMs */ shake?: boolean; /** appear fully drawn, no draw-on; hard cut at endMs */ instant?: boolean}
+  | {type: 'icon'; name: IconName; x: number; y: number; size?: number; color?: string; atMs: number; endMs?: number; label?: string; /** text printed on the icon itself (e.g. a bottle label) */ text?: string; /** draw as a flat sticker with a white die-cut border instead of neon */ sticker?: boolean; /** jiggle in place (e.g. a shaken bottle); hard cut at endMs */ shake?: boolean; /** appear fully drawn, no draw-on; hard cut at endMs */ instant?: boolean}
   | {type: 'pill'; text: string; x: number; y: number; color?: string; atMs: number; endMs?: number; size?: number}
   | {type: 'bar'; label?: string; x: number; y: number; width?: number; from?: number; to: number; color?: string; atMs: number; durMs?: number}
   | {type: 'counter'; x: number; y: number; from: number; to: number; atMs: number; durMs: number; caption?: string; color?: string; size?: number}
