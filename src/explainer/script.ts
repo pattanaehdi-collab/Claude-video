@@ -6,8 +6,10 @@ import type {ExplainerConfig} from './types';
  * Script: hook line 1 from the low-testosterone script; rest by Claude, edited by the owner
  * (line 12 "isteri ajak date / bini puji" is the owner's). No claim that D3/K2 raises testosterone.
  * TO CHECK ON LABEL: dose (IU D3 / mcg K2), "satu biji sehari lepas makan", count, Halal/KKM.
- * Product scenes use a drawn D3+K2 bottle placeholder until the owner sends D3+K2 footage.
+ * B-roll: public/explainer/nhf-d3k2/produk.mp4 (owner's, 8 s; front label 0-1, 3.4-8 s; back label
+ * text is blurred/garbled at 1.5-3 s, so avoided). Front label: K2 + D3, 60 vegetable capsules.
  */
+const CLIP = 'explainer/nhf-d3k2/produk.mp4';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -87,8 +89,8 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'CARA SENANG|NHF D3 PLUS K2',
       colors: {NHF: 'green', D3: 'green', K2: 'green'},
       marker: ['D3', 'PLUS', 'K2'],
-      visual: {type: 'illustration', name: 'd3k2-bottle'},
-      label: 'NHF D3 + K2',
+      visual: {type: 'clip', src: CLIP, startFrom: 3.4, fullscreen: true, shiftX: -60},
+      label: 'NHF K2 + D3',
       glow: 'green',
       sfx: 'ding',
     },
@@ -109,7 +111,7 @@ export const EXPLAINER: ExplainerConfig = {
     {
       text: 'SATU BIJI SEHARI JE|LEPAS MAKAN',
       colors: {SATU: 'orange'},
-      visual: {type: 'illustration', name: 'd3k2-daily'},
+      visual: {type: 'clip', src: CLIP, startFrom: 6.0, fullscreen: true, shiftX: -60},
       label: '1 BIJI SEHARI',
       glow: 'orange',
     },
@@ -124,7 +126,7 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'MASALAHNYA STOK|CEPAT HABIS|BEG KUNING|ADA KAT BAWAH',
       colors: {HABIS: 'red', KUNING: 'yellow'},
       marker: ['BEG', 'KUNING'],
-      visual: {type: 'illustration', name: 'd3k2-cta'},
+      visual: {type: 'clip', src: CLIP, startFrom: 3.4, fullscreen: true, shiftX: -60},
       label: 'LINK KAT BAWAH 👇',
       glow: 'orange',
       sfx: 'pop',
