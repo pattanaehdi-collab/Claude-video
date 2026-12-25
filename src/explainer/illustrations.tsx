@@ -29,6 +29,7 @@ import {Brain, FlexArm} from './icons-brain';
 import {CouchMan, TiredMan, ZincTank} from './icons-energy';
 import {BlueLightShield, Blueberries, BlurChart, Goji, HappyEye, LuteinFromFood, MaculaEye, Marigold, PromoBottles, ScreenTime, ThickGlasses, VegBowl, VitaminC} from './icons-lutein';
 import {CalmHusband, CortisolGauge, DoubleChin, HormoneSeesaw, NutsGreensPlates} from './icons-nhf';
+import {CalciumRoute, D3K2Bottle, D3K2Team, DateNight, OfficeNoSun, StudyBars, Sunbathe, VitDFood, VitDLow, WifeBrag} from './icons-d3k2';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1191,6 +1192,24 @@ const MgEmptyScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   );
 };
 
+const VitDLowScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const g = useRamp(ctx, 'KURANG', 0.2, 900);
+  return <div style={{filter: SHADOW}}><VitDLow size={740} level={0.8 - 0.65 * g} /></div>;
+};
+const StudyScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const g = useRamp(ctx, 'RENDAH', 0.1, 900);
+  return <div style={{filter: SHADOW}}><StudyBars size={740} drop={g} /></div>;
+};
+const CalciumScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const p1 = useRamp(ctx, 'SERAP', 0.2, 900);
+  const p2 = useRamp(ctx, 'HANTAR', 0.2, 1100);
+  return <div style={{filter: SHADOW}}><CalciumRoute size={740} p1={p1} p2={p2} /></div>;
+};
+const D3K2TeamScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const g = useRamp(ctx, 'SEKALI', 0.1, 500);
+  return <Jiggly><div style={{filter: SHADOW}}><D3K2Team size={740} link={g} /></div></Jiggly>;
+};
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1270,6 +1289,18 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'vitd-low'
+  | 'office-no-sun'
+  | 'study-bars'
+  | 'tired-mood-joint'
+  | 'vitd-food'
+  | 'sunbathe'
+  | 'd3k2-bottle'
+  | 'calcium-route'
+  | 'd3k2-team'
+  | 'd3k2-daily'
+  | 'date-brag'
+  | 'd3k2-cta'
   | 'double-chin'
   | 'cortisol-up'
   | 'hormone-seesaw'
@@ -1500,6 +1531,47 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       );
     case 'double-chin':
       return <Jiggly><div style={{filter: SHADOW}}><DoubleChin size={740} /></div></Jiggly>;
+    case 'vitd-low':
+      return <VitDLowScene ctx={ctx} />;
+    case 'office-no-sun':
+      return <Jiggly><div style={{filter: SHADOW}}><OfficeNoSun size={740} /></div></Jiggly>;
+    case 'study-bars':
+      return <StudyScene ctx={ctx} />;
+    case 'tired-mood-joint':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <TiredMan size={740} energy={0.12} />},
+            {word: 'MOOD', frac: 0.3, node: <MoodSwing size={700} />},
+            {word: 'SENDI', frac: 0.2, node: <CreakyKnee ctx={ctx} />},
+          ]}
+        />
+      );
+    case 'vitd-food':
+      return <Jiggly><div style={{filter: SHADOW}}><VitDFood size={740} /></div></Jiggly>;
+    case 'sunbathe':
+      return <Jiggly><div style={{filter: SHADOW}}><Sunbathe size={740} /></div></Jiggly>;
+    case 'd3k2-bottle':
+      return <div style={{filter: SHADOW}}><D3K2Bottle size={740} /></div>;
+    case 'calcium-route':
+      return <CalciumScene ctx={ctx} />;
+    case 'd3k2-team':
+      return <D3K2TeamScene ctx={ctx} />;
+    case 'd3k2-daily':
+      return <div style={{filter: SHADOW}}><D3K2Bottle size={740} tag="1x" /></div>;
+    case 'date-brag':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <DateNight size={740} />},
+            {word: 'PUJI', frac: 0.1, node: <WifeBrag size={740} />},
+          ]}
+        />
+      );
+    case 'd3k2-cta':
+      return <div style={{filter: SHADOW}}><D3K2Bottle size={740} tag="BELI" /></div>;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':

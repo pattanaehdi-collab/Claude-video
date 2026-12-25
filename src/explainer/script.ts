@@ -1,15 +1,13 @@
 import type {ExplainerConfig} from './types';
 
 /*
- * CURRENT EXPLAINER: NHF Magnesium Bisglycinate 500mg, second video ("kortisol & testosterone").
+ * CURRENT EXPLAINER: NHF D3 + K2 ("low testosterone" hook + kurang vitamin D).
  * STYLE 1 (frame box + presenter), voice Sifupat with emotion tags, take emo1, 1.3x.
- * Script: lines 1-2 from the Careleaf Shilajit "low testosterone" script (owner kept them, minus
- * "kurang mineral penting"), rest written by Claude and edited by the owner (line 12 "bini marah",
- * line 13 CTA are the owner's). No claim that magnesium raises testosterone.
- * All pictures are custom icons (owner asked for no emoji). B-roll: public/explainer/nhf-magnesium/.
+ * Script: hook line 1 from the low-testosterone script; rest by Claude, edited by the owner
+ * (line 12 "isteri ajak date / bini puji" is the owner's). No claim that D3/K2 raises testosterone.
+ * TO CHECK ON LABEL: dose (IU D3 / mcg K2), "satu biji sehari lepas makan", count, Halal/KKM.
+ * Product scenes use a drawn D3+K2 bottle placeholder until the owner sends D3+K2 footage.
  */
-const CLIP = 'explainer/nhf-magnesium/produk.mp4';
-const KAPSUL = 'explainer/nhf-magnesium/kapsul.mp4';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -19,14 +17,14 @@ export const EXPLAINER: ExplainerConfig = {
   frameBox: true,
   presenter: true,
 
-  voiceover: 'explainer/nhf-testo/voiceover.mp3',
-  captions: 'explainer/nhf-testo/captions.json',
+  voiceover: 'explainer/nhf-d3k2/voiceover.mp3',
+  captions: 'explainer/nhf-d3k2/captions.json',
 
   scenes: [
     {
       text: 'INI LOW|TESTOSTERONE',
       colors: {LOW: 'red', TESTOSTERONE: 'red'},
-      visual: {type: 'illustration', name: 'man-boobs'},
+      visual: {type: 'illustration', name: 'double-chin'},
       glow: 'red',
       sfx: 'whoosh',
     },
@@ -39,91 +37,96 @@ export const EXPLAINER: ExplainerConfig = {
     {
       text: 'DAN INI PUN|LOW TESTOSTERONE',
       colors: {LOW: 'red', TESTOSTERONE: 'red'},
-      visual: {type: 'illustration', name: 'double-chin'},
+      visual: {type: 'illustration', name: 'man-boobs'},
       glow: 'red',
     },
     {
-      text: 'RAMAI LELAKI|TAK PERASAN|TESTOSTERONE JATUH NI|BERKAIT RAPAT|DENGAN STRESS HARIAN',
-      colors: {JATUH: 'red', STRESS: 'orange'},
-      visual: {type: 'illustration', name: 'stress-life'},
-      visualScale: 1.22,
+      text: 'RAMAI LELAKI|TAK PERASAN|TESTOSTERONE JATUH NI|BERKAIT RAPAT|DENGAN BADAN|KURANG VITAMIN D',
+      colors: {JATUH: 'red', KURANG: 'red', VITAMIN: 'orange', D: 'orange'},
+      marker: ['VITAMIN', 'D'],
+      visual: {type: 'illustration', name: 'vitd-low'},
+      visualScale: 1.1,
       glow: 'orange',
     },
     {
-      text: 'BILA STRESS|BADAN KELUARKAN|HORMON KORTISOL',
-      colors: {STRESS: 'orange', KORTISOL: 'red'},
-      marker: ['HORMON', 'KORTISOL'],
-      visual: {type: 'illustration', name: 'cortisol-up'},
-      visualScale: 1.15,
-      glow: 'red',
-      sfx: 'boing',
-    },
-    {
-      text: 'KALAU KORTISOL|TINGGI LAMA-LAMA|PARAS TESTOSTERONE|PUN IKUT JATUH',
-      colors: {KORTISOL: 'red', TINGGI: 'red', TESTOSTERONE: 'blue', JATUH: 'blue'},
-      visual: {type: 'illustration', name: 'hormone-seesaw'},
-      visualScale: 1.18,
+      text: 'KELUAR PAGI|BALIK MALAM|DUDUK DALAM OFIS|KULIT JARANG|KENA MATAHARI',
+      colors: {MALAM: 'blue', OFIS: 'blue', MATAHARI: 'orange'},
+      visual: {type: 'illustration', name: 'office-no-sun'},
+      visualScale: 1.3,
       glow: 'blue',
     },
     {
-      text: 'TU SEBAB BADAN|CEPAT PENAT|TIDUR TAK LENA|MOOD PUN SWING',
-      colors: {PENAT: 'red', LENA: 'blue', SWING: 'orange'},
-      visual: {type: 'illustration', name: 'tired-sleep-mood'},
+      text: 'KAJIAN TUNJUK|LELAKI YANG|KURANG VITAMIN D|SELALUNYA PARAS|TESTOSTERONE|PUN RENDAH',
+      colors: {KURANG: 'red', RENDAH: 'red'},
+      visual: {type: 'illustration', name: 'study-bars'},
+      visualScale: 1.15,
+      glow: 'blue',
+    },
+    {
+      text: 'TU SEBAB BADAN|CEPAT PENAT|MOOD TAK STABIL|SENDI PUN|CEPAT LENGUH',
+      colors: {PENAT: 'red', STABIL: 'orange', LENGUH: 'red'},
+      visual: {type: 'illustration', name: 'tired-mood-joint'},
       glow: 'red',
     },
     {
-      text: 'MASA STRESS|BADAN GUNA|BANYAK MAGNESIUM|LAMA-LAMA|STOK MAGNESIUM|PUN KOSONG',
-      colors: {MAGNESIUM: 'green', KOSONG: 'red'},
-      marker: ['KOSONG'],
-      visual: {type: 'illustration', name: 'mg-empty'},
-      glow: 'green',
+      text: 'MASALAHNYA|VITAMIN D|SUSAH NAK DAPAT|DARI MAKANAN',
+      colors: {VITAMIN: 'orange', D: 'orange', SUSAH: 'red'},
+      visual: {type: 'illustration', name: 'vitd-food'},
+      visualScale: 1.28,
+      glow: 'orange',
     },
     {
-      text: 'TAKKAN NAK MAKAN|KACANG DENGAN|SAYUR HIJAU|BERPINGGAN-PINGGAN|HARI-HARI?',
-      colors: {KACANG: 'orange', HIJAU: 'green', 'HARI-HARI?': 'red'},
-      visual: {type: 'illustration', name: 'nuts-plates'},
-      glow: 'green',
+      text: 'TAKKAN NAK BERJEMUR|TENGAH PANAS TERIK|HARI-HARI?',
+      colors: {PANAS: 'red', TERIK: 'red', 'HARI-HARI?': 'red'},
+      visual: {type: 'illustration', name: 'sunbathe'},
+      visualScale: 1.12,
+      glow: 'orange',
       sfx: 'boing',
     },
     {
-      text: 'CARA SENANG|NHF MAGNESIUM|BISGLYCINATE',
-      colors: {NHF: 'green', MAGNESIUM: 'green', BISGLYCINATE: 'green'},
-      marker: ['NHF', 'MAGNESIUM'],
-      visual: {type: 'clip', src: CLIP, startFrom: 5.5, fullscreen: true, shiftX: -60},
-      label: 'NHF MAGNESIUM',
+      text: 'CARA SENANG|NHF D3 PLUS K2',
+      colors: {NHF: 'green', D3: 'green', K2: 'green'},
+      marker: ['D3', 'PLUS', 'K2'],
+      visual: {type: 'illustration', name: 'd3k2-bottle'},
+      label: 'NHF D3 + K2',
+      glow: 'green',
       sfx: 'ding',
     },
     {
-      text: 'LIMA RATUS|MILIGRAM DALAM|BENTUK BISGLYCINATE|YANG LEMBUT|UNTUK PERUT',
-      colors: {LIMA: 'orange', RATUS: 'orange', MILIGRAM: 'orange', LEMBUT: 'green'},
-      visual: {type: 'clip', src: KAPSUL, startFrom: 3.0, fullscreen: true, shiftX: -60},
-      label: '500MG BISGLYCINATE',
-    },
-    {
-      text: 'BANTU BADAN REHAT|BANTU TIDUR LENA|BANGUN PAGI|LEBIH BERTENAGA',
-      colors: {REHAT: 'blue', LENA: 'blue', BERTENAGA: 'green'},
-      visual: {type: 'illustration', name: 'rest-energy'},
+      text: 'VITAMIN D3|BANTU BADAN|SERAP KALSIUM|K2 PULA BANTU|HANTAR KALSIUM TU|KE TULANG',
+      colors: {D3: 'orange', KALSIUM: 'blue', K2: 'green', TULANG: 'green'},
+      visual: {type: 'illustration', name: 'calcium-route'},
+      visualScale: 1.35,
       glow: 'green',
-      sfx: 'sparkle',
     },
     {
-      text: 'SATU BIJI|SEBELUM TIDUR|ADA HALAL|DAN KKM',
-      colors: {SATU: 'orange', HALAL: 'green', KKM: 'green'},
-      visual: {type: 'clip', src: CLIP, startFrom: 6.0, fullscreen: true, shiftX: -60},
-      label: '1 BIJI • HALAL • KKM',
-    },
-    {
-      text: 'BAYANGKAN BILA|BINI MARAH KORANG|EMOSI KORANG|TENANG JE|BINI PUN|HORMAT KORANG|SEBAB BOLEH|KAWAL EMOSI',
-      colors: {MARAH: 'red', TENANG: 'green', HORMAT: 'green'},
-      visual: {type: 'illustration', name: 'calm-husband'},
+      text: 'SEBAB TU D3|DENGAN K2|ELOK DIAMBIL SEKALI',
+      colors: {D3: 'orange', K2: 'green', SEKALI: 'green'},
+      visual: {type: 'illustration', name: 'd3k2-team'},
       glow: 'green',
+      sfx: 'pop',
+    },
+    {
+      text: 'SATU BIJI SEHARI JE|LEPAS MAKAN',
+      colors: {SATU: 'orange'},
+      visual: {type: 'illustration', name: 'd3k2-daily'},
+      label: '1 BIJI SEHARI',
+      glow: 'orange',
+    },
+    {
+      text: 'BAYANGKAN ISTERI|SELALU AJAK|PERGI DATE|SETIAP HUJUNG MINGGU|BINI PULAK|SELALU PUJI KORANG|DEPAN KAWAN-KAWAN DIA',
+      colors: {DATE: 'red', PUJI: 'green'},
+      visual: {type: 'illustration', name: 'date-brag'},
+      visualScale: 1.25,
+      glow: 'red',
     },
     {
       text: 'MASALAHNYA STOK|CEPAT HABIS|BEG KUNING|ADA KAT BAWAH',
       colors: {HABIS: 'red', KUNING: 'yellow'},
       marker: ['BEG', 'KUNING'],
-      visual: {type: 'clip', src: CLIP, startFrom: 1.0, fullscreen: true, shiftX: -60},
+      visual: {type: 'illustration', name: 'd3k2-cta'},
       label: 'LINK KAT BAWAH 👇',
+      glow: 'orange',
       sfx: 'pop',
     },
   ],
