@@ -28,7 +28,7 @@ import {AcneFace, BloatedBelly, GutBacteria, SlowGut, StomachAcid, TightShirt} f
 import {Brain, FlexArm} from './icons-brain';
 import {CouchMan, TiredMan, ZincTank} from './icons-energy';
 import {BlueLightShield, Blueberries, BlurChart, Goji, HappyEye, LuteinFromFood, MaculaEye, Marigold, PromoBottles, ScreenTime, ThickGlasses, VegBowl, VitaminC} from './icons-lutein';
-import {CalmHusband, CortisolGauge, HormoneSeesaw, NutsGreensPlates} from './icons-nhf';
+import {CalmHusband, CortisolGauge, DoubleChin, HormoneSeesaw, NutsGreensPlates} from './icons-nhf';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1270,6 +1270,7 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'double-chin'
   | 'cortisol-up'
   | 'hormone-seesaw'
   | 'tired-sleep-mood'
@@ -1497,6 +1498,8 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
           ]}
         />
       );
+    case 'double-chin':
+      return <Jiggly><div style={{filter: SHADOW}}><DoubleChin size={740} /></div></Jiggly>;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':

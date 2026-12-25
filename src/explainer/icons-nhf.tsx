@@ -152,3 +152,40 @@ export const CalmHusband: React.FC<{size?: number}> = ({size = 700}) => {
     </svg>
   );
 };
+
+/** Side-view man's head with a double chin, red dashed jawline and a red arrow pointing at the fold. */
+export const DoubleChin: React.FC<{size?: number}> = ({size = 700}) => {
+  const {frame} = useT();
+  const wob = Math.sin(frame * 0.25) * 2;
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      {/* neck + shirt */}
+      <path d="M120 300 L120 400 L300 400 L300 330 Q250 320 230 300 Z" fill={SKIN} stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+      <path d="M80 400 Q90 350 140 340 L300 350 Q340 360 350 400 Z" fill="#3D7BE0" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+      {/* head (facing right) */}
+      <path d="M110 150 Q110 60 200 56 Q290 56 300 140 L304 170 Q330 196 316 206 L304 210 Q306 232 296 240 Q300 256 286 262 Q272 272 248 270 L230 268 Q200 272 180 290 Q140 300 120 270 Q100 230 110 150 Z" fill={SKIN} stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+      {/* double chin folds */}
+      <g transform={`translate(0 ${wob})`}>
+        <path d="M262 268 Q280 300 256 318 Q220 336 186 318 Q170 304 180 290" fill={SKIN} stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+        <path d="M206 300 Q228 312 250 300" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.6} />
+      </g>
+      {/* hair */}
+      <path d="M106 160 Q96 70 196 50 Q280 44 300 120 Q260 96 210 100 Q170 104 150 150 Q130 150 106 160 Z" fill={INK} />
+      {/* ear */}
+      <path d="M150 170 Q124 160 124 190 Q126 220 154 214" fill={SKIN} stroke={INK} strokeWidth={7} />
+      {/* eye, brow, mouth */}
+      <circle cx={262} cy={160} r={8} fill={INK} />
+      <path d="M244 136 Q262 128 282 136" stroke={INK} strokeWidth={7} fill="none" strokeLinecap="round" />
+      <path d="M270 244 Q284 240 292 236" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+      {/* dashed ideal jawline */}
+      <path d="M150 220 Q190 270 290 250" stroke={RED} strokeWidth={7} fill="none" strokeDasharray="14 10" strokeLinecap="round" strokeDashoffset={-frame * 1.5} />
+      {/* arrow */}
+      <g transform={`translate(${352 + wob} 318)`}>
+        <path d="M0 0 L-62 -2" stroke={RED} strokeWidth={10} strokeLinecap="round" />
+        <path d="M-44 -18 L-66 -2 L-44 14" stroke={RED} strokeWidth={10} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+      {/* sweat */}
+      <path d="M318 96 Q330 116 318 126 Q306 116 318 96 Z" fill="#7CC6F2" stroke={INK} strokeWidth={4} />
+    </svg>
+  );
+};

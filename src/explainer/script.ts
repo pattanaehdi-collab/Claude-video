@@ -39,7 +39,7 @@ export const EXPLAINER: ExplainerConfig = {
     {
       text: 'DAN INI PUN|LOW TESTOSTERONE',
       colors: {LOW: 'red', TESTOSTERONE: 'red'},
-      visual: {type: 'illustration', name: 'saggy-arm'},
+      visual: {type: 'illustration', name: 'double-chin'},
       glow: 'red',
     },
     {
