@@ -28,6 +28,7 @@ import {AcneFace, BloatedBelly, GutBacteria, SlowGut, StomachAcid, TightShirt} f
 import {Brain, FlexArm} from './icons-brain';
 import {CouchMan, TiredMan, ZincTank} from './icons-energy';
 import {BlueLightShield, Blueberries, BlurChart, Goji, HappyEye, LuteinFromFood, MaculaEye, Marigold, PromoBottles, ScreenTime, ThickGlasses, VegBowl, VitaminC} from './icons-lutein';
+import {CalmHusband, CortisolGauge, HormoneSeesaw, NutsGreensPlates} from './icons-nhf';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1170,6 +1171,26 @@ const PromoScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   return <div style={{filter: SHADOW}}><PromoBottles size={720} gift={g} /></div>;
 };
 
+const CortisolScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const g = useRamp(ctx, 'KORTISOL', 0.2, 900);
+  return <div style={{filter: SHADOW}}><CortisolGauge size={740} level={0.15 + 0.85 * g} /></div>;
+};
+const SeesawScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const g = useRamp(ctx, 'JATUH', 0.1, 900);
+  return <div style={{filter: SHADOW}}><HormoneSeesaw size={740} tilt={g} /></div>;
+};
+const MgEmptyScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {ms} = useT();
+  const at = wordAt(ctx, 'KOSONG', 0.5);
+  return (
+    <Jiggly>
+      <div style={{filter: SHADOW}}>
+        <ZincTank size={720} symbol="Mg" label="MAGNESIUM" level={interpolate(ms, [ctx.spokenStartMs, at], [0.85, 0], clamp)} />
+      </div>
+    </Jiggly>
+  );
+};
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1249,6 +1270,13 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'cortisol-up'
+  | 'hormone-seesaw'
+  | 'tired-sleep-mood'
+  | 'mg-empty'
+  | 'nuts-plates'
+  | 'rest-energy'
+  | 'calm-husband'
   | 'thick-glasses'
   | 'screen-time'
   | 'tired-dry-blur'
@@ -1430,6 +1458,45 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <Jiggly><div style={{filter: SHADOW}}><HappyEye size={720} /></div></Jiggly>;
     case 'promo-bottles':
       return <PromoScene ctx={ctx} />;
+    case 'cortisol-up':
+      return <CortisolScene ctx={ctx} />;
+    case 'hormone-seesaw':
+      return <SeesawScene ctx={ctx} />;
+    case 'tired-sleep-mood':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <TiredMan size={740} energy={0.12} />},
+            {word: 'TIDUR', frac: 0.3, node: <CantSleep size={760} />},
+            {word: 'MOOD', frac: 0.3, node: <MoodSwing size={700} />},
+          ]}
+        />
+      );
+    case 'mg-empty':
+      return <MgEmptyScene ctx={ctx} />;
+    case 'nuts-plates':
+      return <Jiggly><div style={{filter: SHADOW}}><NutsGreensPlates size={740} /></div></Jiggly>;
+    case 'rest-energy':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <CalmSleeper size={720} />},
+            {word: 'BANGUN', frac: 0.3, node: <TiredMan size={740} energy={1} />},
+          ]}
+        />
+      );
+    case 'calm-husband':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <CalmHusband size={740} />},
+            {word: 'HORMAT', frac: 0.2, node: <CoupleHug size={720} />},
+          ]}
+        />
+      );
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':

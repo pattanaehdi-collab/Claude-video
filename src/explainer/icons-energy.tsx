@@ -191,7 +191,7 @@ export const CouchMan: React.FC<{size?: number}> = ({size = 640}) => {
 };
 
 /** Glass tank labelled ZINC whose level drains from `from` to 0 (level 0..1), "Zn" bubbles inside. */
-export const ZincTank: React.FC<{size?: number; level?: number}> = ({size = 560, level = 1}) => {
+export const ZincTank: React.FC<{size?: number; level?: number; symbol?: string; label?: string}> = ({size = 560, level = 1, symbol = 'Zn', label = 'ZINC'}) => {
   const {frame} = useT();
   const l = Math.max(0, Math.min(1, level));
   const top = 80;
@@ -224,7 +224,7 @@ export const ZincTank: React.FC<{size?: number; level?: number}> = ({size = 560,
             <g key={i}>
               <circle cx={x} cy={y} r={22} fill="white" stroke={INK} strokeWidth={4} opacity={0.9} />
               <text x={x} y={y + 8} textAnchor="middle" fontFamily={fontFamily} fontWeight={900} fontSize={20} fill={INK}>
-                Zn
+                {symbol}
               </text>
             </g>
           ) : null;
@@ -237,8 +237,8 @@ export const ZincTank: React.FC<{size?: number; level?: number}> = ({size = 560,
       <rect x={120} y={top - 34} width={160} height={36} rx={10} fill="#5F6B7A" stroke={INK} strokeWidth={8} />
       {/* label */}
       <rect x={128} y={186} width={144} height={58} rx={12} fill="white" stroke={INK} strokeWidth={6} />
-      <text x={200} y={230} textAnchor="middle" fontFamily={fontFamily} fontWeight={900} fontSize={40} fill={INK}>
-        ZINC
+      <text x={200} y={230} textAnchor="middle" fontFamily={fontFamily} fontWeight={900} fontSize={label.length > 5 ? 24 : 40} fill={INK}>
+        {label}
       </text>
       {/* gauge ticks */}
       {[0.25, 0.5, 0.75].map((t) => (
