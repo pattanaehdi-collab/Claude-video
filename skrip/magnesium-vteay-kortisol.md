@@ -1,11 +1,11 @@
-# Skrip: VTEAY Magnesium, "Abu! Kortisol tinggi" (skrip pengguna, ikut asal)
+# Skrip: VTEAY Magnesium, "Haziq! Kortisol tinggi" (skrip pengguna, ikut asal)
 
 Suara: Aisyah (Expressive Conversational Malay Voice, ElevenLabs), wanita.
 B-roll: public/broll/magnesium-product.mp4
 
-> Abu! Kalau selalu keluarkan air adik, kortisol tinggi!
-> Abu! Kalau ketagih tengok hamster, kortisol tinggi!
-> Abu! Kalau otak tak boleh fokus, kortisol tinggi!
+> Haziq! Kalau selalu keluarkan air adik, kortisol tinggi!
+> Haziq! Kalau ketagih tengok hamster, kortisol tinggi!
+> Haziq! Kalau otak tak boleh fokus, kortisol tinggi!
 >
 > Abang kena la kawal kortisol. Sebab lama-kelamaan, otak daripada bagus macam ni, end up jadi macam ni. Salah satu ikhtiar dia, boleh amalkan magnesium! Tapi takkan pernah cukup dengan makanan.
 >
