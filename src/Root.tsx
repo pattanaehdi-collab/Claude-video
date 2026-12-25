@@ -188,5 +188,21 @@ export const Root: React.FC = () => (
       }}
       calculateMetadata={calculateVoiceoverMetadata}
     />
+    {/* VTEAY Magnesium "Haziq! Kortisol tinggi": Style 2 + Aisyah voice-over, take 1 at 1.2x (ElevenLabs) */}
+    <Composition
+      id="MagnesiumHaziqStyle2"
+      component={Main2}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={30}
+      durationInFrames={1320}
+      defaultProps={{
+        ...defaultProps,
+        planId: 'magnesiumHaziq',
+        audioSrc: 'vo/haziq-aisyah-take1-1.2x.mp3',
+        captionsFile: 'vo/haziq-aisyah-take1-1.2x.json',
+      }}
+      calculateMetadata={calculateVoiceoverMetadata}
+    />
   </>
 );

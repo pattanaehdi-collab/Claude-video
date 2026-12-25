@@ -18,6 +18,7 @@
     "render:magnesium": "remotion render MagnesiumStyle2 out/magnesium-style2.mp4",
     "render:shilajit": "remotion render ShilajitStyle2 out/shilajit-style2.mp4",
     "render:magnesium-wanita": "remotion render MagnesiumWanitaStyle2 out/magnesium-wanita-style2.mp4",
+    "render:magnesium-haziq": "remotion render MagnesiumHaziqStyle2 out/magnesium-haziq-style2.mp4",
     "render:style2:safezone": "remotion render Style2 out/preview-style2-safezone.mp4 --props='{\"showSafeZone\":true}'"
   },
   "dependencies": {
