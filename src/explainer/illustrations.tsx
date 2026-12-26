@@ -30,7 +30,7 @@ import {CouchMan, TiredMan, ZincTank} from './icons-energy';
 import {BlueLightShield, Blueberries, BlurChart, Goji, HappyEye, LuteinFromFood, MaculaEye, Marigold, PromoBottles, ScreenTime, ThickGlasses, VegBowl, VitaminC} from './icons-lutein';
 import {CalmHusband, CortisolGauge, DoubleChin, HormoneSeesaw, NutsGreensPlates} from './icons-nhf';
 import {CalciumRoute, D3K2Bottle, D3K2Team, DateNight, OfficeNoSun, StudyBars, Sunbathe, VitDFood, VitDLow, WifeBrag} from './icons-d3k2';
-import {AlumCrystal, CrowdStink, DryTimer, StinkyArmpit, OfficeRock, RockArmpit, SettleTick, ShirtMan, SprayZone, SweatBacteria, TeeOn} from './icons-gosmell';
+import {AlumCrystal, CrowdStink, DarkArmpit, DryTimer, HardToFind, PromoBottles as GsPromo, RollOnNo, StinkyArmpit, SweatyMan, OfficeRock, RockArmpit, SettleTick, ShirtMan, SprayZone, SweatBacteria, TeeOn} from './icons-gosmell';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1216,6 +1216,11 @@ const SweatBactScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   return <Jiggly><div style={{filter: SHADOW}}><SweatBacteria size={740} bact={g} /></div></Jiggly>;
 };
 
+const GsPromoScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const g = useRamp(ctx, 'SATU', 0, 300);
+  return <Jiggly><div style={{filter: SHADOW}}><GsPromo size={760} free={g} /></div></Jiggly>;
+};
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1295,6 +1300,12 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'rollon-dark-stink'
+  | 'stink-tawas'
+  | 'dark-tawas'
+  | 'sweat-tawas'
+  | 'old-rock-hard'
+  | 'gs-promo'
   | 'stink-to-rock'
   | 'rock-armpit'
   | 'alum-crystal'
@@ -1648,6 +1659,59 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
           ]}
         />
       );
+    case 'rollon-dark-stink':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <RollOnNo size={720} />},
+            {word: 'HITAM', frac: 0.1, node: <DarkArmpit size={740} />},
+            {word: 'BAU', frac: 0.1, node: <StinkyArmpit size={740} />},
+          ]}
+        />
+      );
+    case 'stink-tawas':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <StinkyArmpit size={740} />},
+            {word: 'PAKAI', frac: 0.1, node: <AlumCrystal size={720} tag="PAKAI TAWAS" />},
+          ]}
+        />
+      );
+    case 'dark-tawas':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <DarkArmpit size={740} />},
+            {word: 'PAKAI', frac: 0.1, node: <AlumCrystal size={720} tag="PAKAI TAWAS" />},
+          ]}
+        />
+      );
+    case 'sweat-tawas':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <SweatyMan size={740} />},
+            {word: 'PAKAI', frac: 0.1, node: <AlumCrystal size={720} tag="PAKAI TAWAS" />},
+          ]}
+        />
+      );
+    case 'old-rock-hard':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <RockArmpit size={740} />},
+            {word: 'TU', frac: 0.7, node: <HardToFind size={740} />},
+          ]}
+        />
+      );
+    case 'gs-promo':
+      return <GsPromoScene ctx={ctx} />;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':

@@ -62,7 +62,7 @@ export const RockArmpit: React.FC<{size?: number}> = ({size = 700}) => {
 };
 
 /** Alum crystal close-up with a BATU TAWAS tag. */
-export const AlumCrystal: React.FC<{size?: number; wet?: boolean}> = ({size = 700, wet}) => {
+export const AlumCrystal: React.FC<{size?: number; wet?: boolean; tag?: string}> = ({size = 700, wet, tag = 'BATU TAWAS'}) => {
   const {frame} = useT();
   const glint = 0.4 + 0.6 * Math.abs(Math.sin(frame * 0.15));
   return (
@@ -72,7 +72,7 @@ export const AlumCrystal: React.FC<{size?: number; wet?: boolean}> = ({size = 70
       {wet ? null : (
         <g transform="translate(200 350) rotate(-4)">
           <rect x={-125} y={-30} width={250} height={60} rx={14} fill={YELLOW} stroke={INK} strokeWidth={7} />
-          {T(0, 12, 32, 'BATU TAWAS')}
+          {T(0, 12, 32, tag)}
         </g>
       )}
     </svg>
@@ -374,6 +374,136 @@ export const StinkyArmpit: React.FC<{size?: number}> = ({size = 700}) => {
       <g transform="translate(320 340) rotate(-6)">
         <rect x={-60} y={-26} width={120} height={52} rx={12} fill={RED} stroke={INK} strokeWidth={6} />
         {T(0, 12, 32, 'BUSUK!', 'white')}
+      </g>
+    </svg>
+  );
+};
+
+/** Generic roll-on deodorant (no brand) with a big red X. */
+export const RollOnNo: React.FC<{size?: number}> = ({size = 700}) => {
+  const {frame} = useT();
+  const x = Math.min(1, Math.max(0, (frame - 8) / 10));
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      <g transform="translate(200 210) rotate(-8)">
+        <rect x={-62} y={-150} width={124} height={70} rx={30} fill="#9AA6B8" stroke={INK} strokeWidth={8} />
+        <circle cx={0} cy={-80} r={40} fill="#E8EEF5" stroke={INK} strokeWidth={8} />
+        <path d="M-62 -80 L-62 130 Q-62 160 -32 160 L32 160 Q62 160 62 130 L62 -80 Z" fill="white" stroke={INK} strokeWidth={8} />
+        <rect x={-62} y={-80} width={124} height={16} fill="#9AA6B8" stroke={INK} strokeWidth={6} />
+        <rect x={-46} y={0} width={92} height={80} rx={10} fill="#DDE6F2" stroke={INK} strokeWidth={5} />
+        {T(0, 50, 26, 'ROLL')}
+      </g>
+      <g opacity={x} transform={`translate(200 200) scale(${0.6 + 0.4 * x})`}>
+        <path d="M-150 -150 L150 150 M150 -150 L-150 150" stroke={INK} strokeWidth={50} strokeLinecap="round" />
+        <path d="M-150 -150 L150 150 M150 -150 L-150 150" stroke={RED} strokeWidth={34} strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+};
+
+/** Man with arm up, armpit dark and crusty, with a red circle. */
+export const DarkArmpit: React.FC<{size?: number}> = ({size = 700}) => {
+  const {frame} = useT();
+  const pulse = 1 + 0.06 * Math.sin(frame * 0.3);
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      <path d="M60 400 Q52 300 90 250 L200 250 Q240 300 232 400 Z" fill={SKIN} stroke={INK} strokeWidth={9} />
+      <path d="M186 262 L226 112 L146 104" stroke={INK} strokeWidth={56} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M186 262 L226 112 L146 104" stroke={SKIN} strokeWidth={38} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx={120} cy={190} r={56} fill={SKIN} stroke={INK} strokeWidth={9} />
+      <path d="M64 182 Q68 130 122 128 Q172 130 176 178 Q146 156 120 156 Q90 156 64 182 Z" fill={INK} />
+      <circle cx={106} cy={198} r={5} fill={INK} />
+      <circle cx={136} cy={198} r={5} fill={INK} />
+      <path d="M108 230 Q122 222 136 230" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />
+      {/* dark crusty patch */}
+      <ellipse cx={204} cy={250} rx={26} ry={34} fill="#5A4030" opacity={0.85} />
+      {[[196, 236], [212, 248], [200, 262], [214, 270], [192, 252]].map(([x, y], i) => (
+        <path key={i} d={`M${x - 5} ${y} l5 -4 l5 4`} stroke="#2E2018" strokeWidth={3} fill="none" />
+      ))}
+      <circle cx={204} cy={250} r={58 * pulse} fill="none" stroke={RED} strokeWidth={9} strokeDasharray="18 10" />
+      <g transform="translate(320 120) rotate(6)">
+        <rect x={-70} y={-26} width={140} height={52} rx={12} fill={RED} stroke={INK} strokeWidth={6} />
+        {T(0, 12, 30, 'HITAM!', 'white')}
+      </g>
+    </svg>
+  );
+};
+
+/** Man sweating heavily, drops flying, wet shirt. */
+export const SweatyMan: React.FC<{size?: number}> = ({size = 700}) => {
+  const {frame} = useT();
+  const drop = (x: number, y: number, i: number) => {
+    const t = ((frame * 1.5 + i * 13) % 40) / 40;
+    return <path key={i} transform={`translate(${x + (x > 200 ? 1 : -1) * t * 30} ${y + t * 40})`} d="M0 0 Q12 18 0 28 Q-12 18 0 0 Z" fill="#7CC6F2" stroke={INK} strokeWidth={4} opacity={1 - t * 0.6} />;
+  };
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      <path d="M70 400 Q76 290 200 280 Q324 290 330 400 Z" fill="#E9E4D0" stroke={INK} strokeWidth={9} />
+      <ellipse cx={110} cy={340} rx={28} ry={38} fill="#9BB6C9" opacity={0.8} />
+      <ellipse cx={290} cy={340} rx={28} ry={38} fill="#9BB6C9" opacity={0.8} />
+      <ellipse cx={200} cy={330} rx={30} ry={24} fill="#9BB6C9" opacity={0.6} />
+      <circle cx={200} cy={190} r={74} fill={SKIN} stroke={INK} strokeWidth={9} />
+      <path d="M126 180 Q130 112 202 110 Q270 112 274 176 Q236 148 200 148 Q162 148 126 180 Z" fill={INK} />
+      <path d="M168 196 L184 202 M232 196 L216 202" stroke={INK} strokeWidth={6} strokeLinecap="round" />
+      <ellipse cx={200} cy={236} rx={16} ry={10} fill="#7A1F2B" stroke={INK} strokeWidth={4} />
+      <path d="M250 150 Q262 168 250 178 Q238 168 250 150 Z" fill="#7CC6F2" stroke={INK} strokeWidth={4} />
+      {[[110, 150], [290, 140], [90, 230], [310, 220], [130, 100], [270, 90]].map(([x, y], i) => drop(x, y, i))}
+      {T(200, 60, 44, 'BERPELUH!', BLUE)}
+    </svg>
+  );
+};
+
+/** Magnifier hunting for an alum rock, question marks around. */
+export const HardToFind: React.FC<{size?: number}> = ({size = 700}) => {
+  const {frame} = useT();
+  const mx = Math.sin(frame * 0.1) * 40;
+  const my = Math.cos(frame * 0.13) * 20;
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      {T(80, 110, 70, '?', RED)}
+      {T(330, 90, 56, '?', RED)}
+      {T(320, 330, 64, '?', RED)}
+      <AlumRock x={110} y={300} s={0.6} />
+      <g transform={`translate(${200 + mx} ${190 + my})`}>
+        <circle r={90} fill="#EAF6FF" stroke={INK} strokeWidth={12} opacity={0.9} />
+        <path d="M64 64 L140 140" stroke={INK} strokeWidth={34} strokeLinecap="round" />
+        <path d="M64 64 L140 140" stroke="#8B5A3C" strokeWidth={20} strokeLinecap="round" />
+        <path d="M-50 -30 Q-40 -56 -14 -64" stroke="white" strokeWidth={10} fill="none" strokeLinecap="round" />
+      </g>
+      {T(200, 390, 40, 'SUSAH CARI!')}
+    </svg>
+  );
+};
+
+const Bottle: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x={-8} y={-110} width={34} height={24} rx={4} fill={INK} />
+    <rect x={-18} y={-88} width={36} height={22} rx={5} fill={INK} />
+    <rect x={-40} y={-68} width={80} height={170} rx={20} fill="#3A2A1E" stroke={INK} strokeWidth={7} />
+    <rect x={-34} y={-28} width={68} height={92} fill="#F4F0DC" stroke={INK} strokeWidth={3} />
+    {T(0, 10, 17, 'GoSmell', '#E57A2B')}
+    <rect x={-34} y={40} width={68} height={14} fill="#E57A2B" />
+  </g>
+);
+
+/** 2 bottles + 1 FREE bottle; `free` ramps 0..1 to bring in the free one. */
+export const PromoBottles: React.FC<{size?: number; free?: number}> = ({size = 700, free = 1}) => {
+  const {frame} = useT();
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      <Bottle x={70} y={220} s={0.95} />
+      <Bottle x={160} y={220} s={0.95} />
+      {T(232, 236, 70, '+')}
+      <g opacity={free} transform={`translate(320 ${220 - (1 - free) * 60}) scale(${0.5 + 0.5 * free})`}>
+        <Bottle x={0} y={0} s={1.05} />
+        <g transform={`translate(0 -150) rotate(${-8 + Math.sin(frame * 0.2) * 4})`}>
+          <rect x={-60} y={-28} width={120} height={56} rx={14} fill={GREEN} stroke={INK} strokeWidth={6} />
+          {T(0, 13, 34, 'FREE!', 'white')}
+        </g>
+      </g>
+      <g transform="translate(115 370)">
+        <rect x={-90} y={-26} width={180} height={52} rx={12} fill={YELLOW} stroke={INK} strokeWidth={6} />
+        {T(0, 12, 30, 'BELI 2')}
       </g>
     </svg>
   );
