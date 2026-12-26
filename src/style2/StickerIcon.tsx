@@ -180,11 +180,24 @@ STICKERS.toilet = [
   {d: 'M28 24 L28 12 M28 24 L38 24', fill: 'none', sw: 3.2, noBorder: true},
   {circle: [28, 24, 2.4], fill: INK, stroke: 'none', noBorder: true},
 ];
+const ICE = '#BFE9FF';
+const ICE_DK = '#6CB8E6';
+const HAND_SH: Shape[] = [
+  {d: 'M28 94 L28 58 C28 51 37 51 37 58 L37 30 C37 23 46 23 46 30 L46 24 C46 17 55 17 55 24 L55 28 C55 21 64 21 64 28 L64 36 C64 29 73 29 73 36 L73 74 C73 86 64 94 52 94 Z', fill: ICE},
+  {d: 'M37 60 L37 68 M46 58 L46 68 M55 58 L55 68 M64 60 L64 68', fill: 'none', stroke: ICE_DK, sw: 2, noBorder: true},
+];
+/** a cold hand and a cold foot with a snowflake */
 STICKERS.coldHand = [
-  {d: 'M28 94 L28 58 C28 51 37 51 37 58 L37 30 C37 23 46 23 46 30 L46 24 C46 17 55 17 55 24 L55 28 C55 21 64 21 64 28 L64 36 C64 29 73 29 73 36 L73 74 C73 86 64 94 52 94 Z', fill: '#BFE9FF'},
-  {d: 'M37 60 L37 68 M46 58 L46 68 M55 58 L55 68 M64 60 L64 68', fill: 'none', stroke: '#6CB8E6', sw: 2, noBorder: true},
-  {d: 'M82 6 L82 38 M68 14 L96 30 M68 30 L96 14', fill: 'none', stroke: BLUE, sw: 4.5},
-  {d: 'M78 9 L82 13 L86 9 M78 35 L82 31 L86 35', fill: 'none', stroke: BLUE, sw: 2.6, noBorder: true},
+  ...place(HAND_SH, -8, 36, 0.62),
+  {d: 'M66 94 C56 94 52 82 54 68 C56 54 58 46 68 44 C80 42 88 52 88 66 C88 82 80 94 66 94 Z', fill: ICE},
+  {circle: [60, 38, 4], fill: ICE},
+  {circle: [68, 34, 4.6], fill: ICE},
+  {circle: [76, 35, 4], fill: ICE},
+  {circle: [83, 39, 3.5], fill: ICE},
+  {circle: [88, 45, 3], fill: ICE},
+  {d: 'M62 72 L70 66 M66 82 L76 76', fill: 'none', stroke: ICE_DK, sw: 2, noBorder: true},
+  {d: 'M46 0 L46 28 M34 7 L58 21 M34 21 L58 7', fill: 'none', stroke: BLUE, sw: 4.5},
+  {d: 'M42 3 L46 7 L50 3 M42 25 L46 21 L50 25', fill: 'none', stroke: BLUE, sw: 2.6, noBorder: true},
 ];
 STICKERS.batteryLow = [
   {d: 'M10 34 L80 34 L80 78 L10 78 Z', fill: W},
@@ -194,12 +207,14 @@ STICKERS.batteryLow = [
   {text: 'Z', x: 92, y: 10, size: 14, fill: W},
   {d: 'M60 46 C60 46 54 56 60 60 C66 56 60 46 60 46 Z', fill: AQUA, sw: 2, noBorder: true},
 ];
+/** bent leg seen from the side, the knee glowing red with pain */
 STICKERS.kneePain = [
-  {d: 'M20 8 L46 8 L52 48 C54 56 52 62 48 66 L64 94 L38 94 L26 70 C20 60 18 52 20 44 Z', fill: SKIN},
-  star(52, 56, 20, RED),
-  star(52, 56, 9, YEL),
-  {d: 'M80 34 L70 52 L80 52 L70 70', fill: 'none', stroke: YEL, sw: 5},
-  {d: 'M74 22 L86 14 M82 40 L94 36', fill: 'none', stroke: RED, sw: 3.4},
+  {d: 'M4 30 L58 30 C72 30 78 40 78 52 L78 96 L54 96 L54 58 L4 58 Z', fill: SKIN},
+  {d: 'M4 28 L30 28 L30 60 L4 60 Z', fill: BLUE},
+  {circle: [66, 44, 15], fill: RED, sw: 2.4, noBorder: true},
+  {circle: [66, 44, 7], fill: YEL, stroke: 'none', noBorder: true},
+  {d: 'M84 22 L94 12 M88 42 L100 42 M84 62 L94 70', fill: 'none', stroke: RED, sw: 4},
+  {d: 'M60 74 L60 86 M70 74 L70 86', fill: 'none', stroke: '#D9A07A', sw: 2, noBorder: true},
 ];
 STICKERS.heartFlow = [
   {d: 'M50 90 C20 68 8 50 14 33 C20 16 42 14 50 30 C58 14 80 16 86 33 C92 50 80 68 50 90 Z', fill: RED},
