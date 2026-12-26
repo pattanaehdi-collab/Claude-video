@@ -24,6 +24,7 @@ import {OXYENERGY_LUTEIN_V3} from './explainer/videos/oxyenergy-lutein-v3';
 import {NHF_MAGNESIUM_TESTO} from './explainer/videos/nhf-magnesium-testo';
 import {NHF_D3K2} from './explainer/videos/nhf-d3k2';
 import {GOSMELL} from './explainer/videos/gosmell';
+import {GOSMELL_TAWAS} from './explainer/videos/gosmell-tawas';
 import type {ExplainerConfig} from './explainer/types';
 import {buildTimeline} from './explainer/timing';
 
@@ -48,6 +49,7 @@ const EXPLAINER_CONFIGS: {id: string; config: ExplainerConfig}[] = [
   {id: 'Explainer-NHFTesto', config: NHF_MAGNESIUM_TESTO},
   {id: 'Explainer-NHFD3K2', config: NHF_D3K2},
   {id: 'Explainer-GoSmell', config: GOSMELL},
+  {id: 'Explainer-GoSmellTawas', config: GOSMELL_TAWAS},
 ];
 const EXPLAINERS = EXPLAINER_CONFIGS.map((e) => ({...e, component: makeExplainer(e.config)}));
 
