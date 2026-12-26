@@ -204,5 +204,21 @@ export const Root: React.FC = () => (
       }}
       calculateMetadata={calculateVoiceoverMetadata}
     />
+    {/* VTEAY Magnesium symptom version: Style 2 stickers + Aisyah voice-over, take 2 at 1.2x (ElevenLabs) */}
+    <Composition
+      id="MagnesiumSimptomStyle2"
+      component={Main2}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={30}
+      durationInFrames={1320}
+      defaultProps={{
+        ...defaultProps,
+        planId: 'magnesiumSimptom',
+        audioSrc: 'vo/mgs-aisyah-take2-1.2x.mp3',
+        captionsFile: 'vo/mgs-aisyah-take2-1.2x.json',
+      }}
+      calculateMetadata={calculateVoiceoverMetadata}
+    />
   </>
 );

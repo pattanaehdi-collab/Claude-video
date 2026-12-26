@@ -205,7 +205,7 @@ export const SceneItem: React.FC<{item: S2Item; theme: Theme; sceneStartMs: numb
         const sz = (item.size ?? 240) * ICON_SCALE;
         return (
           <div style={{position: 'absolute', left: item.x, top: item.y, transform: `translate(-50%, -50%) translate(${dx}px, ${dy}px) rotate(${rot}deg) scale(${interpolate(pop, [0, 1], [0.3, 1])})`}}>
-            <StickerIcon name={item.name} size={sz} />
+            <StickerIcon name={item.name} size={sz} color={item.name === 'suppBottle' ? item.color : undefined} label={item.text} />
           </div>
         );
       }

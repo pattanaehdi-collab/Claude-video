@@ -75,7 +75,14 @@ export type IconName =
   | 'gaugeLow'
   | 'plate'
   | 'manSoda'
-  | 'manSodaOpen';
+  | 'manSodaOpen'
+  | 'toilet'
+  | 'coldHand'
+  | 'batteryLow'
+  | 'kneePain'
+  | 'heartFlow'
+  | 'money'
+  | 'suppBottle';
 
 /** Positions are the CENTRE of the element in 1080x1920 pixels. */
 export type S2Item =

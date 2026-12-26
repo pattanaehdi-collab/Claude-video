@@ -302,10 +302,24 @@ const PATHS: Record<IconName, string[]> = {
   /** sticker-only icons; neon fallback is the plain soda bottle */
   manSoda: [],
   manSodaOpen: [],
+  toilet: [],
+  coldHand: [],
+  batteryLow: [],
+  kneePain: [],
+  heartFlow: [],
+  money: [],
+  suppBottle: [],
 };
 
 PATHS.manSoda = PATHS.soda;
 PATHS.manSodaOpen = PATHS.sodaOpen;
+PATHS.toilet = PATHS.clock;
+PATHS.coldHand = PATHS.cross;
+PATHS.batteryLow = PATHS.battery;
+PATHS.kneePain = PATHS.cramp;
+PATHS.heartFlow = PATHS.heart;
+PATHS.money = PATHS.bag;
+PATHS.suppBottle = PATHS.bottle;
 
 export const NeonIcon: React.FC<{
   name: IconName;

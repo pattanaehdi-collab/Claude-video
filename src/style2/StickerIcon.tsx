@@ -19,6 +19,8 @@ type Shape = {
   sw?: number;
   /** leave this shape out of the white border */
   noBorder?: boolean;
+  /** take the icon's colour instead of fill */
+  tint?: boolean;
   /** placement: translate then scale (outline widths stay the same on screen) */
   dx?: number;
   dy?: number;
@@ -170,8 +172,59 @@ export const STICKERS: Record<string, Shape[]> = {
 STICKERS.manSoda = [...MAN, ...BOTTLE_AT(STICKERS.soda), ...HAND];
 STICKERS.manSodaOpen = [...MAN, ...BOTTLE_AT(STICKERS.sodaOpen), ...HAND, ...place(STICKERS.sodaJet, 42, 16, 0.7)];
 
-const render = (s: Shape, i: number, border: boolean) => {
-  const el = renderShape(s, i, border);
+STICKERS.toilet = [
+  {d: 'M58 30 L88 30 L88 54 L58 54 Z', fill: W},
+  {d: 'M12 54 L88 54 C88 70 76 78 64 80 L68 94 L32 94 L36 80 C22 76 12 68 12 54 Z', fill: W},
+  {d: 'M12 52 L88 52 L88 60 L12 60 Z', fill: AQUA},
+  {circle: [28, 24, 18], fill: YEL},
+  {d: 'M28 24 L28 12 M28 24 L38 24', fill: 'none', sw: 3.2, noBorder: true},
+  {circle: [28, 24, 2.4], fill: INK, stroke: 'none', noBorder: true},
+];
+STICKERS.coldHand = [
+  {d: 'M28 94 L28 58 C28 51 37 51 37 58 L37 30 C37 23 46 23 46 30 L46 24 C46 17 55 17 55 24 L55 28 C55 21 64 21 64 28 L64 36 C64 29 73 29 73 36 L73 74 C73 86 64 94 52 94 Z', fill: '#BFE9FF'},
+  {d: 'M37 60 L37 68 M46 58 L46 68 M55 58 L55 68 M64 60 L64 68', fill: 'none', stroke: '#6CB8E6', sw: 2, noBorder: true},
+  {d: 'M82 6 L82 38 M68 14 L96 30 M68 30 L96 14', fill: 'none', stroke: BLUE, sw: 4.5},
+  {d: 'M78 9 L82 13 L86 9 M78 35 L82 31 L86 35', fill: 'none', stroke: BLUE, sw: 2.6, noBorder: true},
+];
+STICKERS.batteryLow = [
+  {d: 'M10 34 L80 34 L80 78 L10 78 Z', fill: W},
+  {d: 'M80 46 L90 46 L90 66 L80 66 Z', fill: W},
+  {d: 'M16 40 L30 40 L30 72 L16 72 Z', fill: RED, stroke: 'none', noBorder: true},
+  {text: 'Z', x: 76, y: 24, size: 20, fill: W},
+  {text: 'Z', x: 92, y: 10, size: 14, fill: W},
+  {d: 'M60 46 C60 46 54 56 60 60 C66 56 60 46 60 46 Z', fill: AQUA, sw: 2, noBorder: true},
+];
+STICKERS.kneePain = [
+  {d: 'M20 8 L46 8 L52 48 C54 56 52 62 48 66 L64 94 L38 94 L26 70 C20 60 18 52 20 44 Z', fill: SKIN},
+  star(52, 56, 20, RED),
+  star(52, 56, 9, YEL),
+  {d: 'M80 34 L70 52 L80 52 L70 70', fill: 'none', stroke: YEL, sw: 5},
+  {d: 'M74 22 L86 14 M82 40 L94 36', fill: 'none', stroke: RED, sw: 3.4},
+];
+STICKERS.heartFlow = [
+  {d: 'M50 90 C20 68 8 50 14 33 C20 16 42 14 50 30 C58 14 80 16 86 33 C92 50 80 68 50 90 Z', fill: RED},
+  {d: 'M50 32 L50 52 L38 64 M50 52 L62 64 M38 64 L32 72 M62 64 L68 72', fill: 'none', stroke: '#B5172F', sw: 3, noBorder: true},
+  {d: 'M24 34 C26 26 32 24 36 26', fill: 'none', stroke: W, sw: 3, noBorder: true},
+  ...bubble(86, 14, 11, YEL, '!'),
+];
+STICKERS.money = [
+  {d: 'M20 22 L52 10 L58 28 L26 40 Z', fill: '#7BD88F'},
+  {circle: [39, 25, 5], fill: '#3FAE5A', stroke: 'none', noBorder: true},
+  {d: 'M54 24 L86 20 L88 38 L56 42 Z', fill: '#7BD88F'},
+  {circle: [71, 31, 5], fill: '#3FAE5A', stroke: 'none', noBorder: true},
+  {d: 'M12 42 L82 42 L82 90 L12 90 Z', fill: '#A86F3A'},
+  {d: 'M58 56 L90 56 L90 76 L58 76 Z', fill: '#C98A4B'},
+  {circle: [70, 66, 4], fill: YEL},
+  {d: 'M30 62 L40 72 M40 62 L30 72', fill: 'none', stroke: '#FFE3C4', sw: 3, noBorder: true},
+];
+STICKERS.suppBottle = [
+  {d: 'M28 6 L72 6 L72 24 L28 24 Z', fill: W},
+  {d: 'M32 24 L68 24 L68 30 C76 34 82 40 82 48 L82 90 C82 94 79 96 75 96 L25 96 C21 96 18 94 18 90 L18 48 C18 40 24 34 32 30 Z', fill: '#FF9A2E', tint: true},
+  {d: 'M18 48 L82 48 L82 84 L18 84 Z', fill: W, sw: 2.4, noBorder: true},
+];
+
+const render = (s: Shape, i: number, border: boolean, tint?: string) => {
+  const el = renderShape(s.tint && tint && !border ? {...s, fill: tint} : s, i, border);
   if (!el || s.k === undefined) return el;
   return <g key={i} transform={`translate(${s.dx ?? 0} ${s.dy ?? 0}) scale(${s.k})`}>{el}</g>;
 };
@@ -193,12 +246,21 @@ const renderShape = (s: Shape, i: number, border: boolean) => {
   return <path key={i} d={s.d} {...common} />;
 };
 
-export const StickerIcon: React.FC<{name: string; size: number}> = ({name, size}) => {
+export const StickerIcon: React.FC<{name: string; size: number; color?: string; label?: string}> = ({name, size, color, label}) => {
   const shapes = STICKERS[name] ?? [];
+  const lines = label ? (label.length > 9 ? label.split(' ') : [label]) : [];
+  const longest = Math.max(1, ...lines.map((l) => l.length));
+  const fs = Math.min(26, 56 / (longest * 0.8));
+  const top = 66 - ((lines.length - 1) * fs * 1.05) / 2 + fs * 0.36;
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" style={{overflow: 'visible', filter: 'drop-shadow(0 14px 14px rgba(0,0,0,0.45))'}}>
       <g>{shapes.filter((s) => !s.noBorder).map((s, i) => render(s, i, true))}</g>
-      <g>{shapes.map((s, i) => render(s, i, false))}</g>
+      <g>{shapes.map((s, i) => render(s, i, false, color))}</g>
+      {lines.map((l, i) => (
+        <text key={'l' + i} x={50} y={top + i * fs * 1.05} textAnchor="middle" fontFamily={fontFamily} fontWeight={900} fontSize={fs} fill={INK}>
+          {l}
+        </text>
+      ))}
     </svg>
   );
 };
