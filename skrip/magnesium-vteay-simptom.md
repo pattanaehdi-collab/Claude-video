@@ -10,7 +10,7 @@ Tak payah beli semua suplemen ni asing-asing. Dah la mahal, leceh pulak nak maka
 
 Korang ambil je supplement magnesium daripada VTEAY ni. Dalam ni ada 120 softgels. Sehari ambil 2 softgels. Satu botol tahan 2 bulan.
 
-Tapi harga promosi dekat beg kuning ni, saya tak tahu sampai bila tau. So klik sekarang!
+Tapi harga promosi dekat beg kuning ni, saya tak tahu sampai bila tau. So kalau korang tak klik sekarang, kortisol korang tinggi!
 
 (Bahagian produk + CTA sama macam skrip semalam, skrip/magnesium-vteay-wanita.md.)
 
