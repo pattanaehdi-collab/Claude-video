@@ -29,7 +29,7 @@ export const GOSMELL: ExplainerConfig = {
       text: 'WEH KORANG|TAU TAK|ORANG DULU-DULU|KALAU KETIAK BAU|DORANG PAKAI|BATU JE?',
       colors: {BAU: 'red', 'JE?': 'orange', BATU: 'blue'},
       marker: ['BATU', 'JE?'],
-      visual: {type: 'illustration', name: 'rock-armpit'},
+      visual: {type: 'illustration', name: 'stink-to-rock'},
       glow: 'blue',
       sfx: 'whoosh',
     },
