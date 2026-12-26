@@ -287,3 +287,94 @@ export const TeeOn: React.FC<{size?: number}> = ({size = 700}) => (
     </g>
   </svg>
 );
+
+const stinkWave = (x: number, y: number, frame: number, i: number, s = 1) => (
+  <path key={`w${i}`} d={`M${x} ${y} q${12 * s} ${-16 * s} 0 ${-32 * s} q${-12 * s} ${-16 * s} 0 ${-32 * s}`} stroke={STINK} strokeWidth={8 * s} fill="none" strokeLinecap="round" transform={`translate(0 ${-((frame * 0.8 + i * 7) % 14)})`} opacity={0.9} />
+);
+
+/** Packed train: men holding the overhead rail, armpits stinking; one man pinches his nose. */
+export const CrowdStink: React.FC<{size?: number}> = ({size = 700}) => {
+  const {frame} = useT();
+  const sway = Math.sin(frame * 0.12) * 4;
+  const man = (x: number, shirt: string, k: number) => (
+    <g key={k} transform={`translate(${x} 0)`}>
+      {/* arm up to rail */}
+      <path d="M22 250 L30 120" stroke={INK} strokeWidth={40} strokeLinecap="round" />
+      <path d="M22 250 L30 120" stroke={SKIN} strokeWidth={26} strokeLinecap="round" />
+      <path d="M-50 400 Q-46 270 0 258 Q46 270 50 400 Z" fill={shirt} stroke={INK} strokeWidth={7} />
+      <ellipse cx={26} cy={268} rx={12} ry={18} fill="#2B5FAE" opacity={0.5} />
+      <circle cx={0} cy={210} r={40} fill={SKIN} stroke={INK} strokeWidth={7} />
+      <path d="M-40 204 Q-38 166 2 164 Q40 166 42 200 Q20 184 0 184 Q-20 184 -40 204 Z" fill={INK} />
+      <path d="M-14 214 L-4 214 M8 214 L18 214" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+      <path d="M-10 234 Q2 228 14 234" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />
+      {stinkWave(50, 250, frame, k)}
+    </g>
+  );
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      {/* rail */}
+      <path d="M0 100 L400 100" stroke="#8B95A5" strokeWidth={14} strokeLinecap="round" />
+      <path d="M0 100 L400 100" stroke={INK} strokeWidth={3} opacity={0.4} />
+      <g transform={`translate(${sway} 0)`}>
+        {man(70, BLUE, 0)}
+        {man(200, '#E5362F', 1)}
+      </g>
+      {/* nose-pinching man */}
+      <g transform="translate(330 0)">
+        <path d="M-56 400 Q-52 280 0 268 Q52 280 56 400 Z" fill={GREEN} stroke={INK} strokeWidth={7} />
+        <circle cx={0} cy={220} r={42} fill={SKIN} stroke={INK} strokeWidth={7} />
+        <path d="M-42 212 Q-40 172 2 170 Q42 172 44 208 Q22 190 0 190 Q-22 190 -42 212 Z" fill={INK} />
+        <path d="M-18 220 L-6 214 M18 220 L6 214" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+        <path d="M-12 252 Q0 244 12 252" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />
+        <path d="M-40 330 Q-20 290 -4 236" stroke={INK} strokeWidth={30} strokeLinecap="round" />
+        <path d="M-40 330 Q-20 290 -4 236" stroke={SKIN} strokeWidth={18} strokeLinecap="round" />
+        <circle cx={-2} cy={234} r={12} fill={SKIN} stroke={INK} strokeWidth={5} />
+        {T(30, 160, 40, 'EEE!', RED)}
+      </g>
+      {/* stink clouds */}
+      {[[110, 60], [250, 52]].map(([x, y], i) => (
+        <g key={i} opacity={0.85}>
+          <circle cx={x} cy={y} r={22} fill={STINK} stroke={INK} strokeWidth={5} />
+          <circle cx={x + 24} cy={y + 6} r={18} fill={STINK} stroke={INK} strokeWidth={5} />
+        </g>
+      ))}
+    </svg>
+  );
+};
+
+/** One man, arm behind head, armpit pouring out a green stink cloud with flies. */
+export const StinkyArmpit: React.FC<{size?: number}> = ({size = 700}) => {
+  const {frame} = useT();
+  const fly = (i: number) => {
+    const a = frame * 0.2 + i * 2.1;
+    return (
+      <g key={i} transform={`translate(${290 + Math.cos(a) * 50} ${170 + Math.sin(a * 1.3) * 40})`}>
+        <ellipse rx={8} ry={6} fill={INK} />
+        <ellipse cx={-5} cy={-8} rx={6} ry={4} fill="white" stroke={INK} strokeWidth={2} opacity={0.8} />
+        <ellipse cx={5} cy={-8} rx={6} ry={4} fill="white" stroke={INK} strokeWidth={2} opacity={0.8} />
+      </g>
+    );
+  };
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      <path d="M60 400 Q52 300 90 250 L200 250 Q240 300 232 400 Z" fill={SKIN} stroke={INK} strokeWidth={9} />
+      <path d="M186 262 L226 112 L146 104" stroke={INK} strokeWidth={56} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M186 262 L226 112 L146 104" stroke={SKIN} strokeWidth={38} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx={120} cy={190} r={56} fill={SKIN} stroke={INK} strokeWidth={9} />
+      <path d="M64 182 Q68 130 122 128 Q172 130 176 178 Q146 156 120 156 Q90 156 64 182 Z" fill={INK} />
+      <path d="M102 196 L118 202 M146 196 L130 202" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+      <path d="M106 228 Q122 218 138 228" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />
+      <ellipse cx={204} cy={246} rx={16} ry={24} fill="#C9A26B" opacity={0.6} />
+      {/* stink cloud from armpit */}
+      {[[260, 220, 34], [300, 190, 30], [320, 240, 28], [280, 260, 24]].map(([x, y, r], i) => (
+        <circle key={i} cx={x} cy={y} r={r * (0.9 + 0.1 * Math.sin(frame * 0.2 + i))} fill={STINK} stroke={INK} strokeWidth={6} opacity={0.9} />
+      ))}
+      {[0, 1, 2].map((i) => fly(i))}
+      {stinkWave(230, 300, frame, 5, 1.2)}
+      <g transform="translate(320 340) rotate(-6)">
+        <rect x={-60} y={-26} width={120} height={52} rx={12} fill={RED} stroke={INK} strokeWidth={6} />
+        {T(0, 12, 32, 'BUSUK!', 'white')}
+      </g>
+    </svg>
+  );
+};

@@ -30,7 +30,7 @@ import {CouchMan, TiredMan, ZincTank} from './icons-energy';
 import {BlueLightShield, Blueberries, BlurChart, Goji, HappyEye, LuteinFromFood, MaculaEye, Marigold, PromoBottles, ScreenTime, ThickGlasses, VegBowl, VitaminC} from './icons-lutein';
 import {CalmHusband, CortisolGauge, DoubleChin, HormoneSeesaw, NutsGreensPlates} from './icons-nhf';
 import {CalciumRoute, D3K2Bottle, D3K2Team, DateNight, OfficeNoSun, StudyBars, Sunbathe, VitDFood, VitDLow, WifeBrag} from './icons-d3k2';
-import {AlumCrystal, DryTimer, OfficeRock, RockArmpit, SettleTick, ShirtMan, SprayZone, SweatBacteria, TeeOn} from './icons-gosmell';
+import {AlumCrystal, CrowdStink, DryTimer, StinkyArmpit, OfficeRock, RockArmpit, SettleTick, ShirtMan, SprayZone, SweatBacteria, TeeOn} from './icons-gosmell';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1295,6 +1295,7 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'stink-to-rock'
   | 'rock-armpit'
   | 'alum-crystal'
   | 'wet-rub-settle'
@@ -1633,6 +1634,17 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
           items={[
             {frac: 0, node: <DryTimer size={700} />},
             {word: 'SARUNG', frac: 0.1, node: <TeeOn size={700} />},
+          ]}
+        />
+      );
+    case 'stink-to-rock':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <CrowdStink size={820} />},
+            {word: 'KETIAK', frac: 0.1, node: <StinkyArmpit size={740} />},
+            {word: 'BATU', frac: 0.1, node: <RockArmpit size={740} />},
           ]}
         />
       );
