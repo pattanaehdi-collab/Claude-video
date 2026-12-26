@@ -30,6 +30,7 @@ import {CouchMan, TiredMan, ZincTank} from './icons-energy';
 import {BlueLightShield, Blueberries, BlurChart, Goji, HappyEye, LuteinFromFood, MaculaEye, Marigold, PromoBottles, ScreenTime, ThickGlasses, VegBowl, VitaminC} from './icons-lutein';
 import {CalmHusband, CortisolGauge, DoubleChin, HormoneSeesaw, NutsGreensPlates} from './icons-nhf';
 import {CalciumRoute, D3K2Bottle, D3K2Team, DateNight, OfficeNoSun, StudyBars, Sunbathe, VitDFood, VitDLow, WifeBrag} from './icons-d3k2';
+import {AlumCrystal, DryTimer, OfficeRock, RockArmpit, SettleTick, ShirtMan, SprayZone, SweatBacteria, TeeOn} from './icons-gosmell';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1210,6 +1211,11 @@ const D3K2TeamScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   return <Jiggly><div style={{filter: SHADOW}}><D3K2Team size={740} link={g} /></div></Jiggly>;
 };
 
+const SweatBactScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const g = useRamp(ctx, 'BAKTERIA', 0.1, 600);
+  return <Jiggly><div style={{filter: SHADOW}}><SweatBacteria size={740} bact={g} /></div></Jiggly>;
+};
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1289,6 +1295,14 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'rock-armpit'
+  | 'alum-crystal'
+  | 'wet-rub-settle'
+  | 'sweat-bacteria'
+  | 'fresh-to-stink'
+  | 'office-rock'
+  | 'spray-zones'
+  | 'dry-then-tee'
   | 'vitd-low'
   | 'office-no-sun'
   | 'study-bars'
@@ -1572,6 +1586,56 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       );
     case 'd3k2-cta':
       return <div style={{filter: SHADOW}}><D3K2Bottle size={740} tag="BELI" /></div>;
+    case 'rock-armpit':
+      return <Jiggly><div style={{filter: SHADOW}}><RockArmpit size={740} /></div></Jiggly>;
+    case 'alum-crystal':
+      return <Jiggly><div style={{filter: SHADOW}}><AlumCrystal size={720} /></div></Jiggly>;
+    case 'wet-rub-settle':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <AlumCrystal size={700} wet />},
+            {word: 'GOSOK', frac: 0.1, node: <RockArmpit size={740} />},
+            {word: 'SETTLE', frac: 0.1, node: <SettleTick size={680} />},
+          ]}
+        />
+      );
+    case 'sweat-bacteria':
+      return <SweatBactScene ctx={ctx} />;
+    case 'fresh-to-stink':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <ShirtMan size={740} />},
+            {word: 'TENGAH', frac: 0.1, node: <ShirtMan size={740} stink />},
+          ]}
+        />
+      );
+    case 'office-rock':
+      return <Jiggly><div style={{filter: SHADOW}}><OfficeRock size={740} /></div></Jiggly>;
+    case 'spray-zones':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <SprayZone size={740} zone="ketiak" />},
+            {word: 'BADAN', frac: 0.1, node: <SprayZone size={740} zone="badan" />},
+            {word: 'KAKI', frac: 0.1, node: <SprayZone size={740} zone="kaki" />},
+          ]}
+        />
+      );
+    case 'dry-then-tee':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <DryTimer size={700} />},
+            {word: 'SARUNG', frac: 0.1, node: <TeeOn size={700} />},
+          ]}
+        />
+      );
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':
