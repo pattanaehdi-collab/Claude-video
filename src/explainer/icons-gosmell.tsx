@@ -401,29 +401,48 @@ export const RollOnNo: React.FC<{size?: number}> = ({size = 700}) => {
   );
 };
 
-/** Man with arm up, armpit dark and crusty, with a red circle. */
+/** Front view: man with both hands behind his head, both armpits dark (hitam). */
 export const DarkArmpit: React.FC<{size?: number}> = ({size = 700}) => {
   const {frame} = useT();
-  const pulse = 1 + 0.06 * Math.sin(frame * 0.3);
+  const pulse = 1 + 0.05 * Math.sin(frame * 0.3);
+  const arm = (d: string) => (
+    <>
+      <path d={d} stroke={INK} strokeWidth={58} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} stroke={SKIN} strokeWidth={40} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  );
+  const pit = (cx: number, flip: number) => (
+    <g>
+      <ellipse cx={cx} cy={238} rx={26} ry={40} fill="url(#pitDark)" transform={`rotate(${flip * 25} ${cx} 238)`} />
+      <circle cx={cx} cy={238} r={44 * pulse} fill="none" stroke={RED} strokeWidth={8} strokeDasharray="16 10" />
+    </g>
+  );
   return (
     <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
-      <path d="M60 400 Q52 300 90 250 L200 250 Q240 300 232 400 Z" fill={SKIN} stroke={INK} strokeWidth={9} />
-      <path d="M186 262 L226 112 L146 104" stroke={INK} strokeWidth={56} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M186 262 L226 112 L146 104" stroke={SKIN} strokeWidth={38} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx={120} cy={190} r={56} fill={SKIN} stroke={INK} strokeWidth={9} />
-      <path d="M64 182 Q68 130 122 128 Q172 130 176 178 Q146 156 120 156 Q90 156 64 182 Z" fill={INK} />
-      <circle cx={106} cy={198} r={5} fill={INK} />
-      <circle cx={136} cy={198} r={5} fill={INK} />
-      <path d="M108 230 Q122 222 136 230" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />
-      {/* dark crusty patch */}
-      <ellipse cx={204} cy={250} rx={26} ry={34} fill="#5A4030" opacity={0.85} />
-      {[[196, 236], [212, 248], [200, 262], [214, 270], [192, 252]].map(([x, y], i) => (
-        <path key={i} d={`M${x - 5} ${y} l5 -4 l5 4`} stroke="#2E2018" strokeWidth={3} fill="none" />
-      ))}
-      <circle cx={204} cy={250} r={58 * pulse} fill="none" stroke={RED} strokeWidth={9} strokeDasharray="18 10" />
-      <g transform="translate(320 120) rotate(6)">
-        <rect x={-70} y={-26} width={140} height={52} rx={12} fill={RED} stroke={INK} strokeWidth={6} />
-        {T(0, 12, 30, 'HITAM!', 'white')}
+      <defs>
+        <radialGradient id="pitDark" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#3B2A20" />
+          <stop offset="65%" stopColor="#5A4030" stopOpacity={0.9} />
+          <stop offset="100%" stopColor="#5A4030" stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      {/* arms: elbows out and up, hands behind head */}
+      {/* torso */}
+      <path d="M110 400 L112 250 Q124 226 200 224 Q276 226 288 250 L290 400 Z" fill={SKIN} stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+      {arm('M138 250 L62 120 L170 96')}
+      {arm('M262 250 L338 120 L230 96')}
+      <path d="M160 300 Q180 312 196 300 M204 300 Q220 312 240 300" stroke={INK} strokeWidth={5} fill="none" opacity={0.45} />
+      {pit(110, 1)}
+      {pit(290, -1)}
+      {/* head */}
+      <circle cx={200} cy={150} r={58} fill={SKIN} stroke={INK} strokeWidth={9} />
+      <path d="M142 142 Q146 88 202 86 Q256 88 260 138 Q228 116 200 116 Q170 116 142 142 Z" fill={INK} />
+      <circle cx={182} cy={156} r={6} fill={INK} />
+      <circle cx={218} cy={156} r={6} fill={INK} />
+      <path d="M184 188 Q200 178 216 188" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+      <g transform="translate(200 372) rotate(-3)">
+        <rect x={-112} y={-28} width={224} height={56} rx={12} fill={RED} stroke={INK} strokeWidth={6} />
+        {T(0, 13, 32, 'KETIAK HITAM', 'white')}
       </g>
     </svg>
   );
