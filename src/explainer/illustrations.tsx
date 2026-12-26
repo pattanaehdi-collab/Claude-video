@@ -30,7 +30,7 @@ import {CouchMan, TiredMan, ZincTank} from './icons-energy';
 import {BlueLightShield, Blueberries, BlurChart, Goji, HappyEye, LuteinFromFood, MaculaEye, Marigold, PromoBottles, ScreenTime, ThickGlasses, VegBowl, VitaminC} from './icons-lutein';
 import {CalmHusband, CortisolGauge, DoubleChin, HormoneSeesaw, NutsGreensPlates} from './icons-nhf';
 import {CalciumRoute, D3K2Bottle, D3K2Team, DateNight, OfficeNoSun, StudyBars, Sunbathe, VitDFood, VitDLow, WifeBrag} from './icons-d3k2';
-import {AlumCrystal, CrowdStink, DarkArmpit, DryTimer, HardToFind, PromoBottles as GsPromo, RollOnNo, StinkyArmpit, SweatyMan, OfficeRock, RockArmpit, SettleTick, ShirtMan, SprayZone, SweatBacteria, TeeOn} from './icons-gosmell';
+import {AlumCrystal, CrowdStink, DarkArmpit, DryTimer, HardToFind, PromoBottles as GsPromo, RollOnArmpit, RollOnNo, StinkyArmpit, SweatyMan, OfficeRock, RockArmpit, SettleTick, ShirtMan, SprayZone, SweatBacteria, TeeOn} from './icons-gosmell';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1665,6 +1665,7 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
           ctx={ctx}
           items={[
             {frac: 0, node: <RollOnNo size={720} />},
+            {word: 'MACAM', frac: 0.1, node: <RollOnArmpit size={740} />},
             {word: 'HITAM', frac: 0.1, node: <DarkArmpit size={740} />},
             {word: 'BAU', frac: 0.1, node: <StinkyArmpit size={740} />},
           ]}

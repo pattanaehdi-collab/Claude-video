@@ -527,3 +527,37 @@ export const PromoBottles: React.FC<{size?: number; free?: number}> = ({size = 7
     </svg>
   );
 };
+
+/** Man (arm behind head) rubbing a generic roll-on (no brand) on his armpit. */
+export const RollOnArmpit: React.FC<{size?: number}> = ({size = 700}) => {
+  const {frame} = useT();
+  const rub = Math.sin(frame * 0.6) * 12;
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      <path d="M90 400 Q80 300 120 250 L250 250 Q300 300 290 400 Z" fill={SKIN} stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+      <path d="M236 262 L276 112 L196 104" stroke={INK} strokeWidth={56} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M236 262 L276 112 L196 104" stroke={SKIN} strokeWidth={38} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx={160} cy={190} r={60} fill={SKIN} stroke={INK} strokeWidth={9} />
+      <path d="M100 182 Q104 128 162 126 Q216 128 220 178 Q188 154 160 154 Q128 154 100 182 Z" fill={INK} />
+      <circle cx={146} cy={196} r={6} fill={INK} />
+      <circle cx={180} cy={196} r={6} fill={INK} />
+      <path d="M150 224 L178 224" stroke={INK} strokeWidth={6} strokeLinecap="round" />
+      <path d="M110 320 Q150 320 192 300" stroke={INK} strokeWidth={42} strokeLinecap="round" fill="none" />
+      <path d="M110 320 Q150 320 192 300" stroke={SKIN} strokeWidth={26} strokeLinecap="round" fill="none" />
+      <g transform={`translate(${rub} ${-rub * 0.5})`}>
+        <g transform="translate(206 282) rotate(35)">
+          <circle cx={0} cy={-58} r={18} fill="#E8EEF5" stroke={INK} strokeWidth={6} />
+          <path d="M-24 -58 L-24 50 Q-24 64 -10 64 L10 64 Q24 64 24 50 L24 -58 Z" fill="white" stroke={INK} strokeWidth={6} />
+          <rect x={-24} y={-58} width={48} height={10} fill="#9AA6B8" stroke={INK} strokeWidth={4} />
+          <rect x={-16} y={-20} width={32} height={50} rx={6} fill="#DDE6F2" stroke={INK} strokeWidth={3} />
+        </g>
+        <circle cx={196} cy={300} r={20} fill={SKIN} stroke={INK} strokeWidth={7} />
+      </g>
+      <path d="M300 220 L330 210 M302 250 L334 250" stroke={INK} strokeWidth={6} strokeLinecap="round" opacity={0.6} />
+      <g transform="translate(320 340) rotate(-6)">
+        <rect x={-70} y={-26} width={140} height={52} rx={12} fill="#9AA6B8" stroke={INK} strokeWidth={6} />
+        {T(0, 12, 30, 'ROLL-ON')}
+      </g>
+    </svg>
+  );
+};
