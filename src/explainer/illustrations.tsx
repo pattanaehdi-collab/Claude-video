@@ -31,6 +31,7 @@ import {BlueLightShield, Blueberries, BlurChart, Goji, HappyEye, LuteinFromFood,
 import {CalmHusband, CortisolGauge, DoubleChin, HormoneSeesaw, NutsGreensPlates} from './icons-nhf';
 import {CalciumRoute, D3K2Bottle, D3K2Team, DateNight, OfficeNoSun, StudyBars, Sunbathe, VitDFood, VitDLow, WifeBrag} from './icons-d3k2';
 import {AlumCrystal, CrowdStink, DarkArmpit, DryTimer, HardToFind, PromoBottles as GsPromo, RollOnArmpit, RollOnNo, StinkyArmpit, SweatyMan, OfficeRock, RockArmpit, SettleTick, ShirtMan, SprayZone, SweatBacteria, TeeOn} from './icons-gosmell';
+import {Balloon, BlackSeeds, ClearFocus, EnergyGauge, HamsterPhone, IngredientsHunt, PricyTag, ResinYuck, SaleTimer, SickMan, SleepWake, YummyGummy} from './icons-shilajit4';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1221,6 +1222,16 @@ const GsPromoScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   return <Jiggly><div style={{filter: SHADOW}}><GsPromo size={760} free={g} /></div></Jiggly>;
 };
 
+const BalloonScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const g = useRamp(ctx, 'CAMNI', 0, 500);
+  return <Jiggly><div style={{filter: SHADOW}}><Balloon size={760} inflate={g} /></div></Jiggly>;
+};
+
+const GaugeScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const g = useRamp(ctx, 'BANYAK', 0, 400);
+  return <div style={{filter: SHADOW}}><EnergyGauge size={720} level={g} /></div>;
+};
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1300,6 +1311,15 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'balloon-shilajit'
+  | 'hamster-ashwa'
+  | 'tired-sick-habba'
+  | 'hunt-pricy'
+  | 'resin-yuck'
+  | 'yummy-gummy'
+  | 'sleep-wake'
+  | 'gauge-focus'
+  | 'sale-timer'
   | 'rollon-dark-stink'
   | 'stink-tawas'
   | 'dark-tawas'
@@ -1713,6 +1733,73 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       );
     case 'gs-promo':
       return <GsPromoScene ctx={ctx} />;
+    case 'balloon-shilajit':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <BalloonScene ctx={ctx} />},
+            {word: 'AMBIL', frac: 0.1, node: <ShilajitRock size={740} />},
+          ]}
+        />
+      );
+    case 'hamster-ashwa':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <HamsterPhone size={800} />},
+            {word: 'AMBIL', frac: 0.1, node: <AshwagandhaPlant size={900} />},
+          ]}
+        />
+      );
+    case 'tired-sick-habba':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <TiredMan size={700} energy={0} />},
+            {word: 'SAKIT', frac: 0.1, node: <SickMan size={720} />},
+            {word: 'AMBIL', frac: 0.1, node: <BlackSeeds size={740} />},
+          ]}
+        />
+      );
+    case 'hunt-pricy':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <IngredientsHunt size={840} />},
+            {word: 'MAHAL', frac: 0.1, node: <PricyTag size={720} />},
+          ]}
+        />
+      );
+    case 'resin-yuck':
+      return <Jiggly><div style={{filter: SHADOW}}><ResinYuck size={740} /></div></Jiggly>;
+    case 'yummy-gummy':
+      return <Jiggly><div style={{filter: SHADOW}}><YummyGummy size={740} /></div></Jiggly>;
+    case 'sleep-wake':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <SleepWake size={800} />},
+            {word: 'BANGUN', frac: 0.1, node: <SleepWake size={740} awake />},
+          ]}
+        />
+      );
+    case 'gauge-focus':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <GaugeScene ctx={ctx} />},
+            {word: 'FOKUS', frac: 0.1, node: <ClearFocus size={720} />},
+          ]}
+        />
+      );
+    case 'sale-timer':
+      return <Jiggly><div style={{filter: SHADOW}}><SaleTimer size={740} /></div></Jiggly>;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':
