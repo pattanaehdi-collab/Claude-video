@@ -238,6 +238,78 @@ STICKERS.suppBottle = [
   {d: 'M18 48 L82 48 L82 84 L18 84 Z', fill: W, sw: 2.4, noBorder: true},
 ];
 
+STICKERS.stressHead = [
+  {d: 'M14 30 C8 24 14 16 20 20 C22 12 32 14 30 22 C36 24 32 32 26 30 Z', fill: W},
+  {d: 'M86 30 C92 24 86 16 80 20 C78 12 68 14 70 22 C64 24 68 32 74 30 Z', fill: W},
+  {circle: [50, 58, 30], fill: SKIN},
+  {d: 'M22 50 C20 28 36 24 50 26 C64 24 80 30 78 50 C72 40 62 36 50 38 C38 36 28 40 22 50 Z', fill: INK},
+  {d: 'M34 52 L46 56 M66 52 L54 56', fill: 'none', sw: 3.2, noBorder: true},
+  {circle: [40, 62, 3], fill: INK, stroke: 'none', noBorder: true},
+  {circle: [60, 62, 3], fill: INK, stroke: 'none', noBorder: true},
+  {d: 'M38 71 L62 71 L62 79 L38 79 Z', fill: W, sw: 2, noBorder: true},
+  {d: 'M38 75 L62 75 M44 71 L44 79 M50 71 L50 79 M56 71 L56 79', fill: 'none', sw: 1.4, noBorder: true},
+  {d: 'M54 -2 L42 16 L50 16 L44 30 L62 10 L53 10 L60 -2 Z', fill: YEL},
+];
+STICKERS.fever = [
+  {circle: [46, 54, 32], fill: '#FFB3A0'},
+  {circle: [30, 64, 5], fill: RED, stroke: 'none', noBorder: true},
+  {circle: [62, 64, 5], fill: RED, stroke: 'none', noBorder: true},
+  {d: 'M30 48 L40 51 M52 51 L62 48', fill: 'none', sw: 3, noBorder: true},
+  {d: 'M34 74 C38 70 42 78 46 74 C50 70 54 78 58 74', fill: 'none', sw: 2.6, noBorder: true},
+  {d: 'M56 72 L88 56 L92 63 L60 79 Z', fill: W},
+  {d: 'M61 74 L80 64.5', fill: 'none', stroke: RED, sw: 2.6, noBorder: true},
+  {circle: [59, 76, 5.5], fill: RED},
+  {d: 'M74 14 C74 14 67 25 74 29 C81 25 74 14 74 14 Z', fill: AQUA},
+];
+STICKERS.weight = [
+  {d: 'M34 42 C34 14 66 14 66 42', fill: 'none', stroke: '#4A4A5A', sw: 10},
+  {circle: [50, 64, 30], fill: '#4A4A5A'},
+  {d: 'M30 58 C32 48 40 42 48 42', fill: 'none', stroke: '#8A8A9A', sw: 3.4, noBorder: true},
+  {d: 'M14 34 C14 34 8 44 14 48 C20 44 14 34 14 34 Z', fill: AQUA},
+  {d: 'M88 30 C88 30 82 40 88 44 C94 40 88 30 88 30 Z', fill: AQUA},
+];
+STICKERS.noodles = [
+  {d: 'M56 2 L76 44 M68 0 L86 42', fill: 'none', stroke: '#C98A4B', sw: 5},
+  {d: 'M20 50 C24 40 28 48 32 40 C36 48 40 40 44 48 C48 40 52 48 56 40 C60 48 64 40 68 48 C72 40 76 48 80 50 Z', fill: YEL},
+  {d: 'M10 50 L90 50 C90 72 72 88 50 88 C28 88 10 72 10 50 Z', fill: RED},
+  {circle: [40, 66, 2.6], fill: INK, stroke: 'none', noBorder: true},
+  {circle: [60, 66, 2.6], fill: INK, stroke: 'none', noBorder: true},
+  {d: 'M43 76 C47 72 53 72 57 76', fill: 'none', sw: 2.2, noBorder: true},
+  {d: 'M26 34 C22 26 30 22 26 14 M40 32 C36 24 44 20 40 12', fill: 'none', stroke: W, sw: 3, noBorder: true},
+];
+STICKERS.sachet = [
+  {d: 'M22 12 L78 12 L76 22 L24 22 Z', fill: '#2E2E36'},
+  {d: 'M24 80 L76 80 L78 90 L22 90 Z', fill: '#2E2E36'},
+  {d: 'M24 20 L76 20 L76 82 L24 82 Z', fill: '#1E1E24'},
+  {d: 'M30 60 L42 42 L50 52 L58 38 L70 60 Z', fill: W, stroke: 'none', noBorder: true},
+  {d: 'M54.5 43.5 L58 38 L61.5 43.5 Z', fill: RED, stroke: 'none', noBorder: true},
+  {d: 'M30 65 L70 65 L70 71 L30 71 Z', fill: RED, stroke: 'none', noBorder: true},
+];
+STICKERS.yuck = [
+  {d: 'M14 22 C10 16 18 12 14 6 M86 22 C82 16 90 12 86 6', fill: 'none', stroke: '#A8E06A', sw: 3.4},
+  {circle: [50, 54, 34], fill: '#A8E06A'},
+  {d: 'M32 42 L40 50 M40 42 L32 50 M60 42 L68 50 M68 42 L60 50', fill: 'none', sw: 3.2, noBorder: true},
+  {d: 'M34 68 C42 62 58 62 66 68', fill: 'none', sw: 3, noBorder: true},
+  {d: 'M46 66 L58 66 L58 76 C58 82 46 82 46 76 Z', fill: '#FF7AA8', sw: 2, noBorder: true},
+];
+STICKERS.strawberry = [
+  {d: 'M50 92 C24 80 14 56 22 38 C30 26 70 26 78 38 C86 56 76 80 50 92 Z', fill: RED},
+  {d: 'M28 34 L38 18 L45 30 L50 12 L55 30 L62 18 L72 34 C60 28 40 28 28 34 Z', fill: '#4CC46A'},
+  ...[[38, 46], [52, 44], [64, 50], [32, 60], [46, 60], [60, 64], [40, 74], [54, 78]].map(([x, y]) => ({circle: [x, y, 2.4] as [number, number, number], fill: YEL, stroke: 'none', noBorder: true})),
+];
+STICKERS.sunUp = [
+  {d: 'M94.0 50.0 L76.9 57.7 L76.9 42.3 Z M81.1 81.1 L63.6 74.5 L74.5 63.6 Z M50.0 94.0 L42.3 76.9 L57.7 76.9 Z M18.9 81.1 L25.5 63.6 L36.4 74.5 Z M6.0 50.0 L23.1 42.3 L23.1 57.7 Z M18.9 18.9 L36.4 25.5 L25.5 36.4 Z M50.0 6.0 L57.7 23.1 L42.3 23.1 Z M81.1 18.9 L74.5 36.4 L63.6 25.5 Z', fill: '#FFB627'},
+  {circle: [50, 50, 24], fill: YEL},
+  {circle: [42, 46, 2.6], fill: INK, stroke: 'none', noBorder: true},
+  {circle: [58, 46, 2.6], fill: INK, stroke: 'none', noBorder: true},
+  {d: 'M40 56 C45 63 55 63 60 56', fill: 'none', sw: 2.6, noBorder: true},
+];
+STICKERS.saleTag = [
+  {d: 'M6 50 L34 20 L90 20 L90 80 L34 80 Z', fill: YEL},
+  {circle: [32, 50, 5.5], fill: W},
+  {text: '%', x: 64, y: 65, size: 42, fill: INK},
+];
+
 const render = (s: Shape, i: number, border: boolean, tint?: string) => {
   const el = renderShape(s.tint && tint && !border ? {...s, fill: tint} : s, i, border);
   if (!el || s.k === undefined) return el;

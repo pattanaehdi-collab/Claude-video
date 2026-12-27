@@ -220,5 +220,21 @@ export const Root: React.FC = () => (
       }}
       calculateMetadata={calculateVoiceoverMetadata}
     />
+    {/* Hillside Shilajit Gummies: Style 2 stickers + pictures, Aisyah voice-over take 2 at 1.2x (ElevenLabs) */}
+    <Composition
+      id="HillsideStyle2"
+      component={Main2}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={30}
+      durationInFrames={1600}
+      defaultProps={{
+        ...defaultProps,
+        planId: 'hillside',
+        audioSrc: 'vo/hillside-aisyah-take2-1.2x.mp3',
+        captionsFile: 'vo/hillside-aisyah-take2-1.2x.json',
+      }}
+      calculateMetadata={calculateVoiceoverMetadata}
+    />
   </>
 );

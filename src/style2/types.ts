@@ -82,7 +82,16 @@ export type IconName =
   | 'kneePain'
   | 'heartFlow'
   | 'money'
-  | 'suppBottle';
+  | 'suppBottle'
+  | 'stressHead'
+  | 'fever'
+  | 'weight'
+  | 'noodles'
+  | 'sachet'
+  | 'yuck'
+  | 'strawberry'
+  | 'sunUp'
+  | 'saleTag';
 
 /** Positions are the CENTRE of the element in 1080x1920 pixels. */
 export type S2Item =

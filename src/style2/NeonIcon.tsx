@@ -309,6 +309,15 @@ const PATHS: Record<IconName, string[]> = {
   heartFlow: [],
   money: [],
   suppBottle: [],
+  stressHead: [],
+  fever: [],
+  weight: [],
+  noodles: [],
+  sachet: [],
+  yuck: [],
+  strawberry: [],
+  sunUp: [],
+  saleTag: [],
 };
 
 PATHS.manSoda = PATHS.soda;
@@ -320,6 +329,15 @@ PATHS.kneePain = PATHS.cramp;
 PATHS.heartFlow = PATHS.heart;
 PATHS.money = PATHS.bag;
 PATHS.suppBottle = PATHS.bottle;
+PATHS.stressHead = PATHS.warning;
+PATHS.fever = PATHS.sick;
+PATHS.weight = PATHS.battery;
+PATHS.noodles = PATHS.cup;
+PATHS.sachet = PATHS.gummy;
+PATHS.yuck = PATHS.sick;
+PATHS.strawberry = PATHS.heart;
+PATHS.sunUp = PATHS.sun;
+PATHS.saleTag = PATHS.bag;
 
 export const NeonIcon: React.FC<{
   name: IconName;
