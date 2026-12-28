@@ -26,6 +26,7 @@ import {NHF_D3K2} from './explainer/videos/nhf-d3k2';
 import {GOSMELL} from './explainer/videos/gosmell';
 import {GOSMELL_TAWAS} from './explainer/videos/gosmell-tawas';
 import {CARELEAF_SHILAJIT_V4} from './explainer/videos/careleaf-shilajit-v4';
+import {CARELEAF_SHILAJIT_V5} from './explainer/videos/careleaf-shilajit-v5';
 import type {ExplainerConfig} from './explainer/types';
 import {buildTimeline} from './explainer/timing';
 
@@ -52,6 +53,7 @@ const EXPLAINER_CONFIGS: {id: string; config: ExplainerConfig}[] = [
   {id: 'Explainer-GoSmell', config: GOSMELL},
   {id: 'Explainer-GoSmellTawas', config: GOSMELL_TAWAS},
   {id: 'Explainer-ShilajitV4', config: CARELEAF_SHILAJIT_V4},
+  {id: 'Explainer-ShilajitV5', config: CARELEAF_SHILAJIT_V5},
 ];
 const EXPLAINERS = EXPLAINER_CONFIGS.map((e) => ({...e, component: makeExplainer(e.config)}));
 
