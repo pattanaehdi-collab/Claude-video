@@ -32,6 +32,7 @@ import {CalmHusband, CortisolGauge, DoubleChin, HormoneSeesaw, NutsGreensPlates}
 import {CalciumRoute, D3K2Bottle, D3K2Team, DateNight, OfficeNoSun, StudyBars, Sunbathe, VitDFood, VitDLow, WifeBrag} from './icons-d3k2';
 import {AlumCrystal, CrowdStink, DarkArmpit, DryTimer, HardToFind, PromoBottles as GsPromo, RollOnArmpit, RollOnNo, StinkyArmpit, SweatyMan, OfficeRock, RockArmpit, SettleTick, ShirtMan, SprayZone, SweatBacteria, TeeOn} from './icons-gosmell';
 import {Balloon, BlackSeeds, ClearFocus, EnergyGauge, HamsterPhone, IngredientsHunt, PricyTag, ResinYuck, SaleTimer, SickMan, SleepWake, YummyGummy} from './icons-shilajit4';
+import {AircondSweat, CoupleBored, GrandpaResin, MorningSad, StinkGoat, TestoLow, ThinBeard} from './icons-shilajit5';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1311,6 +1312,11 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'lowt-couple'
+  | 'lowt-morning'
+  | 'lowt-aircond'
+  | 'lowt-beard'
+  | 'grandpa-goat-resin'
   | 'balloon-shilajit'
   | 'hamster-ashwa'
   | 'tired-sick-habba'
@@ -1800,6 +1806,57 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       );
     case 'sale-timer':
       return <Jiggly><div style={{filter: SHADOW}}><SaleTimer size={740} /></div></Jiggly>;
+    case 'lowt-couple':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <CoupleBored size={780} />},
+            {word: 'LOW', frac: 0.1, node: <TestoLow size={740} />},
+          ]}
+        />
+      );
+    case 'lowt-morning':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <MorningSad size={760} />},
+            {word: 'LOW', frac: 0.1, node: <TestoLow size={740} />},
+          ]}
+        />
+      );
+    case 'lowt-aircond':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <AircondSweat size={780} />},
+            {word: 'LOW', frac: 0.1, node: <TestoLow size={740} />},
+          ]}
+        />
+      );
+    case 'lowt-beard':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <ThinBeard size={740} />},
+            {word: 'LOW', frac: 0.1, node: <TestoLow size={740} />},
+          ]}
+        />
+      );
+    case 'grandpa-goat-resin':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <GrandpaResin size={760} />},
+            {word: 'KAMBING', frac: 0.1, node: <StinkGoat size={760} />},
+            {word: 'PAHIT', frac: 0.1, node: <ResinYuck size={740} />},
+          ]}
+        />
+      );
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':
