@@ -78,7 +78,7 @@ const scenes: S2Scene[] = [
   },
   // 11. CTA: "Tapi harga promosi kat beg kuning ni, tak tahu sampai bila tau. So klik sekarang!"
   {
-    startMs: 26133, endMs: 30700, theme: 'amber', video: 'card',
+    startMs: 26133, endMs: 31800, theme: 'amber', video: 'card',
     card: {x: CX, y: 640, w: 560, h: 760}, src: CLIP, srcStartMs: 3000,
     items: [st('bag', 27400, {y: 1130, size: 220, color: YELLOW})],
   },
