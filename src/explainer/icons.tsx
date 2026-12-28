@@ -27,7 +27,9 @@ export const popAt = (frame: number, fps: number, ms: number) =>
 
 /** Time (scene-relative ms) a word is spoken, else a fraction of the spoken span. */
 export const wordAt = (ctx: VisualCtx, word: string, frac: number) => {
-  const w = ctx.words.find((x) => x.text.replace(/[^A-Z0-9]/gi, '').toUpperCase() === word);
+  const [base, nth] = word.split('#');
+  const hits = ctx.words.filter((x) => x.text.replace(/[^A-Z0-9]/gi, '').toUpperCase() === base);
+  const w = hits[(nth ? parseInt(nth, 10) : 1) - 1];
   return w ? w.atMs : ctx.spokenStartMs + (ctx.spokenEndMs - ctx.spokenStartMs) * frac;
 };
 

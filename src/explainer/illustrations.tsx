@@ -33,6 +33,7 @@ import {CalciumRoute, D3K2Bottle, D3K2Team, DateNight, OfficeNoSun, StudyBars, S
 import {AlumCrystal, CrowdStink, DarkArmpit, DryTimer, HardToFind, PromoBottles as GsPromo, RollOnArmpit, RollOnNo, StinkyArmpit, SweatyMan, OfficeRock, RockArmpit, SettleTick, ShirtMan, SprayZone, SweatBacteria, TeeOn} from './icons-gosmell';
 import {Balloon, BlackSeeds, ClearFocus, EnergyGauge, HamsterPhone, IngredientsHunt, PricyTag, ResinYuck, SaleTimer, SickMan, SleepWake, YummyGummy} from './icons-shilajit4';
 import {AircondSweat, CoupleBored, GrandpaResin, MorningSad, StinkGoat, TestoLow, ThinBeard} from './icons-shilajit5';
+import {BrokenInsulin, InsulinLock, MgTile, NoSugar, RelaxHead, Scientist, SleepyCraving, StressVsSugar, StuckScale, TiredPancreas, Walker} from './icons-kortisol';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1312,6 +1313,18 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'kt-scientist'
+  | 'kt-insulin-broken'
+  | 'kt-sugar-scale'
+  | 'kt-sleep-stress'
+  | 'kt-fat-three'
+  | 'kt-pancreas'
+  | 'kt-sleepy-sweet'
+  | 'kt-insulin-lock'
+  | 'kt-stress-sugar'
+  | 'kt-tips'
+  | 'kt-nosleep-mg'
+  | 'kt-calm-cortisol'
   | 'lowt-couple'
   | 'lowt-morning'
   | 'lowt-aircond'
@@ -1854,6 +1867,82 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
             {frac: 0, node: <GrandpaResin size={760} />},
             {word: 'KAMBING', frac: 0.1, node: <StinkGoat size={760} />},
             {word: 'PAHIT', frac: 0.1, node: <ResinYuck size={740} />},
+          ]}
+        />
+      );
+    case 'kt-scientist':
+      return <Jiggly><div style={{filter: SHADOW}}><Scientist size={760} /></div></Jiggly>;
+    case 'kt-insulin-broken':
+      return <Jiggly><div style={{filter: SHADOW}}><BrokenInsulin size={740} /></div></Jiggly>;
+    case 'kt-sugar-scale':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <NoSugar size={740} />},
+            {word: 'BERAT', frac: 0.5, node: <StuckScale size={760} />},
+          ]}
+        />
+      );
+    case 'kt-sleep-stress':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <SleeplessClock size={720} />},
+            {word: 'STRESS', frac: 0.5, node: <StressHead size={720} />},
+          ]}
+        />
+      );
+    case 'kt-fat-three':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <CortisolGauge size={740} level={1} />},
+            {word: 'MACAM#1', frac: 0.4, node: <DoubleChin size={740} />},
+            {word: 'MACAM#2', frac: 0.6, node: <BellyFat size={760} />},
+            {word: 'MACAM#3', frac: 0.8, node: <ThighFat size={760} />},
+          ]}
+        />
+      );
+    case 'kt-pancreas':
+      return <Jiggly><div style={{filter: SHADOW}}><TiredPancreas size={760} /></div></Jiggly>;
+    case 'kt-sleepy-sweet':
+      return <Jiggly><div style={{filter: SHADOW}}><SleepyCraving size={760} /></div></Jiggly>;
+    case 'kt-insulin-lock':
+      return <Jiggly><div style={{filter: SHADOW}}><InsulinLock size={760} /></div></Jiggly>;
+    case 'kt-stress-sugar':
+      return <Jiggly><div style={{filter: SHADOW}}><StressVsSugar size={760} /></div></Jiggly>;
+    case 'kt-tips':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <RelaxHead size={740} />},
+            {word: 'TIDUR', frac: 0.3, node: <CalmSleeper size={720} />},
+            {word: 'JALAN', frac: 0.6, node: <Walker size={740} />},
+            {word: 'BAGI', frac: 0.85, node: <RelaxHead size={740} />},
+          ]}
+        />
+      );
+    case 'kt-nosleep-mg':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <CantSleep size={760} />},
+            {word: 'PERLUKAN', frac: 0.7, node: <MgTile size={740} />},
+          ]}
+        />
+      );
+    case 'kt-calm-cortisol':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <CalmSleeper size={720} />},
+            {word: 'BARULAH', frac: 0.6, node: <CortisolGauge size={740} level={0.12} />},
           ]}
         />
       );
