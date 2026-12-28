@@ -341,7 +341,13 @@ PATHS.coldHand = PATHS.cross;
 PATHS.batteryLow = PATHS.battery;
 PATHS.kneePain = PATHS.cramp;
 PATHS.heartFlow = PATHS.heart;
-PATHS.money = PATHS.bag;
+/** two stacked banknotes with a coin */
+PATHS.money = [
+  'M24 22 L92 22 L92 58 L86 58',
+  'M8 36 L80 36 L80 76 L8 76 Z',
+  'M50 46 C40 44 36 52 44 55 C52 58 50 66 40 64 M44 42 L44 70',
+  'M18 46 L18 46 M70 66 L70 66',
+];
 PATHS.suppBottle = PATHS.bottle;
 PATHS.omegaCap = PATHS.capsule;
 PATHS.hair = PATHS.leaf;
