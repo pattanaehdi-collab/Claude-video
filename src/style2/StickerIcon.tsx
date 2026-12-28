@@ -310,6 +310,97 @@ STICKERS.saleTag = [
   {text: '%', x: 64, y: 65, size: 42, fill: INK},
 ];
 
+const GOLDC = '#FFC23A';
+STICKERS.omegaCap = [
+  {d: 'M18 66 C8 52 24 28 48 22 C72 16 92 32 84 48 C76 64 30 82 18 66 Z', fill: GOLDC},
+  {d: 'M32 44 C40 34 54 30 62 31', fill: 'none', stroke: W, sw: 4, noBorder: true},
+];
+STICKERS.hair = [
+  {d: 'M26 80 C20 62 32 48 24 22 M44 78 C40 58 50 44 44 14 M62 78 C66 58 56 42 62 18 M78 80 C84 62 74 50 80 28', fill: 'none', stroke: INK, sw: 4.5},
+  {d: 'M2 76 C30 64 70 64 98 76 L98 98 L2 98 Z', fill: SKIN},
+  {circle: [26, 84, 5], fill: '#C98A6B', stroke: 'none', noBorder: true},
+  {circle: [44, 82, 5], fill: '#C98A6B', stroke: 'none', noBorder: true},
+  {circle: [62, 82, 5], fill: '#C98A6B', stroke: 'none', noBorder: true},
+  {circle: [78, 84, 5], fill: '#C98A6B', stroke: 'none', noBorder: true},
+];
+STICKERS.mirror = [
+  {d: 'M43 70 L57 70 L59 97 L41 97 Z', fill: '#C98A4B'},
+  {circle: [50, 40, 33], fill: '#C9D3DD'},
+  {circle: [50, 40, 26], fill: SKIN, sw: 2, noBorder: true},
+  {d: 'M26 38 C26 16 74 16 74 38 C66 28 34 28 26 38 Z', fill: INK, stroke: 'none', noBorder: true},
+  {circle: [42, 40, 2.6], fill: INK, stroke: 'none', noBorder: true},
+  {circle: [58, 40, 2.6], fill: INK, stroke: 'none', noBorder: true},
+  {d: 'M41 56 C45 50 55 50 59 56', fill: 'none', sw: 2.6, noBorder: true},
+  {d: 'M63 44 C63 44 59 51 63 53 C67 51 63 44 63 44 Z', fill: AQUA, sw: 1.6, noBorder: true},
+];
+STICKERS.omegaBurst = [
+  {d: 'M8 58 C2 44 16 28 34 26 L40 50 C30 60 14 68 8 58 Z', fill: GOLDC},
+  {d: 'M58 22 C76 16 94 30 88 46 C84 54 72 58 64 54 Z', fill: GOLDC},
+  {d: 'M50 54 C50 54 43 66 50 70 C57 66 50 54 50 54 Z', fill: GOLDC},
+  {d: 'M38 72 C38 72 32 82 38 86 C44 82 38 72 38 72 Z', fill: GOLDC},
+  {d: 'M62 74 C62 74 56 84 62 88 C68 84 62 74 62 74 Z', fill: GOLDC},
+  star(50, 34, 9, W),
+];
+STICKERS.ruler = [
+  {d: 'M30 82 C26 72 34 66 30 56', fill: 'none', stroke: INK, sw: 4.5},
+  {d: 'M4 94 L52 94 L52 84 C38 80 18 80 4 84 Z', fill: SKIN},
+  {d: 'M40 56 L46 56 L46 82 L40 82', fill: 'none', stroke: RED, sw: 3},
+  {d: 'M62 4 L86 4 L86 96 L62 96 Z', fill: YEL},
+  {d: 'M62 14 L72 14 M62 24 L68 24 M62 34 L72 34 M62 44 L68 44 M62 54 L72 54 M62 64 L68 64 M62 74 L72 74 M62 84 L68 84', fill: 'none', sw: 2, noBorder: true},
+];
+STICKERS.drawer = [
+  {d: 'M44 2 L58 2 L58 9 C64 11 67 15 67 20 L67 38 L35 38 L35 20 C35 15 38 11 44 9 Z', fill: BLUE},
+  {d: 'M35 22 L67 22 L67 30 L35 30 Z', fill: W, sw: 2, noBorder: true},
+  {d: 'M14 30 L86 30 L84 46 L16 46 Z', fill: '#A86F3A'},
+  {d: 'M10 44 L90 44 L90 96 L10 96 Z', fill: '#C98A4B'},
+  {d: 'M16 52 L84 52 L84 72 L16 72 Z', fill: '#E0A867', sw: 2, noBorder: true},
+  {d: 'M42 62 L58 62', fill: 'none', sw: 4, noBorder: true},
+  {d: 'M22 6 L30 16 M80 6 L72 16', fill: 'none', stroke: W, sw: 3, noBorder: true},
+];
+STICKERS.snail = [
+  {d: 'M8 76 C6 60 16 56 22 62 L28 76 Z', fill: '#A8E06A'},
+  {d: 'M6 84 C6 76 16 74 26 74 L86 74 C94 74 96 84 88 86 L12 86 C8 86 6 86 6 84 Z', fill: '#A8E06A'},
+  {d: 'M12 60 L8 46 M18 58 L20 44', fill: 'none', sw: 2.6},
+  {circle: [8, 45, 3], fill: INK},
+  {circle: [20, 43, 3], fill: INK},
+  {circle: [58, 52, 26], fill: '#F4B26B'},
+  {d: 'M58 52 C58 46 66 46 66 52 C66 60 50 60 50 52 C50 40 74 40 74 52', fill: 'none', stroke: '#C98A4B', sw: 3, noBorder: true},
+  {d: 'M44 8 L72 8 L72 32 L44 32 Z', fill: W},
+  {d: 'M44 8 L72 8 L72 16 L44 16 Z', fill: RED, noBorder: true},
+];
+STICKERS.study = [
+  {d: 'M18 12 L82 12 L82 94 L18 94 Z', fill: W},
+  {d: 'M38 5 L62 5 L62 18 L38 18 Z', fill: '#C9D3DD'},
+  {d: 'M28 80 L40 80 L40 64 L28 64 Z', fill: BLUE, sw: 2, noBorder: true},
+  {d: 'M44 80 L56 80 L56 52 L44 52 Z', fill: BLUE, sw: 2, noBorder: true},
+  {d: 'M60 80 L72 80 L72 38 L60 38 Z', fill: GREEN, sw: 2, noBorder: true},
+  {d: 'M28 56 L42 44 L54 46 L70 28 M70 28 L63 29 M70 28 L69 35', fill: 'none', stroke: RED, sw: 3, noBorder: true},
+];
+STICKERS.doctor = [
+  {d: 'M8 100 C8 76 20 64 38 64 C56 64 68 76 68 100 Z', fill: W},
+  {d: 'M30 64 L38 78 L46 64', fill: 'none', sw: 2.4, noBorder: true},
+  {d: 'M28 66 C26 80 38 86 44 80 L44 74', fill: 'none', sw: 2.4, noBorder: true},
+  {circle: [44, 72, 3], fill: '#C9D3DD', sw: 2, noBorder: true},
+  {d: 'M18 82 L26 82 M22 78 L22 86', fill: 'none', stroke: RED, sw: 2.6, noBorder: true},
+  {d: 'M30 54 L46 54 L46 66 L30 66 Z', fill: SKIN},
+  {circle: [38, 38, 18], fill: SKIN},
+  {d: 'M20 34 C20 16 56 16 56 34 C50 26 26 26 20 34 Z', fill: INK},
+  {circle: [32, 40, 2.3], fill: INK, stroke: 'none', noBorder: true},
+  {circle: [44, 40, 2.3], fill: INK, stroke: 'none', noBorder: true},
+  {d: 'M33 48 L43 48', fill: 'none', sw: 2.2, noBorder: true},
+  {d: 'M60 76 L72 52 L80 56 L70 82 Z', fill: W},
+  {d: 'M72 52 L72 32 C72 28 77 28 77 32 L77 40 L77 26 C77 22 82 22 82 26 L82 40 L82 28 C82 24 87 24 87 28 L87 42 L87 32 C87 29 92 29 92 32 L92 54 C92 60 87 64 81 64 L77 64 C74 62 72 58 72 52 Z', fill: SKIN},
+];
+STICKERS.fishPlate = [
+  {circle: [50, 58, 36], fill: W},
+  {circle: [50, 58, 26], fill: '#EAF6FF', sw: 1.6, noBorder: true},
+  {d: 'M64 58 L78 46 L78 70 Z', fill: '#FF9A6B', sw: 2.2, noBorder: true},
+  {d: 'M24 58 C32 44 54 44 64 58 C54 72 32 72 24 58 Z', fill: '#FF9A6B', sw: 2.2, noBorder: true},
+  {circle: [33, 56, 2.3], fill: INK, stroke: 'none', noBorder: true},
+  {d: 'M44 50 C46 55 46 61 44 66 M52 50 C54 55 54 61 52 66', fill: 'none', stroke: '#D9704A', sw: 1.6, noBorder: true},
+  {circle: [72, 80, 6.5], fill: YEL, sw: 2, noBorder: true},
+];
+
 const render = (s: Shape, i: number, border: boolean, tint?: string) => {
   const el = renderShape(s.tint && tint && !border ? {...s, fill: tint} : s, i, border);
   if (!el || s.k === undefined) return el;

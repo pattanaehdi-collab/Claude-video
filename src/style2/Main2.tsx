@@ -103,6 +103,7 @@ const Scene: React.FC<{scene: S2Scene; index: number; durationInFrames: number}>
 };
 
 export const Main2: React.FC<MainProps> = ({showSafeZone, captions: raw, audioSrc, planId}) => {
+  const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
   const durationMs = (durationInFrames / fps) * 1000;
   const plan = useMemo(() => resolvePlan2(raw, durationMs, planId), [raw, durationMs, planId]);
@@ -162,7 +163,7 @@ export const Main2: React.FC<MainProps> = ({showSafeZone, captions: raw, audioSr
           {plan.handle}
         </div>
       ) : null}
-      {plan.disclaimer ? (
+      {plan.disclaimer || plan.timedDisclaimers ? (
         <div
           style={{
             position: 'absolute',
@@ -177,7 +178,11 @@ export const Main2: React.FC<MainProps> = ({showSafeZone, captions: raw, audioSr
             color: 'rgba(255,255,255,0.55)',
           }}
         >
-          {plan.disclaimer}
+          {(() => {
+            const ms = (frame / fps) * 1000;
+            const t = plan.timedDisclaimers?.find((d) => ms >= d.startMs && ms < d.endMs);
+            return t ? <span style={{color: 'rgba(255,255,255,0.85)', fontSize: 19}}>{t.text}</span> : plan.disclaimer;
+          })()}
         </div>
       ) : null}
       <Captions2 captions={captions} keywords={plan.keywords} wordsPerPage={plan.wordsPerPage ?? 3} accentAt={accentAt} />

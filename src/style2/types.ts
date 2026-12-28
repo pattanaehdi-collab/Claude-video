@@ -91,7 +91,17 @@ export type IconName =
   | 'yuck'
   | 'strawberry'
   | 'sunUp'
-  | 'saleTag';
+  | 'saleTag'
+  | 'omegaCap'
+  | 'hair'
+  | 'mirror'
+  | 'omegaBurst'
+  | 'ruler'
+  | 'drawer'
+  | 'snail'
+  | 'study'
+  | 'doctor'
+  | 'fishPlate';
 
 /** Positions are the CENTRE of the element in 1080x1920 pixels. */
 export type S2Item =
@@ -143,5 +153,7 @@ export type Style2Plan = {
   handle?: string;
   /** tiny right-aligned disclaimer above the bottom safe line */
   disclaimer?: string;
+  /** disclaimers shown instead of the default one during a time window (e.g. a study note) */
+  timedDisclaimers?: {text: string; startMs: number; endMs: number}[];
   wordFixes?: Record<string, string>;
 };

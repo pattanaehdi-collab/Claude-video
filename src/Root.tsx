@@ -236,5 +236,21 @@ export const Root: React.FC = () => (
       }}
       calculateMetadata={calculateVoiceoverMetadata}
     />
+    {/* VTEAY Omega-3, hair angle: Style 2 stickers, Aisyah voice-over take 1 at 1.2x (ElevenLabs) */}
+    <Composition
+      id="OmegaRambutStyle2"
+      component={Main2}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={30}
+      durationInFrames={1560}
+      defaultProps={{
+        ...defaultProps,
+        planId: 'omegaRambut',
+        audioSrc: 'vo/omega-rambut-aisyah-take1-1.2x.mp3',
+        captionsFile: 'vo/omega-rambut-aisyah-take1-1.2x.json',
+      }}
+      calculateMetadata={calculateVoiceoverMetadata}
+    />
   </>
 );

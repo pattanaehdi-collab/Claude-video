@@ -318,6 +318,16 @@ const PATHS: Record<IconName, string[]> = {
   strawberry: [],
   sunUp: [],
   saleTag: [],
+  omegaCap: [],
+  hair: [],
+  mirror: [],
+  omegaBurst: [],
+  ruler: [],
+  drawer: [],
+  snail: [],
+  study: [],
+  doctor: [],
+  fishPlate: [],
 };
 
 PATHS.manSoda = PATHS.soda;
@@ -329,6 +339,16 @@ PATHS.kneePain = PATHS.cramp;
 PATHS.heartFlow = PATHS.heart;
 PATHS.money = PATHS.bag;
 PATHS.suppBottle = PATHS.bottle;
+PATHS.omegaCap = PATHS.capsule;
+PATHS.hair = PATHS.leaf;
+PATHS.mirror = PATHS.question;
+PATHS.omegaBurst = PATHS.capsule;
+PATHS.ruler = PATHS.arrowDown;
+PATHS.drawer = PATHS.cross;
+PATHS.snail = PATHS.clock;
+PATHS.study = PATHS.flask;
+PATHS.doctor = PATHS.cross;
+PATHS.fishPlate = PATHS.plate;
 PATHS.stressHead = PATHS.warning;
 PATHS.fever = PATHS.sick;
 PATHS.weight = PATHS.battery;
