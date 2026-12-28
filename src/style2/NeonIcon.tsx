@@ -328,6 +328,7 @@ const PATHS: Record<IconName, string[]> = {
   study: [],
   doctor: [],
   fishPlate: [],
+  manOmega: [],
 };
 
 PATHS.manSoda = PATHS.soda;
@@ -349,6 +350,7 @@ PATHS.snail = PATHS.clock;
 PATHS.study = PATHS.flask;
 PATHS.doctor = PATHS.cross;
 PATHS.fishPlate = PATHS.plate;
+PATHS.manOmega = PATHS.capsule;
 PATHS.stressHead = PATHS.warning;
 PATHS.fever = PATHS.sick;
 PATHS.weight = PATHS.battery;

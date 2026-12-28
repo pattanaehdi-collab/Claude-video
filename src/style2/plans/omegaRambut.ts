@@ -21,8 +21,8 @@ const st = (name: string, atMs: number, extra: Partial<S2Item> = {}): S2Item =>
   ({type: 'icon', sticker: true, name, x: CX, y: CY, size: ICON, atMs, ...extra}) as S2Item;
 
 const scenes: S2Scene[] = [
-  // 1. "Korang tahu tak, apa jadi kat rambut kalau makan Omega-3 tiap hari?"  (hair roots + a golden softgel)
-  {startMs: 0, endMs: 3933, theme: 'deepsea', video: 'none', items: [st('hair', 0), st('omegaCap', 1633, {x: 800, y: 440, size: 260})]},
+  // 1. "Korang tahu tak, apa jadi kat rambut kalau makan Omega-3 tiap hari?"  (hair roots, then a man taking a golden softgel at "makan")
+  {startMs: 0, endMs: 3933, theme: 'deepsea', video: 'none', items: [st('hair', 0, {endMs: 2233}), st('manOmega', 2233)]},
   // 2. "Hari pertama? Kosong. Tak nampak apa-apa."
   {startMs: 3933, endMs: 6800, theme: 'blue', video: 'none', items: [st('mirror', 3960)]},
   // 3. "Tapi dalam badan, EPA dengan DHA dah mula buat kerja."

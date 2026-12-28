@@ -401,6 +401,17 @@ STICKERS.fishPlate = [
   {circle: [72, 80, 6.5], fill: YEL, sw: 2, noBorder: true},
 ];
 
+/** the young man bringing a golden Omega-3 softgel to his mouth */
+STICKERS.manOmega = [
+  ...MAN,
+  {d: 'M66 100 C68 88 70 78 72 70 L84 72 C82 82 80 92 78 100 Z', fill: SHIRT},
+  {d: 'M50 50 C48 44 54 40 62 41 C70 42 72 48 68 52 C64 56 52 56 50 50 Z', fill: GOLDC},
+  {d: 'M55 45 C58 43 62 43 65 44', fill: 'none', stroke: W, sw: 1.8, noBorder: true},
+  {d: 'M64 54 C64 49 82 49 82 54 L82 66 C82 72 64 72 64 66 Z', fill: SKIN},
+  {d: 'M64 58 L82 58 M64 62 L82 62', fill: 'none', sw: 1.6, noBorder: true},
+  star(80, 30, 7, '#FFE27A'),
+];
+
 const render = (s: Shape, i: number, border: boolean, tint?: string) => {
   const el = renderShape(s.tint && tint && !border ? {...s, fill: tint} : s, i, border);
   if (!el || s.k === undefined) return el;
