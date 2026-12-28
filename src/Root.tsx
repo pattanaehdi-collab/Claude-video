@@ -252,5 +252,21 @@ export const Root: React.FC = () => (
       }}
       calculateMetadata={calculateVoiceoverMetadata}
     />
+    {/* VTEAY Magnesium softgels, punggung hook: Style 2 stickers, Aisyah voice-over at 1.2x (ElevenLabs) */}
+    <Composition
+      id="MagnesiumPunggungStyle2"
+      component={Main2}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={30}
+      durationInFrames={930}
+      defaultProps={{
+        ...defaultProps,
+        planId: 'magnesiumPunggung',
+        audioSrc: 'vo/mgp-aisyah-1.2x.mp3',
+        captionsFile: 'vo/mgp-aisyah-1.2x.json',
+      }}
+      calculateMetadata={calculateVoiceoverMetadata}
+    />
   </>
 );

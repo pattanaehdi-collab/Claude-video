@@ -412,6 +412,35 @@ STICKERS.manOmega = [
   star(80, 30, 7, '#FFE27A'),
 ];
 
+/** a deflated, slumped sandbag (the "punggung kendur" metaphor, no body shown) */
+STICKERS.sandbag = [
+  {d: 'M14 92 C6 92 6 80 14 72 C20 64 26 58 34 40 L66 40 C74 58 80 64 86 72 C94 80 94 92 86 92 Z', fill: '#C9A06B'},
+  {d: 'M34 40 C38 30 44 26 50 26 C56 26 62 30 66 40', fill: '#B88B55'},
+  {d: 'M38 30 L62 30', fill: 'none', stroke: '#7A5530', sw: 4},
+  {d: 'M24 78 C34 72 44 80 54 74 C64 70 72 78 80 76', fill: 'none', stroke: '#9E7442', sw: 2.4, noBorder: true},
+  {d: 'M30 60 C38 56 46 62 52 58', fill: 'none', stroke: '#9E7442', sw: 2.2, noBorder: true},
+  {d: 'M84 32 C84 32 78 42 84 46 C90 42 84 32 84 32 Z', fill: AQUA, sw: 1.8, noBorder: true},
+  {d: 'M12 40 L20 48 M8 52 L18 54', fill: 'none', stroke: W, sw: 3, noBorder: true},
+];
+/** a man with a big round belly */
+STICKERS.bellyMan = [
+  {d: 'M34 96 L34 84 L46 84 L46 96 Z M54 96 L54 84 L66 84 L66 96 Z', fill: '#3D5A99'},
+  {circle: [50, 62, 28], fill: SHIRT},
+  {d: 'M24 52 C16 58 14 68 18 76 M76 52 C84 58 86 68 82 76', fill: 'none', stroke: SKIN, sw: 7},
+  {circle: [50, 66, 2.6], fill: INK, stroke: 'none', noBorder: true},
+  {circle: [50, 22, 14], fill: SKIN},
+  {d: 'M36 20 C35 6 64 6 64 20 C58 14 42 14 36 20 Z', fill: INK},
+  {circle: [45, 23, 2], fill: INK, stroke: 'none', noBorder: true},
+  {circle: [55, 23, 2], fill: INK, stroke: 'none', noBorder: true},
+  {d: 'M45 30 C48 28 52 28 55 30', fill: 'none', sw: 2, noBorder: true},
+  {d: 'M84 44 L92 40 M86 54 L95 54', fill: 'none', stroke: W, sw: 3, noBorder: true},
+];
+/** a crumpled sheet of paper (wrinkled skin metaphor) */
+STICKERS.crumpled = [
+  {d: 'M14 22 L34 10 L52 18 L72 8 L90 26 L84 46 L94 64 L78 88 L56 82 L36 94 L16 78 L22 58 L8 42 Z', fill: '#F4F1E8'},
+  {d: 'M34 10 L40 34 L22 58 M52 18 L48 40 L72 8 M40 34 L48 40 L62 52 L84 46 M62 52 L56 82 M48 40 L36 62 L36 94 M36 62 L16 78 M62 52 L78 88', fill: 'none', stroke: '#B9B3A3', sw: 1.8, noBorder: true},
+];
+
 const render = (s: Shape, i: number, border: boolean, tint?: string) => {
   const el = renderShape(s.tint && tint && !border ? {...s, fill: tint} : s, i, border);
   if (!el || s.k === undefined) return el;
