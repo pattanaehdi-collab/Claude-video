@@ -37,7 +37,11 @@ const hook = (img: string, startMs: number, botAtMs: number, bottles: [string, s
 
 const scenes: S2Scene[] = [
   // 1. "Punggung leper, kendur macam guni kempis? Ambil kolagen."
-  {startMs: 0, endMs: 3733, theme: 'deepsea', video: 'none', items: hook('mgp-punggung', 0, 2533, [['KOLAGEN', KOLAGEN]])},
+  {startMs: 0, endMs: 3733, theme: 'deepsea', video: 'none', items: [
+      // woman holding panties on "Punggung leper", then the saggy-hip picture on "kendur macam guni kempis"
+      {type: 'image', src: 'hook/mgp-panties.png', x: CX, y: CY, w: IMG_W, h: IMG_H, atMs: 0, endMs: 1000, tilt: -2} as S2Item,
+      ...hook('mgp-punggung', 1000, 2533, [['KOLAGEN', KOLAGEN]]),
+    ]},
   // 2. "Perut buncit macam bola? Ambil zinc."
   {startMs: 3733, endMs: 6133, theme: 'rust', video: 'none', items: hook('mgp-perut', 3733, 5133, [['ZINC', ZINC]])},
   // 3. "Kulit berkedut, kendur macam kertas renyuk? Ambil D3 dengan magnesium."
