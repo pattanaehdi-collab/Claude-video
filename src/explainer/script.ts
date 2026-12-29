@@ -2,7 +2,7 @@ import type {ExplainerConfig} from './types';
 
 /*
  * CURRENT EXPLAINER: Dr. Gut Probiotics Plus ("apa jadi kalau makan probiotik sebulan").
- * Script: owner's transcript rephrased by Claude; halal/KKM removed and line 13 (CTA) written by the owner.
+ * Script: owner's transcript rephrased by Claude; line 2 (bakteria baik/jahat) cut from the take by the owner's request; halal/KKM removed and line 13 (CTA) written by the owner.
  * STYLE 1, voice Sifupat with emotion tags, single take at 1.3x (39.2 s). "C. F. U." merged to CFU.
  * B-roll (owner's): produk.mp4, 720x1280, 8 s; front label clear 0-2.5 s (Dr.Gut Probiotics Plus,
  * 20 Billion CFU per capsule, 4 multi-strain formula, 30 vegetable capsules), open bottle 4-8 s.
@@ -30,12 +30,6 @@ export const EXPLAINER: ExplainerConfig = {
       visual: {type: 'illustration', name: 'dg-month'},
       glow: 'green',
       sfx: 'whoosh',
-    },
-    {
-      text: 'RAMAI TAK SEDAR|DALAM PERUT|KITA ADA|BAKTERIA BAIK|DENGAN BAKTERIA|JAHAT',
-      colors: {BAIK: 'green', JAHAT: 'red'},
-      visual: {type: 'illustration', name: 'dg-bacteria'},
-      glow: 'green',
     },
     {
       text: 'HARI KETIGA|NAFAS MAKIN|FRESH|TAKDE DAH|BAU BUSUK',
