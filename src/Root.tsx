@@ -268,5 +268,21 @@ export const Root: React.FC = () => (
       }}
       calculateMetadata={calculateVoiceoverMetadata}
     />
+    {/* VTEAY Omega-3, common symptoms: Style 2 pictures + neon, Aisyah voice-over at 1.2x (ElevenLabs) */}
+    <Composition
+      id="OmegaSimptomStyle2"
+      component={Main2}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={30}
+      durationInFrames={960}
+      defaultProps={{
+        ...defaultProps,
+        planId: 'omegaSimptom',
+        audioSrc: 'vo/omega-simptom-aisyah-1.2x.mp3',
+        captionsFile: 'vo/omega-simptom-aisyah-1.2x.json',
+      }}
+      calculateMetadata={calculateVoiceoverMetadata}
+    />
   </>
 );
