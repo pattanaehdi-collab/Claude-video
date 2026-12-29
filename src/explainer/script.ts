@@ -1,15 +1,15 @@
 import type {ExplainerConfig} from './types';
 
 /*
- * CURRENT EXPLAINER: NHF Magnesium, third video ("kortisol & insulin").
- * Script: owner's transcript shortened and rephrased by Claude; product lines kept as the owner wrote them.
- * STYLE 1, voice Sifupat with emotion tags, single take at 1.3x (53.8 s). Words from eleven_scribe_v1;
- * "N. H. F." merged to NHF.
- * Flags given to owner: Dr. Sapolsky named (real scientist, implied endorsement), "stress lagi bahaya
- * dari gula", "barulah kortisol turun", 6x absorption and L-Theanine/B6/D3 must be on the label, promo real.
+ * CURRENT EXPLAINER: Dr. Gut Probiotics Plus ("apa jadi kalau makan probiotik sebulan").
+ * Script: owner's transcript rephrased by Claude; halal/KKM removed and line 13 (CTA) written by the owner.
+ * STYLE 1, voice Sifupat with emotion tags, single take at 1.3x (39.2 s). "C. F. U." merged to CFU.
+ * B-roll (owner's): produk.mp4, 720x1280, 8 s; front label clear 0-2.5 s (Dr.Gut Probiotics Plus,
+ * 20 Billion CFU per capsule, 4 multi-strain formula, 30 vegetable capsules), open bottle 4-8 s.
+ * Flags given to owner: day-by-day results timeline and acne are health claims; "takde dah" is absolute;
+ * prebiotic not visible on the front label.
  */
-const CLIP = 'explainer/nhf-magnesium/produk.mp4';
-const KAPSUL = 'explainer/nhf-magnesium/kapsul.mp4';
+const CLIP = 'explainer/drgut/produk.mp4';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -19,127 +19,107 @@ export const EXPLAINER: ExplainerConfig = {
   frameBox: true,
   presenter: true,
 
-  voiceover: 'explainer/nhf-kortisol/voiceover.mp3',
-  captions: 'explainer/nhf-kortisol/captions.json',
+  voiceover: 'explainer/drgut/voiceover.mp3',
+  captions: 'explainer/drgut/captions.json',
 
   scenes: [
     {
-      text: 'DOKTOR SAPOLSKY|HABISKAN TIGA|PULUH TAHUN|KAJI SATU|HORMON',
-      colors: {TIGA: 'orange', PULUH: 'orange', TAHUN: 'orange', HORMON: 'red'},
-      marker: ['HORMON'],
-      visual: {type: 'illustration', name: 'kt-scientist'},
-      glow: 'blue',
+      text: 'APA JADI|KALAU KORANG|MAKAN PROBIOTIK|SEBULAN?',
+      colors: {PROBIOTIK: 'green', 'SEBULAN?': 'red'},
+      marker: ['SEBULAN?'],
+      visual: {type: 'illustration', name: 'dg-month'},
+      glow: 'green',
       sfx: 'whoosh',
     },
     {
-      text: 'KALAU TERLEBIH|DIA BOLEH|ROSAKKAN INSULIN|KORANG',
-      colors: {TERLEBIH: 'red', ROSAKKAN: 'red', INSULIN: 'blue'},
-      marker: ['ROSAKKAN', 'INSULIN'],
-      visual: {type: 'illustration', name: 'kt-insulin-broken'},
-      glow: 'red',
-      sfx: 'impact',
+      text: 'RAMAI TAK SEDAR|DALAM PERUT|KITA ADA|BAKTERIA BAIK|DENGAN BAKTERIA|JAHAT',
+      colors: {BAIK: 'green', JAHAT: 'red'},
+      visual: {type: 'illustration', name: 'dg-bacteria'},
+      glow: 'green',
     },
     {
-      text: 'SEBAB TU|ADA ORANG|DAH CUT|GULA PUN|BERAT BADAN|TETAP TAK TURUN',
-      colors: {GULA: 'blue', TAK: 'red', TURUN: 'red'},
-      visual: {type: 'illustration', name: 'kt-sugar-scale'},
-      glow: 'red',
+      text: 'HARI KETIGA|NAFAS MAKIN|FRESH|TAKDE DAH|BAU BUSUK',
+      colors: {KETIGA: 'orange', FRESH: 'blue', BUSUK: 'red'},
+      marker: ['FRESH'],
+      visual: {type: 'illustration', name: 'dg-day3'},
+      glow: 'blue',
+      sfx: 'click',
     },
     {
-      text: 'HORMON TU|NAMA DIA|KORTISOL',
-      colors: {KORTISOL: 'red'},
-      marker: ['KORTISOL'],
-      visual: {type: 'illustration', name: 'cortisol-up'},
-      visualScale: 1.15,
-      glow: 'red',
-      sfx: 'boing',
-    },
-    {
-      text: 'DIA NAIK BILA|TIDUR TAK CUKUP|STRESS|OTAK SERABUT',
-      colors: {NAIK: 'red', TIDUR: 'blue', STRESS: 'orange', SERABUT: 'orange'},
-      visual: {type: 'illustration', name: 'kt-sleep-stress'},
-      glow: 'orange',
-    },
-    {
-      text: 'SELAGI KORTISOL|TINGGI BADAN|SUKA SIMPAN|LEMAK|JADI MACAM NI|MACAM NI|LEPAS TU|MACAM NI',
-      colors: {KORTISOL: 'red', TINGGI: 'red', LEMAK: 'orange'},
-      marker: ['LEMAK'],
-      visual: {type: 'illustration', name: 'kt-fat-three'},
+      text: 'HARI KELIMA|MUKA MULA|KURANG NAIK|JERAWAT|BINTIK HITAM|PUN KURANG',
+      colors: {KELIMA: 'orange', JERAWAT: 'red', HITAM: 'red'},
+      visual: {type: 'illustration', name: 'dg-day5'},
       glow: 'orange',
       sfx: 'click',
     },
     {
-      text: 'PANKREAS PULAK|TERPAKSA KERJA|KERAS PAM|INSULIN|SAMPAI PENAT',
-      colors: {PANKREAS: 'red', INSULIN: 'blue', PENAT: 'red'},
-      visual: {type: 'illustration', name: 'kt-pancreas'},
-      glow: 'red',
+      text: 'HARI KELIMA|BELAS PERUT|RASA RINGAN|TAKDE DAH|KEMBUNG|PENGHADAMAN PUN|MAKIN SIHAT',
+      colors: {KELIMA: 'orange', BELAS: 'orange', RINGAN: 'green', KEMBUNG: 'red', SIHAT: 'green'},
+      visual: {type: 'illustration', name: 'dg-day15'},
+      glow: 'green',
+      sfx: 'click',
     },
     {
-      text: 'TU PASAL|LEPAS MAKAN JE|MENGANTUK|NAK BENDA MANIS',
-      colors: {MENGANTUK: 'blue', MANIS: 'red'},
-      visual: {type: 'illustration', name: 'kt-sleepy-sweet'},
-      glow: 'blue',
+      text: 'HARI KEDUA|PULUH LIMA|BADAN MULA|RASA BERTENAGA|TAK CEPAT|PENAT TAK LESU',
+      colors: {KEDUA: 'orange', PULUH: 'orange', LIMA: 'orange', BERTENAGA: 'green'},
+      marker: ['BERTENAGA'],
+      visual: {type: 'illustration', name: 'dg-day25'},
+      glow: 'green',
+      sfx: 'click',
     },
     {
-      text: 'KALAU|BERULANG-ULANG|JADILAH INSULIN|RESISTANCE',
-      colors: {INSULIN: 'red', RESISTANCE: 'red'},
-      marker: ['INSULIN', 'RESISTANCE'],
-      visual: {type: 'illustration', name: 'kt-insulin-lock'},
-      glow: 'red',
-      sfx: 'impact',
+      text: 'BILA PERUT OK|BADAN PUN|RASA LAIN',
+      colors: {OK: 'green', LAIN: 'green'},
+      visual: {type: 'illustration', name: 'dg-happy-gut'},
+      glow: 'green',
     },
     {
-      text: 'STRESS NI|RUPANYA LAGI|BAHAYA DARI GULA',
-      colors: {STRESS: 'red', BAHAYA: 'red', GULA: 'blue'},
-      visual: {type: 'illustration', name: 'kt-stress-sugar'},
-      glow: 'red',
+      text: 'TAPI TAKKAN NAK|MINUM YOGURT|DENGAN MAKAN|TEMPE|HARI-HARI KAN?',
+      colors: {YOGURT: 'orange', TEMPE: 'orange', 'HARI-HARI': 'red'},
+      visual: {type: 'illustration', name: 'dg-yogurt'},
+      glow: 'orange',
+      sfx: 'boing',
     },
     {
-      text: 'SO KURANGKAN|STRESS DULU|TIDUR CUKUP|JALAN KAKI|DUA PULUH MINIT|BAGI OTAK REHAT',
-      colors: {KURANGKAN: 'green', TIDUR: 'blue', JALAN: 'green', MINIT: 'green', REHAT: 'green'},
-      visual: {type: 'illustration', name: 'kt-tips'},
+      text: 'NI PROBIOTIK|DOKTOR GUT',
+      colors: {PROBIOTIK: 'green', DOKTOR: 'green', GUT: 'green'},
+      marker: ['DOKTOR', 'GUT'],
+      visual: {type: 'clip', src: CLIP, startFrom: 0.0, fullscreen: true, shiftX: -60},
+      label: 'DR.GUT PROBIOTICS PLUS',
+      sfx: 'ding',
+    },
+    {
+      text: 'SEBIJI ADA|EMPAT STRAIN|PROBIOTIK|DUA PULUH|BILION CFU',
+      colors: {EMPAT: 'orange', DUA: 'orange', PULUH: 'orange', BILION: 'orange', CFU: 'orange'},
+      marker: ['BILION', 'CFU'],
+      visual: {type: 'clip', src: CLIP, startFrom: 0.5, fullscreen: true, shiftX: -60},
+      label: '20 BILLION CFU • 4 STRAIN',
+    },
+    {
+      text: 'SIAP ADA|PREBIOTIK|DENGAN PROBIOTIK|SEKALI',
+      colors: {PREBIOTIK: 'green', PROBIOTIK: 'green'},
+      visual: {type: 'clip', src: CLIP, startFrom: 4.0, fullscreen: true, shiftX: -60},
+      label: 'PREBIOTIK + PROBIOTIK',
+    },
+    {
+      text: 'SEHARI SEBIJI JE|TAK PAYAH|FIKIR BANYAK',
+      colors: {SEHARI: 'orange', SEBIJI: 'orange'},
+      visual: {type: 'clip', src: CLIP, startFrom: 5.8, fullscreen: true, shiftX: -60},
+      label: '1 BIJI SEHARI',
+    },
+    {
+      text: 'BAYANGKAN|LEPAS MAKAN|PERUT TAK|KEMBUNG|SELESA JE|JALAN',
+      colors: {KEMBUNG: 'red', SELESA: 'green'},
+      visual: {type: 'illustration', name: 'dg-comfy'},
       glow: 'green',
       sfx: 'sparkle',
     },
     {
-      text: 'TAPI KALAU|MALAM OTAK|MASIH LIGAT|SUSAH NAK LELAP|BADAN KORANG|PERLUKAN MAGNESIUM|GLYCINATE',
-      colors: {LIGAT: 'red', LELAP: 'blue', MAGNESIUM: 'green', GLYCINATE: 'green'},
-      marker: ['MAGNESIUM'],
-      visual: {type: 'illustration', name: 'kt-nosleep-mg'},
-      glow: 'green',
-    },
-    {
-      text: 'NHF MAGNESIUM NI|PENYERAPAN ENAM|KALI LEBIH TINGGI|DARI MAGNESIUM|BIASA',
-      colors: {NHF: 'green', MAGNESIUM: 'green', ENAM: 'orange', KALI: 'orange'},
-      marker: ['ENAM', 'KALI'],
-      visual: {type: 'clip', src: CLIP, startFrom: 5.5, fullscreen: true, shiftX: -60},
-      label: 'NHF MAGNESIUM',
-      sfx: 'ding',
-    },
-    {
-      text: 'SIAP ADA|L-THEANINE|VITAMIN B6|DAN D3',
-      colors: {'L-THEANINE': 'green', B6: 'orange', D3: 'orange'},
-      visual: {type: 'clip', src: KAPSUL, startFrom: 3.0, fullscreen: true, shiftX: -60},
-      label: 'L-THEANINE • B6 • D3',
-    },
-    {
-      text: 'BADAN RILEKS|TIDUR LENA|BARULAH KORTISOL|TURUN',
-      colors: {RILEKS: 'green', LENA: 'blue', KORTISOL: 'green', TURUN: 'green'},
-      visual: {type: 'illustration', name: 'kt-calm-cortisol'},
-      glow: 'green',
-    },
-    {
-      text: 'SEBIJI SEHARI|DUA JAM|SEBELUM TIDUR|SEBOTOL ENAM|PULUH BIJI|TAHAN DUA BULAN',
-      colors: {SEBIJI: 'orange', DUA: 'orange', ENAM: 'green', PULUH: 'green', BULAN: 'green'},
-      visual: {type: 'clip', src: CLIP, startFrom: 3.0, fullscreen: true, shiftX: -60},
-      label: '1 SEHARI • 60 BIJI • 2 BULAN',
-    },
-    {
-      text: 'HARGA KAT|LINK BAWAH|TENGAH TURUN|PROMO HUJUNG|TAHUN',
-      colors: {TURUN: 'red', PROMO: 'yellow', HUJUNG: 'yellow', TAHUN: 'yellow'},
-      marker: ['PROMO'],
+      text: 'BEG KUNING|ADA KAT BAWAH',
+      colors: {KUNING: 'yellow'},
+      marker: ['BEG', 'KUNING'],
       visual: {type: 'clip', src: CLIP, startFrom: 0.0, fullscreen: true, shiftX: -60},
-      label: 'PROMO HUJUNG TAHUN 👇',
+      label: 'BEG KUNING KAT BAWAH 👇',
       sfx: 'pop',
     },
   ],

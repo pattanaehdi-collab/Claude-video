@@ -34,6 +34,7 @@ import {AlumCrystal, CrowdStink, DarkArmpit, DryTimer, HardToFind, PromoBottles 
 import {Balloon, BlackSeeds, ClearFocus, EnergyGauge, HamsterPhone, IngredientsHunt, PricyTag, ResinYuck, SaleTimer, SickMan, SleepWake, YummyGummy} from './icons-shilajit4';
 import {AircondSweat, CoupleBored, GrandpaResin, MorningSad, StinkGoat, TestoLow, ThinBeard} from './icons-shilajit5';
 import {BrokenInsulin, InsulinLock, MgTile, NoSugar, RelaxHead, Scientist, SleepyCraving, StressVsSugar, StuckScale, TiredPancreas, Walker} from './icons-kortisol';
+import {ComfyWalk, DayTag, FreshBreath, HappyGut, LightBelly, MonthCalendar, YogurtTempe} from './icons-drgut';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1234,6 +1235,16 @@ const GaugeScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   return <div style={{filter: SHADOW}}><EnergyGauge size={720} level={g} /></div>;
 };
 
+const DayScene: React.FC<{day: string; children: React.ReactNode}> = ({day, children}) => (
+  <div style={{position: 'relative', width: 760, height: 760, display: 'flex', alignItems: 'center', justifyContent: 'center', filter: SHADOW}}>
+    {children}
+    <div style={{position: 'absolute', left: -10, top: -6}}><DayTag day={day} size={210} /></div>
+  </div>
+);
+const AcneFadeScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const g = useRamp(ctx, 'KURANG', 0.4, 1400);
+  return <DayScene day="5"><AcneFace size={700} p={1 - 0.85 * g} /></DayScene>;
+};
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1313,6 +1324,15 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'dg-month'
+  | 'dg-bacteria'
+  | 'dg-day3'
+  | 'dg-day5'
+  | 'dg-day15'
+  | 'dg-day25'
+  | 'dg-happy-gut'
+  | 'dg-yogurt'
+  | 'dg-comfy'
   | 'kt-scientist'
   | 'kt-insulin-broken'
   | 'kt-sugar-scale'
@@ -1946,6 +1966,32 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
           ]}
         />
       );
+    case 'dg-month':
+      return <Jiggly><div style={{filter: SHADOW}}><MonthCalendar size={760} /></div></Jiggly>;
+    case 'dg-bacteria':
+      return <Jiggly><GutBacteria size={780} /></Jiggly>;
+    case 'dg-day3':
+      return <DayScene day="3"><FreshBreath size={700} /></DayScene>;
+    case 'dg-day5':
+      return <AcneFadeScene ctx={ctx} />;
+    case 'dg-day15':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <DayScene day="15"><BloatedBelly size={700} /></DayScene>},
+            {word: 'RINGAN', frac: 0.3, node: <DayScene day="15"><LightBelly size={700} /></DayScene>},
+          ]}
+        />
+      );
+    case 'dg-day25':
+      return <DayScene day="25"><EnergyGauge size={700} level={1} /></DayScene>;
+    case 'dg-happy-gut':
+      return <Jiggly><div style={{filter: SHADOW}}><HappyGut size={760} /></div></Jiggly>;
+    case 'dg-yogurt':
+      return <Jiggly><div style={{filter: SHADOW}}><YogurtTempe size={760} /></div></Jiggly>;
+    case 'dg-comfy':
+      return <Jiggly><div style={{filter: SHADOW}}><ComfyWalk size={760} /></div></Jiggly>;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':
