@@ -42,9 +42,8 @@ const TURNS: Turn[][] = [
     {text: 'Anak enam orang patutnya muka macam susu expired. Pelik betul!', fx: 0.27, fy: 0.46, s: 1.6},
   ],
   [
-    {text: 'Bang, kenapa mengintai kakak tiri saya tu? Saya ni abang tak nak tengok ke?!', fx: 0.3, fy: 0.5, s: 1.3},
-    {text: 'Buat apa tengok sayang, tengok kakak tiri sayang lagi bagus, hehe!', fx: 0.32, fy: 0.22, s: 1.3},
-    {text: 'Kurang ajar!', fx: 0.3, fy: 0.5, s: 1.5},
+    // no zoom here (user's call): the whole gym frame stays on screen
+    {text: project.clips[2].line, fx: 0.5, fy: 0.5, s: 1},
   ],
   [
     {text: 'Rajinnya dia workout petang-petang!', fx: 0.5, fy: 0.3, s: 1.12},
@@ -87,7 +86,7 @@ const SpeakerZoom: React.FC<{children: React.ReactNode}> = ({children}) => {
   // within a clip, glide from the last speaker; on a new clip, punch in from wide
   const from = prevShot && prevShot.clip === SHOTS[k].clip ? cam(prevShot) : {tx: 0, ty: 0, s: 1 + (cur.s - 1) * 0.6};
   const p = spring({frame: ((ms - SHOTS[k].at) / 1000) * fps, fps, config: {damping: 15, stiffness: 120}});
-  const drift = 1 + ((ms - SHOTS[k].at) / 1000) * 0.012;
+  const drift = SHOTS[k].s === 1 ? 1 : 1 + ((ms - SHOTS[k].at) / 1000) * 0.012;
   const s = interpolate(p, [0, 1], [from.s, cur.s]) * drift;
   const tx = interpolate(p, [0, 1], [from.tx, cur.tx]) - (WIDTH * (drift - 1)) / 2;
   const ty = interpolate(p, [0, 1], [from.ty, cur.ty]) - (HEIGHT * FACE_Y * (drift - 1));
@@ -193,9 +192,6 @@ export const Lumgenic: React.FC<LumgenicProps> = ({watermark, disclaimer}) => {
   const bBadan = t('badan', 1);
   const bSusu = t('anak', 1);
   const bExpired = t('expired', 1);
-  const bIntai = t('mengintai', 2);
-  const bHehe = t('buat', 2);
-  const bKurang = t('kurang', 2);
   const bWorkout = t('rajinnya', 3);
   const bMakan = t('makan', 3);
   const bTidur = t('tidur', 3);
@@ -258,21 +254,6 @@ export const Lumgenic: React.FC<LumgenicProps> = ({watermark, disclaimer}) => {
       </Pop>
       <Pop from={bSusu - 50} to={clipEnd(1) - 40} x={780} y={300} rotate={6} burst={RED}>
         <MilkCarton stampAt={bExpired - 100} />
-      </Pop>
-
-      {/* 3 · mengintai di gym */}
-      <Pop from={bIntai - 150} to={bHehe - 150} x={640} y={330} rotate={6}>
-        <Emoji size={150}>👀</Emoji>
-      </Pop>
-      <Pop from={bHehe - 100} to={bKurang - 150} x={680} y={330} rotate={-6}>
-        <Emoji size={150}>😏</Emoji>
-      </Pop>
-      <Pop from={bKurang - 120} to={clipEnd(2) - 40} x={400} y={1080} rotate={-4} burst={RED}>
-        <Shake at={bKurang}>
-          <div style={{position: 'relative', width: 470, height: 120}}>
-            <Stamp at={bKurang - 120} text="Kurang ajar!" />
-          </div>
-        </Shake>
       </Pop>
 
       {/* 4 · workout vs makan tidur */}
@@ -370,10 +351,10 @@ export const Lumgenic: React.FC<LumgenicProps> = ({watermark, disclaimer}) => {
         <BagCta />
       </Pop>
 
-      <Captions words={WORDS} />
+      <Captions words={WORDS} look="clean" />
 
       {/* watermark + disclaimer */}
-      <div style={{position: 'absolute', top: 1392, left: 80, right: 170, textAlign: 'center', color: 'rgba(255,255,255,0.8)', fontFamily, fontWeight: 700, fontSize: 28, letterSpacing: 1, textShadow: '0 2px 6px rgba(0,0,0,0.8)'}}>
+      <div style={{position: 'absolute', top: 1318, left: 120, right: 120, textAlign: 'center', color: 'white', fontFamily, fontWeight: 800, fontSize: 19, letterSpacing: 0.5, textTransform: 'uppercase', WebkitTextStroke: '3px black', paintOrder: 'stroke fill', textShadow: '0 1px 4px rgba(0,0,0,0.7)'}}>
         {watermark}
       </div>
       <div style={{position: 'absolute', bottom: 70, width: '100%', textAlign: 'center', fontFamily, fontWeight: 600, fontSize: 22, color: 'white', textShadow: '0 1px 4px rgba(0,0,0,0.9)'}}>
@@ -387,9 +368,6 @@ export const Lumgenic: React.FC<LumgenicProps> = ({watermark, disclaimer}) => {
       <Sfx at={bMalas - 150} name="impact" volume={0.3} />
       <Sfx at={bBadan - 150} name="pop" volume={0.4} />
       <Sfx at={bExpired - 100} name="impact" volume={0.3} />
-      <Sfx at={bIntai - 150} name="pop" volume={0.35} />
-      <Sfx at={bHehe - 100} name="boing" volume={0.25} />
-      <Sfx at={bKurang - 120} name="impact" volume={0.35} />
       <Sfx at={bWorkout - 150} name="pop" volume={0.4} />
       <Sfx at={bMakan - 120} name="boing" volume={0.25} />
       <Sfx at={bRahsia - 150} name="pop" volume={0.4} />

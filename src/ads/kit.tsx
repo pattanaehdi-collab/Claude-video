@@ -278,7 +278,11 @@ export const buildPages = (WORDS: Word[]): Page[] => {
   return pages;
 };
 
-export const CaptionPage: React.FC<{page: Page}> = ({page}) => {
+/** pop: big, bouncy active word. clean: smaller flat white/yellow with a thin outline. */
+export type CaptionLook = 'pop' | 'clean';
+
+export const CaptionPage: React.FC<{page: Page; look?: CaptionLook}> = ({page, look = 'pop'}) => {
+  const clean = look === 'clean';
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const ms = page.startMs + (frame / fps) * 1000;
@@ -287,19 +291,19 @@ export const CaptionPage: React.FC<{page: Page}> = ({page}) => {
     <div
       style={{
         position: 'absolute',
-        top: 1250,
-        left: 80,
-        right: 170,
+        top: clean ? 1256 : 1250,
+        left: clean ? 120 : 80,
+        right: clean ? 120 : 170,
         display: 'flex',
         flexWrap: 'wrap',
         justifyContent: 'center',
-        gap: '0 24px',
+        gap: clean ? '0 14px' : '0 24px',
         fontFamily,
-        fontWeight: 900,
-        fontSize: 58,
+        fontWeight: clean ? 800 : 900,
+        fontSize: clean ? 52 : 58,
         lineHeight: 1.1,
         textTransform: 'uppercase',
-        transform: `scale(${interpolate(enter, [0, 1], [0.8, 1])})`,
+        transform: clean ? undefined : `scale(${interpolate(enter, [0, 1], [0.8, 1])})`,
       }}
     >
       {page.words.map((w, i) => {
@@ -310,14 +314,14 @@ export const CaptionPage: React.FC<{page: Page}> = ({page}) => {
             key={i}
             style={{
               display: 'inline-block',
-              transform: `scale(${active ? 1.1 : 1}) rotate(${active ? -2 : 0}deg)`,
+              transform: clean ? undefined : `scale(${active ? 1.1 : 1}) rotate(${active ? -2 : 0}deg)`,
               color: active ? YELLOW : 'white',
-              WebkitTextStroke: '9px black',
+              WebkitTextStroke: clean ? '6px black' : '9px black',
               paintOrder: 'stroke fill',
-              textShadow: '0 4px 10px rgba(0,0,0,0.6)',
+              textShadow: clean ? '0 0 10px rgba(0,0,0,0.55), 0 2px 3px rgba(0,0,0,0.6)' : '0 4px 10px rgba(0,0,0,0.6)',
             }}
           >
-            {w.text.replace(/[.,!]$/, '')}
+            {w.text.replace(clean ? /[.,!?]+$/ : /[.,!]$/, '')}
           </span>
         );
       })}
@@ -325,7 +329,7 @@ export const CaptionPage: React.FC<{page: Page}> = ({page}) => {
   );
 };
 
-export const Captions: React.FC<{words: Word[]}> = ({words}) => {
+export const Captions: React.FC<{words: Word[]; look?: CaptionLook}> = ({words, look}) => {
   const {fps} = useVideoConfig();
   const PAGES = React.useMemo(() => buildPages(words), [words]);
   const f = (ms: number) => Math.round((ms / 1000) * fps);
@@ -336,7 +340,7 @@ export const Captions: React.FC<{words: Word[]}> = ({words}) => {
         const end = next && next.startMs - p.endMs < 700 ? next.startMs : p.endMs + 300;
         return (
           <Sequence key={i} from={f(p.startMs)} durationInFrames={Math.max(1, f(end) - f(p.startMs))} layout="none">
-            <CaptionPage page={p} />
+            <CaptionPage page={p} look={look} />
           </Sequence>
         );
       })}
