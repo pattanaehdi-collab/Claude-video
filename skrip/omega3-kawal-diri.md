@@ -1,7 +1,7 @@
 # Skrip: VTEAY Omega-3, angle kawal diri (ditulis semula, maksud asal dikekalkan, CTA dari skrip Omega-3 rambut)
 
-1. Ni suplemen untuk kawal diri. Macam scroll TikTok sampai pukul 3 pagi, tengah diet tapi tangan tetap capai kerepek, tak sengaja checkout barang online, atau cepat sangat naik angin. Semua ni sebab susah nak kawal impulse.
-2. Kita cuba ni sebab dia bantu kawal impulse dan stabilkan emosi.
+1. Kalau korang suka tengok hamster, ni sebab dia. Susah nak kawal diri dari kehendak yang tak sepatutnya, sampai ketagih, susah fikir dengan waras, rasa nak buat benda luar kawalan.
+2. Sebab tu kita cuba Omega-3 ni, sebab dia bantu kawal impulse dan stabilkan emosi.
 3. Minyak ikan Omega-3 ni kaya dengan EPA dan DHA, jadi dia bantu jaga neuron dan sel otak korang.
 4. Bantu macam mana? Dia bantu komunikasi antara neuron jadi lebih lancar.
 5. Jadi korang lebih senang fikir dengan rasional, kawal emosi dan tahan impulse.
@@ -24,3 +24,4 @@
 ## Pilihan lain ayat 1
 - A. Pernah tak janji nak tidur awal, tapi scroll TikTok sampai pukul 3 pagi? Atau tengah diet, tapi tangan tetap capai kerepek? Tu tanda susah kawal diri.
 - B. Tak sengaja checkout barang online, cepat naik angin, susah nak berhenti main phone. Semua ni pasal kawal diri.
+- Hook "hamster": slang laman lucah, bayangan seksual, risiko flag TikTok.
