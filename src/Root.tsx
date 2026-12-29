@@ -8,6 +8,7 @@ import {StillScene} from './scenes/StillScene';
 import {scene01} from './scenes/scene01';
 import {Biotin, BIOTIN_DURATION_MS} from './biotin/Biotin';
 import {Lumgenic, LUMGENIC_DURATION_MS} from './lumgenic/Lumgenic';
+import {Nenek, NENEK_DURATION_MS} from './nenek/Nenek';
 
 const fetchJson = async <T,>(file: string): Promise<T | null> => {
   try {
@@ -20,6 +21,18 @@ const fetchJson = async <T,>(file: string): Promise<T | null> => {
 
 export const Root: React.FC = () => (
   <>
+  <Composition
+    id="Nenek"
+    component={Nenek}
+    width={WIDTH}
+    height={HEIGHT}
+    fps={30}
+    durationInFrames={Math.ceil((NENEK_DURATION_MS / 1000) * 30)}
+    defaultProps={{
+      watermark: '@sifupat',
+      disclaimer: 'Disclaimer ⚠️ dramatized for creative purpose. Individual result may vary.',
+    }}
+  />
   <Composition
     id="Lumgenic"
     component={Lumgenic}

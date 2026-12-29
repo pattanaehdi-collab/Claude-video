@@ -2,7 +2,8 @@
 
 Usage: python3 scripts/cut_and_speed.py public/biotin
 
-Reads  <dir>/project.json   clips in order, each with the script line, plus speed
+Reads  <dir>/project.json   clips in order, each with the script line (and optional "keep":
+                            [[start, end], ...] seconds to keep, when the loudness map fails), plus speed
        <dir>/words.json     whisper word timings per clip (scripts/transcribe_clips.mjs)
 Writes <dir>/edited.mp4     1080x1920 30fps, silences cut, sped up
        <dir>/edit.json      script words with timings in the edited video, and clip ranges
@@ -136,7 +137,8 @@ for idx, clip in enumerate(project['clips']):
     name = os.path.basename(clip['file'])
     words = words_by_clip[name]
     voiced, dur = energy(path)
-    segs = segments_for(words, voiced, dur)
+    # a clip can pin its kept ranges (s) when the loudness map fails, e.g. constant road noise
+    segs = clip.get("keep") or segments_for(words, voiced, dur)
     aligned = align(clip['line'], words, segs[-1][1] * 1000 - TAIL * 1000)
     start_of_clip = cursor
 

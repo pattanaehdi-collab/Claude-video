@@ -1,0 +1,13 @@
+{
+  "speed": 1.3,
+  "clips": [
+    {"file": "raw/c1.mp4", "keep": [[0.45, 9.75]], "line": "Rina, malam esok abang ada dinner company. Ingat nak ajak sayang pergi. Wah, lama tak pergi dinner tempat mewah! Bersiap cantik-cantik tau, lepas habis kita pergi terus. Ok abang!"},
+    {"file": "raw/c2.mp4", "line": "Cepatlah bersiap, kita dah lambat ni! Jomlah, saya dah siap ni. Aik. Muka tak nak mekap ke?! Dah mekap lah. Jomlah pergi."},
+    {"file": "raw/c3.mp4", "line": "Wah, cantiknya dining hall ni."},
+    {"file": "raw/c4.mp4", "line": "Bro, ni sapa? Nenek kau ke? Kenapa tak ajak bini kau datang? Woi, aku bini dia lah! Aku tampar kang! Sorry, ingatkan nenek tadi."},
+    {"file": "raw/c5.mp4", "line": "Weh, semalam ada orang panggil aku nenek kat dinner company suami aku. Aku ni tua sangat ke? Ya, nampak macam nenek!"},
+    {"file": "raw/c6.mp4", "line": "Dalam ni ada toner pad dua belas keping, saiz travel pack. Selepas cuci muka, sapu toner pad ni kat seluruh muka. Guna setiap hari. InsyaAllah dia bantu tegangkan muka!"},
+    {"file": "raw/c7.mp4", "line": "Boleh baca sendiri review kat sini. Satu ni bawah sepuluh, baik beli tiga lagi jimat. Kalau takut muka kendur, boleh cuba produk ni. Beg kuning ada kat bawah."}
+  ],
+  "broll": "raw/broll.mp4"
+}
