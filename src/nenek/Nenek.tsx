@@ -1,7 +1,7 @@
 // Retinol Peptide Lifting Pad skit ("nenek"): 7 AI clips (silences cut, 1.3x), zoom on the
 // speaker in scenes 1, 2 and 4, toner pad b-roll, clean captions, watermark, disclaimer.
 import React from 'react';
-import {AbsoluteFill, OffthreadVideo, Sequence, interpolate, spring, staticFile, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useVideoConfig} from 'remotion';
 import {Captions, Word, useMs} from '../ads/kit';
 import {fontFamily} from '../fonts';
 import {HEIGHT, WIDTH} from '../safe-zone';
@@ -93,6 +93,31 @@ const SpeakerZoom: React.FC<{children: React.ReactNode}> = ({children}) => {
   );
 };
 
+/* ---------- review screenshots ---------- */
+
+// Two real customer reviews (from the user), stacked, while she says "boleh baca sendiri review kat sini".
+const REVIEWS = [
+  {src: 'nenek/img/review1.jpg', w: 604, h: 509},
+  {src: 'nenek/img/review2.jpg', w: 753, h: 505},
+];
+const Reviews: React.FC<{len: number}> = ({len}) => {
+  const {fps} = useVideoConfig();
+  const ms = useMs();
+  return (
+    <AbsoluteFill style={{alignItems: 'center', paddingTop: 90, gap: 26, flexDirection: 'column', backgroundColor: 'rgba(0,0,0,0.35)'}}>
+      {REVIEWS.map((r, i) => {
+        const frame = Math.round((ms / 1000) * fps); // frame inside the Sequence
+        const p = spring({frame: frame - i * 6, fps, config: {damping: 14, stiffness: 140}});
+        const out = interpolate(frame, [len - 6, len], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+        const width = 700;
+        return (
+          <Img key={r.src} src={staticFile(r.src)} style={{width, height: (width * r.h) / r.w, borderRadius: 24, boxShadow: '0 12px 40px rgba(0,0,0,0.6)', opacity: Math.min(p, out), transform: `scale(${interpolate(p, [0, 1], [0.85, 1])})`}} />
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
 /* ---------- the edit ---------- */
 
 export const Nenek: React.FC<NenekProps> = ({watermark, disclaimer}) => {
@@ -100,6 +125,8 @@ export const Nenek: React.FC<NenekProps> = ({watermark, disclaimer}) => {
   const f = (ms: number) => Math.round((ms / 1000) * fps);
   const brollIn = t('selepas', 5) - 60;
   const brollOut = t('insyaallah', 5) - 120;
+  const reviewIn = t('boleh', 6) - 60;
+  const reviewOut = t('kalau', 6) - 100;
 
   return (
     <AbsoluteFill style={{backgroundColor: 'black'}}>
@@ -110,6 +137,11 @@ export const Nenek: React.FC<NenekProps> = ({watermark, disclaimer}) => {
       {/* b-roll: wiping the toner pad on her face, over "selepas cuci muka ... guna setiap hari" */}
       <Sequence from={f(brollIn)} durationInFrames={f(brollOut) - f(brollIn)}>
         <OffthreadVideo src={staticFile('nenek/raw/broll.mp4')} muted playbackRate={1.3}  style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+      </Sequence>
+
+      {/* customer reviews over "boleh baca sendiri review kat sini", kept up through the price line */}
+      <Sequence from={f(reviewIn)} durationInFrames={f(reviewOut) - f(reviewIn)}>
+        <Reviews len={f(reviewOut) - f(reviewIn)} />
       </Sequence>
 
       <Captions words={WORDS} look="clean" />
