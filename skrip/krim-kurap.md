@@ -1,4 +1,6 @@
-# Skrip: krim kurap/gatal (label Jepun), ditulis semula sikit, maksud asal dikekalkan
+# Skrip: Gentle Care Japanese balm (label Jepun)
+
+## Versi A: skrip asal ditulis semula sikit, maksud asal dikekalkan
 
 1. Makin digaru, makin sedap kan?
 2. Siapa kat sini ada kurap kat celah-celah ni, atau kat badan ada ekzema, gatal-gatal, kudis dan kurap?
@@ -10,6 +12,22 @@
 8. So siapa ada tompok macam ni, jangan biar. Guna krim ni.
 9. Harga dia tak mahal, murah je. Simpan satu kat rumah, satu family boleh guna.
 10. Link kat bawah ni.
+
+## Versi B: disesuaikan dengan listing (ekzema, gatal, kulit merengsa; tiada kurap/kudis)
+1. Makin digaru, makin sedap kan?
+2. Siapa kat sini kulit selalu gatal, merah, merengsa, atau ada ekzema kat celah-celah ni?
+3. Sebenarnya makin korang garu, bukan makin hilang tau. Makin merah, makin melarat.
+4. Korang boleh cuba krim ni. Dibangunkan di Jepun, guna herba terpilih.
+5. Jangan biar ruam merah ni, nanti makin luas.
+6. Sehari dua kali, sapu kat bahagian yang gatal, gosok-gosok sikit, biar dia kering.
+7. Bau herba dia wangi, rasa sejuk-sejuk kat kulit.
+8. So siapa ada masalah kulit gatal macam ni, jangan biar. Cuba krim ni.
+9. Harga murah je. Senang simpan satu kat rumah.
+10. Link kat bawah ni.
+
+## Listing (skrip/krim-gentle-care-listing.png)
+"Gentle Care Japanese Muscle Relief Balm Krim Urut Sakit Otot Japan Untuk Lelah Badan & Sakit Sendi Sesuai untuk Eczema & Irritation".
+Kotak: herbal antibacterial cream (Jepun), Developed in Japan, Selected herbs, Gentle comfortable, 20 g, kegunaan luar. Harga dari RM3 (asal RM20), 4.6 bintang, 38.3K terjual, komisen RM1.70 hingga RM2.00.
 
 B-roll: public/broll/krim-product.mp4 (tiub putih, label Jepun, krim kuning).
 
