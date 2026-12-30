@@ -1,4 +1,4 @@
-// JASEU Hair Relaxing skit (curly-haired monster): 7 AI clips (silences cut, 1.3x), no zoom,
+// JASEU Hair Relaxing skit (talking hairbrush, curly bee monster): 7 AI clips (silences cut, 1.3x), no zoom,
 // a real customer review over the review line, clean captions, watermark, disclaimer.
 import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useVideoConfig} from 'remotion';
