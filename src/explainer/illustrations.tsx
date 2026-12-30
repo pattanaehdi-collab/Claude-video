@@ -1247,12 +1247,22 @@ const AcneFadeScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   return <DayScene day="5"><AcneFace size={700} p={1 - 0.85 * g} /></DayScene>;
 };
 /** Photoreal picture with a slow push-in, filling the frame box. */
-const PhotoScene: React.FC<{src: string}> = ({src}) => {
+const PhotoScene: React.FC<{src: string; sag?: boolean}> = ({src, sag}) => {
   const {frame} = useT();
   const z = 1 + Math.min(frame, 150) * 0.0009;
+  const a = Math.min(1, frame / 12);
   return (
-    <div style={{width: 700, height: 700, borderRadius: 22, overflow: 'hidden', border: `8px solid ${INK}`, filter: SHADOW}}>
+    <div style={{position: 'relative', width: 700, height: 700, borderRadius: 22, overflow: 'hidden', border: `8px solid ${INK}`, filter: SHADOW}}>
       <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${z})`}} />
+      {sag ? (
+        <svg width={700} height={700} viewBox="0 0 1024 1024" style={{position: 'absolute', left: 0, top: 0}}>
+          <path d="M540 150 Q700 210 700 300 Q690 340 640 360" stroke="#7A2E4A" strokeWidth={9} strokeDasharray="22 16" fill="none" strokeLinecap="round" opacity={a} />
+          <g transform={`translate(0 ${(1 - a) * -40})`} opacity={a}>
+            <path d="M760 250 Q820 330 790 450" stroke="#E5362F" strokeWidth={22} fill="none" strokeLinecap="round" />
+            <path d="M745 410 L790 470 L835 415" stroke="#E5362F" strokeWidth={22} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        </svg>
+      ) : null}
     </div>
   );
 };
@@ -2015,7 +2025,7 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
           ctx={ctx}
           items={[
             {frac: 0, node: <PhotoScene src="explainer/pentavite-kendur/simptom1a.jpg" />},
-            {word: 'BUAH', frac: 0.3, node: <PhotoScene src="explainer/pentavite-kendur/simptom1b.jpg" />},
+            {word: 'BUAH', frac: 0.3, node: <PhotoScene src="explainer/pentavite-kendur/simptom1b.jpg" sag />},
           ]}
         />
       );
