@@ -29,6 +29,7 @@ import {CARELEAF_SHILAJIT_V4} from './explainer/videos/careleaf-shilajit-v4';
 import {CARELEAF_SHILAJIT_V5} from './explainer/videos/careleaf-shilajit-v5';
 import {NHF_KORTISOL} from './explainer/videos/nhf-kortisol';
 import {DRGUT_PROBIOTIK} from './explainer/videos/drgut';
+import {PENTAVITE_KENDUR} from './explainer/videos/pentavite-kendur';
 import type {ExplainerConfig} from './explainer/types';
 import {buildTimeline} from './explainer/timing';
 
@@ -58,6 +59,7 @@ const EXPLAINER_CONFIGS: {id: string; config: ExplainerConfig}[] = [
   {id: 'Explainer-ShilajitV5', config: CARELEAF_SHILAJIT_V5},
   {id: 'Explainer-NHFKortisol', config: NHF_KORTISOL},
   {id: 'Explainer-DrGut', config: DRGUT_PROBIOTIK},
+  {id: 'Explainer-PentaviteKendur', config: PENTAVITE_KENDUR},
 ];
 const EXPLAINERS = EXPLAINER_CONFIGS.map((e) => ({...e, component: makeExplainer(e.config)}));
 
