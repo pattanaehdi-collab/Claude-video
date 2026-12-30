@@ -1,15 +1,16 @@
 import type {ExplainerConfig} from './types';
 
 /*
- * CURRENT EXPLAINER: Dr. Gut Probiotics Plus ("apa jadi kalau makan probiotik sebulan").
- * Script: owner's transcript rephrased by Claude; line 2 (bakteria baik/jahat) cut from the take by the owner's request; halal/KKM removed and line 13 (CTA) written by the owner.
- * STYLE 1, voice Sifupat with emotion tags, single take at 1.3x (39.2 s). "C. F. U." merged to CFU.
- * B-roll (owner's): produk.mp4, 720x1280, 8 s; front label clear 0-2.5 s (Dr.Gut Probiotics Plus,
- * 20 Billion CFU per capsule, 4 multi-strain formula, 30 vegetable capsules), open bottle 4-8 s.
- * Flags given to owner: day-by-day results timeline and acne are health claims; "takde dah" is absolute;
- * prebiotic not visible on the front label.
+ * CURRENT EXPLAINER: Pentavite Collagen ("simptom kendur -> korang perlukan kolagen").
+ * Line 1 is the owner's own hook (from the Style 2 VTEAY script, skrip/magnesium-vteay-wanita.md);
+ * rest written by Claude, line 2 narrowed to fine lines by the owner. Product facts from the earlier
+ * Pentavite video (900mg fish collagen peptide, blood orange, delima, rasberi, chewable, 1 a day).
+ * STYLE 1, voice Sifupat with emotion tags, single take at 1.3x (38.4 s).
+ * Symptom pictures: photoreal images (gpt-image-2.5-sunburst), modest, no nudity.
+ * Flags given to owner: line 1 (buah dada lepas buka bra) sexual/aurat risk and an unsupported
+ * firming claim; hair loss and knee lines are health claims; promo must be real.
  */
-const CLIP = 'explainer/drgut/produk.mp4';
+const CLIP = 'explainer/pentavite/produk.mp4';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -19,100 +20,92 @@ export const EXPLAINER: ExplainerConfig = {
   frameBox: true,
   presenter: true,
 
-  voiceover: 'explainer/drgut/voiceover.mp3',
-  captions: 'explainer/drgut/captions.json',
+  voiceover: 'explainer/pentavite-kendur/voiceover.mp3',
+  captions: 'explainer/pentavite-kendur/captions.json',
 
   scenes: [
     {
-      text: 'APA JADI|KALAU KORANG|MAKAN PROBIOTIK|SEBULAN?',
-      colors: {PROBIOTIK: 'green', 'SEBULAN?': 'red'},
-      marker: ['SEBULAN?'],
-      visual: {type: 'illustration', name: 'dg-month'},
-      glow: 'green',
+      text: 'KALAU LEPAS|BUKA BRA|BUAH DADA KORANG|KENDUR SAMPAI|NAK JATUH|KORANG PERLUKAN|KOLAGEN',
+      colors: {KENDUR: 'red', JATUH: 'red', KOLAGEN: 'orange'},
+      marker: ['KOLAGEN'],
+      visual: {type: 'illustration', name: 'pk-s1'},
+      visualScale: 1.28,
+      glow: 'red',
       sfx: 'whoosh',
     },
     {
-      text: 'HARI KETIGA|NAFAS MAKIN|FRESH|TAKDE DAH|BAU BUSUK',
-      colors: {KETIGA: 'orange', FRESH: 'blue', BUSUK: 'red'},
-      marker: ['FRESH'],
-      visual: {type: 'illustration', name: 'dg-day3'},
-      glow: 'blue',
+      text: 'KALAU TENGOK|CERMIN|GARIS HALUS|MAKIN BANYAK|KORANG PERLUKAN|KOLAGEN',
+      colors: {GARIS: 'red', HALUS: 'red', KOLAGEN: 'orange'},
+      marker: ['KOLAGEN'],
+      visual: {type: 'illustration', name: 'pk-s2'},
+      visualScale: 1.28,
+      glow: 'red',
       sfx: 'click',
     },
     {
-      text: 'HARI KELIMA|MUKA MULA|KURANG NAIK|JERAWAT|BINTIK HITAM|PUN KURANG',
-      colors: {KELIMA: 'orange', JERAWAT: 'red', HITAM: 'red'},
-      visual: {type: 'illustration', name: 'dg-day5'},
+      text: 'KALAU SIKAT|RAMBUT|RAMBUT GUGUR|PENUH KAT LANTAI|KORANG PERLUKAN|KOLAGEN',
+      colors: {GUGUR: 'red', LANTAI: 'red', KOLAGEN: 'orange'},
+      marker: ['KOLAGEN'],
+      visual: {type: 'illustration', name: 'pk-s3'},
+      visualScale: 1.28,
+      glow: 'red',
+      sfx: 'click',
+    },
+    {
+      text: 'KALAU NAK|BANGUN SOLAT|LUTUT BUNYI|KRAT KRUP|KORANG PERLUKAN|KOLAGEN',
+      colors: {LUTUT: 'red', KRAT: 'red', KRUP: 'red', KOLAGEN: 'orange'},
+      marker: ['KOLAGEN'],
+      visual: {type: 'illustration', name: 'pk-s4'},
+      visualScale: 1.28,
+      glow: 'red',
+      sfx: 'impact',
+    },
+    {
+      text: 'SEBAB LEPAS|UMUR DUA|PULUH LIMA|KOLAGEN DALAM|BADAN MAKIN|LAMA MAKIN|KURANG',
+      colors: {DUA: 'orange', PULUH: 'orange', LIMA: 'orange', KOLAGEN: 'orange', KURANG: 'red'},
+      marker: ['KURANG'],
+      visual: {type: 'illustration', name: 'pk-collagen-drop'},
       glow: 'orange',
-      sfx: 'click',
     },
     {
-      text: 'HARI KELIMA|BELAS PERUT|RASA RINGAN|TAKDE DAH|KEMBUNG|PENGHADAMAN PUN|MAKIN SIHAT',
-      colors: {KELIMA: 'orange', BELAS: 'orange', RINGAN: 'green', KEMBUNG: 'red', SIHAT: 'green'},
-      visual: {type: 'illustration', name: 'dg-day15'},
-      glow: 'green',
-      sfx: 'click',
-    },
-    {
-      text: 'HARI KEDUA|PULUH LIMA|BADAN MULA|RASA BERTENAGA|TAK CEPAT|PENAT TAK LESU',
-      colors: {KEDUA: 'orange', PULUH: 'orange', LIMA: 'orange', BERTENAGA: 'green'},
-      marker: ['BERTENAGA'],
-      visual: {type: 'illustration', name: 'dg-day25'},
-      glow: 'green',
-      sfx: 'click',
-    },
-    {
-      text: 'BILA PERUT OK|BADAN PUN|RASA LAIN',
-      colors: {OK: 'green', LAIN: 'green'},
-      visual: {type: 'illustration', name: 'dg-happy-gut'},
-      glow: 'green',
-    },
-    {
-      text: 'TAPI TAKKAN NAK|MINUM YOGURT|DENGAN MAKAN|TEMPE|HARI-HARI KAN?',
-      colors: {YOGURT: 'orange', TEMPE: 'orange', 'HARI-HARI': 'red'},
-      visual: {type: 'illustration', name: 'dg-yogurt'},
+      text: 'TAPI TAKKAN NAK|MAKAN SUP|TULANG DENGAN|KULIT IKAN|HARI-HARI KAN?',
+      colors: {SUP: 'orange', TULANG: 'orange', KULIT: 'orange', IKAN: 'orange', 'HARI-HARI': 'red'},
+      visual: {type: 'illustration', name: 'pk-soup-fish'},
       glow: 'orange',
       sfx: 'boing',
     },
     {
-      text: 'NI PROBIOTIK|DOKTOR GUT',
-      colors: {PROBIOTIK: 'green', DOKTOR: 'green', GUT: 'green'},
-      marker: ['DOKTOR', 'GUT'],
-      visual: {type: 'clip', src: CLIP, startFrom: 0.0, fullscreen: true, shiftX: -60},
-      label: 'DR.GUT PROBIOTICS PLUS',
+      text: 'CARA SENANG|PENTAVITE COLLAGEN',
+      colors: {PENTAVITE: 'orange', COLLAGEN: 'orange'},
+      marker: ['PENTAVITE', 'COLLAGEN'],
+      visual: {type: 'clip', src: CLIP, startFrom: 13.0, fullscreen: true, shiftX: -60},
+      label: 'PENTAVITE COLLAGEN',
       sfx: 'ding',
     },
     {
-      text: 'SEBIJI ADA|EMPAT STRAIN|PROBIOTIK|DUA PULUH|BILION CFU',
-      colors: {EMPAT: 'orange', DUA: 'orange', PULUH: 'orange', BILION: 'orange', CFU: 'orange'},
-      marker: ['BILION', 'CFU'],
-      visual: {type: 'clip', src: CLIP, startFrom: 0.5, fullscreen: true, shiftX: -60},
-      label: '20 BILLION CFU • 4 STRAIN',
+      text: 'SEBIJI ADA|SEMBILAN RATUS|MILIGRAM FISH|COLLAGEN PEPTIDE|SIAP ADA|BLOOD ORANGE|DELIMA DENGAN|RASBERI',
+      colors: {SEMBILAN: 'orange', RATUS: 'orange', MILIGRAM: 'orange', BLOOD: 'red', ORANGE: 'red', DELIMA: 'red', RASBERI: 'red'},
+      marker: ['SEMBILAN', 'RATUS'],
+      visual: {type: 'clip', src: CLIP, startFrom: 14.5, fullscreen: true, shiftX: -60},
+      label: '900MG FISH COLLAGEN PEPTIDE',
     },
     {
-      text: 'SIAP ADA|PREBIOTIK|DENGAN PROBIOTIK|SEKALI',
-      colors: {PREBIOTIK: 'green', PROBIOTIK: 'green'},
-      visual: {type: 'clip', src: CLIP, startFrom: 4.0, fullscreen: true, shiftX: -60},
-      label: 'PREBIOTIK + PROBIOTIK',
+      text: 'KUNYAH JE|RASA MASAM|MANIS TAK|PAHIT LANGSUNG',
+      colors: {MASAM: 'green', MANIS: 'green', PAHIT: 'red'},
+      visual: {type: 'clip', src: CLIP, startFrom: 6.4, fullscreen: true, shiftX: -60},
+      label: 'KUNYAH • MASAM MANIS',
     },
     {
-      text: 'SEHARI SEBIJI JE|TAK PAYAH|FIKIR BANYAK',
-      colors: {SEHARI: 'orange', SEBIJI: 'orange'},
-      visual: {type: 'clip', src: CLIP, startFrom: 5.8, fullscreen: true, shiftX: -60},
-      label: '1 BIJI SEHARI',
+      text: 'SEHARI SEBIJI|LEPAS MAKAN|SEBOTOL CUKUP|SEBULAN',
+      colors: {SEHARI: 'orange', SEBIJI: 'orange', SEBULAN: 'green'},
+      visual: {type: 'clip', src: CLIP, startFrom: 6.8, fullscreen: true, shiftX: -60},
+      label: '1 SEHARI • 1 BOTOL SEBULAN',
     },
     {
-      text: 'BAYANGKAN|LEPAS MAKAN|PERUT TAK|KEMBUNG|SELESA JE|JALAN',
-      colors: {KEMBUNG: 'red', SELESA: 'green'},
-      visual: {type: 'illustration', name: 'dg-comfy'},
-      glow: 'green',
-      sfx: 'sparkle',
-    },
-    {
-      text: 'BEG KUNING|ADA KAT BAWAH',
-      colors: {KUNING: 'yellow'},
+      text: 'TAPI HARGA|PROMO KAT|BEG KUNING NI|TAK TAHU|SAMPAI BILA TAU|SO KLIK|SEKARANG!',
+      colors: {PROMO: 'red', KUNING: 'yellow', 'SEKARANG!': 'red'},
       marker: ['BEG', 'KUNING'],
-      visual: {type: 'clip', src: CLIP, startFrom: 0.0, fullscreen: true, shiftX: -60},
+      visual: {type: 'clip', src: CLIP, startFrom: 15.0, fullscreen: true, shiftX: -60},
       label: 'BEG KUNING KAT BAWAH 👇',
       sfx: 'pop',
     },

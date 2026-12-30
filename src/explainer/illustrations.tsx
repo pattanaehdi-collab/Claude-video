@@ -35,6 +35,7 @@ import {Balloon, BlackSeeds, ClearFocus, EnergyGauge, HamsterPhone, IngredientsH
 import {AircondSweat, CoupleBored, GrandpaResin, MorningSad, StinkGoat, TestoLow, ThinBeard} from './icons-shilajit5';
 import {BrokenInsulin, InsulinLock, MgTile, NoSugar, RelaxHead, Scientist, SleepyCraving, StressVsSugar, StuckScale, TiredPancreas, Walker} from './icons-kortisol';
 import {ComfyWalk, DayTag, FreshBreath, HappyGut, LightBelly, MonthCalendar, YogurtTempe} from './icons-drgut';
+import {CollagenDrop, SoupFishSkin} from './icons-pentakendur';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1245,6 +1246,16 @@ const AcneFadeScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const g = useRamp(ctx, 'KURANG', 0.4, 1400);
   return <DayScene day="5"><AcneFace size={700} p={1 - 0.85 * g} /></DayScene>;
 };
+/** Photoreal picture with a slow push-in, filling the frame box. */
+const PhotoScene: React.FC<{src: string}> = ({src}) => {
+  const {frame} = useT();
+  const z = 1 + Math.min(frame, 150) * 0.0009;
+  return (
+    <div style={{width: 700, height: 700, borderRadius: 22, overflow: 'hidden', border: `8px solid ${INK}`, filter: SHADOW}}>
+      <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${z})`}} />
+    </div>
+  );
+};
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1324,6 +1335,12 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'pk-s1'
+  | 'pk-s2'
+  | 'pk-s3'
+  | 'pk-s4'
+  | 'pk-collagen-drop'
+  | 'pk-soup-fish'
   | 'dg-month'
   | 'dg-bacteria'
   | 'dg-day3'
@@ -1992,6 +2009,18 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <Jiggly><div style={{filter: SHADOW}}><YogurtTempe size={760} /></div></Jiggly>;
     case 'dg-comfy':
       return <Jiggly><div style={{filter: SHADOW}}><ComfyWalk size={760} /></div></Jiggly>;
+    case 'pk-s1':
+      return <PhotoScene src="explainer/pentavite-kendur/simptom1.jpg" />;
+    case 'pk-s2':
+      return <PhotoScene src="explainer/pentavite-kendur/simptom2.jpg" />;
+    case 'pk-s3':
+      return <PhotoScene src="explainer/pentavite-kendur/simptom3.jpg" />;
+    case 'pk-s4':
+      return <PhotoScene src="explainer/pentavite-kendur/simptom4.jpg" />;
+    case 'pk-collagen-drop':
+      return <Jiggly><div style={{filter: SHADOW}}><CollagenDrop size={760} /></div></Jiggly>;
+    case 'pk-soup-fish':
+      return <Jiggly><div style={{filter: SHADOW}}><SoupFishSkin size={760} /></div></Jiggly>;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':
