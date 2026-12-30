@@ -1256,10 +1256,10 @@ const PhotoScene: React.FC<{src: string; sag?: boolean}> = ({src, sag}) => {
       <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${z})`}} />
       {sag ? (
         <svg width={700} height={700} viewBox="0 0 1024 1024" style={{position: 'absolute', left: 0, top: 0}}>
-          <path d="M540 150 Q700 210 700 300 Q690 340 640 360" stroke="#7A2E4A" strokeWidth={9} strokeDasharray="22 16" fill="none" strokeLinecap="round" opacity={a} />
+          <path d="M540 140 Q720 200 730 300 Q720 360 650 380" stroke="#7A2E4A" strokeWidth={9} strokeDasharray="22 16" fill="none" strokeLinecap="round" opacity={a} />
           <g transform={`translate(0 ${(1 - a) * -40})`} opacity={a}>
-            <path d="M760 250 Q820 330 790 450" stroke="#E5362F" strokeWidth={22} fill="none" strokeLinecap="round" />
-            <path d="M745 410 L790 470 L835 415" stroke="#E5362F" strokeWidth={22} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M850 300 Q910 420 870 560" stroke="#E5362F" strokeWidth={22} fill="none" strokeLinecap="round" />
+            <path d="M822 515 L868 580 L915 522" stroke="#E5362F" strokeWidth={22} fill="none" strokeLinecap="round" strokeLinejoin="round" />
           </g>
         </svg>
       ) : null}
