@@ -36,6 +36,7 @@ import {AircondSweat, CoupleBored, GrandpaResin, MorningSad, StinkGoat, TestoLow
 import {BrokenInsulin, InsulinLock, MgTile, NoSugar, RelaxHead, Scientist, SleepyCraving, StressVsSugar, StuckScale, TiredPancreas, Walker} from './icons-kortisol';
 import {ComfyWalk, DayTag, FreshBreath, HappyGut, LightBelly, MonthCalendar, YogurtTempe} from './icons-drgut';
 import {CollagenDrop, CollagenHelix, SoupFishSkin} from './icons-pentakendur';
+import {BloodCells, BumperDrop, BustDrop, CalledKak, HormoneStorm, NenekFeel, NutrientTiles, PeriodIron, PillMagic, PillNoLift, PopiaSkin, TiredDay, VeggieNine} from './icons-pwomen';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1266,6 +1267,15 @@ const PhotoScene: React.FC<{src: string; sag?: boolean}> = ({src, sag}) => {
     </div>
   );
 };
+/* ───── Pentavite Women's Multi ───── */
+const PwPillMagic: React.FC<{ctx: VisualCtx}> = ({ctx}) => <PillMagic size={720} x={useRamp(ctx, 'SILAP', 0, 300)} />;
+const PwNutrients: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {ms} = useT();
+  const n = ['BESI', 'ENAM', 'BELAS', 'FOLIK'].filter((w) => ms >= wordAt(ctx, w, 0.6) - 100).length;
+  return <NutrientTiles size={720} n={n} />;
+};
+const PwKak: React.FC<{ctx: VisualCtx}> = ({ctx}) => <CalledKak size={720} happy={useRamp(ctx, 'HAPPY', 0.9, 400)} />;
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1345,6 +1355,16 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'pw-bumper-gunung'
+  | 'pw-popia-hormon'
+  | 'pw-tired'
+  | 'pw-nenek'
+  | 'pw-pill-magic'
+  | 'pw-pill-nolift'
+  | 'pw-nutrients'
+  | 'pw-blood-period'
+  | 'pw-veg'
+  | 'pw-kak'
   | 'pk-s1'
   | 'pk-s2'
   | 'pk-s3'
@@ -2064,6 +2084,26 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <Jiggly><div style={{filter: SHADOW}}><CollagenDrop size={760} /></div></Jiggly>;
     case 'pk-soup-fish':
       return <Jiggly><div style={{filter: SHADOW}}><SoupFishSkin size={760} /></div></Jiggly>;
+    case 'pw-bumper-gunung':
+      return <SeqScene ctx={ctx} items={[{frac: 0, node: <BumperDrop size={720} />}, {word: 'GUNUNG', frac: 0, node: <BustDrop size={720} />}]} />;
+    case 'pw-popia-hormon':
+      return <SeqScene ctx={ctx} items={[{frac: 0, node: <PopiaSkin size={720} />}, {word: 'HORMON', frac: 0, node: <HormoneStorm size={720} />}]} />;
+    case 'pw-tired':
+      return <Jiggly><div style={{filter: SHADOW}}><TiredDay size={720} /></div></Jiggly>;
+    case 'pw-nenek':
+      return <Jiggly><div style={{filter: SHADOW}}><NenekFeel size={720} /></div></Jiggly>;
+    case 'pw-pill-magic':
+      return <div style={{filter: SHADOW}}><PwPillMagic ctx={ctx} /></div>;
+    case 'pw-pill-nolift':
+      return <div style={{filter: SHADOW}}><PillNoLift size={720} /></div>;
+    case 'pw-nutrients':
+      return <div style={{filter: SHADOW}}><PwNutrients ctx={ctx} /></div>;
+    case 'pw-blood-period':
+      return <SeqScene ctx={ctx} items={[{frac: 0, node: <BloodCells size={720} />}, {word: 'PERIOD', frac: 0, node: <PeriodIron size={720} />}]} />;
+    case 'pw-veg':
+      return <Jiggly><div style={{filter: SHADOW}}><VeggieNine size={720} /></div></Jiggly>;
+    case 'pw-kak':
+      return <div style={{filter: SHADOW}}><PwKak ctx={ctx} /></div>;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':

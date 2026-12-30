@@ -111,6 +111,8 @@ export type ExplainerConfig = {
   frameBox?: boolean;
   /** 2D presenter (black blazer, yellow tee) in the bottom-right corner, talking with the voice */
   presenter?: boolean;
+  /** Which presenter to draw: the man (default) or the woman in a yellow hijab (female voices) */
+  presenterStyle?: 'man' | 'woman';
   /** Reading speed used when there is no voiceover (words per second) */
   wordsPerSecond?: number;
   scenes: Scene[];

@@ -10,6 +10,7 @@ import type {SfxCue} from '../types';
 import {KaraokeTitle} from './KaraokeTitle';
 import {Newsprint} from './Newsprint';
 import {Presenter} from './icons-men';
+import {PresenterWoman} from './icons-women';
 import {Badge, VisualView, type VisualCtx} from './visuals';
 import {BLUE, CREAM, HARD_SHADOW, INK, MONO_FONT, color} from './theme';
 import {buildTimeline} from './timing';
@@ -276,29 +277,29 @@ const usePresenterSide = (timeline: TimedScene[]) => {
   return side === 'hide' ? null : {side, full};
 };
 
-const PresenterBox: React.FC<{talk: number; timeline: TimedScene[]}> = ({talk, timeline}) => {
+const PresenterBox: React.FC<{talk: number; timeline: TimedScene[]; woman?: boolean}> = ({talk, timeline, woman}) => {
   const where = usePresenterSide(timeline);
   if (!where) return null;
   return (
     <div style={{position: 'absolute', bottom: -20, ...(where.side === 'left' ? {left: 0, transform: 'scaleX(-1)'} : {right: 0})}}>
       {/* smaller over full-screen B-roll so the product stays clear */}
-      <Presenter size={where.full ? 340 : 450} talk={talk} />
+      {woman ? <PresenterWoman size={where.full ? 340 : 450} talk={talk} /> : <Presenter size={where.full ? 340 : 450} talk={talk} />}
     </div>
   );
 };
 
 /** Presenter whose mouth follows the loudness of the voiceover (lip sync). */
-const PresenterVoice: React.FC<{src: string; timeline: TimedScene[]}> = ({src, timeline}) => (
-  <PresenterBox talk={useVoiceLevel(src)} timeline={timeline} />
+const PresenterVoice: React.FC<{src: string; timeline: TimedScene[]; woman?: boolean}> = ({src, timeline, woman}) => (
+  <PresenterBox talk={useVoiceLevel(src)} timeline={timeline} woman={woman} />
 );
 
 /** Presenter for drafts without a voiceover: mouth flaps while a line would be spoken. */
-const PresenterDraft: React.FC<{timeline: TimedScene[]}> = ({timeline}) => {
+const PresenterDraft: React.FC<{timeline: TimedScene[]; woman?: boolean}> = ({timeline, woman}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const ms = (frame / fps) * 1000;
   const speaking = timeline.some((t) => ms >= t.startMs + t.spokenStartMs && ms <= t.startMs + t.spokenEndMs + 200);
-  return <PresenterBox talk={speaking ? 0.35 + 0.65 * Math.abs(Math.sin(frame * 0.9)) : 0} timeline={timeline} />;
+  return <PresenterBox talk={speaking ? 0.35 + 0.65 * Math.abs(Math.sin(frame * 0.9)) : 0} timeline={timeline} woman={woman} />;
 };
 
 /** Sound cues derived from the scenes: pop on every cut, click on stamps, ding when a counter lands. */
@@ -337,7 +338,7 @@ export const makeExplainer = (config: ExplainerConfig) => {
         ))}
         <Chrome brand={config.brand} disclaimer={config.disclaimer} />
         {config.presenter ? (
-          config.voiceover && captions ? <PresenterVoice src={config.voiceover} timeline={timeline} /> : <PresenterDraft timeline={timeline} />
+          config.voiceover && captions ? <PresenterVoice src={config.voiceover} timeline={timeline} woman={config.presenterStyle === 'woman'} /> : <PresenterDraft timeline={timeline} woman={config.presenterStyle === 'woman'} />
         ) : null}
         {config.voiceover && captions ? <Audio src={staticFile(config.voiceover)} /> : null}
         {config.music ? <Audio src={staticFile(config.music)} volume={config.musicVolume ?? 0.12} loop /> : null}
