@@ -68,3 +68,40 @@ export const SoupFishSkin: React.FC<{size?: number}> = ({size = 700}) => {
     </svg>
   );
 };
+
+/** Collagen triple helix with a "KOLAGEN" tag: "korang perlukan kolagen". */
+export const CollagenHelix: React.FC<{size?: number}> = ({size = 700}) => {
+  const {frame} = useT();
+  const ph = frame * 0.12;
+  const strand = (off: number, color: string) => {
+    const pts: string[] = [];
+    for (let y = 40; y <= 300; y += 6) {
+      const x = 200 + Math.sin(y / 34 + ph + off) * 70;
+      pts.push(`${x},${y}`);
+    }
+    return <polyline points={pts.join(' ')} fill="none" stroke={color} strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" />;
+  };
+  const outline = (off: number) => {
+    const pts: string[] = [];
+    for (let y = 40; y <= 300; y += 6) pts.push(`${200 + Math.sin(y / 34 + ph + off) * 70},${y}`);
+    return <polyline points={pts.join(' ')} fill="none" stroke={INK} strokeWidth={28} strokeLinecap="round" strokeLinejoin="round" />;
+  };
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      <circle cx={200} cy={170} r={160} fill="#FDE3EE" />
+      {outline(0)}
+      {outline(2.1)}
+      {outline(4.2)}
+      {strand(0, '#F07EB0')}
+      {strand(2.1, '#FFB547')}
+      {strand(4.2, '#C2477F')}
+      {[[90, 70], [320, 110], [300, 260]].map(([x, y], i) => (
+        <path key={i} transform={`translate(${x} ${y}) scale(${1 + Math.sin(frame * 0.3 + i) * 0.25})`} d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4 Z" fill="#FFD84D" stroke={INK} strokeWidth={3} />
+      ))}
+      <g transform="translate(200 348) rotate(-3)">
+        <rect x={-120} y={-34} width={240} height={64} rx={16} fill="#F07EB0" stroke={INK} strokeWidth={7} />
+        {T(0, 14, 40, 'KOLAGEN', 'white')}
+      </g>
+    </svg>
+  );
+};

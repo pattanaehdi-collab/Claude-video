@@ -35,7 +35,7 @@ import {Balloon, BlackSeeds, ClearFocus, EnergyGauge, HamsterPhone, IngredientsH
 import {AircondSweat, CoupleBored, GrandpaResin, MorningSad, StinkGoat, TestoLow, ThinBeard} from './icons-shilajit5';
 import {BrokenInsulin, InsulinLock, MgTile, NoSugar, RelaxHead, Scientist, SleepyCraving, StressVsSugar, StuckScale, TiredPancreas, Walker} from './icons-kortisol';
 import {ComfyWalk, DayTag, FreshBreath, HappyGut, LightBelly, MonthCalendar, YogurtTempe} from './icons-drgut';
-import {CollagenDrop, SoupFishSkin} from './icons-pentakendur';
+import {CollagenDrop, CollagenHelix, SoupFishSkin} from './icons-pentakendur';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -2026,15 +2026,40 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
           items={[
             {frac: 0, node: <PhotoScene src="explainer/pentavite-kendur/simptom1a.jpg" />},
             {word: 'BUAH', frac: 0.3, node: <PhotoScene src="explainer/pentavite-kendur/simptom1b.jpg" sag />},
+            {word: 'PERLUKAN', frac: 0.8, node: <Jiggly><CollagenHelix size={580} /></Jiggly>},
           ]}
         />
       );
     case 'pk-s2':
-      return <PhotoScene src="explainer/pentavite-kendur/simptom2.jpg" />;
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <PhotoScene src="explainer/pentavite-kendur/simptom2.jpg" />},
+            {word: 'PERLUKAN', frac: 0.8, node: <Jiggly><CollagenHelix size={580} /></Jiggly>},
+          ]}
+        />
+      );
     case 'pk-s3':
-      return <PhotoScene src="explainer/pentavite-kendur/simptom3.jpg" />;
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <PhotoScene src="explainer/pentavite-kendur/simptom3.jpg" />},
+            {word: 'PERLUKAN', frac: 0.8, node: <Jiggly><CollagenHelix size={580} /></Jiggly>},
+          ]}
+        />
+      );
     case 'pk-s4':
-      return <PhotoScene src="explainer/pentavite-kendur/simptom4.jpg" />;
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <PhotoScene src="explainer/pentavite-kendur/simptom4.jpg" />},
+            {word: 'PERLUKAN', frac: 0.8, node: <Jiggly><CollagenHelix size={580} /></Jiggly>},
+          ]}
+        />
+      );
     case 'pk-collagen-drop':
       return <Jiggly><div style={{filter: SHADOW}}><CollagenDrop size={760} /></div></Jiggly>;
     case 'pk-soup-fish':
