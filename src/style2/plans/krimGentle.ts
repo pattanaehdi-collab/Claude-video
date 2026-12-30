@@ -27,9 +27,9 @@ const scenes: S2Scene[] = [
   // 1. "Makin digaru, makin sedap kan?"
   {startMs: 0, endMs: 2600, theme: 'red', video: 'none', items: [{...img('krm-garu', 0), src: 'hook/krm-garu.mp4'} as S2Item]},
   // 2. "Siapa kat sini kulit selalu gatal, merah, merengsa, atau ada ekzema kat celah-celah ni?"
-  {startMs: 2600, endMs: 8240, theme: 'rust', video: 'none', items: [img('krm-ekzema', 2620)]},
+  {startMs: 2600, endMs: 8240, theme: 'rust', video: 'none', items: [{...img('krm-ekzema', 2620, 6200), src: 'hook/krm-ekzema.mp4'} as S2Item, {...img('krm-leher', 6200), src: 'hook/krm-leher.mp4'} as S2Item]},
   // 3. "Sebenarnya makin korang garu, bukan makin hilang tau. Makin merah, makin melarat."
-  {startMs: 8240, endMs: 13456, theme: 'red', video: 'none', items: [img('krm-melarat', 8260)]},
+  {startMs: 8240, endMs: 13456, theme: 'red', video: 'none', items: [{...img('krm-melarat', 8260, 11467), src: 'hook/krm-melarat.mp4'} as S2Item, {...img('krm-teruk', 11467), src: 'hook/krm-teruk.mp4'} as S2Item]},
   // 4. "Korang boleh cuba krim ni. Dibangunkan di Jepun, guna herba terpilih."
   {
     startMs: 13456, endMs: 17333, theme: 'teal', video: 'card',
