@@ -2010,7 +2010,15 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
     case 'dg-comfy':
       return <Jiggly><div style={{filter: SHADOW}}><ComfyWalk size={760} /></div></Jiggly>;
     case 'pk-s1':
-      return <PhotoScene src="explainer/pentavite-kendur/simptom1.jpg" />;
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <PhotoScene src="explainer/pentavite-kendur/simptom1a.jpg" />},
+            {word: 'BUAH', frac: 0.3, node: <PhotoScene src="explainer/pentavite-kendur/simptom1b.jpg" />},
+          ]}
+        />
+      );
     case 'pk-s2':
       return <PhotoScene src="explainer/pentavite-kendur/simptom2.jpg" />;
     case 'pk-s3':

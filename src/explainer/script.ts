@@ -6,7 +6,8 @@ import type {ExplainerConfig} from './types';
  * rest written by Claude, line 2 narrowed to fine lines by the owner. Product facts from the earlier
  * Pentavite video (900mg fish collagen peptide, blood orange, delima, rasberi, chewable, 1 a day).
  * STYLE 1, voice Sifupat with emotion tags, single take at 1.3x (38.4 s).
- * Symptom pictures: photoreal images (gpt-image-2.5-sunburst), modest, no nudity.
+ * Symptom pictures: 2-4 photoreal (gpt-image-2.5-sunburst); 1 reuses the Style 2 (sifupat hitam)
+ * pictures hook/mgw-bra.png then hook/mgw-sag.png, as the owner asked. Modest, no nudity.
  * Flags given to owner: line 1 (buah dada lepas buka bra) sexual/aurat risk and an unsupported
  * firming claim; hair loss and knee lines are health claims; promo must be real.
  */
