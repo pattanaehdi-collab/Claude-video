@@ -284,5 +284,21 @@ export const Root: React.FC = () => (
       }}
       calculateMetadata={calculateVoiceoverMetadata}
     />
+    {/* Gentle Care Japanese balm: Style 2 photoreal pictures + neon, Aisyah voice-over at 1.2x (ElevenLabs) */}
+    <Composition
+      id="KrimGentleStyle2"
+      component={Main2}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={30}
+      durationInFrames={1100}
+      defaultProps={{
+        ...defaultProps,
+        planId: 'krimGentle',
+        audioSrc: 'vo/krim-aisyah-1.2x.mp3',
+        captionsFile: 'vo/krim-aisyah-1.2x.json',
+      }}
+      calculateMetadata={calculateVoiceoverMetadata}
+    />
   </>
 );

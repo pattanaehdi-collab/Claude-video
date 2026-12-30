@@ -24,6 +24,7 @@
     "render:omega-rambut": "remotion render OmegaRambutStyle2 out/omega-rambut-style2.mp4",
     "render:magnesium-punggung": "remotion render MagnesiumPunggungStyle2 out/magnesium-punggung-style2.mp4",
     "render:omega-simptom": "remotion render OmegaSimptomStyle2 out/omega-simptom-style2.mp4",
+    "render:krim-gentle": "remotion render KrimGentleStyle2 out/krim-gentle-style2.mp4",
     "render:style2:safezone": "remotion render Style2 out/preview-style2-safezone.mp4 --props='{\"showSafeZone\":true}'"
   },
   "dependencies": {
