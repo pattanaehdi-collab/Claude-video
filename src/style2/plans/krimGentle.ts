@@ -25,7 +25,7 @@ const st = (name: string, atMs: number, extra: Partial<S2Item> = {}): S2Item =>
 
 const scenes: S2Scene[] = [
   // 1. "Makin digaru, makin sedap kan?"
-  {startMs: 0, endMs: 2600, theme: 'red', video: 'none', items: [img('krm-garu', 0)]},
+  {startMs: 0, endMs: 2600, theme: 'red', video: 'none', items: [{...img('krm-garu', 0), src: 'hook/krm-garu.mp4'} as S2Item]},
   // 2. "Siapa kat sini kulit selalu gatal, merah, merengsa, atau ada ekzema kat celah-celah ni?"
   {startMs: 2600, endMs: 8240, theme: 'rust', video: 'none', items: [img('krm-ekzema', 2620)]},
   // 3. "Sebenarnya makin korang garu, bukan makin hilang tau. Makin merah, makin melarat."

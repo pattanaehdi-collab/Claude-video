@@ -1,5 +1,5 @@
 import React from 'react';
-import {Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
+import {Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import {fontFamily} from '../fonts';
 import {StickerIcon, STICKERS} from './StickerIcon';
 import {NeonIcon} from './NeonIcon';
@@ -267,7 +267,13 @@ export const SceneItem: React.FC<{item: S2Item; theme: Theme; sceneStartMs: numb
             }}
           >
             {item.src ? (
-              <Img src={staticFile(item.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+              item.src.endsWith('.mp4') ? (
+                <Sequence from={delay} layout="none">
+                  <OffthreadVideo src={staticFile(item.src)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+                </Sequence>
+              ) : (
+                <Img src={staticFile(item.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+              )
             ) : (
               <div style={{width: '100%', height: '100%', background: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative'}}>
                 {item.icon ? (
