@@ -2132,7 +2132,7 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
     case 'pv-pills':
       return <Jiggly><div style={{filter: SHADOW}}><PillBottles size={720} /></div></Jiggly>;
     case 'pv-14-veg':
-      return <SeqScene ctx={ctx} items={[{frac: 0, node: <Nutrien14 size={720} />}, {word: 'TERMASUK', frac: 0, node: <PvNutrientsPop ctx={ctx} />}, {word: 'SEMBILAN', frac: 0, node: <PvVegPop ctx={ctx} />}]} />;
+      return <SeqScene ctx={ctx} items={[{frac: 0, node: <Nutrien14 size={720} />}, {word: 'BESI', frac: 0, node: <PvNutrientsPop ctx={ctx} />}, {word: 'SEMBILAN', frac: 0, node: <PvVegPop ctx={ctx} />}]} />;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':
