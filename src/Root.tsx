@@ -33,7 +33,7 @@ import {PENTAVITE_KENDUR} from './explainer/videos/pentavite-kendur';
 import {PENTAVITE_WOMEN} from './explainer/videos/pentavite-women';
 import {PENTAVITE_KENDUR_NURIN} from './explainer/videos/pentavite-kendur-nurin';
 import {PENTAVITE_VITAMIN} from './explainer/videos/pentavite-vitamin';
-import {PENTAVITE_MEN} from './explainer/videos/pentavite-men';
+import {PENTAVITE_ZINK} from './explainer/videos/pentavite-zink';
 import type {ExplainerConfig} from './explainer/types';
 import {buildTimeline} from './explainer/timing';
 
@@ -67,7 +67,7 @@ const EXPLAINER_CONFIGS: {id: string; config: ExplainerConfig}[] = [
   {id: 'Explainer-PentaviteWomen', config: PENTAVITE_WOMEN},
   {id: 'Explainer-PentaviteKendurNurin', config: PENTAVITE_KENDUR_NURIN},
   {id: 'Explainer-PentaviteVitamin', config: PENTAVITE_VITAMIN},
-  {id: 'Explainer-PentaviteMen', config: PENTAVITE_MEN},
+  {id: 'Explainer-PentaviteZink', config: PENTAVITE_ZINK},
 ];
 const EXPLAINERS = EXPLAINER_CONFIGS.map((e) => ({...e, component: makeExplainer(e.config)}));
 

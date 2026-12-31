@@ -1,7 +1,7 @@
 import type {ExplainerConfig} from './types';
 
 /*
- * CURRENT EXPLAINER: Pentavite Men's Multi ("signal pagi" / zinc).
+ * CURRENT EXPLAINER: Pentavite Men's Multi, "signal pagi" / zinc version (pentavite-zink).
  * Script: the owner's own, rephrased by Claude without changing the meaning; "bro" removed,
  * "Pantavite" corrected to Pentavite (label: Pentavite Men's Multi).
  * STYLE 1: voice Sifupat with emotion tags, single take at 1.3x; male presenter.
@@ -9,7 +9,7 @@ import type {ExplainerConfig} from './types';
  * claim (zinc -> normal testosterone and B12 -> less tiredness are fine); 11 nutrients, 9 fruit &
  * veg extracts and halal must match the label.
  */
-const CLIP = 'explainer/pentavite-men/produk.mp4';
+const CLIP = 'explainer/pentavite-zink/produk.mp4';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -19,8 +19,8 @@ export const EXPLAINER: ExplainerConfig = {
   frameBox: true,
   presenter: true,
 
-  voiceover: 'explainer/pentavite-men/voiceover.mp3',
-  captions: 'explainer/pentavite-men/captions.json',
+  voiceover: 'explainer/pentavite-zink/voiceover.mp3',
+  captions: 'explainer/pentavite-zink/captions.json',
 
   scenes: [
     {
