@@ -232,7 +232,7 @@ export const SceneItem: React.FC<{item: S2Item; theme: Theme; sceneStartMs: numb
                   fontFamily,
                   fontWeight: 900,
                   lineHeight: 1.05,
-                  fontSize: (item.size ?? 240) * ICON_SCALE * (item.text.length > 8 ? 0.068 : 0.095),
+                  fontSize: (item.size ?? 240) * ICON_SCALE * (item.text.length > 8 ? 0.068 : item.text.length > 6 ? 0.08 : 0.095),
                   color: 'white',
                   textShadow: `0 0 10px ${color}, 0 0 22px ${color}`,
                   opacity: interpolate(frame - delay, [10, 18], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),

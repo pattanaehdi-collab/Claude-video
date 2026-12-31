@@ -300,5 +300,21 @@ export const Root: React.FC = () => (
       }}
       calculateMetadata={calculateVoiceoverMetadata}
     />
+    {/* Pentavite Collagen kendur: Style 2 symptom pictures + neon ingredient bottles, Aisyah voice-over at 1.2x (ElevenLabs) */}
+    <Composition
+      id="PentaviteKendurStyle2"
+      component={Main2}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={30}
+      durationInFrames={1100}
+      defaultProps={{
+        ...defaultProps,
+        planId: 'pentaviteKendur',
+        audioSrc: 'vo/pk-aisyah-1.2x.mp3',
+        captionsFile: 'vo/pk-aisyah-1.2x.json',
+      }}
+      calculateMetadata={calculateVoiceoverMetadata}
+    />
   </>
 );
