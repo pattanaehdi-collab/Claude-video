@@ -37,6 +37,7 @@ import {BrokenInsulin, InsulinLock, MgTile, NoSugar, RelaxHead, Scientist, Sleep
 import {ComfyWalk, DayTag, FreshBreath, HappyGut, LightBelly, MonthCalendar, YogurtTempe} from './icons-drgut';
 import {CollagenDrop, CollagenHelix, SoupFishSkin} from './icons-pentakendur';
 import {BloodCells, BumperDrop, BustDrop, CalledKak, HormoneStorm, MoodUpDown, NenekFeel, NutrientTiles, PalePeriod, PeriodIron, PillBottles, PillMagic, PillNoLift, PopiaSkin, SleptStillTired, TiredDay, VeggieNine, VitBottle, VitTile, Nutrien14} from './icons-pwomen';
+import {MenPerks, MenTiles, MorningPeak, SignalBars, SteakOyster, YoungSalute} from './icons-pmen';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1287,6 +1288,23 @@ const PvVegPop: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   return <VeggieNine size={720} pop={pop} />;
 };
 
+const PmPerks: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  const pop = [['HALAL', 0.1], ['BUAH#1', 0.1], ['SEBELAS', 0.2], ['SEMBILAN', 0.2]].map(([w, f]) => popAt(frame, fps, wordAt(ctx, w as string, f as number) - 120));
+  return <MenPerks size={720} pop={pop} />;
+};
+const PmTiles: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  const pop = [['ZINK', 0.1], ['B', 0.6], ['TAURINE', 0.8]].map(([w, f]) => popAt(frame, fps, wordAt(ctx, w as string, f as number) - 120));
+  return <MenTiles size={720} pop={pop} />;
+};
+const PmSignal: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {ms} = useT();
+  const drop = interpolate(ms, [wordAt(ctx, 'SIGNAL', 0.2), wordAt(ctx, 'HILANG', 0.5)], [0.75, 0.25], clamp);
+  const fill = interpolate(ms, [wordAt(ctx, 'ISI', 0.6), wordAt(ctx, 'BAHAN', 0.8)], [0, 1], clamp);
+  return <SignalBars size={720} level={fill > 0 ? 0.25 + 0.75 * fill : drop} />;
+};
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1366,6 +1384,14 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'pm-young'
+  | 'pm-quiet'
+  | 'pm-peak'
+  | 'pm-zinc-leak'
+  | 'pm-steak'
+  | 'pm-perks'
+  | 'pm-tiles'
+  | 'pm-signal'
   | 'pw-bumper-gunung'
   | 'pw-popia-hormon'
   | 'pw-tired'
@@ -2133,6 +2159,32 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <Jiggly><div style={{filter: SHADOW}}><PillBottles size={720} /></div></Jiggly>;
     case 'pv-14-veg':
       return <SeqScene ctx={ctx} items={[{frac: 0, node: <Nutrien14 size={720} />}, {word: 'BESI', frac: 0, node: <PvNutrientsPop ctx={ctx} />}, {word: 'SEMBILAN', frac: 0, node: <PvVegPop ctx={ctx} />}]} />;
+    case 'pm-young':
+      return <Jiggly><div style={{filter: SHADOW}}><YoungSalute size={720} /></div></Jiggly>;
+    case 'pm-quiet':
+      return <div style={{filter: SHADOW}}><MorningSad size={740} /></div>;
+    case 'pm-peak':
+      return <div style={{filter: SHADOW}}><MorningPeak size={720} /></div>;
+    case 'pm-zinc-leak':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <StressHead size={700} />},
+            {word: 'TIDUR', frac: 0, node: <SleeplessClock size={700} />},
+            {word: 'MAKAN', frac: 0, node: <JunkFood size={700} />},
+            {word: 'ZINK', frac: 0, node: <ZincTank size={700} level={0.12} />},
+          ]}
+        />
+      );
+    case 'pm-steak':
+      return <Jiggly><div style={{filter: SHADOW}}><SteakOyster size={720} /></div></Jiggly>;
+    case 'pm-perks':
+      return <div style={{filter: SHADOW}}><PmPerks ctx={ctx} /></div>;
+    case 'pm-tiles':
+      return <div style={{filter: SHADOW}}><PmTiles ctx={ctx} /></div>;
+    case 'pm-signal':
+      return <div style={{filter: SHADOW}}><PmSignal ctx={ctx} /></div>;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':

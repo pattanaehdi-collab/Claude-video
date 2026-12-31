@@ -1,15 +1,15 @@
 import type {ExplainerConfig} from './types';
 
 /*
- * CURRENT EXPLAINER: Pentavite Women's Multi, "simptom -> vitamin" version.
- * Line 1 kept from the first Pentavite Women video (owner's hook); each symptom is answered with a
- * vitamin in the product (iron, folic acid, B6, B12). Lines 10-11 are the owner's own words.
- * STYLE 1 with voice Nurin (female) and the female presenter; emotion tags, single take at 1.3x.
- * Flags given to owner: "bumper"/"gunung" innuendo; symptom lines are health claims (kept soft with
- * "mungkin"); the four vitamins, 14 nutrients and 9 fruit & veg must match the back label.
+ * CURRENT EXPLAINER: Pentavite Men's Multi ("signal pagi" / zinc).
+ * Script: the owner's own, rephrased by Claude without changing the meaning; "bro" removed,
+ * "Pantavite" corrected to Pentavite (label: Pentavite Men's Multi).
+ * STYLE 1: voice Sifupat with emotion tags, single take at 1.3x; male presenter.
+ * Flags given to owner: "adik tabik" / "signal pagi" sexual innuendo; taurine has no approved energy
+ * claim (zinc -> normal testosterone and B12 -> less tiredness are fine); 11 nutrients, 9 fruit &
+ * veg extracts and halal must match the label.
  */
-const LABEL = 'explainer/pentavite-vitamin/produk-label.mp4';
-const OPEN = 'explainer/pentavite-vitamin/produk-buka.mp4';
+const CLIP = 'explainer/pentavite-men/produk.mp4';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -18,100 +18,96 @@ export const EXPLAINER: ExplainerConfig = {
   wordsPerSecond: 3.8,
   frameBox: true,
   presenter: true,
-  presenterStyle: 'woman',
 
-  voiceover: 'explainer/pentavite-vitamin/voiceover.mp3',
-  captions: 'explainer/pentavite-vitamin/captions.json',
+  voiceover: 'explainer/pentavite-men/voiceover.mp3',
+  captions: 'explainer/pentavite-men/captions.json',
 
   scenes: [
     {
-      text: 'BUMPER KORANG|DAH JATUH|MACAM NI?|GUNUNG PUN|DAH MELENDUT|MACAM NI?',
-      colors: {JATUH: 'red', MELENDUT: 'red'},
-      visual: {type: 'illustration', name: 'pw-bumper-gunung'},
+      text: 'WAKTU MUDA DULU|BELUM SEMPAT|JAM LOCENG|BERBUNYI|ADIK DAH|BANGUN TABIK|DULU KAN?',
+      colors: {MUDA: 'green', TABIK: 'orange'},
+      visual: {type: 'illustration', name: 'pm-young'},
       visualScale: 1.25,
-      glow: 'red',
+      glow: 'orange',
       sfx: 'whoosh',
     },
     {
-      text: 'BANGUN PAGI|DAH PENAT?|KORANG MUNGKIN|KURANG ZAT BESI',
-      colors: {PENAT: 'red', ZAT: 'red', BESI: 'red'},
-      marker: ['ZAT', 'BESI'],
-      visual: {type: 'illustration', name: 'pv-fe'},
+      text: 'SEKARANG NI|PAGI PUN|SELALU SENYAP JE|JANGAN BUAT-BUAT|TAK TAHU',
+      colors: {SENYAP: 'red'},
+      visual: {type: 'illustration', name: 'pm-quiet'},
       visualScale: 1.25,
       glow: 'red',
-      sfx: 'click',
     },
     {
-      text: 'PERIOD TIAP|BULAN MUKA|PUCAT?|KORANG MUNGKIN|KURANG ASID FOLIK',
-      colors: {PUCAT: 'red', ASID: 'green', FOLIK: 'green'},
-      marker: ['ASID', 'FOLIK'],
-      visual: {type: 'illustration', name: 'pv-folik'},
+      text: 'IKUT SAINS|AWAL PAGI LA|MASA HORMON|LELAKI PALING|TINGGI',
+      colors: {AWAL: 'orange', PAGI: 'orange', TINGGI: 'green'},
+      marker: ['TINGGI'],
+      visual: {type: 'illustration', name: 'pm-peak'},
       visualScale: 1.25,
-      glow: 'green',
+      glow: 'blue',
       sfx: 'click',
     },
     {
-      text: 'MOOD NAIK|TURUN?|KORANG MUNGKIN|KURANG VITAMIN|B ENAM',
-      colors: {NAIK: 'green', 'TURUN?': 'red', B: 'orange', ENAM: 'orange'},
-      marker: ['B', 'ENAM'],
-      visual: {type: 'illustration', name: 'pv-b6'},
+      text: 'TAPI BILA|STRES TAK|CUKUP TIDUR|MAKAN PUN|MAIN HENTAM|ZINK CEPAT|HABIS',
+      colors: {STRES: 'red', TIDUR: 'red', HENTAM: 'red', ZINK: 'blue', HABIS: 'red'},
+      marker: ['HABIS'],
+      visual: {type: 'illustration', name: 'pm-zinc-leak'},
       visualScale: 1.25,
-      glow: 'orange',
-      sfx: 'click',
+      glow: 'red',
     },
     {
-      text: 'TIDUR CUKUP|TAPI MASIH|LETIH?|KORANG MUNGKIN|KURANG VITAMIN|B DUA BELAS',
-      colors: {'LETIH?': 'red', B: 'pink', DUA: 'pink', BELAS: 'pink'},
-      marker: ['DUA', 'BELAS'],
-      visual: {type: 'illustration', name: 'pv-b12'},
-      visualScale: 1.25,
-      glow: 'pink',
-      sfx: 'click',
-    },
-    {
-      text: 'TAPI TAKKAN NAK|TELAN PIL|ASING-ASING|HARI-HARI KAN?',
-      colors: {'ASING-ASING': 'red', 'HARI-HARI': 'red'},
-      visual: {type: 'illustration', name: 'pv-pills'},
+      text: 'DAGING MERAH|DENGAN TIRAM|MEMANG BANYAK|ZINK TAPI|TAKKAN NAK|MAKAN SETIAP|PAGI',
+      colors: {DAGING: 'red', MERAH: 'red', TIRAM: 'blue', ZINK: 'blue'},
+      visual: {type: 'illustration', name: 'pm-steak'},
       visualScale: 1.25,
       glow: 'orange',
       sfx: 'boing',
     },
     {
-      text: "CARA SENANG|PENTAVITE WOMEN'S|MULTI",
-      colors: {PENTAVITE: 'orange', "WOMEN'S": 'orange', MULTI: 'orange'},
+      text: "CARA SENANG|AMBIL PENTAVITE|MEN'S DARI|AUSTRALIA",
+      colors: {PENTAVITE: 'blue', "MEN'S": 'blue', AUSTRALIA: 'orange'},
       marker: ['PENTAVITE'],
-      visual: {type: 'clip', src: LABEL, startFrom: 5.0, fullscreen: true, shiftX: -60},
-      label: "PENTAVITE WOMEN'S MULTI",
+      visual: {type: 'clip', src: CLIP, startFrom: 19.0, fullscreen: true, shiftX: -60},
+      label: "PENTAVITE MEN'S MULTI",
       sfx: 'ding',
     },
     {
-      text: 'ADA EMPAT|BELAS NUTRIEN|TERMASUK ZAT|BESI B ENAM|B DUA BELAS|DAN ASID FOLIK|SIAP DENGAN|SEMBILAN JENIS|BUAH DAN SAYUR',
-      colors: {EMPAT: 'orange', BELAS: 'orange', NUTRIEN: 'orange', SEMBILAN: 'green', SAYUR: 'green'},
-      marker: ['EMPAT', 'BELAS'],
-      visual: {type: 'illustration', name: 'pv-14-veg'},
+      text: 'KUNYAH SEBIJI|LEPAS SARAPAN',
+      colors: {KUNYAH: 'green', SEBIJI: 'orange', SARAPAN: 'orange'},
+      visual: {type: 'clip', src: CLIP, startFrom: 9.5, fullscreen: true, shiftX: -60},
+      label: 'KUNYAH 1 LEPAS SARAPAN',
+    },
+    {
+      text: 'HALAL RASA|BUAH PUN SEDAP|SIAP ADA|SEBELAS NUTRIEN|PENTING DENGAN|SEMBILAN EKSTRAK|BUAH DAN SAYUR',
+      colors: {HALAL: 'green', SEDAP: 'orange', SEBELAS: 'orange', SEMBILAN: 'green'},
+      marker: ['SEBELAS'],
+      visual: {type: 'illustration', name: 'pm-perks'},
       visualScale: 1.25,
       glow: 'green',
     },
     {
-      text: 'KUNYAH JE|SEHARI SEBIJI',
-      colors: {KUNYAH: 'green', SEHARI: 'orange', SEBIJI: 'orange'},
-      visual: {type: 'clip', src: OPEN, startFrom: 2.0, fullscreen: true, shiftX: -60},
-      label: 'KUNYAH • 1 SEHARI',
+      text: 'DARI SEGI|SAINS ZINK|BANTU KEKALKAN|HORMON NORMAL|B DUA BELAS|DENGAN TAURINE|BANTU BAGI|TENAGA',
+      colors: {ZINK: 'blue', HORMON: 'blue', NORMAL: 'green', TAURINE: 'orange', TENAGA: 'orange'},
+      marker: ['ZINK'],
+      visual: {type: 'illustration', name: 'pm-tiles'},
+      visualScale: 1.25,
+      glow: 'blue',
     },
     {
-      text: 'BAYANGKAN UMUR|DAH LIMA|PULUHAN TAPI|RAMAI PANGGIL|KORANG KAK|BUKAN MAK|CIK ATAU|NENEK|MESTI HAPPY|KAN?',
-      colors: {LIMA: 'orange', PULUHAN: 'orange', KAK: 'green', NENEK: 'red', HAPPY: 'green'},
-      marker: ['KAK'],
-      visual: {type: 'illustration', name: 'pw-kak'},
+      text: 'JANGAN TUNGGU|SIGNAL PAGI|HILANG TERUS|BARU NAK KALUT|ISI BALIK|BAHAN MENTAH|BADAN KAU|HARI NI',
+      colors: {SIGNAL: 'red', HILANG: 'red', ISI: 'green', BALIK: 'green'},
+      marker: ['ISI', 'BALIK'],
+      visual: {type: 'illustration', name: 'pm-signal'},
       visualScale: 1.25,
       glow: 'green',
+      sfx: 'impact',
     },
     {
-      text: 'BOLEH CUBA|MULTIVITAMIN WANITA NI|BEG KUNING|ADA KAT BAWAH',
-      colors: {MULTIVITAMIN: 'orange', WANITA: 'orange', KUNING: 'yellow'},
-      marker: ['BEG', 'KUNING'],
-      visual: {type: 'clip', src: LABEL, startFrom: 3.7, fullscreen: true, shiftX: -60},
-      label: 'BEG KUNING KAT BAWAH 👇',
+      text: 'TEKAN BUTANG|KUNING KAT|BAWAH NI|SEKARANG',
+      colors: {KUNING: 'yellow', SEKARANG: 'red'},
+      marker: ['BUTANG', 'KUNING'],
+      visual: {type: 'clip', src: CLIP, startFrom: 18.5, fullscreen: true, shiftX: -60},
+      label: 'TEKAN BUTANG KUNING 👇',
       sfx: 'pop',
     },
   ],
