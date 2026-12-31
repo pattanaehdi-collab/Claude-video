@@ -1,19 +1,15 @@
 import type {ExplainerConfig} from '../types';
 
 /*
- * CURRENT EXPLAINER: Pentavite Men's Multi (zinc + taurine multivitamin for men).
- * STYLE 1 (frame box + presenter), voice Sifupat, 1.3x. Script: the owner's, tidied at their request
- * ("air mani" -> "air adik"), meaning unchanged.
- * Risky lines flagged to the owner: "air adik lebih banyak dan pekat", "fungsi lelaki pun ikut drop",
- * "tenaga naik balik". Not yet checked: "sebiji sehari".
- * B-roll: owner's bottle footage (public/explainer/pentavite-men/produk.mp4, 368x656, 21.8 s):
- *   0-1 s front label, 9-11 s tablets inside, 14-21 s front label + tablet in hand.
- * Hook: 3D testes render (ElevenLabs image), public/explainer/pentavite-men/hook.jpg.
- *
- * VOICEOVER: Sifupat take 1 at 1.3x (public/explainer/pentavite-men/voiceover.txt).
+ * CURRENT EXPLAINER: Pentavite Men's Multi ("signal pagi" / zinc).
+ * Script: the owner's own, rephrased by Claude without changing the meaning; "bro" removed,
+ * "Pantavite" corrected to Pentavite (label: Pentavite Men's Multi).
+ * STYLE 1: voice Sifupat with emotion tags, single take at 1.3x; male presenter.
+ * Flags given to owner: "adik tabik" / "signal pagi" sexual innuendo; taurine has no approved energy
+ * claim (zinc -> normal testosterone and B12 -> less tiredness are fine); 11 nutrients, 9 fruit &
+ * veg extracts and halal must match the label.
  */
 const CLIP = 'explainer/pentavite-men/produk.mp4';
-const HOOK = 'explainer/pentavite-men/hook.jpg';
 
 export const PENTAVITE_MEN: ExplainerConfig = {
   brand: '@sifupat',
@@ -28,88 +24,90 @@ export const PENTAVITE_MEN: ExplainerConfig = {
 
   scenes: [
     {
-      text: 'KALAU KORANG NAK|AIR ADIK|LEBIH BANYAK|DAN PEKAT',
-      colors: {BANYAK: 'yellow', PEKAT: 'yellow'},
-      visual: {type: 'image', src: HOOK, height: 870},
-      glow: 'blue',
+      text: 'WAKTU MUDA DULU|BELUM SEMPAT|JAM LOCENG|BERBUNYI|ADIK DAH|BANGUN TABIK|DULU KAN?',
+      colors: {MUDA: 'green', TABIK: 'orange'},
+      visual: {type: 'illustration', name: 'pm-young'},
+      visualScale: 1.25,
+      glow: 'orange',
       sfx: 'whoosh',
     },
     {
-      text: 'TAPI BADAN|ASYIK CEPAT PENAT|INI PUNCANYA',
-      colors: {PENAT: 'red'},
-      marker: ['PUNCANYA'],
-      visual: {type: 'illustration', name: 'tired-man'},
+      text: 'SEKARANG NI|PAGI PUN|SELALU SENYAP JE|JANGAN BUAT-BUAT|TAK TAHU',
+      colors: {SENYAP: 'red'},
+      visual: {type: 'illustration', name: 'pm-quiet'},
+      visualScale: 1.25,
       glow: 'red',
     },
     {
-      text: 'ZINC DALAM|BADAN KORANG|DAH LAMA KOSONG',
-      colors: {ZINC: 'blue', KOSONG: 'red'},
-      visual: {type: 'illustration', name: 'zinc-empty'},
+      text: 'IKUT SAINS|AWAL PAGI LA|MASA HORMON|LELAKI PALING|TINGGI',
+      colors: {AWAL: 'orange', PAGI: 'orange', TINGGI: 'green'},
+      marker: ['TINGGI'],
+      visual: {type: 'illustration', name: 'pm-peak'},
+      visualScale: 1.25,
       glow: 'blue',
+      sfx: 'click',
     },
     {
-      text: 'BILA ZINC DROP|BUKAN TENAGA JE|YANG JATUH|FUNGSI LELAKI|PUN IKUT DROP',
-      colors: {DROP: 'red', JATUH: 'red'},
-      visual: {type: 'battery', from: 80, to: 10},
+      text: 'TAPI BILA|STRES TAK|CUKUP TIDUR|MAKAN PUN|MAIN HENTAM|ZINK CEPAT|HABIS',
+      colors: {STRES: 'red', TIDUR: 'red', HENTAM: 'red', ZINK: 'blue', HABIS: 'red'},
+      marker: ['HABIS'],
+      visual: {type: 'illustration', name: 'pm-zinc-leak'},
+      visualScale: 1.25,
       glow: 'red',
     },
     {
-      text: 'MULA-MULA|RASA PENAT JE|LEPAS TU|BADAN MAKIN LEMAU',
-      colors: {LEMAU: 'red'},
-      visual: {type: 'illustration', name: 'lemau-man'},
+      text: 'DAGING MERAH|DENGAN TIRAM|MEMANG BANYAK|ZINK TAPI|TAKKAN NAK|MAKAN SETIAP|PAGI',
+      colors: {DAGING: 'red', MERAH: 'red', TIRAM: 'blue', ZINK: 'blue'},
+      visual: {type: 'illustration', name: 'pm-steak'},
+      visualScale: 1.25,
       glow: 'orange',
+      sfx: 'boing',
     },
     {
-      text: 'BALIK KERJA|TERUS BARING|NAK BUAT APA PUN|TAK ADA TENAGA',
-      colors: {BARING: 'red', TENAGA: 'red'},
-      visual: {type: 'illustration', name: 'couch-man'},
-      glow: 'orange',
-    },
-    {
-      text: 'MASALAHNYA|ZINC NI|HILANG|SETIAP HARI',
-      colors: {HILANG: 'red'},
-      marker: ['SETIAP', 'HARI'],
-      visual: {type: 'meter', label: 'ZINC', from: 70, to: 15, drops: true},
-      glow: 'blue',
-    },
-    {
-      text: 'MELALUI PELUH|DAN CUACA PANAS|BADAN TAK SEMPAT|GANTI BALIK',
-      colors: {PELUH: 'blue', PANAS: 'red'},
-      visual: {type: 'emojiRow', items: ['☀️', '🥵', '💦']},
-      glow: 'orange',
-    },
-    {
-      text: 'LAGI LAMA DIBIAR|LAGI TERUK|JADINYA',
-      colors: {TERUK: 'red'},
-      visual: {type: 'emojiRow', items: ['⏳', '📉']},
-      glow: 'red',
-    },
-    {
-      text: "PENTAVITE MEN'S MULTI|BANTU ISI SEMULA|ZINC, TAURINE|DAN NUTRIEN PENTING|UNTUK SISTEM LELAKI",
-      colors: {PENTAVITE: 'blue', ZINC: 'blue', TAURINE: 'blue'},
+      text: "CARA SENANG|AMBIL PENTAVITE|MEN'S DARI|AUSTRALIA",
+      colors: {PENTAVITE: 'blue', "MEN'S": 'blue', AUSTRALIA: 'orange'},
       marker: ['PENTAVITE'],
-      visual: {type: 'clip', src: CLIP, startFrom: 14.0, fullscreen: true, shiftX: -60},
+      visual: {type: 'clip', src: CLIP, startFrom: 19.0, fullscreen: true, shiftX: -60},
       label: "PENTAVITE MEN'S MULTI",
       sfx: 'ding',
     },
     {
-      text: 'SEBIJI SEHARI JE',
-      colors: {SEBIJI: 'orange'},
-      visual: {type: 'clip', src: CLIP, startFrom: 9.0, fullscreen: true, shiftY: 360},
-      label: '1 BIJI SEHARI',
+      text: 'KUNYAH SEBIJI|LEPAS SARAPAN',
+      colors: {KUNYAH: 'green', SEBIJI: 'orange', SARAPAN: 'orange'},
+      visual: {type: 'clip', src: CLIP, startFrom: 9.5, fullscreen: true, shiftX: -60},
+      label: 'KUNYAH 1 LEPAS SARAPAN',
     },
     {
-      text: 'BILA ZINC CUKUP|TENAGA NAIK BALIK|BADAN RASA|LEBIH RINGAN|LEBIH BERTENAGA',
-      colors: {CUKUP: 'green', NAIK: 'green', BERTENAGA: 'green'},
-      visual: {type: 'illustration', name: 'energy-man'},
+      text: 'HALAL RASA|BUAH PUN SEDAP|SIAP ADA|SEBELAS NUTRIEN|PENTING DENGAN|SEMBILAN EKSTRAK|BUAH DAN SAYUR',
+      colors: {HALAL: 'green', SEDAP: 'orange', SEBELAS: 'orange', SEMBILAN: 'green'},
+      marker: ['SEBELAS'],
+      visual: {type: 'illustration', name: 'pm-perks'},
+      visualScale: 1.25,
       glow: 'green',
     },
     {
-      text: 'JANGAN TUNGGU|SAMPAI BADAN|MAKIN DROP|TEKAN BEG KUNING|SEKARANG!',
-      colors: {DROP: 'red', KUNING: 'yellow'},
-      marker: ['BEG', 'KUNING'],
-      visual: {type: 'clip', src: CLIP, startFrom: 19.0, fullscreen: true, shiftX: -60},
-      label: 'LINK KAT BAWAH 👇',
+      text: 'DARI SEGI|SAINS ZINK|BANTU KEKALKAN|HORMON NORMAL|B DUA BELAS|DENGAN TAURINE|BANTU BAGI|TENAGA',
+      colors: {ZINK: 'blue', HORMON: 'blue', NORMAL: 'green', TAURINE: 'orange', TENAGA: 'orange'},
+      marker: ['ZINK'],
+      visual: {type: 'illustration', name: 'pm-tiles'},
+      visualScale: 1.25,
+      glow: 'blue',
+    },
+    {
+      text: 'JANGAN TUNGGU|SIGNAL PAGI|HILANG TERUS|BARU NAK KALUT|ISI BALIK|BAHAN MENTAH|BADAN KAU|HARI NI',
+      colors: {SIGNAL: 'red', HILANG: 'red', ISI: 'green', BALIK: 'green'},
+      marker: ['ISI', 'BALIK'],
+      visual: {type: 'illustration', name: 'pm-signal'},
+      visualScale: 1.25,
+      glow: 'green',
+      sfx: 'impact',
+    },
+    {
+      text: 'TEKAN BUTANG|KUNING KAT|BAWAH NI|SEKARANG',
+      colors: {KUNING: 'yellow', SEKARANG: 'red'},
+      marker: ['BUTANG', 'KUNING'],
+      visual: {type: 'clip', src: CLIP, startFrom: 18.5, fullscreen: true, shiftX: -60},
+      label: 'TEKAN BUTANG KUNING 👇',
       sfx: 'pop',
     },
   ],
