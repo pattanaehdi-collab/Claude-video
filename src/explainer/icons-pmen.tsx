@@ -237,3 +237,54 @@ export const SignalBars: React.FC<{size?: number; level?: number}> = ({size = 72
     </svg>
   );
 };
+
+/** Little cartoon soldier standing to attention and saluting ("adik bangun tabik"), non-explicit. */
+export const TabikSoldier: React.FC<{size?: number}> = ({size = 720}) => {
+  const {frame} = useT();
+  const rise = Math.min(1, frame / 10);
+  const sal = Math.sin(frame / 5) * 4;
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      <circle cx={200} cy={220} r={175} fill="#FFF3D6" />
+      {/* sunrise */}
+      <path d="M90 330 A110 110 0 0 1 310 330 Z" fill="#FFD23F" stroke={INK} strokeWidth={6} opacity={0.9} />
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => {
+        const a = Math.PI + (i * Math.PI) / 6;
+        return <path key={i} d={`M${200 + Math.cos(a) * 125} ${330 + Math.sin(a) * 125} L${200 + Math.cos(a) * 150} ${330 + Math.sin(a) * 150}`} stroke="#FF8A3D" strokeWidth={8} strokeLinecap="round" />;
+      })}
+      <g transform={`translate(0 ${(1 - rise) * 120})`}>
+        {/* body */}
+        <rect x={160} y={220} width={80} height={110} rx={20} fill="#5A7A3A" stroke={INK} strokeWidth={7} />
+        <path d="M200 222 L200 330" stroke={INK} strokeWidth={4} opacity={0.4} />
+        <rect x={160} y={300} width={80} height={14} fill="#3E2A1A" stroke={INK} strokeWidth={4} />
+        {/* legs */}
+        <rect x={170} y={326} width={24} height={30} rx={6} fill="#3E4A2A" stroke={INK} strokeWidth={5} />
+        <rect x={206} y={326} width={24} height={30} rx={6} fill="#3E4A2A" stroke={INK} strokeWidth={5} />
+        {/* left arm straight down */}
+        <path d="M164 236 L150 300" stroke={INK} strokeWidth={26} strokeLinecap="round" />
+        <path d="M164 236 L150 300" stroke="#5A7A3A" strokeWidth={14} strokeLinecap="round" />
+        {/* saluting arm */}
+        <g transform={`rotate(${sal} 236 236)`}>
+          <path d="M236 236 Q280 220 252 168" stroke={INK} strokeWidth={26} fill="none" strokeLinecap="round" />
+          <path d="M236 236 Q280 220 252 168" stroke="#5A7A3A" strokeWidth={14} fill="none" strokeLinecap="round" />
+          <circle cx={250} cy={164} r={13} fill={SKIN} stroke={INK} strokeWidth={5} />
+        </g>
+        {/* head */}
+        <circle cx={200} cy={180} r={46} fill={SKIN} stroke={INK} strokeWidth={7} />
+        <circle cx={184} cy={184} r={6} fill={INK} />
+        <circle cx={216} cy={184} r={6} fill={INK} />
+        <path d="M182 204 Q200 218 218 204" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+        {/* army cap */}
+        <path d="M150 162 Q154 112 200 110 Q246 112 250 162 Z" fill="#4A6A2E" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <path d="M146 162 L262 162 Q262 176 236 174 L150 172 Z" fill="#3E5A26" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <circle cx={200} cy={136} r={9} fill="#FFD23F" stroke={INK} strokeWidth={4} />
+      </g>
+      <g transform={`translate(90 110) rotate(-8) scale(${rise})`}>
+        <path d="M-70 -40 L70 -40 Q86 -40 86 -24 L86 22 Q86 38 70 38 L20 38 L36 66 L-4 38 L-70 38 Q-86 38 -86 22 L-86 -24 Q-86 -40 -70 -40 Z" fill="white" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        {T(0, 14, 40, 'TABIK!', RED)}
+      </g>
+      <Spark x={320} y={120} k={0} />
+      <Spark x={300} y={240} k={2} />
+    </svg>
+  );
+};

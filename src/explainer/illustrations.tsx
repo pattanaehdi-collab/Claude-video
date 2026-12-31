@@ -37,7 +37,7 @@ import {BrokenInsulin, InsulinLock, MgTile, NoSugar, RelaxHead, Scientist, Sleep
 import {ComfyWalk, DayTag, FreshBreath, HappyGut, LightBelly, MonthCalendar, YogurtTempe} from './icons-drgut';
 import {CollagenDrop, CollagenHelix, SoupFishSkin} from './icons-pentakendur';
 import {BloodCells, BumperDrop, BustDrop, CalledKak, HormoneStorm, MoodUpDown, NenekFeel, NutrientTiles, PalePeriod, PeriodIron, PillBottles, PillMagic, PillNoLift, PopiaSkin, SleptStillTired, TiredDay, VeggieNine, VitBottle, VitTile, Nutrien14} from './icons-pwomen';
-import {MenPerks, MenTiles, MorningPeak, SignalBars, SteakOyster, YoungSalute} from './icons-pmen';
+import {MenPerks, MenTiles, MorningPeak, SignalBars, SteakOyster, TabikSoldier, YoungSalute} from './icons-pmen';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -2160,7 +2160,7 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
     case 'pv-14-veg':
       return <SeqScene ctx={ctx} items={[{frac: 0, node: <Nutrien14 size={720} />}, {word: 'BESI', frac: 0, node: <PvNutrientsPop ctx={ctx} />}, {word: 'SEMBILAN', frac: 0, node: <PvVegPop ctx={ctx} />}]} />;
     case 'pm-young':
-      return <Jiggly><div style={{filter: SHADOW}}><YoungSalute size={720} /></div></Jiggly>;
+      return <SeqScene ctx={ctx} items={[{frac: 0, node: <YoungSalute size={720} />}, {word: 'ADIK', frac: 0, node: <TabikSoldier size={720} />}]} />;
     case 'pm-quiet':
       return <div style={{filter: SHADOW}}><MorningSad size={740} /></div>;
     case 'pm-peak':
