@@ -1,7 +1,7 @@
 # Skrip Style 2: Pentavite Collagen (simptom -> bahan)
 Asal: skrip/pentavite-kendur.md (session sifupat kuning). Ayat 1 kekal kolagen; simptom lain dikaitkan dengan bahan pada label.
 B-roll: public/broll/pentavite-product.mp4 (botol pink "Mixed Collagen with Blood Orange Chewable Tablet").
-Gambar ayat 1: public/hook/mgw-bra.png (wanita bertudung pegang bra, muka risau; gaya sama video VTEAY magnesium).
+Gambar ayat 1: public/hook/pk-bra.png (wanita bertudung merah pegang bra, muka risau; gaya kartun sama video VTEAY magnesium). Semua watak wanita: tudung dan baju merah gelap, skirt hitam.
 
 1. Kalau lepas buka bra, buah dada korang kendur sampai nak jatuh, korang perlukan kolagen.
 2. Kalau tengok cermin, garis halus makin banyak, korang perlukan ekstrak delima.
