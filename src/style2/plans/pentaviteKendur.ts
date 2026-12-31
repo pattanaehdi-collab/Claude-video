@@ -34,7 +34,10 @@ const hook = (img: string, startMs: number, botAtMs: number, text: string, color
 
 const scenes: S2Scene[] = [
   // 1. "Kalau lepas buka bra, buah dada korang kendur sampai nak jatuh, korang perlukan kolagen."
-  {startMs: 0, endMs: 5100, theme: 'red', video: 'none', items: hook('pk-bra', 0, 4367, 'KOLAGEN', KOLAGEN)},
+  {startMs: 0, endMs: 5100, theme: 'red', video: 'none', items: [
+    {type: 'image', src: 'hook/pk-bra.png', x: CX, y: CY, w: IMG_W, h: IMG_H, atMs: 0, endMs: 1333, tilt: -2} as S2Item,
+    ...hook('pk-sisi', 1333, 4367, 'KOLAGEN', KOLAGEN),
+  ]},
   // 2. "Kalau tengok cermin, garis halus makin banyak, korang perlukan ekstrak delima."
   {startMs: 5100, endMs: 9700, theme: 'purple', video: 'none', items: hook('pk-cermin', 5120, 8667, 'DELIMA', DELIMA)},
   // 3. "Kalau muka nampak kusam, tak berseri, korang perlukan blood orange."
