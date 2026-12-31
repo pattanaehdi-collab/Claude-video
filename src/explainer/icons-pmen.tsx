@@ -288,3 +288,47 @@ export const TabikSoldier: React.FC<{size?: number}> = ({size = 720}) => {
     </svg>
   );
 };
+
+/** Long yellow balloon: limp and drooping at up = 0, straight and standing at up = 1. */
+export const LongBalloon: React.FC<{size?: number; up?: number}> = ({size = 720, up = 1}) => {
+  const {frame} = useT();
+  const l = (a: number, b: number) => a + (b - a) * up;
+  const wob = (1 - up) * Math.sin(frame / 6) * 6 + up * Math.sin(frame / 3) * 2;
+  // base at (200, 330); tip from drooping (limp) to straight up (erect)
+  const c1 = `${l(200, 200)} ${l(180, 250)}`;
+  const c2 = `${l(330, 200 + wob)} ${l(150, 160)}`;
+  const tip = `${l(320 + wob, 200 + wob)} ${l(310, 70)}`;
+  const d = `M200 330 C${c1} ${c2} ${tip}`;
+  const w = l(52, 58);
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      <circle cx={200} cy={215} r={175} fill={up > 0.9 ? '#FFF3D6' : '#ECE8E0'} />
+      <g transform="translate(0 -24)">
+      <path d={d} stroke={INK} strokeWidth={w + 14} fill="none" strokeLinecap="round" />
+      <path d={d} stroke="#FFD23F" strokeWidth={w} fill="none" strokeLinecap="round" />
+      <path d={d} stroke="#FFF2A8" strokeWidth={w * 0.22} fill="none" strokeLinecap="round" transform="translate(-12 0)" opacity={0.8} />
+      {/* knot and string */}
+      <path d="M188 346 L200 330 L212 346 Z" fill="#E8B520" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M200 346 Q186 362 204 376 Q218 388 202 398" stroke={INK} strokeWidth={4} fill="none" />
+      </g>
+      {up < 0.3 ? (
+        <g transform="translate(320 120)" opacity={1 - up / 0.3}>
+          <path d="M-10 0 Q0 -16 10 0 Q0 22 -10 0 Z" fill="#7FB8E8" stroke={INK} strokeWidth={4} transform={`translate(0 ${(frame % 30) * 0.8})`} />
+        </g>
+      ) : null}
+      {up > 0.92 ? (
+        <g transform={`translate(300 110) rotate(10) scale(${Math.min(1, (up - 0.92) * 14)})`}>
+          <path d="M-62 -34 L62 -34 Q78 -34 78 -18 L78 18 Q78 34 62 34 L-20 34 L-40 58 L-36 34 L-62 34 Q-78 34 -78 18 L-78 -18 Q-78 -34 -62 -34 Z" fill="white" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+          {T(0, 12, 34, 'TABIK!', RED)}
+        </g>
+      ) : null}
+      {up > 0.92 ? (
+        <>
+          <Spark x={110} y={110} k={0} />
+          <Spark x={120} y={240} k={1.5} />
+          <Spark x={300} y={240} k={3} />
+        </>
+      ) : null}
+    </svg>
+  );
+};
