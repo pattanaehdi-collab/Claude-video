@@ -541,3 +541,34 @@ export const PillBottles: React.FC<{size?: number}> = ({size = 720}) => {
     </svg>
   );
 };
+
+/** Supplement bottle with the vitamin on its label: the "solution" after each symptom. */
+export const VitBottle: React.FC<{size?: number; t: string; c: string; sub: string}> = ({size = 720, t, c, sub}) => {
+  const {frame} = useT();
+  const glow = 0.5 + 0.5 * Math.sin(frame / 6);
+  const tilt = Math.sin(frame / 12) * 3;
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      <circle cx={200} cy={210} r={170} fill={c} opacity={0.15 + 0.1 * glow} />
+      {[[70, 90], [334, 100], [330, 330], [70, 320]].map(([x, y], i) => (
+        <path key={i} transform={`translate(${x} ${y}) scale(${1 + Math.sin(frame * 0.3 + i) * 0.25})`} d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4 Z" fill="#FFD84D" stroke={INK} strokeWidth={3} />
+      ))}
+      <g transform={`rotate(${tilt} 200 380)`}>
+        {/* cap */}
+        <rect x={140} y={34} width={120} height={50} rx={12} fill={c} stroke={INK} strokeWidth={8} />
+        {[156, 176, 196, 216, 236].map((x) => (
+          <path key={x} d={`M${x + 4} 42 L${x + 4} 76`} stroke={INK} strokeWidth={4} opacity={0.35} />
+        ))}
+        <rect x={150} y={82} width={100} height={18} fill="white" stroke={INK} strokeWidth={6} />
+        {/* body */}
+        <path d="M118 120 Q118 98 150 98 L250 98 Q282 98 282 120 L282 360 Q282 384 256 384 L144 384 Q118 384 118 360 Z" fill="white" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+        {/* label */}
+        <rect x={118} y={168} width={164} height={150} fill={c} stroke={INK} strokeWidth={7} />
+        {T(200, 262, t.length > 2 ? 70 : 84, t, 'white')}
+        <rect x={130} y={282} width={140} height={28} rx={8} fill="white" />
+        {T(200, 304, 20, sub, c)}
+        <path d="M134 120 L134 340" stroke="white" strokeWidth={10} strokeLinecap="round" opacity={0.6} />
+      </g>
+    </svg>
+  );
+};
