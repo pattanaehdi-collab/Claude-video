@@ -1,5 +1,5 @@
 // Hiruscar acne pen skit ("Abang Rizal"): 7 AI clips (silences cut, 1.3x), zoom on the
-// speaker in scenes 2 and 4, acne pen b-roll, clean captions, watermark, disclaimer.
+// speaker in scenes 1, 2 and 4, acne pen b-roll, clean captions, watermark, disclaimer.
 import React from 'react';
 import {AbsoluteFill, OffthreadVideo, Sequence, interpolate, spring, staticFile, useVideoConfig} from 'remotion';
 import {Captions, Word, useMs} from '../ads/kit';
@@ -30,8 +30,11 @@ const t = (text: string, clip: number, nth = 0) => {
 // turn's first word can be found; fx/fy is the speaker's face (fraction of the frame).
 type Turn = {text: string; fx: number; fy: number; s: number};
 const TURNS: Turn[][] = [
-  // ATV: no zoom, she drives while talking to him
-  [{text: project.clips[0].line, fx: 0.5, fy: 0.5, s: 1}],
+  // ATV: she drives while talking to him
+  [
+    {text: 'Abang Rizal, dulu kalau sayang bawak motor mesti abang peluk saya!', fx: 0.46, fy: 0.23, s: 1.6},
+    {text: 'Abang takut jerawat batu!', fx: 0.73, fy: 0.17, s: 1.6},
+  ],
   [
     {text: 'Abang Rizal, kenapa kena pakai mask datang mall ni? COVID kan dah habis?', fx: 0.32, fy: 0.22, s: 1.6},
     {text: 'Saja nak tutup muka, nanti orang lain takut tengok muka sayang.', fx: 0.69, fy: 0.15, s: 1.6},
