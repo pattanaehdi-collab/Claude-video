@@ -268,7 +268,7 @@ export const PillNoLift: React.FC<{size?: number}> = ({size = 720}) => {
 };
 
 /** Four nutrient tiles (Fe, B6, B12, Folik), each half empty; n of them shown so far. */
-export const NutrientTiles: React.FC<{size?: number; n?: number; full?: boolean}> = ({size = 720, n = 4, full = false}) => {
+export const NutrientTiles: React.FC<{size?: number; n?: number; full?: boolean; pop?: number[]}> = ({size = 720, n = 4, full = false, pop}) => {
   const {frame} = useT();
   const tiles = [
     {t: 'Fe', c: '#E5362F', sub: 'ZAT BESI'},
@@ -284,7 +284,7 @@ export const NutrientTiles: React.FC<{size?: number; n?: number; full?: boolean}
         const on = i < n;
         const lvl = full ? 0.92 : 0.28 + 0.05 * Math.sin(frame / 8 + i);
         return (
-          <g key={tl.t} transform={`translate(${x} ${y}) scale(${on ? 1 : 0.9})`} opacity={on ? 1 : 0.25}>
+          <g key={tl.t} transform={`translate(${x} ${y}) scale(${pop ? pop[i] : on ? 1 : 0.9})`} opacity={pop ? (pop[i] > 0.01 ? 1 : 0) : on ? 1 : 0.25}>
             <rect x={-80} y={-80} width={160} height={160} rx={22} fill="white" stroke={INK} strokeWidth={8} />
             <clipPath id={`nt${i}`}>
               <rect x={-76} y={-76} width={152} height={152} rx={18} />
@@ -350,9 +350,9 @@ export const PeriodIron: React.FC<{size?: number}> = ({size = 720}) => {
 };
 
 /** Broccoli, beetroot and blueberries around a "14 nutrien" badge. */
-export const VeggieNine: React.FC<{size?: number}> = ({size = 720}) => {
+export const VeggieNine: React.FC<{size?: number; pop?: number[]}> = ({size = 720, pop}) => {
   const {frame} = useT();
-  const b = (k: number) => 1 + Math.sin(frame / 7 + k) * 0.04;
+  const b = (k: number) => (pop ? pop[k] : 1) * (1 + Math.sin(frame / 7 + k) * 0.04);
   return (
     <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
       <circle cx={200} cy={200} r={175} fill="#E8F5E1" />
@@ -568,6 +568,27 @@ export const VitBottle: React.FC<{size?: number; t: string; c: string; sub: stri
         <rect x={130} y={282} width={140} height={28} rx={8} fill="white" />
         {T(200, 304, 20, sub, c)}
         <path d="M134 120 L134 340" stroke="white" strokeWidth={10} strokeLinecap="round" opacity={0.6} />
+      </g>
+    </svg>
+  );
+};
+
+/** Big "14 NUTRIEN" badge with orbiting sparkles. */
+export const Nutrien14: React.FC<{size?: number}> = ({size = 720}) => {
+  const {frame} = useT();
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      <circle cx={200} cy={200} r={170} fill="#FFF3D6" />
+      {[0, 1, 2, 3, 4, 5].map((i) => {
+        const a = frame / 20 + (i * Math.PI) / 3;
+        return (
+          <path key={i} transform={`translate(${200 + Math.cos(a) * 150} ${200 + Math.sin(a) * 150})`} d="M0 -14 L4 -4 L14 0 L4 4 L0 14 L-4 4 L-14 0 L-4 -4 Z" fill="#FFD84D" stroke={INK} strokeWidth={3} />
+        );
+      })}
+      <g transform={`translate(200 200) rotate(-6) scale(${1 + Math.sin(frame / 6) * 0.03})`}>
+        <circle r={110} fill="#FFD23F" stroke={INK} strokeWidth={10} />
+        {T(0, 26, 110, '14')}
+        {T(0, 72, 30, 'NUTRIEN')}
       </g>
     </svg>
   );

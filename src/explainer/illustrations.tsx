@@ -36,7 +36,7 @@ import {AircondSweat, CoupleBored, GrandpaResin, MorningSad, StinkGoat, TestoLow
 import {BrokenInsulin, InsulinLock, MgTile, NoSugar, RelaxHead, Scientist, SleepyCraving, StressVsSugar, StuckScale, TiredPancreas, Walker} from './icons-kortisol';
 import {ComfyWalk, DayTag, FreshBreath, HappyGut, LightBelly, MonthCalendar, YogurtTempe} from './icons-drgut';
 import {CollagenDrop, CollagenHelix, SoupFishSkin} from './icons-pentakendur';
-import {BloodCells, BumperDrop, BustDrop, CalledKak, HormoneStorm, MoodUpDown, NenekFeel, NutrientTiles, PalePeriod, PeriodIron, PillBottles, PillMagic, PillNoLift, PopiaSkin, SleptStillTired, TiredDay, VeggieNine, VitBottle, VitTile} from './icons-pwomen';
+import {BloodCells, BumperDrop, BustDrop, CalledKak, HormoneStorm, MoodUpDown, NenekFeel, NutrientTiles, PalePeriod, PeriodIron, PillBottles, PillMagic, PillNoLift, PopiaSkin, SleptStillTired, TiredDay, VeggieNine, VitBottle, VitTile, Nutrien14} from './icons-pwomen';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1276,6 +1276,17 @@ const PwNutrients: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
 };
 const PwKak: React.FC<{ctx: VisualCtx}> = ({ctx}) => <CalledKak size={720} happy={useRamp(ctx, 'HAPPY', 0.9, 400)} />;
 
+const PvNutrientsPop: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  const pop = ['BESI', 'ENAM', 'BELAS#2', 'FOLIK'].map((w) => popAt(frame, fps, wordAt(ctx, w, 0.2) - 120));
+  return <NutrientTiles size={720} full pop={pop} />;
+};
+const PvVegPop: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  const pop = [['SEMBILAN', 0.3], ['BUAH', 0.2], ['SAYUR', 0.2]].map(([w, f]) => popAt(frame, fps, wordAt(ctx, w as string, f as number) - 120));
+  return <VeggieNine size={720} pop={pop} />;
+};
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -2121,7 +2132,7 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
     case 'pv-pills':
       return <Jiggly><div style={{filter: SHADOW}}><PillBottles size={720} /></div></Jiggly>;
     case 'pv-14-veg':
-      return <SeqScene ctx={ctx} items={[{frac: 0, node: <NutrientTiles size={720} n={4} full />}, {word: 'SEMBILAN', frac: 0, node: <VeggieNine size={720} />}]} />;
+      return <SeqScene ctx={ctx} items={[{frac: 0, node: <Nutrien14 size={720} />}, {word: 'TERMASUK', frac: 0, node: <PvNutrientsPop ctx={ctx} />}, {word: 'SEMBILAN', frac: 0, node: <PvVegPop ctx={ctx} />}]} />;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':
