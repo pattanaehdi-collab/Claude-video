@@ -36,7 +36,7 @@ import {AircondSweat, CoupleBored, GrandpaResin, MorningSad, StinkGoat, TestoLow
 import {BrokenInsulin, InsulinLock, MgTile, NoSugar, RelaxHead, Scientist, SleepyCraving, StressVsSugar, StuckScale, TiredPancreas, Walker} from './icons-kortisol';
 import {ComfyWalk, DayTag, FreshBreath, HappyGut, LightBelly, MonthCalendar, YogurtTempe} from './icons-drgut';
 import {CollagenDrop, CollagenHelix, SoupFishSkin} from './icons-pentakendur';
-import {BloodCells, BumperDrop, BustDrop, CalledKak, HormoneStorm, NenekFeel, NutrientTiles, PeriodIron, PillMagic, PillNoLift, PopiaSkin, TiredDay, VeggieNine} from './icons-pwomen';
+import {BloodCells, BumperDrop, BustDrop, CalledKak, HormoneStorm, MoodUpDown, NenekFeel, NutrientTiles, PalePeriod, PeriodIron, PillBottles, PillMagic, PillNoLift, PopiaSkin, SleptStillTired, TiredDay, VeggieNine, VitTile} from './icons-pwomen';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1365,6 +1365,12 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'pw-blood-period'
   | 'pw-veg'
   | 'pw-kak'
+  | 'pv-fe'
+  | 'pv-folik'
+  | 'pv-b6'
+  | 'pv-b12'
+  | 'pv-pills'
+  | 'pv-14-veg'
   | 'pk-s1'
   | 'pk-s2'
   | 'pk-s3'
@@ -2104,6 +2110,18 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <Jiggly><div style={{filter: SHADOW}}><VeggieNine size={720} /></div></Jiggly>;
     case 'pw-kak':
       return <div style={{filter: SHADOW}}><PwKak ctx={ctx} /></div>;
+    case 'pv-fe':
+      return <SeqScene ctx={ctx} items={[{frac: 0, node: <TiredDay size={720} />}, {word: 'KURANG', frac: 0, node: <VitTile t="Fe" c="#E5362F" sub="ZAT BESI" />}]} />;
+    case 'pv-folik':
+      return <SeqScene ctx={ctx} items={[{frac: 0, node: <PalePeriod size={720} />}, {word: 'KURANG', frac: 0, node: <VitTile t="B9" c="#2E9E5B" sub="ASID FOLIK" />}]} />;
+    case 'pv-b6':
+      return <SeqScene ctx={ctx} items={[{frac: 0, node: <MoodUpDown size={720} />}, {word: 'KURANG', frac: 0, node: <VitTile t="B6" c="#FF8A3D" sub="VITAMIN B6" />}]} />;
+    case 'pv-b12':
+      return <SeqScene ctx={ctx} items={[{frac: 0, node: <SleptStillTired size={720} />}, {word: 'KURANG', frac: 0, node: <VitTile t="B12" c="#F07EB0" sub="VITAMIN B12" />}]} />;
+    case 'pv-pills':
+      return <Jiggly><div style={{filter: SHADOW}}><PillBottles size={720} /></div></Jiggly>;
+    case 'pv-14-veg':
+      return <SeqScene ctx={ctx} items={[{frac: 0, node: <NutrientTiles size={720} n={4} full />}, {word: 'SEMBILAN', frac: 0, node: <VeggieNine size={720} />}]} />;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':

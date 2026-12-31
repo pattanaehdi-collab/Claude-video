@@ -1,17 +1,15 @@
 import type {ExplainerConfig} from './types';
 
 /*
- * CURRENT EXPLAINER: Pentavite Collagen ("simptom kendur -> korang perlukan kolagen").
- * Line 1 is the owner's own hook (from the Style 2 VTEAY script, skrip/magnesium-vteay-wanita.md);
- * rest written by Claude, line 2 narrowed to fine lines by the owner. Product facts from the earlier
- * Pentavite video (900mg fish collagen peptide, blood orange, delima, rasberi, chewable, 1 a day).
+ * CURRENT EXPLAINER: Pentavite Women's Multi, "simptom -> vitamin" version.
+ * Line 1 kept from the first Pentavite Women video (owner's hook); each symptom is answered with a
+ * vitamin in the product (iron, folic acid, B6, B12). Lines 10-11 are the owner's own words.
  * STYLE 1 with voice Nurin (female) and the female presenter; emotion tags, single take at 1.3x.
- * Symptom pictures: all photoreal (gpt-image-2.5-sunburst); 1 follows the Style 2 (sifupat hitam)
- * idea (holding a bra, then a clothed side view with a dashed line and red arrow). Modest, no nudity.
- * Flags given to owner: line 1 (buah dada lepas buka bra) sexual/aurat risk and an unsupported
- * firming claim; hair loss and knee lines are health claims; promo must be real.
+ * Flags given to owner: "bumper"/"gunung" innuendo; symptom lines are health claims (kept soft with
+ * "mungkin"); the four vitamins, 14 nutrients and 9 fruit & veg must match the back label.
  */
-const CLIP = 'explainer/pentavite/produk.mp4';
+const LABEL = 'explainer/pentavite-vitamin/produk-label.mp4';
+const OPEN = 'explainer/pentavite-vitamin/produk-buka.mp4';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -22,92 +20,97 @@ export const EXPLAINER: ExplainerConfig = {
   presenter: true,
   presenterStyle: 'woman',
 
-  voiceover: 'explainer/pentavite-kendur-nurin/voiceover.mp3',
-  captions: 'explainer/pentavite-kendur-nurin/captions.json',
+  voiceover: 'explainer/pentavite-vitamin/voiceover.mp3',
+  captions: 'explainer/pentavite-vitamin/captions.json',
 
   scenes: [
     {
-      text: 'KALAU LEPAS|BUKA BRA|BUAH DADA KORANG|KENDUR SAMPAI|NAK JATUH|KORANG PERLUKAN|KOLAGEN',
-      colors: {KENDUR: 'red', JATUH: 'red', KOLAGEN: 'orange'},
-      marker: ['KOLAGEN'],
-      visual: {type: 'illustration', name: 'pk-s1'},
-      visualScale: 1.28,
+      text: 'BUMPER KORANG|DAH JATUH|MACAM NI?|GUNUNG PUN|DAH MELENDUT|MACAM NI?',
+      colors: {JATUH: 'red', MELENDUT: 'red'},
+      visual: {type: 'illustration', name: 'pw-bumper-gunung'},
+      visualScale: 1.25,
       glow: 'red',
       sfx: 'whoosh',
     },
     {
-      text: 'KALAU TENGOK|CERMIN|GARIS HALUS|MAKIN BANYAK|KORANG PERLUKAN|KOLAGEN',
-      colors: {GARIS: 'red', HALUS: 'red', KOLAGEN: 'orange'},
-      marker: ['KOLAGEN'],
-      visual: {type: 'illustration', name: 'pk-s2'},
-      visualScale: 1.28,
+      text: 'BANGUN PAGI|DAH PENAT?|KORANG MUNGKIN|KURANG ZAT BESI',
+      colors: {PENAT: 'red', ZAT: 'red', BESI: 'red'},
+      marker: ['ZAT', 'BESI'],
+      visual: {type: 'illustration', name: 'pv-fe'},
+      visualScale: 1.25,
       glow: 'red',
       sfx: 'click',
     },
     {
-      text: 'KALAU SIKAT|RAMBUT|RAMBUT GUGUR|PENUH KAT LANTAI|KORANG PERLUKAN|KOLAGEN',
-      colors: {GUGUR: 'red', LANTAI: 'red', KOLAGEN: 'orange'},
-      marker: ['KOLAGEN'],
-      visual: {type: 'illustration', name: 'pk-s3'},
-      visualScale: 1.28,
-      glow: 'red',
+      text: 'PERIOD TIAP|BULAN MUKA|PUCAT?|KORANG MUNGKIN|KURANG ASID FOLIK',
+      colors: {PUCAT: 'red', ASID: 'green', FOLIK: 'green'},
+      marker: ['ASID', 'FOLIK'],
+      visual: {type: 'illustration', name: 'pv-folik'},
+      visualScale: 1.25,
+      glow: 'green',
       sfx: 'click',
     },
     {
-      text: 'KALAU NAK|BANGUN SOLAT|LUTUT BUNYI|KRAT KRUP|KORANG PERLUKAN|KOLAGEN',
-      colors: {LUTUT: 'red', KRAT: 'red', KRUP: 'red', KOLAGEN: 'orange'},
-      marker: ['KOLAGEN'],
-      visual: {type: 'illustration', name: 'pk-s4'},
-      visualScale: 1.28,
-      glow: 'red',
-      sfx: 'impact',
-    },
-    {
-      text: 'SEBAB LEPAS|UMUR DUA|PULUH LIMA|KOLAGEN DALAM|BADAN MAKIN|LAMA MAKIN|KURANG',
-      colors: {DUA: 'orange', PULUH: 'orange', LIMA: 'orange', KOLAGEN: 'orange', KURANG: 'red'},
-      marker: ['KURANG'],
-      visual: {type: 'illustration', name: 'pk-collagen-drop'},
+      text: 'MOOD NAIK|TURUN?|KORANG MUNGKIN|KURANG VITAMIN|B ENAM',
+      colors: {NAIK: 'green', 'TURUN?': 'red', B: 'orange', ENAM: 'orange'},
+      marker: ['B', 'ENAM'],
+      visual: {type: 'illustration', name: 'pv-b6'},
+      visualScale: 1.25,
       glow: 'orange',
+      sfx: 'click',
     },
     {
-      text: 'TAPI TAKKAN NAK|MAKAN SUP|TULANG DENGAN|KULIT IKAN|HARI-HARI KAN?',
-      colors: {SUP: 'orange', TULANG: 'orange', KULIT: 'orange', IKAN: 'orange', 'HARI-HARI': 'red'},
-      visual: {type: 'illustration', name: 'pk-soup-fish'},
+      text: 'TIDUR CUKUP|TAPI MASIH|LETIH?|KORANG MUNGKIN|KURANG VITAMIN|B DUA BELAS',
+      colors: {'LETIH?': 'red', B: 'pink', DUA: 'pink', BELAS: 'pink'},
+      marker: ['DUA', 'BELAS'],
+      visual: {type: 'illustration', name: 'pv-b12'},
+      visualScale: 1.25,
+      glow: 'pink',
+      sfx: 'click',
+    },
+    {
+      text: 'TAPI TAKKAN NAK|TELAN PIL|ASING-ASING|HARI-HARI KAN?',
+      colors: {'ASING-ASING': 'red', 'HARI-HARI': 'red'},
+      visual: {type: 'illustration', name: 'pv-pills'},
+      visualScale: 1.25,
       glow: 'orange',
       sfx: 'boing',
     },
     {
-      text: 'CARA SENANG|PENTAVITE COLLAGEN',
-      colors: {PENTAVITE: 'orange', COLLAGEN: 'orange'},
-      marker: ['PENTAVITE', 'COLLAGEN'],
-      visual: {type: 'clip', src: CLIP, startFrom: 13.0, fullscreen: true, shiftX: -60},
-      label: 'PENTAVITE COLLAGEN',
+      text: "CARA SENANG|PENTAVITE WOMEN'S|MULTI",
+      colors: {PENTAVITE: 'orange', "WOMEN'S": 'orange', MULTI: 'orange'},
+      marker: ['PENTAVITE'],
+      visual: {type: 'clip', src: LABEL, startFrom: 5.0, fullscreen: true, shiftX: -60},
+      label: "PENTAVITE WOMEN'S MULTI",
       sfx: 'ding',
     },
     {
-      text: 'SEBIJI ADA|SEMBILAN RATUS|MILIGRAM FISH|COLLAGEN PEPTIDE|SIAP ADA|BLOOD ORANGE|DELIMA DENGAN|RASBERI',
-      colors: {SEMBILAN: 'orange', RATUS: 'orange', MILIGRAM: 'orange', BLOOD: 'red', ORANGE: 'red', DELIMA: 'red', RASBERI: 'red'},
-      marker: ['SEMBILAN', 'RATUS'],
-      visual: {type: 'clip', src: CLIP, startFrom: 14.5, fullscreen: true, shiftX: -60},
-      label: '900MG FISH COLLAGEN PEPTIDE',
+      text: 'ADA EMPAT|BELAS NUTRIEN|TERMASUK ZAT|BESI B ENAM|B DUA BELAS|DAN ASID FOLIK|SIAP DENGAN|SEMBILAN JENIS|BUAH DAN SAYUR',
+      colors: {EMPAT: 'orange', BELAS: 'orange', NUTRIEN: 'orange', SEMBILAN: 'green', SAYUR: 'green'},
+      marker: ['EMPAT', 'BELAS'],
+      visual: {type: 'illustration', name: 'pv-14-veg'},
+      visualScale: 1.25,
+      glow: 'green',
     },
     {
-      text: 'KUNYAH JE|RASA MASAM|MANIS TAK|PAHIT LANGSUNG',
-      colors: {MASAM: 'green', MANIS: 'green', PAHIT: 'red'},
-      visual: {type: 'clip', src: CLIP, startFrom: 6.4, fullscreen: true, shiftX: -60},
-      label: 'KUNYAH • MASAM MANIS',
+      text: 'KUNYAH JE|SEHARI SEBIJI',
+      colors: {KUNYAH: 'green', SEHARI: 'orange', SEBIJI: 'orange'},
+      visual: {type: 'clip', src: OPEN, startFrom: 2.0, fullscreen: true, shiftX: -60},
+      label: 'KUNYAH • 1 SEHARI',
     },
     {
-      text: 'SEHARI SEBIJI|LEPAS MAKAN|SEBOTOL CUKUP|SEBULAN',
-      colors: {SEHARI: 'orange', SEBIJI: 'orange', SEBULAN: 'green'},
-      visual: {type: 'clip', src: CLIP, startFrom: 6.8, fullscreen: true, shiftX: -60},
-      label: '1 SEHARI • 1 BOTOL SEBULAN',
+      text: 'BAYANGKAN UMUR|DAH LIMA|PULUHAN TAPI|RAMAI PANGGIL|KORANG KAK|BUKAN MAK|CIK ATAU|NENEK|MESTI HAPPY|KAN?',
+      colors: {LIMA: 'orange', PULUHAN: 'orange', KAK: 'green', NENEK: 'red', HAPPY: 'green'},
+      marker: ['KAK'],
+      visual: {type: 'illustration', name: 'pw-kak'},
+      visualScale: 1.25,
+      glow: 'green',
     },
     {
-      text: 'TAPI HARGA|PROMO KAT|BEG KUNING NI|TAK TAHU|SAMPAI BILA TAU|SO KLIK|SEKARANG!',
-      colors: {PROMO: 'red', KUNING: 'yellow', 'SEKARANG!': 'red'},
+      text: 'BOLEH CUBA|MULTIVITAMIN WANITA NI|BEG KUNING|ADA KAT BAWAH',
+      colors: {MULTIVITAMIN: 'orange', WANITA: 'orange', KUNING: 'yellow'},
       marker: ['BEG', 'KUNING'],
-      visual: {type: 'clip', src: CLIP, startFrom: 15.0, fullscreen: true, shiftX: -60},
+      visual: {type: 'clip', src: LABEL, startFrom: 3.7, fullscreen: true, shiftX: -60},
       label: 'BEG KUNING KAT BAWAH 👇',
       sfx: 'pop',
     },
