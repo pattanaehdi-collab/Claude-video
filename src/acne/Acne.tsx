@@ -1,5 +1,5 @@
 // Hiruscar acne pen skit ("Abang Rizal"): 7 AI clips (silences cut, 1.3x), zoom on the
-// speaker in scenes 1, 2 and 4, acne pen b-roll, clean captions, watermark, disclaimer.
+// speaker in scenes 2 and 4, acne pen b-roll, clean captions, watermark, disclaimer.
 import React from 'react';
 import {AbsoluteFill, OffthreadVideo, Sequence, interpolate, spring, staticFile, useVideoConfig} from 'remotion';
 import {Captions, Word, useMs} from '../ads/kit';
@@ -12,6 +12,8 @@ export type AcneProps = {watermark: string; disclaimer: string};
 
 const WORDS = edit.words as Word[];
 export const ACNE_DURATION_MS = edit.durationMs;
+const SPEED = project.speed;
+const BROLL_MS = 8042;
 const clipStart = (c: number) => edit.clips[c].startMs;
 
 const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}-]/gu, '');
@@ -28,10 +30,8 @@ const t = (text: string, clip: number, nth = 0) => {
 // turn's first word can be found; fx/fy is the speaker's face (fraction of the frame).
 type Turn = {text: string; fx: number; fy: number; s: number};
 const TURNS: Turn[][] = [
-  [
-    {text: 'Abang Rizal, dulu kalau sayang bawak motor mesti abang peluk saya!', fx: 0.5, fy: 0.26, s: 1.6},
-    {text: 'Abang takut jerawat batu!', fx: 0.73, fy: 0.17, s: 1.6},
-  ],
+  // ATV: no zoom, she drives while talking to him
+  [{text: project.clips[0].line, fx: 0.5, fy: 0.5, s: 1}],
   [
     {text: 'Abang Rizal, kenapa kena pakai mask datang mall ni? COVID kan dah habis?', fx: 0.32, fy: 0.22, s: 1.6},
     {text: 'Saja nak tutup muka, nanti orang lain takut tengok muka sayang.', fx: 0.69, fy: 0.15, s: 1.6},
@@ -94,7 +94,8 @@ export const Acne: React.FC<AcneProps> = ({watermark, disclaimer}) => {
   const {fps} = useVideoConfig();
   const f = (ms: number) => Math.round((ms / 1000) * fps);
   const brollIn = t('korang', 5) - 60;
-  const brollOut = t('dalam', 5) - 120;
+  // the whole b-roll at 1.2x, or until the scene ends
+  const brollOut = Math.min(brollIn + (BROLL_MS / SPEED), edit.clips[5].endMs - 60);
   
   return (
     <AbsoluteFill style={{backgroundColor: 'black'}}>
@@ -102,9 +103,9 @@ export const Acne: React.FC<AcneProps> = ({watermark, disclaimer}) => {
         <OffthreadVideo src={staticFile('acne/edited.mp4')} />
       </SpeakerZoom>
 
-      {/* b-roll: dabbing the acne pen on her spots, over "korang guna pen ni ... merawat jerawat" */}
+      {/* b-roll: dabbing the acne pen on her spots, from "korang guna pen ni" to the end of the line */}
       <Sequence from={f(brollIn)} durationInFrames={f(brollOut) - f(brollIn)}>
-        <OffthreadVideo src={staticFile('acne/raw/broll.mp4')} muted playbackRate={1.3}  style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+        <OffthreadVideo src={staticFile('acne/raw/broll.mp4')} muted playbackRate={SPEED}  style={{width: '100%', height: '100%', objectFit: 'cover'}} />
       </Sequence>
 
       <Captions words={WORDS} look="clean" />

@@ -2,93 +2,93 @@
   "c1.mp4": [
     {
       "text": "Abang",
-      "startMs": 560,
-      "endMs": 690,
-      "dtwMs": 700
+      "startMs": 1000,
+      "endMs": 1010,
+      "dtwMs": 1460
     },
     {
       "text": "Rizal,",
-      "startMs": 690,
-      "endMs": 1520,
-      "dtwMs": 840
+      "startMs": 1010,
+      "endMs": 2070,
+      "dtwMs": 1600
     },
     {
       "text": "dulu",
-      "startMs": 1520,
-      "endMs": 1690,
-      "dtwMs": 1740
+      "startMs": 2070,
+      "endMs": 2220,
+      "dtwMs": 2240
     },
     {
       "text": "kalau",
-      "startMs": 1690,
-      "endMs": 1950,
-      "dtwMs": 1980
+      "startMs": 2220,
+      "endMs": 2410,
+      "dtwMs": 2440
     },
     {
       "text": "sayang",
-      "startMs": 1950,
-      "endMs": 2260,
-      "dtwMs": 2180
+      "startMs": 2410,
+      "endMs": 2630,
+      "dtwMs": 2660
     },
     {
       "text": "bawa",
-      "startMs": 2260,
-      "endMs": 2450,
-      "dtwMs": 2340
+      "startMs": 2630,
+      "endMs": 2770,
+      "dtwMs": 2800
     },
     {
-      "text": "motor,",
-      "startMs": 2450,
-      "endMs": 2930,
-      "dtwMs": 2700
+      "text": "motor",
+      "startMs": 2770,
+      "endMs": 3000,
+      "dtwMs": 3140
     },
     {
       "text": "mesti",
-      "startMs": 2930,
-      "endMs": 3210,
-      "dtwMs": 2820
+      "startMs": 3000,
+      "endMs": 3260,
+      "dtwMs": 3240
     },
     {
       "text": "abang",
-      "startMs": 3210,
-      "endMs": 3480,
-      "dtwMs": 3120
+      "startMs": 3260,
+      "endMs": 3510,
+      "dtwMs": 3540
     },
     {
       "text": "peluk",
-      "startMs": 3480,
-      "endMs": 3780,
-      "dtwMs": 3300
+      "startMs": 3510,
+      "endMs": 3760,
+      "dtwMs": 3720
     },
     {
       "text": "saya.",
-      "startMs": 3780,
-      "endMs": 4240,
-      "dtwMs": 3640
+      "startMs": 3760,
+      "endMs": 4000,
+      "dtwMs": 4040
     },
     {
       "text": "Abang",
-      "startMs": 4240,
-      "endMs": 4700,
-      "dtwMs": 4560
+      "startMs": 4000,
+      "endMs": 4480,
+      "dtwMs": 4500
     },
     {
       "text": "takut",
-      "startMs": 4700,
-      "endMs": 5080,
-      "dtwMs": 4800
+      "startMs": 4480,
+      "endMs": 4960,
+      "dtwMs": 4740
     },
     {
       "text": "jerawat",
-      "startMs": 5080,
-      "endMs": 5670,
-      "dtwMs": 5060
+      "startMs": 4960,
+      "endMs": 5630,
+      "dtwMs": 5000
     },
     {
       "text": "batu.",
-      "startMs": 5670,
+      "startMs": 5630,
       "endMs": 6040,
-      "dtwMs": 5440
+      "dtwMs": 5380
     }
   ],
   "c2.mp4": [
