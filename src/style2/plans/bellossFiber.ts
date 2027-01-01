@@ -67,7 +67,7 @@ const scenes: S2Scene[] = [
   // 8. satu sachet bancuh air
   {startMs: 48600, endMs: 54000, theme: 'green', video: 'full', src: SACHET, srcStartMs: 0},
   // 9. CTA
-  {startMs: 54000, endMs: 58400, theme: 'amber', video: 'card', card: {x: CX, y: 640, w: 560, h: 760}, src: BOX, srcStartMs: 3000, items: [
+  {startMs: 54000, endMs: 59300, theme: 'amber', video: 'card', card: {x: CX, y: 640, w: 560, h: 760}, src: BOX, srcStartMs: 3000, items: [
     {type: 'icon', name: 'bag', x: CX, y: 1130, size: 220, color: YELLOW, atMs: 56933} as S2Item,
   ]},
 ];
