@@ -32,7 +32,7 @@ export const EXPLAINER: ExplainerConfig = {
       sfx: 'boing',
     },
     {
-      text: 'JANGAN RISAU|KORANG BUKAN|GILA|SAINS PANGGIL|BENDA NI|CUTE AGGRESSION',
+      text: 'JANGAN RISAU|KORANG BUKAN|GILA|SAINS PANGGIL|BENDA NI CUTE|AGGRESSION',
       colors: {GILA: 'red', CUTE: 'pink', AGGRESSION: 'pink'},
       visual: {type: 'illustration', name: 'pg-crazy'},
       visualScale: 1.25,
