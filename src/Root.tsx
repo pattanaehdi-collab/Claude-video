@@ -300,6 +300,22 @@ export const Root: React.FC = () => (
       }}
       calculateMetadata={calculateVoiceoverMetadata}
     />
+    {/* Kitsui Belloss Fiber raya: Style 2 fruit comparisons + product b-roll, Aisyah voice-over at 1.2x (ElevenLabs) */}
+    <Composition
+      id="BellossFiberStyle2"
+      component={Main2}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={30}
+      durationInFrames={1760}
+      defaultProps={{
+        ...defaultProps,
+        planId: 'bellossFiber',
+        audioSrc: 'vo/belloss-aisyah-1.2x.mp3',
+        captionsFile: 'vo/belloss-aisyah-1.2x.json',
+      }}
+      calculateMetadata={calculateVoiceoverMetadata}
+    />
     {/* Pentavite Collagen kendur: Style 2 symptom pictures + neon ingredient bottles, Aisyah voice-over at 1.2x (ElevenLabs) */}
     <Composition
       id="PentaviteKendurStyle2"
