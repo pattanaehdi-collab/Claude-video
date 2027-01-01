@@ -2,11 +2,11 @@
 Asal: transkrip video fiber (English), diterjemah dan disesuaikan.
 B-roll: public/broll/belloss-box.mp4 (kotak), public/broll/belloss-sachet.mp4 (sachet hijau).
 
-1. Korang ingat segenggam bayam ni dah cukup fiber? Sebenarnya coklat gelap ni ada 50% lebih banyak.
-2. Korang ingat anggur ni dah cukup fiber? Rasberi ni bagi 10 kali ganda lebih.
-3. Korang mesti ingat salad tomato timun ni dah cukup fiber, tapi satu sudu besar biji chia atau biji flax ada lebih kurang 3 kali ganda lebih.
-4. Korang ingat semua sayur ada fiber sama banyak? Ada sayur yang fiber dia 2 hingga 3 kali ganda lebih dari yang lain.
-5. Semua makanan ni sihat, tapi tak semua buah dan sayur bagi nutrisi dan fiber yang sama. Buah beri contohnya, ada 5 kali ganda fiber lebih dari buah lain.
+1. Korang ingat segenggam timun ni dah cukup fiber? Sebenarnya bayam ada lebih kurang 4 kali ganda lebih.
+2. Korang ingat anggur ni dah cukup fiber? Markisa ni bagi lebih 10 kali ganda.
+3. Korang mesti ingat tembikai ni dah cukup fiber, tapi kiwi ada lebih kurang 7 kali ganda lebih.
+4. Korang ingat semua buah ada fiber sama banyak? Pir dengan kiwi ada 2 kali ganda fiber lebih dari nanas.
+5. Semua makanan ni sihat, tapi tak semua buah dan sayur bagi nutrisi dan fiber yang sama. Saderi pun ada 3 kali ganda fiber lebih dari timun.
 6. Ada hidangan yang nampak macam penuh fiber, tapi sepinggan macam ni cuma bagi lebih kurang 2 gram fiber je.
 7. Lagi-lagi musim raya ni. Pagi rendang, tengah hari ketupat, petang kuih raya. Sedap, tapi fiber hampir tak ada, perut pun mula rasa tak selesa.
 8. Sebab tu cuba selit Kitsui Belloss Fiber ni. Campuran nanas, epal, kiwi, markisa, lemon, pir, bayam, timun dengan saderi, siap ada kultur probiotik yang bantu tambah baik fungsi usus.
@@ -22,4 +22,5 @@ Kotak: KITSUI Belloss Fiber, New Formula, + Probiotic Cultures "help in improvin
 - Cara guna (berapa sachet sehari, air sejuk/suam) tak nampak; ayat 9 umum je.
 - "90% tak cukup fiber" dalam transkrip asal ialah statistik luar negara; ditukar ke "ramai antara kita".
 - Probiotik: ayat ikut label kotak ("bantu tambah baik fungsi usus"), bukan rawat sembelit.
-- Perbandingan makanan (ayat 1 hingga 6) dari video asal; angka anggaran umum.
+- Perbandingan ayat 1 hingga 5 guna buah/sayur dalam produk. Anggaran fiber setiap 100 g (data nutrisi umum, contoh USDA): timun 0.5, tembikai 0.4, anggur 0.9, nanas 1.4, saderi 1.6, bayam 2.2, epal 2.4, kiwi 3.0, pir 3.1, markisa 10.4. Perbandingan ikut berat yang sama.
+- Ayat 6 (sepinggan 2 gram fiber) kekal dari video asal.
