@@ -39,7 +39,7 @@ import {CollagenDrop, CollagenHelix, SoupFishSkin} from './icons-pentakendur';
 import {BloodCells, BumperDrop, BustDrop, CalledKak, HormoneStorm, MoodUpDown, NenekFeel, NutrientTiles, PalePeriod, PeriodIron, PillBottles, PillMagic, PillNoLift, PopiaSkin, SleptStillTired, TiredDay, VeggieNine, VitBottle, VitTile, Nutrien14} from './icons-pwomen';
 import {MenPerks, MenTiles, MorningPeak, SignalBars, SteakOyster, LongBalloon, YoungSalute} from './icons-pmen';
 import {EyeDoctor, EyeSection, FloaterSky, Hourglass, JellyEyeBalloon, NutriNotCure} from './icons-floaters';
-import {HeartStill, LoveBalance, LoveBrain, NotCrazy, SofaTired, WifeBite} from './icons-pgeram';
+import {HeartStill, LoveBalance, LoveBrain, NotCrazy, SofaTired} from './icons-pgeram';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1333,6 +1333,22 @@ const FlAge: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   return <EyeSection size={740} threads={1} knot={1} age={a + b} />;
 };
 
+const PgBitePhoto: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  const p = popAt(frame, fps, wordAt(ctx, 'GIGIT', 0) - 60);
+  return (
+    <div style={{position: 'relative', width: 700, height: 700}}>
+      <PhotoScene src="explainer/pentavite-geram/gigit.jpg" />
+      <svg width={700} height={700} viewBox="0 0 400 400" style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+        <g transform={`translate(110 70) rotate(-8) scale(${p})`}>
+          <path d="M-72 -28 L72 -28 Q88 -28 88 -12 L88 16 Q88 32 72 32 L40 32 L52 58 L14 32 L-72 32 Q-88 32 -88 16 L-88 -12 Q-88 -28 -72 -28 Z" fill="white" stroke="#1A1A1A" strokeWidth={6} strokeLinejoin="round" />
+          <text y={14} textAnchor="middle" fontFamily={fontFamily} fontWeight={900} fontSize={38} fill="#E5362F">NYAM!</text>
+        </g>
+      </svg>
+    </div>
+  );
+};
+
 const PgCrazy: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {frame, fps} = useT();
   return <NotCrazy size={720} badge={popAt(frame, fps, wordAt(ctx, 'SAINS', 0) - 80)} />;
@@ -1351,14 +1367,14 @@ const PgDopamine: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
           return (
             <g key={i} transform={`translate(${x} ${300 - t * 260})`} opacity={1 - t}>
               <circle r={16} fill="#9B6BD6" stroke="#1A1A1A" strokeWidth={4} />
-              <text y={7} textAnchor="middle" fontWeight={900} fontSize={18} fill="white">D</text>
+              <text y={7} textAnchor="middle" fontFamily={fontFamily} fontWeight={900} fontSize={18} fill="white">D</text>
             </g>
           );
         })}
         {panic ? (
           <g transform={`translate(300 70) rotate(8) scale(${1 + Math.sin(frame) * 0.06})`}>
             <rect x={-70} y={-26} width={140} height={48} rx={12} fill="#E5362F" stroke="#1A1A1A" strokeWidth={6} />
-            <text y={10} textAnchor="middle" fontWeight={900} fontSize={30} fill="white">PANIK!</text>
+            <text y={10} textAnchor="middle" fontFamily={fontFamily} fontWeight={900} fontSize={30} fill="white">PANIK!</text>
           </g>
         ) : null}
       </svg>
@@ -2319,7 +2335,7 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
         />
       );
     case 'pg-bite':
-      return <div style={{filter: SHADOW}}><WifeBite size={720} /></div>;
+      return <PgBitePhoto ctx={ctx} />;
     case 'pg-crazy':
       return <div style={{filter: SHADOW}}><PgCrazy ctx={ctx} /></div>;
     case 'pg-dopamine':
