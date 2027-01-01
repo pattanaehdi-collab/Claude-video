@@ -26,35 +26,54 @@ const ManHead: React.FC<{x: number; y: number; s?: number; mood?: 'happy' | 'sho
   </g>
 );
 
-/** Newlywed wife with heart eyes, about to bite her husband's cheek: "NYAM!". */
+/** Newlywed wife biting her husband's cheek: "NYAM!" and "AUW!". */
 export const WifeBite: React.FC<{size?: number}> = ({size = 720}) => {
   const {frame} = useT();
-  const lunge = Math.max(0, Math.sin(frame / 6)) * 14;
+  const chomp = Math.max(0, Math.sin(frame / 5));
+  const squish = 1 - chomp * 0.06;
   return (
     <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
       <circle cx={200} cy={210} r={175} fill="#FDE3EE" />
       {/* husband */}
-      <path d="M200 400 Q210 300 280 290 Q350 296 360 400 Z" fill="#3B6FD6" stroke={INK} strokeWidth={7} />
-      <ManHead x={282} y={224} s={1} mood="shock" />
-      {/* sweat drop */}
-      <path d="M338 170 Q346 184 338 192 Q330 184 338 170 Z" fill="#7FB8E8" stroke={INK} strokeWidth={3} />
-      {/* wife leaning in */}
-      <g transform={`translate(${lunge} 0)`}>
-        <path d="M40 400 Q40 300 110 292 Q170 296 190 400 Z" fill="#111" stroke={INK} strokeWidth={7} />
-        <path d="M96 300 L110 340 L124 300 Z" fill="#FFD23F" />
-        <TudungHead x={120} y={222} s={0.9} mood="happy" color="#FFD23F" />
-        <Heart x={102} y={218} s={0.45} />
-        <Heart x={138} y={218} s={0.45} />
-        <ellipse cx={170} cy={252} rx={14} ry={11} fill="#8E2E3E" stroke={INK} strokeWidth={4} />
-        <path d="M160 246 L164 254 L168 246 L172 254 L176 246" stroke="white" strokeWidth={3} fill="none" />
+      <path d="M190 400 Q200 310 270 300 Q340 306 350 400 Z" fill="#3B6FD6" stroke={INK} strokeWidth={7} />
+      <g transform={`translate(272 228) scale(${squish} 1)`}>
+        <circle r={62} fill={SKIN} stroke={INK} strokeWidth={7} />
+        <path d="M-60 -8 Q-58 -70 2 -70 Q60 -68 60 -10 Q44 -40 2 -40 Q-36 -40 -60 -8 Z" fill="#1B1716" stroke={INK} strokeWidth={5} />
+        {/* eyes squeezed shut */}
+        <path d="M-26 0 L-12 6 L-26 12 M26 0 L12 6 L26 12" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M-6 34 Q6 26 18 34" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+        <ellipse cx={30} cy={22} rx={10} ry={6} fill="#F4A3A3" opacity={0.8} />
       </g>
-      {/* bite marks */}
-      <g opacity={lunge > 8 ? 1 : 0.3}>
-        <path d="M228 236 Q236 228 244 236 Q252 228 260 236" stroke={RED} strokeWidth={4} fill="none" />
+      {/* wife, head tilted, mouth on his left cheek */}
+      <path d="M30 400 Q30 300 100 290 Q160 294 180 400 Z" fill="#111" stroke={INK} strokeWidth={7} />
+      <path d="M88 298 L102 336 L116 298 Z" fill="#FFD23F" />
+      <g transform={`translate(${152 + chomp * 6} 214) rotate(18)`}>
+        <path d="M-70 10 Q-80 90 -50 120 Q0 146 50 120 Q80 90 70 10 Q64 -80 0 -84 Q-64 -80 -70 10 Z" fill="#FFD23F" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <path d="M-48 0 Q-48 -56 0 -58 Q48 -56 48 0 Q46 58 0 72 Q-46 58 -48 0 Z" fill={SKIN} stroke={INK} strokeWidth={6} />
+        {/* heart eyes */}
+        <Heart x={-20} y={-4} s={0.42} />
+        <Heart x={20} y={-4} s={0.42} />
+        <ellipse cx={-34} cy={18} rx={9} ry={6} fill={PINK} opacity={0.6} />
+        {/* open mouth with teeth, at the right edge of her face */}
+        <g transform="translate(34 38) rotate(-18)">
+          <ellipse rx={16} ry={13 - chomp * 5} fill="#8E2E3E" stroke={INK} strokeWidth={4} />
+          <path d={`M-12 ${-8 + chomp * 3} L-6 ${-2 + chomp * 3} L0 ${-8 + chomp * 3} L6 ${-2 + chomp * 3} L12 ${-8 + chomp * 3}`} stroke="white" strokeWidth={4} fill="none" strokeLinejoin="round" />
+        </g>
       </g>
-      <g transform={`translate(200 80) rotate(-6) scale(${1 + Math.sin(frame / 4) * 0.05})`}>
-        <path d="M-80 -30 L80 -30 Q96 -30 96 -14 L96 18 Q96 34 80 34 L10 34 L-6 56 L-10 34 L-80 34 Q-96 34 -96 18 L-96 -14 Q-96 -30 -80 -30 Z" fill="white" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      {/* bite marks on his cheek */}
+      <g opacity={0.4 + chomp * 0.6}>
+        <path d="M212 252 Q220 244 228 252 Q236 244 244 252" stroke={RED} strokeWidth={4} fill="none" />
+      </g>
+      {[0, 1, 2].map((i) => (
+        <path key={i} d={`M${228 + i * 14} 188 L${222 + i * 18} 170`} stroke={INK} strokeWidth={4} strokeLinecap="round" opacity={chomp} />
+      ))}
+      <g transform={`translate(120 78) rotate(-8) scale(${1 + chomp * 0.08})`}>
+        <path d="M-72 -28 L72 -28 Q88 -28 88 -12 L88 16 Q88 32 72 32 L20 32 L30 56 L-4 32 L-72 32 Q-88 32 -88 16 L-88 -12 Q-88 -28 -72 -28 Z" fill="white" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
         {T(0, 14, 36, 'NYAM!', RED)}
+      </g>
+      <g transform="translate(330 120) rotate(10)">
+        <rect x={-50} y={-22} width={100} height={40} rx={12} fill="#FFD23F" stroke={INK} strokeWidth={5} />
+        {T(0, 10, 26, 'AUW!')}
       </g>
     </svg>
   );
