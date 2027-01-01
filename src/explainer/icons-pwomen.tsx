@@ -23,7 +23,7 @@ const Arrow: React.FC<{x: number; y1: number; y2: number; a?: number}> = ({x, y1
 );
 
 /** Head in a tudung. mood changes eyes and mouth. */
-const TudungHead: React.FC<{x: number; y: number; s?: number; mood?: 'tired' | 'pain' | 'happy' | 'sad' | 'angry'; color?: string; skin?: string}> = ({
+export const TudungHead: React.FC<{x: number; y: number; s?: number; mood?: 'tired' | 'pain' | 'happy' | 'sad' | 'angry'; color?: string; skin?: string}> = ({
   x,
   y,
   s = 1,

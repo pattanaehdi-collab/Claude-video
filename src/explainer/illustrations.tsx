@@ -39,6 +39,7 @@ import {CollagenDrop, CollagenHelix, SoupFishSkin} from './icons-pentakendur';
 import {BloodCells, BumperDrop, BustDrop, CalledKak, HormoneStorm, MoodUpDown, NenekFeel, NutrientTiles, PalePeriod, PeriodIron, PillBottles, PillMagic, PillNoLift, PopiaSkin, SleptStillTired, TiredDay, VeggieNine, VitBottle, VitTile, Nutrien14} from './icons-pwomen';
 import {MenPerks, MenTiles, MorningPeak, SignalBars, SteakOyster, LongBalloon, YoungSalute} from './icons-pmen';
 import {EyeDoctor, EyeSection, FloaterSky, Hourglass, JellyEyeBalloon, NutriNotCure} from './icons-floaters';
+import {HeartStill, LoveBalance, LoveBrain, NotCrazy, SofaTired, WifeBite} from './icons-pgeram';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1332,6 +1333,53 @@ const FlAge: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   return <EyeSection size={740} threads={1} knot={1} age={a + b} />;
 };
 
+const PgCrazy: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  return <NotCrazy size={720} badge={popAt(frame, fps, wordAt(ctx, 'SAINS', 0) - 80)} />;
+};
+const PgDopamine: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {ms, frame} = useT();
+  const d = interpolate(ms, [wordAt(ctx, 'DOPAMIN', 0), wordAt(ctx, 'SANGAT', 0.6)], [0, 1], clamp);
+  const panic = ms >= wordAt(ctx, 'PANIK', 0);
+  return (
+    <div style={{position: 'relative', transform: panic ? `translateX(${Math.sin(frame * 2.2) * 8}px)` : undefined}}>
+      <Brain size={700} dopamine={d} />
+      <svg width={700} height={700} viewBox="0 0 400 400" style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+        {Array.from({length: Math.round(d * 10)}).map((_, i) => {
+          const t = ((frame + i * 9) % 60) / 60;
+          const x = 60 + ((i * 53) % 280);
+          return (
+            <g key={i} transform={`translate(${x} ${300 - t * 260})`} opacity={1 - t}>
+              <circle r={16} fill="#9B6BD6" stroke="#1A1A1A" strokeWidth={4} />
+              <text y={7} textAnchor="middle" fontWeight={900} fontSize={18} fill="white">D</text>
+            </g>
+          );
+        })}
+        {panic ? (
+          <g transform={`translate(300 70) rotate(8) scale(${1 + Math.sin(frame) * 0.06})`}>
+            <rect x={-70} y={-26} width={140} height={48} rx={12} fill="#E5362F" stroke="#1A1A1A" strokeWidth={6} />
+            <text y={10} textAnchor="middle" fontWeight={900} fontSize={30} fill="white">PANIK!</text>
+          </g>
+        ) : null}
+      </svg>
+    </div>
+  );
+};
+const PgBalance: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {ms} = useT();
+  return <LoveBalance size={720} balance={interpolate(ms, [wordAt(ctx, 'IMBANGKAN', 0), wordAt(ctx, 'BALIK', 0.8)], [0, 1], clamp)} />;
+};
+const PgNutrients: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {ms} = useT();
+  const n = ['BESI', 'ENAM', 'BELAS'].filter((w) => ms >= wordAt(ctx, w, 0.5) - 100).length;
+  return <NutrientTiles size={720} n={n} />;
+};
+const PgVegPop: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  const pop = ([['SEMBILAN', 0.3], ['BUAH', 0.2], ['SAYUR', 0.2]] as const).map(([w, f]) => popAt(frame, fps, wordAt(ctx, w, f) - 120));
+  return <VeggieNine size={720} pop={pop} />;
+};
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1411,6 +1459,16 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'pg-bite'
+  | 'pg-crazy'
+  | 'pg-dopamine'
+  | 'pg-balance'
+  | 'pg-lovebrain'
+  | 'pg-sofa'
+  | 'pg-tired'
+  | 'pg-nutrients'
+  | 'pg-14-veg'
+  | 'pg-hug'
   | 'fl-sky'
   | 'fl-balloon'
   | 'fl-threads'
@@ -2260,6 +2318,35 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
           ]}
         />
       );
+    case 'pg-bite':
+      return <div style={{filter: SHADOW}}><WifeBite size={720} /></div>;
+    case 'pg-crazy':
+      return <div style={{filter: SHADOW}}><PgCrazy ctx={ctx} /></div>;
+    case 'pg-dopamine':
+      return <div style={{filter: SHADOW}}><PgDopamine ctx={ctx} /></div>;
+    case 'pg-balance':
+      return <div style={{filter: SHADOW}}><PgBalance ctx={ctx} /></div>;
+    case 'pg-lovebrain':
+      return <div style={{filter: SHADOW}}><LoveBrain size={720} /></div>;
+    case 'pg-sofa':
+      return <div style={{filter: SHADOW}}><SofaTired size={720} /></div>;
+    case 'pg-tired':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <HeartStill size={720} />},
+            {word: 'PENAT', frac: 0, node: <TiredDay size={720} />},
+            {word: 'MOOD', frac: 0, node: <MoodUpDown size={720} />},
+          ]}
+        />
+      );
+    case 'pg-nutrients':
+      return <div style={{filter: SHADOW}}><PgNutrients ctx={ctx} /></div>;
+    case 'pg-14-veg':
+      return <SeqScene ctx={ctx} items={[{frac: 0, node: <Nutrien14 size={720} />}, {word: 'SEMBILAN', frac: 0, node: <PgVegPop ctx={ctx} />}]} />;
+    case 'pg-hug':
+      return <Jiggly><div style={{filter: SHADOW}}><CoupleHug size={720} /></div></Jiggly>;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':

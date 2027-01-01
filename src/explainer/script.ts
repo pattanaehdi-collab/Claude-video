@@ -1,14 +1,13 @@
 import type {ExplainerConfig} from './types';
 
 /*
- * CURRENT EXPLAINER: Floaters x Oxyenergy Lutein.
- * Script: an English floaters explainer translated into casual Malay by Claude, shortened, linked to
- * Oxyenergy Lutein; product + CTA lines reused from the earlier Lutein videos.
- * STYLE 1: voice Sifupat with emotion tags, single take at 1.3x ("Oxyenergy" spoken "Oksienerji");
- * male presenter. No claim that lutein removes floaters; owner added a
- * disclaimer line (supplement doesn't remove floaters, see a doctor if they suddenly increase).
+ * CURRENT EXPLAINER: Cute aggression x Pentavite Women's Multi ("awal kahwin vs lepas kahwin").
+ * Script: English cute-aggression transcript translated into casual Malay by Claude, linked to the product
+ * through tiredness / low nutrients (no claim it restores love or desire). Product + CTA lines reused.
+ * Voice Nurin with emotion tags, single take at 1.3x; woman presenter (yellow tudung).
  */
-const CLIP = 'explainer/lutein/produk.mp4';
+const LABEL = 'explainer/pentavite-geram/produk-label.mp4';
+const OPEN = 'explainer/pentavite-geram/produk-buka.mp4';
 
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
@@ -17,106 +16,114 @@ export const EXPLAINER: ExplainerConfig = {
   wordsPerSecond: 3.8,
   frameBox: true,
   presenter: true,
+  presenterStyle: 'woman',
 
-  voiceover: 'explainer/lutein-floaters/voiceover.mp3',
-  captions: 'explainer/lutein-floaters/captions.json',
+  voiceover: 'explainer/pentavite-geram/voiceover.mp3',
+  captions: 'explainer/pentavite-geram/captions.json',
 
   scenes: [
     {
-      text: 'FLOATERS YANG|MACAM CACING|TERAPUNG TU|BUKAN ATAS MATA|TAPI DALAM|MATA KORANG',
-      colors: {FLOATERS: 'blue', CACING: 'orange', BUKAN: 'red', DALAM: 'green'},
-      marker: ['DALAM'],
-      visual: {type: 'illustration', name: 'fl-sky'},
+      text: 'AWAL-AWAL KAHWIN|DULU TENGOK|SUAMI JE|RASA NAK|GIGIT KAN?',
+      colors: {KAHWIN: 'pink', GIGIT: 'red'},
+      marker: ['GIGIT'],
+      visual: {type: 'illustration', name: 'pg-bite'},
       visualScale: 1.25,
-      glow: 'blue',
-      sfx: 'whoosh',
-    },
-    {
-      text: 'MATA KORANG|PENUH DENGAN|JELI JERNIH|MACAM BELON AIR|ISI JELI|LUTSINAR',
-      colors: {JELI: 'blue', JERNIH: 'blue', BELON: 'orange'},
-      visual: {type: 'illustration', name: 'fl-balloon'},
-      visualScale: 1.25,
-      glow: 'blue',
+      glow: 'pink',
       sfx: 'boing',
     },
     {
-      text: 'JELI NI DIBINA|DARIPADA BERJUTA|BENANG HALUS|DAN ADA YANG|BERGUMPAL JADI|SIMPULAN',
-      colors: {BERJUTA: 'orange', BENANG: 'blue', SIMPULAN: 'red'},
-      marker: ['SIMPULAN'],
-      visual: {type: 'illustration', name: 'fl-threads'},
+      text: 'JANGAN RISAU|KORANG BUKAN|GILA|SAINS PANGGIL|BENDA NI|CUTE AGGRESSION',
+      colors: {GILA: 'red', CUTE: 'pink', AGGRESSION: 'pink'},
+      visual: {type: 'illustration', name: 'pg-crazy'},
       visualScale: 1.25,
-      glow: 'blue',
+      glow: 'pink',
+      sfx: 'ding',
     },
     {
-      text: 'BILA CAHAYA|KENA SIMPULAN TU|DIA JATUHKAN|BAYANG|YANG KORANG NAMPAK|TU SEBENARNYA|BAYANG DIA',
-      colors: {CAHAYA: 'yellow', BAYANG: 'red'},
-      marker: ['BAYANG'],
-      visual: {type: 'illustration', name: 'fl-shadow'},
+      text: 'BILA RASA|SAYANG MELETUP|OTAK LEPASKAN|DOPAMIN BANYAK|SANGAT SAMPAI|DIA PANIK',
+      colors: {MELETUP: 'orange', DOPAMIN: 'purple', PANIK: 'red'},
+      marker: ['PANIK'],
+      visual: {type: 'illustration', name: 'pg-dopamine'},
+      visualScale: 1.25,
+      glow: 'purple',
+    },
+    {
+      text: 'JADI OTAK|SELITKAN SIKIT|RASA GERAM|NAK GANAS|UNTUK IMBANGKAN|BALIK SUPAYA|KORANG TAK|HANYUT SEBAB|TERLAMPAU SAYANG',
+      colors: {GERAM: 'red', GANAS: 'red', IMBANGKAN: 'green', SAYANG: 'pink'},
+      marker: ['IMBANGKAN'],
+      visual: {type: 'illustration', name: 'pg-balance'},
+      visualScale: 1.25,
+      glow: 'green',
+    },
+    {
+      text: 'MAKSUDNYA RASA|NAK GIGIT TU|CARA OTAK|CAKAP AKU|SAYANG KAU|SANGAT-SANGAT',
+      colors: {GIGIT: 'red', SAYANG: 'pink'},
+      marker: ['SAYANG'],
+      visual: {type: 'illustration', name: 'pg-lovebrain'},
+      visualScale: 1.25,
+      glow: 'pink',
+      sfx: 'sparkle',
+    },
+    {
+      text: 'TAPI SEKARANG|LEPAS KAHWIN?|SUAMI BALIK|KERJA PUN|KORANG DAH|TAK LARAT|NAK BANGUN',
+      colors: {SEKARANG: 'red', LARAT: 'red'},
+      visual: {type: 'illustration', name: 'pg-sofa'},
+      visualScale: 1.25,
+      glow: 'red',
+      sfx: 'whoosh',
+    },
+    {
+      text: 'BUKAN SEBAB|SAYANG DAH|HILANG TAPI|BADAN ASYIK|PENAT LEMAU|MOOD PUN|NAIK TURUN',
+      colors: {SAYANG: 'pink', PENAT: 'red', LEMAU: 'red', MOOD: 'purple'},
+      visual: {type: 'illustration', name: 'pg-tired'},
+      visualScale: 1.25,
+      glow: 'red',
+    },
+    {
+      text: 'ANTARA PUNCANYA|BOLEH JADI|NUTRISI TAK|CUKUP MACAM|ZAT BESI|B ENAM DAN|B DUA BELAS',
+      colors: {NUTRISI: 'orange', BESI: 'red', ENAM: 'orange', BELAS: 'pink'},
+      marker: ['NUTRISI'],
+      visual: {type: 'illustration', name: 'pg-nutrients'},
       visualScale: 1.25,
       glow: 'orange',
       sfx: 'click',
     },
     {
-      text: 'SEBAB TU DIA|PALING JELAS|BILA TENGOK|LANGIT BIRU',
-      colors: {JELAS: 'orange', LANGIT: 'blue', BIRU: 'blue'},
-      visual: {type: 'illustration', name: 'fl-bright'},
-      visualScale: 1.25,
-      glow: 'blue',
-    },
-    {
-      text: 'MAKIN UMUR|MENINGKAT JELI|MAKIN CAIR|DAN SIMPULAN|MAKIN BANYAK|SEBAB TU FLOATERS|BERTAMBAH LEPAS|UMUR EMPAT PULUH',
-      colors: {CAIR: 'blue', BANYAK: 'red', BERTAMBAH: 'red', EMPAT: 'orange', PULUH: 'orange'},
-      marker: ['EMPAT', 'PULUH'],
-      visual: {type: 'illustration', name: 'fl-age'},
-      visualScale: 1.25,
-      glow: 'red',
-    },
-    {
-      text: 'UMUR MEMANG|TAK BOLEH TAHAN|TAPI KORANG|BOLEH BAGI|MATA NUTRISI|YANG DIA PERLUKAN',
-      colors: {NUTRISI: 'green'},
-      marker: ['NUTRISI'],
-      visual: {type: 'illustration', name: 'fl-nutri'},
-      visualScale: 1.25,
-      glow: 'green',
-      sfx: 'sparkle',
-    },
-    {
-      text: 'SUPPLEMENT NI|TAK BOLEH HILANGKAN|FLOATERS CUMA|BAGI NUTRISI|KAT MATA JE|KALAU FLOATERS|TIBA-TIBA BERTAMBAH|BANYAK SILA|PERGI JUMPA|DOKTOR',
-      colors: {TAK: 'red', HILANGKAN: 'red', NUTRISI: 'green', DOKTOR: 'blue'},
-      marker: ['DOKTOR'],
-      visual: {type: 'illustration', name: 'fl-doctor'},
-      visualScale: 1.25,
-      glow: 'blue',
-    },
-    {
-      text: 'OXYENERGY LUTEIN|BAHAN SEMULA JADI|NI MEMANG BANTU|SUPPORT KESIHATAN|MATA DENGAN|EFEKTIF',
-      colors: {OXYENERGY: 'purple', LUTEIN: 'purple', KESIHATAN: 'green'},
-      marker: ['OXYENERGY', 'LUTEIN'],
-      visual: {type: 'clip', src: CLIP, startFrom: 11.8, fullscreen: true, shiftX: -60},
-      label: 'OXYENERGY LUTEIN',
+      text: "SEBAB TU|KENA TRY|PENTAVITE WOMEN'S|MULTI",
+      colors: {PENTAVITE: 'pink', "WOMEN'S": 'pink', MULTI: 'pink'},
+      marker: ['PENTAVITE'],
+      visual: {type: 'clip', src: LABEL, startFrom: 5.0, fullscreen: true, shiftX: -60},
+      label: "PENTAVITE WOMEN'S MULTI",
       sfx: 'ding',
     },
     {
-      text: 'CARA AMBIL|PUN SENANG JE|DUA TABLET|SEHARI',
-      colors: {DUA: 'orange', TABLET: 'orange'},
-      visual: {type: 'clip', src: CLIP, startFrom: 17.5, fullscreen: true, shiftX: -60},
-      label: '2 TABLET SEHARI',
+      text: 'ADA EMPAT|BELAS NUTRIEN|DENGAN SEMBILAN|JENIS BUAH|DAN SAYUR',
+      colors: {EMPAT: 'orange', BELAS: 'orange', SEMBILAN: 'green'},
+      visual: {type: 'illustration', name: 'pg-14-veg'},
+      visualScale: 1.25,
+      glow: 'green',
     },
     {
-      text: 'TAPI ADA|SATU MASALAH|OXYENERGY LUTEIN NI|SELALU HABIS STOK|SEBAB ADA PROMOSI|EMPAT BOTOL|FREE SATU|VITAMIN C',
-      colors: {HABIS: 'red', STOK: 'red', FREE: 'green'},
-      marker: ['FREE'],
-      visual: {type: 'illustration', name: 'promo-bottles'},
-      visualScale: 1.3,
-      label: '4 BOTOL + FREE VITAMIN C',
-      glow: 'orange',
+      text: 'KUNYAH JE|SEHARI SEBIJI',
+      colors: {KUNYAH: 'green', SEBIJI: 'orange'},
+      visual: {type: 'clip', src: OPEN, startFrom: 2.0, fullscreen: true, shiftX: -60},
+      label: 'KUNYAH 1 SEHARI',
     },
     {
-      text: 'JADI KALAU KORANG|MASIH ADA REZEKI|BEG KUNING|DEKAT BAWAH TU|BOLEH TOLONG KORANG',
-      colors: {REZEKI: 'green', KUNING: 'yellow'},
+      text: 'BAYANGKAN SUAMI|BALIK KORANG|PULAK YANG|SAMBUT DENGAN|PELUK GERAM|MACAM AWAL|KAHWIN DULU',
+      colors: {PELUK: 'pink', GERAM: 'pink'},
+      marker: ['PELUK', 'GERAM'],
+      visual: {type: 'illustration', name: 'pg-hug'},
+      visualScale: 1.25,
+      glow: 'pink',
+      sfx: 'sparkle',
+    },
+    {
+      text: 'BOLEH CUBA|MULTIVITAMIN WANITA NI|BEG KUNING|ADA KAT BAWAH',
+      colors: {KUNING: 'yellow'},
       marker: ['BEG', 'KUNING'],
-      visual: {type: 'clip', src: CLIP, startFrom: 17.0, fullscreen: true, shiftX: -60},
-      label: 'LINK KAT BAWAH 👇',
+      visual: {type: 'clip', src: LABEL, startFrom: 3.3, fullscreen: true, shiftX: -60},
+      label: 'BEG KUNING KAT BAWAH 👇',
       sfx: 'pop',
     },
   ],
