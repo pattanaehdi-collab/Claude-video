@@ -223,3 +223,30 @@ export const HeartStill: React.FC<{size?: number}> = ({size = 720}) => {
     </svg>
   );
 };
+
+/** Empty plate with a low "NUTRISI" gauge: not enough nutrients. */
+export const NutriLow: React.FC<{size?: number}> = ({size = 720}) => {
+  const {frame} = useT();
+  const lvl = 0.18 + Math.sin(frame / 8) * 0.03;
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      <circle cx={200} cy={200} r={175} fill="#FFF3D6" />
+      {/* plate */}
+      <ellipse cx={150} cy={250} rx={110} ry={60} fill="white" stroke={INK} strokeWidth={7} />
+      <ellipse cx={150} cy={250} rx={74} ry={38} fill="#F3EFE8" stroke={INK} strokeWidth={4} />
+      <path d="M130 240 Q140 236 150 242" stroke="#C9B9A0" strokeWidth={5} fill="none" strokeLinecap="round" />
+      <path d="M30 330 L30 180 M22 180 L22 220 M38 180 L38 220" stroke={INK} strokeWidth={6} strokeLinecap="round" />
+      {/* gauge */}
+      <g transform="translate(320 200)">
+        <rect x={-34} y={-120} width={68} height={240} rx={20} fill="white" stroke={INK} strokeWidth={7} />
+        <rect x={-26} y={112 - 224 * lvl} width={52} height={224 * lvl} rx={12} fill={RED} />
+        <path d="M-34 -60 L-20 -60 M-34 0 L-20 0 M-34 60 L-20 60" stroke={INK} strokeWidth={4} />
+        <path d="M0 -150 L0 -134 M-10 -144 L0 -132 L10 -144" stroke={RED} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+      <g transform="translate(170 62) rotate(-4)">
+        <rect x={-130} y={-24} width={260} height={46} rx={12} fill={RED} stroke={INK} strokeWidth={6} />
+        {T(0, 8, 21, 'NUTRISI TAK CUKUP', 'white')}
+      </g>
+    </svg>
+  );
+};

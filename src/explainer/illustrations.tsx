@@ -39,7 +39,7 @@ import {CollagenDrop, CollagenHelix, SoupFishSkin} from './icons-pentakendur';
 import {BloodCells, BumperDrop, BustDrop, CalledKak, HormoneStorm, MoodUpDown, NenekFeel, NutrientTiles, PalePeriod, PeriodIron, PillBottles, PillMagic, PillNoLift, PopiaSkin, SleptStillTired, TiredDay, VeggieNine, VitBottle, VitTile, Nutrien14} from './icons-pwomen';
 import {MenPerks, MenTiles, MorningPeak, SignalBars, SteakOyster, LongBalloon, YoungSalute} from './icons-pmen';
 import {EyeDoctor, EyeSection, FloaterSky, Hourglass, JellyEyeBalloon, NutriNotCure} from './icons-floaters';
-import {HeartStill, LoveBalance, LoveBrain, NotCrazy, SofaTired} from './icons-pgeram';
+import {HeartStill, LoveBalance, LoveBrain, NotCrazy, NutriLow, SofaTired} from './icons-pgeram';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1389,9 +1389,9 @@ const PgBalance: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   return <LoveBalance size={720} balance={interpolate(ms, [wordAt(ctx, 'IMBANGKAN', 0), wordAt(ctx, 'BALIK', 0.8)], [0, 1], clamp)} />;
 };
 const PgNutrients: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
-  const {ms} = useT();
-  const n = ['BESI', 'ENAM', 'BELAS'].filter((w) => ms >= wordAt(ctx, w, 0.5) - 100).length;
-  return <NutrientTiles size={720} n={n} />;
+  const {frame, fps} = useT();
+  const pop = ['BESI', 'ENAM', 'BELAS'].map((w) => popAt(frame, fps, wordAt(ctx, w, 0) - 120));
+  return <NutrientTiles size={720} n={3} pop={[...pop, 0]} />;
 };
 const PgVegPop: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {frame, fps} = useT();
@@ -2377,7 +2377,15 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
         />
       );
     case 'pg-nutrients':
-      return <div style={{filter: SHADOW}}><PgNutrients ctx={ctx} /></div>;
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <NutriLow size={720} />},
+            {word: 'BESI', frac: 0, node: <div style={{filter: SHADOW}}><PgNutrients ctx={ctx} /></div>},
+          ]}
+        />
+      );
     case 'pg-14-veg':
       return <SeqScene ctx={ctx} items={[{frac: 0, node: <Nutrien14 size={720} />}, {word: 'SEMBILAN', frac: 0, node: <PgVegPop ctx={ctx} />}]} />;
     case 'pg-hug':
