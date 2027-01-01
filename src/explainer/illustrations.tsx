@@ -1333,18 +1333,21 @@ const FlAge: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   return <EyeSection size={740} threads={1} knot={1} age={a + b} />;
 };
 
-const PgBitePhoto: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+const Nyam: React.FC<{p: number}> = ({p}) => (
+  <svg width={700} height={700} viewBox="0 0 400 400" style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+    <g transform={`translate(110 70) rotate(-8) scale(${p})`}>
+      <path d="M-72 -28 L72 -28 Q88 -28 88 -12 L88 16 Q88 32 72 32 L40 32 L52 58 L14 32 L-72 32 Q-88 32 -88 16 L-88 -12 Q-88 -28 -72 -28 Z" fill="white" stroke="#1A1A1A" strokeWidth={6} strokeLinejoin="round" />
+      <text y={14} textAnchor="middle" fontFamily={fontFamily} fontWeight={900} fontSize={38} fill="#E5362F">NYAM!</text>
+    </g>
+  </svg>
+);
+const PgBitePhoto: React.FC<{ctx: VisualCtx; src: string; nyamWord?: string}> = ({ctx, src, nyamWord}) => {
   const {frame, fps} = useT();
-  const p = popAt(frame, fps, wordAt(ctx, 'GIGIT', 0) - 60);
+  const p = nyamWord ? popAt(frame, fps, wordAt(ctx, nyamWord, 0) - 60) : 1;
   return (
     <div style={{position: 'relative', width: 700, height: 700}}>
-      <PhotoScene src="explainer/pentavite-geram/gigit.jpg" />
-      <svg width={700} height={700} viewBox="0 0 400 400" style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
-        <g transform={`translate(110 70) rotate(-8) scale(${p})`}>
-          <path d="M-72 -28 L72 -28 Q88 -28 88 -12 L88 16 Q88 32 72 32 L40 32 L52 58 L14 32 L-72 32 Q-88 32 -88 16 L-88 -12 Q-88 -28 -72 -28 Z" fill="white" stroke="#1A1A1A" strokeWidth={6} strokeLinejoin="round" />
-          <text y={14} textAnchor="middle" fontFamily={fontFamily} fontWeight={900} fontSize={38} fill="#E5362F">NYAM!</text>
-        </g>
-      </svg>
+      <PhotoScene src={src} />
+      <Nyam p={p} />
     </div>
   );
 };
@@ -2335,9 +2338,25 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
         />
       );
     case 'pg-bite':
-      return <PgBitePhoto ctx={ctx} />;
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <PgBitePhoto ctx={ctx} src="explainer/pentavite-geram/gigit.jpg" nyamWord="TENGOK" />},
+            {word: 'RASA', frac: 0, node: <PgBitePhoto ctx={ctx} src="explainer/pentavite-geram/gigit-lengan.jpg" nyamWord="GIGIT" />},
+          ]}
+        />
+      );
     case 'pg-crazy':
-      return <div style={{filter: SHADOW}}><PgCrazy ctx={ctx} /></div>;
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <PgBitePhoto ctx={ctx} src="explainer/pentavite-geram/gigit-lengan.jpg" />},
+            {word: 'GILA', frac: 0, node: <div style={{filter: SHADOW}}><PgCrazy ctx={ctx} /></div>},
+          ]}
+        />
+      );
     case 'pg-dopamine':
       return <div style={{filter: SHADOW}}><PgDopamine ctx={ctx} /></div>;
     case 'pg-balance':
