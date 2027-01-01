@@ -38,6 +38,7 @@ import {ComfyWalk, DayTag, FreshBreath, HappyGut, LightBelly, MonthCalendar, Yog
 import {CollagenDrop, CollagenHelix, SoupFishSkin} from './icons-pentakendur';
 import {BloodCells, BumperDrop, BustDrop, CalledKak, HormoneStorm, MoodUpDown, NenekFeel, NutrientTiles, PalePeriod, PeriodIron, PillBottles, PillMagic, PillNoLift, PopiaSkin, SleptStillTired, TiredDay, VeggieNine, VitBottle, VitTile, Nutrien14} from './icons-pwomen';
 import {MenPerks, MenTiles, MorningPeak, SignalBars, SteakOyster, LongBalloon, YoungSalute} from './icons-pmen';
+import {EyeSection, FloaterSky, Hourglass, JellyEyeBalloon} from './icons-floaters';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1312,6 +1313,25 @@ const PmSignal: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   return <SignalBars size={720} level={fill > 0 ? 0.25 + 0.75 * fill : drop} />;
 };
 
+const FlThreads: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {ms} = useT();
+  const threads = interpolate(ms, [wordAt(ctx, 'BERJUTA', 0), wordAt(ctx, 'HALUS', 0.5)], [0, 1], clamp);
+  const knot = interpolate(ms, [wordAt(ctx, 'BERGUMPAL', 0), wordAt(ctx, 'SIMPULAN', 0.5)], [0, 1], clamp);
+  return <EyeSection size={740} threads={threads} knot={knot} />;
+};
+const FlShadow: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {ms} = useT();
+  const light = interpolate(ms, [wordAt(ctx, 'CAHAYA', 0), wordAt(ctx, 'SIMPULAN', 0.5)], [0, 1], clamp);
+  const shadow = interpolate(ms, [wordAt(ctx, 'BAYANG', 0), wordAt(ctx, 'BAYANG', 0) + 350], [0, 1], clamp);
+  return <EyeSection size={740} threads={1} knot={1} light={light} shadow={shadow} />;
+};
+const FlAge: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {ms} = useT();
+  const a = interpolate(ms, [wordAt(ctx, 'CAIR', 0), wordAt(ctx, 'BANYAK', 0.5)], [0, 0.6], clamp);
+  const b = interpolate(ms, [wordAt(ctx, 'EMPAT', 0), wordAt(ctx, 'PULUH', 0.4)], [0, 0.4], clamp);
+  return <EyeSection size={740} threads={1} knot={1} age={a + b} />;
+};
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1391,6 +1411,13 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'fl-sky'
+  | 'fl-balloon'
+  | 'fl-threads'
+  | 'fl-shadow'
+  | 'fl-bright'
+  | 'fl-age'
+  | 'fl-nutri'
   | 'pm-young'
   | 'pm-quiet'
   | 'pm-peak'
@@ -2192,6 +2219,36 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <div style={{filter: SHADOW}}><PmTiles ctx={ctx} /></div>;
     case 'pm-signal':
       return <div style={{filter: SHADOW}}><PmSignal ctx={ctx} /></div>;
+    case 'fl-sky':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <FloaterSky size={720} />},
+            {word: 'DALAM', frac: 0, node: <EyeSection size={740} worms />},
+          ]}
+        />
+      );
+    case 'fl-balloon':
+      return <div style={{filter: SHADOW}}><JellyEyeBalloon size={700} /></div>;
+    case 'fl-threads':
+      return <div style={{filter: SHADOW}}><FlThreads ctx={ctx} /></div>;
+    case 'fl-shadow':
+      return <div style={{filter: SHADOW}}><FlShadow ctx={ctx} /></div>;
+    case 'fl-bright':
+      return <div style={{filter: SHADOW}}><FloaterSky size={720} dark={0.75} /></div>;
+    case 'fl-age':
+      return <div style={{filter: SHADOW}}><FlAge ctx={ctx} /></div>;
+    case 'fl-nutri':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <Hourglass size={720} />},
+            {word: 'NUTRISI', frac: 0, node: <Jiggly><HappyEye size={720} /></Jiggly>},
+          ]}
+        />
+      );
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':
