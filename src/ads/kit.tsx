@@ -329,7 +329,8 @@ export const CaptionPage: React.FC<{page: Page; look?: CaptionLook}> = ({page, l
   );
 };
 
-export const Captions: React.FC<{words: Word[]; look?: CaptionLook}> = ({words, look}) => {
+// clipEnds (optional): where each clip's picture ends, so a caption never runs into the next scene
+export const Captions: React.FC<{words: Word[]; look?: CaptionLook; clipEnds?: number[]}> = ({words, look, clipEnds}) => {
   const {fps} = useVideoConfig();
   const PAGES = React.useMemo(() => buildPages(words), [words]);
   const f = (ms: number) => Math.round((ms / 1000) * fps);
@@ -337,7 +338,8 @@ export const Captions: React.FC<{words: Word[]; look?: CaptionLook}> = ({words, 
     <>
       {PAGES.map((p, i) => {
         const next = PAGES[i + 1];
-        const end = next && next.startMs - p.endMs < 700 ? next.startMs : p.endMs + 300;
+        const hold = next && next.startMs - p.endMs < 700 ? next.startMs : p.endMs + 300;
+        const end = clipEnds ? Math.min(hold, clipEnds[p.words[0].clip] ?? hold) : hold;
         return (
           <Sequence key={i} from={f(p.startMs)} durationInFrames={Math.max(1, f(end) - f(p.startMs))} layout="none">
             <CaptionPage page={p} look={look} />

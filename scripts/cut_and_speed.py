@@ -131,6 +131,7 @@ def align(script_line, words, speech_end_ms):
 
 
 parts, out_words, clip_ranges = [], [], []
+fps_of = {}  # source frame rate per clip, for frame-exact video trims
 cursor = 0.0  # seconds in the joined (not yet sped-up) timeline
 for idx, clip in enumerate(project['clips']):
     path = os.path.join(root, clip['file'])
@@ -139,6 +140,14 @@ for idx, clip in enumerate(project['clips']):
     voiced, dur = energy(path)
     # a clip can pin its kept ranges (s) when the loudness map fails, e.g. constant road noise
     segs = clip.get("keep") or segments_for(words, voiced, dur)
+    # snap every cut to the source's frame grid, so each video part lasts exactly as long as its
+    # audio part; otherwise the picture drifts a few frames behind edit.json at every scene change
+    # and the next scene's zoom and captions start before its picture does
+    num, den = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries',
+                                        'stream=r_frame_rate', '-of', 'csv=p=0', path]).decode().strip().split('/')
+    fr = float(num) / float(den)
+    fps_of[path] = fr
+    segs = [(round(s * fr) / fr, min(round(e * fr) / fr, int(dur * fr) / fr)) for s, e in segs]
     aligned = align(clip['line'], words, segs[-1][1] * 1000 - TAIL * 1000)
     start_of_clip = cursor
 
@@ -181,13 +190,13 @@ for path, s, e in parts:
 for k, (path, s, e) in enumerate(parts):
     fi = files.index(path)
     filters.append(
-        f"[{fi}:v]trim={s:.3f}:{e:.3f},setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,fps=30,setsar=1[v{k}];"
+        f"[{fi}:v]trim=start_frame={round(s * fps_of[path])}:end_frame={round(e * fps_of[path])},setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,setsar=1[v{k}];"
         f"[{fi}:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,aresample=48000,"
         f"afade=t=in:d=0.02,afade=t=out:st={max(0, e - s - 0.03):.3f}:d=0.03[a{k}]"
     )
     labels.append(f"[v{k}][a{k}]")
 fc = ';'.join(filters) + ';' + ''.join(labels) + f"concat=n={len(parts)}:v=1:a=1[vc][ac];"
-fc += f"[vc]setpts=PTS/{speed}[vo];[ac]atempo={speed}[ao]"
+fc += f"[vc]setpts=PTS/{speed},fps=30[vo];[ac]atempo={speed}[ao]"
 out = os.path.join(root, 'edited.mp4')
 subprocess.run(['ffmpeg', '-y', '-v', 'error', *inputs, '-filter_complex', fc, '-map', '[vo]', '-map', '[ao]',
                 '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',

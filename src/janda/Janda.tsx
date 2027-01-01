@@ -14,7 +14,8 @@ const WORDS = edit.words as Word[];
 export const JANDA_DURATION_MS = edit.durationMs;
 const SPEED = project.speed;
 const BROLL_MS = 8042;
-const clipStart = (c: number) => edit.clips[c].startMs;
+// scene changes land on a video frame: snap to it so the camera switches on the same frame as the picture
+const clipStart = (c: number) => (Math.round((edit.clips[c].startMs * 30) / 1000) * 1000) / 30 - 1;
 
 const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}-]/gu, '');
 const t = (text: string, clip: number, nth = 0) => {
@@ -122,7 +123,7 @@ export const Janda: React.FC<JandaProps> = ({watermark, disclaimer}) => {
         <OffthreadVideo src={staticFile('janda/raw/broll.mp4')} muted playbackRate={SPEED}  style={{width: '100%', height: '100%', objectFit: 'cover'}} />
       </Sequence>
 
-      <Captions words={WORDS} look="clean" />
+      <Captions words={WORDS} look="clean" clipEnds={edit.clips.map((c, i) => (i + 1 < edit.clips.length ? clipStart(i + 1) : c.endMs))} />
 
       {/* watermark under the captions + disclaimer */}
       <div style={{position: 'absolute', top: 1318, left: 120, right: 120, textAlign: 'center', color: 'white', fontFamily, fontWeight: 800, fontSize: 19, letterSpacing: 0.5, textTransform: 'uppercase', WebkitTextStroke: '3px black', paintOrder: 'stroke fill', textShadow: '0 1px 4px rgba(0,0,0,0.7)'}}>
