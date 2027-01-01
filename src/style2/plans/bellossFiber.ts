@@ -56,8 +56,11 @@ const scenes: S2Scene[] = [
   ]},
   // 6. baju raya ketat, perut kembung (wanita kiri, lelaki kanan)
   {startMs: 29200, endMs: 37250, theme: 'ember', video: 'none', items: [
-    {type: 'image', src: 'hook/bf-wanita.png', x: L, y: 680, w: 450, h: 866, atMs: 29300, tilt: -2} as S2Item,
-    {type: 'image', src: 'hook/bf-lelaki.png', x: R, y: 680, w: 450, h: 866, atMs: 31200, tilt: 2} as S2Item,
+    {type: 'image', src: 'hook/bf-wanita.png', x: L, y: 680, w: 450, h: 866, atMs: 29300, endMs: 33933, tilt: -2} as S2Item,
+    {type: 'image', src: 'hook/bf-lelaki.png', x: R, y: 680, w: 450, h: 866, atMs: 31200, endMs: 33933, tilt: 2} as S2Item,
+    // nak duduk pun susah
+    {type: 'image', src: 'hook/bf-wanita-duduk.png', x: L, y: 680, w: 450, h: 866, atMs: 33933, tilt: 2} as S2Item,
+    {type: 'image', src: 'hook/bf-lelaki-duduk.png', x: R, y: 680, w: 450, h: 866, atMs: 34300, tilt: -2} as S2Item,
   ]},
   // 7. product intro + ingredient list + probiotic
   {startMs: 37250, endMs: 48600, theme: 'green', video: 'card', card: {x: CX, y: 560, w: 520, h: 800}, src: BOX, srcStartMs: 0, items: [
