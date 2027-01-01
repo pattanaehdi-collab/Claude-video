@@ -10,6 +10,7 @@ import {Biotin, BIOTIN_DURATION_MS} from './biotin/Biotin';
 import {Lumgenic, LUMGENIC_DURATION_MS} from './lumgenic/Lumgenic';
 import {Nenek, NENEK_DURATION_MS} from './nenek/Nenek';
 import {Acne, ACNE_DURATION_MS} from './acne/Acne';
+import {Janda, JANDA_DURATION_MS} from './janda/Janda';
 import {Jaseu, JASEU_DURATION_MS} from './jaseu/Jaseu';
 
 const fetchJson = async <T,>(file: string): Promise<T | null> => {
@@ -23,6 +24,18 @@ const fetchJson = async <T,>(file: string): Promise<T | null> => {
 
 export const Root: React.FC = () => (
   <>
+  <Composition
+    id="Janda"
+    component={Janda}
+    width={WIDTH}
+    height={HEIGHT}
+    fps={30}
+    durationInFrames={Math.ceil((JANDA_DURATION_MS / 1000) * 30)}
+    defaultProps={{
+      watermark: '@sifupat',
+      disclaimer: 'Disclaimer ⚠️ dramatized for creative purpose. Individual result may vary.',
+    }}
+  />
   <Composition
     id="Acne"
     component={Acne}

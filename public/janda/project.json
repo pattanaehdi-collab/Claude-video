@@ -1,0 +1,38 @@
+{
+  "speed": 1.2,
+  "broll": "raw/broll.mp4",
+  "clips": [
+    {
+      "file": "raw/c1.mp4",
+      "line": "Perhatian! Sapa nak kahwin dengan bekas bini aku! Sedihnya jadi janda ni!"
+    },
+    {
+      "file": "raw/c2.mp4",
+      "line": "Kalau camtu abang ambil bekas bini saya. Kita tukar! Ok deal!"
+    },
+    {
+      "file": "raw/c3.mp4",
+      "line": "Sayang, tolonglah masak, abang lapar ni! Nak makan order lah, malas lah nak masak! Muka je cantik, tapi pemalas!"
+    },
+    {
+      "file": "raw/c4.mp4",
+      "line": "Wow, banyaknya lauk! Rajin sayang masak! Dah jadi tugas saya masak untuk abang. Walaupun muka berjerawat, tapi rajin masak. Ni yang aku suka ni!"
+    },
+    {
+      "file": "raw/c5.mp4",
+      "line": "Nah sayang, ambil RM4000 ni. Belilah skincare, bagi muka cantik tau. Terima kasih, bang!"
+    },
+    {
+      "file": "raw/c6.mp4",
+      "line": "Farhana, ajarlah aku, aku nak cantik untuk suami baru aku. Dia bagi aku duit RM4000 ni. Wah, untungnya kau!"
+    },
+    {
+      "file": "raw/c7.mp4",
+      "line": "Bila ada jerawat naik, korang guna pen ni tutup jerawat sambil merawat jerawat. Dalam ni ada salicylic acid, alpha arbutin dan tea tree."
+    },
+    {
+      "file": "raw/c8.mp4",
+      "line": "Satu ni harga bawah dua puluh, baik beli tiga, lagi berbaloi. Kalau korang malu muka penuh jerawat, boleh cuba acne pen ni. Link kat beg kuning."
+    }
+  ]
+}
