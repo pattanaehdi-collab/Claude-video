@@ -6,10 +6,11 @@ B-roll: public/broll/belloss-box.mp4 (kotak), public/broll/belloss-sachet.mp4 (s
 2. Korang ingat anggur ni dah cukup fiber? Markisa ni bagi lebih 10 kali ganda.
 3. Korang mesti ingat tembikai ni dah cukup, tapi kiwi ada lebih kurang 7 kali ganda lebih.
 4. Pir dengan kiwi pun ada 2 kali ganda fiber lebih dari nanas.
-5. Raya dah tak lama. Baju raya dah tempah, tapi perut selalu rasa kembung, penuh, baju pun rasa ketat bila cuba.
-6. Sebab tu cuba selit Kitsui Belloss Fiber ni. Campuran nanas, epal, kiwi, markisa, lemon, pir, bayam, timun dengan saderi, siap ada kultur probiotik yang bantu tambah baik fungsi usus.
-7. Satu sachet, bancuh dengan air. Bantu perut rasa lebih selesa, senang nak sarung baju raya nanti.
-8. Nak baju raya muat selesa tahun ni, mula dari sekarang. Tekan beg kuning kat bawah.
+5. Masalahnya, bukan senang nak makan semua buah dan sayur ni setiap hari. Lagi-lagi bila musim raya, atas meja penuh rendang, ketupat dengan kuih raya.
+6. Raya dah tak lama. Baju raya dah tempah, tapi perut selalu rasa kembung, penuh, baju pun rasa ketat bila cuba.
+7. Sebab tu cuba selit Kitsui Belloss Fiber ni. Campuran nanas, epal, kiwi, markisa, lemon, pir, bayam, timun dengan saderi, siap ada kultur probiotik yang bantu tambah baik fungsi usus.
+8. Satu sachet, bancuh dengan air. Bantu perut rasa lebih selesa, senang nak sarung baju raya nanti.
+9. Nak baju raya muat selesa tahun ni, mula dari sekarang. Tekan beg kuning kat bawah.
 
 (Versi panjang 10 ayat ada dalam git history; suara lama: public/vo/belloss-aisyah-1.2x.mp3, 70s.)
 
