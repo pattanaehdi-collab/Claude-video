@@ -49,11 +49,15 @@ const scenes: S2Scene[] = [
     pic('pir', 540, 21200, {y: 830, w: 300, h: 300, endMs: 25433}),
     pic('nanas', 830, 21400, {y: 830, w: 300, h: 300, endMs: 25433}),
     {type: 'icon', name: 'cross', x: CX, y: 655, size: 560, color: '#FF4D6D', atMs: 23500, endMs: 25433} as S2Item,
-    {type: 'image', src: 'hook/bf-raya.png', x: CX, y: 660, w: 640, h: 886, atMs: 25433, tilt: -2} as S2Item,
+    {type: 'image', src: 'hook/bf-raya.png', x: CX, y: 660, w: 640, h: 886, atMs: 25433, endMs: 27133, tilt: -2} as S2Item,
+    {type: 'image', src: 'hook/bf-rendang.png', x: 190, y: 680, w: 320, h: 533, atMs: 27133, tilt: -3} as S2Item,
+    {type: 'image', src: 'hook/bf-ketupat.png', x: 540, y: 680, w: 320, h: 533, atMs: 27667, tilt: 2} as S2Item,
+    {type: 'image', src: 'hook/bf-kuih.png', x: 890, y: 680, w: 320, h: 533, atMs: 28433, tilt: -2} as S2Item,
   ]},
-  // 6. baju raya ketat, perut kembung
+  // 6. baju raya ketat, perut kembung (wanita kiri, lelaki kanan)
   {startMs: 29200, endMs: 37250, theme: 'ember', video: 'none', items: [
-    {type: 'image', src: 'hook/bf-baju.png', x: CX, y: 660, w: 640, h: 886, atMs: 29300, tilt: 2} as S2Item,
+    {type: 'image', src: 'hook/bf-wanita.png', x: L, y: 680, w: 450, h: 866, atMs: 29300, tilt: -2} as S2Item,
+    {type: 'image', src: 'hook/bf-lelaki.png', x: R, y: 680, w: 450, h: 866, atMs: 31200, tilt: 2} as S2Item,
   ]},
   // 7. product intro + ingredient list + probiotic
   {startMs: 37250, endMs: 48600, theme: 'green', video: 'card', card: {x: CX, y: 560, w: 520, h: 800}, src: BOX, srcStartMs: 0, items: [
