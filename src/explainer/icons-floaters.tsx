@@ -238,3 +238,73 @@ export const Hourglass: React.FC<{size?: number}> = ({size = 720}) => {
     </svg>
   );
 };
+
+/** Supplement bottle: nutrition yes, removing floaters no. */
+export const NutriNotCure: React.FC<{size?: number}> = ({size = 720}) => {
+  const {frame} = useT();
+  const tilt = Math.sin(frame / 12) * 3;
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      <circle cx={200} cy={200} r={175} fill="#F1ECFA" />
+      <g transform={`translate(120 210) rotate(${tilt})`}>
+        <rect x={-30} y={-120} width={60} height={30} rx={8} fill="white" stroke={INK} strokeWidth={6} />
+        <rect x={-55} y={-92} width={110} height={190} rx={22} fill="white" stroke={INK} strokeWidth={7} />
+        <rect x={-55} y={-40} width={110} height={90} fill="#5B3FA8" />
+        <rect x={-55} y={-92} width={110} height={190} rx={22} fill="none" stroke={INK} strokeWidth={7} />
+        {T(0, 0, 24, 'LUTEIN', 'white')}
+        {T(0, 30, 14, 'NUTRISI MATA', '#FFD23F')}
+      </g>
+      {/* floater crossed out */}
+      <g transform="translate(290 150)">
+        <circle r={62} fill="white" stroke={INK} strokeWidth={6} />
+        <path d="M-40 0 C-26 -18 -12 18 0 0 S26 -16 40 2" stroke="#3B5670" strokeWidth={8} fill="none" strokeLinecap="round" />
+        <path d="M-44 -44 L44 44" stroke={RED} strokeWidth={12} strokeLinecap="round" />
+      </g>
+      {/* nutrition tick */}
+      <g transform="translate(290 290)">
+        <circle r={50} fill="#2E9E5B" stroke={INK} strokeWidth={6} />
+        <path d="M-22 0 L-6 16 L24 -16" stroke="white" strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    </svg>
+  );
+};
+
+/** Friendly doctor with stethoscope and an eye chart. */
+export const EyeDoctor: React.FC<{size?: number}> = ({size = 720}) => {
+  const {frame} = useT();
+  const nod = Math.sin(frame / 8) * 3;
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      <circle cx={200} cy={210} r={175} fill="#E5F3FB" />
+      {/* eye chart */}
+      <g transform="translate(320 150)">
+        <rect x={-50} y={-80} width={100} height={150} rx={8} fill="white" stroke={INK} strokeWidth={6} />
+        {T(0, -40, 36, 'E')}
+        {T(0, -6, 22, 'F P')}
+        {T(0, 20, 16, 'T O Z')}
+        {T(0, 42, 12, 'L P E D')}
+      </g>
+      {/* body / coat */}
+      <path d="M90 380 Q90 270 170 260 L230 260 Q270 270 270 380 Z" fill="white" stroke={INK} strokeWidth={7} />
+      <path d="M180 262 L200 310 L220 262" fill="#7FB8E8" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M150 280 Q140 330 170 340 Q190 344 194 320" stroke={INK} strokeWidth={6} fill="none" />
+      <circle cx={194} cy={318} r={10} fill="#C0C0C8" stroke={INK} strokeWidth={5} />
+      <rect x={226} y={300} width={30} height={20} rx={4} fill="#E5362F" />
+      <path d="M241 304 L241 316 M235 310 L247 310" stroke="white" strokeWidth={4} />
+      <g transform={`rotate(${nod} 180 190)`}>
+        <circle cx={180} cy={190} r={58} fill="#F2C29B" stroke={INK} strokeWidth={7} />
+        <path d="M122 184 Q124 124 182 124 Q238 126 238 180 Q222 150 182 150 Q148 152 122 184 Z" fill="#2B2220" stroke={INK} strokeWidth={5} />
+        <circle cx={160} cy={194} r={14} fill="none" stroke={INK} strokeWidth={4} />
+        <circle cx={200} cy={194} r={14} fill="none" stroke={INK} strokeWidth={4} />
+        <path d="M174 194 L186 194" stroke={INK} strokeWidth={4} />
+        <circle cx={160} cy={194} r={4} fill={INK} />
+        <circle cx={200} cy={194} r={4} fill={INK} />
+        <path d="M164 222 Q180 234 196 222" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />
+      </g>
+      <g transform="translate(80 110) rotate(-8)">
+        <rect x={-58} y={-22} width={116} height={40} rx={10} fill="#3D7BD9" stroke={INK} strokeWidth={5} />
+        {T(0, 8, 20, 'JUMPA DOKTOR', 'white')}
+      </g>
+    </svg>
+  );
+};

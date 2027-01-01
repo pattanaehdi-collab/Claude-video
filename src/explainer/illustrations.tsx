@@ -38,7 +38,7 @@ import {ComfyWalk, DayTag, FreshBreath, HappyGut, LightBelly, MonthCalendar, Yog
 import {CollagenDrop, CollagenHelix, SoupFishSkin} from './icons-pentakendur';
 import {BloodCells, BumperDrop, BustDrop, CalledKak, HormoneStorm, MoodUpDown, NenekFeel, NutrientTiles, PalePeriod, PeriodIron, PillBottles, PillMagic, PillNoLift, PopiaSkin, SleptStillTired, TiredDay, VeggieNine, VitBottle, VitTile, Nutrien14} from './icons-pwomen';
 import {MenPerks, MenTiles, MorningPeak, SignalBars, SteakOyster, LongBalloon, YoungSalute} from './icons-pmen';
-import {EyeSection, FloaterSky, Hourglass, JellyEyeBalloon} from './icons-floaters';
+import {EyeDoctor, EyeSection, FloaterSky, Hourglass, JellyEyeBalloon, NutriNotCure} from './icons-floaters';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1418,6 +1418,7 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'fl-bright'
   | 'fl-age'
   | 'fl-nutri'
+  | 'fl-doctor'
   | 'pm-young'
   | 'pm-quiet'
   | 'pm-peak'
@@ -2239,6 +2240,16 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <div style={{filter: SHADOW}}><FloaterSky size={720} dark={0.75} /></div>;
     case 'fl-age':
       return <div style={{filter: SHADOW}}><FlAge ctx={ctx} /></div>;
+    case 'fl-doctor':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <NutriNotCure size={720} />},
+            {word: 'KALAU', frac: 0, node: <EyeDoctor size={720} />},
+          ]}
+        />
+      );
     case 'fl-nutri':
       return (
         <SeqScene

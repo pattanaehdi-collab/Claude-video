@@ -5,7 +5,8 @@ import type {ExplainerConfig} from '../types';
  * Script: an English floaters explainer translated into casual Malay by Claude, shortened, linked to
  * Oxyenergy Lutein; product + CTA lines reused from the earlier Lutein videos.
  * STYLE 1: voice Sifupat with emotion tags, single take at 1.3x ("Oxyenergy" spoken "Oksienerji");
- * male presenter. No claim that lutein removes floaters.
+ * male presenter. No claim that lutein removes floaters; owner added a
+ * disclaimer line (supplement doesn't remove floaters, see a doctor if they suddenly increase).
  */
 const CLIP = 'explainer/lutein/produk.mp4';
 
@@ -78,6 +79,14 @@ export const LUTEIN_FLOATERS: ExplainerConfig = {
       visualScale: 1.25,
       glow: 'green',
       sfx: 'sparkle',
+    },
+    {
+      text: 'SUPPLEMENT NI|TAK BOLEH HILANGKAN|FLOATERS CUMA|BAGI NUTRISI|KAT MATA JE|KALAU FLOATERS|TIBA-TIBA BERTAMBAH|BANYAK SILA|PERGI JUMPA|DOKTOR',
+      colors: {TAK: 'red', HILANGKAN: 'red', NUTRISI: 'green', DOKTOR: 'blue'},
+      marker: ['DOKTOR'],
+      visual: {type: 'illustration', name: 'fl-doctor'},
+      visualScale: 1.25,
+      glow: 'blue',
     },
     {
       text: 'OXYENERGY LUTEIN|BAHAN SEMULA JADI|NI MEMANG BANTU|SUPPORT KESIHATAN|MATA DENGAN|EFEKTIF',
