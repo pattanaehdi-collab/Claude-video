@@ -2,16 +2,15 @@
 Asal: transkrip video fiber (English), diterjemah dan disesuaikan.
 B-roll: public/broll/belloss-box.mp4 (kotak), public/broll/belloss-sachet.mp4 (sachet hijau).
 
-1. Korang ingat segenggam timun ni dah cukup fiber? Sebenarnya bayam ada lebih kurang 4 kali ganda lebih.
-2. Korang ingat anggur ni dah cukup fiber? Markisa ni bagi lebih 10 kali ganda.
-3. Korang mesti ingat tembikai ni dah cukup fiber, tapi kiwi ada lebih kurang 7 kali ganda lebih.
-4. Korang ingat semua buah ada fiber sama banyak? Pir dengan kiwi ada 2 kali ganda fiber lebih dari nanas.
-5. Semua makanan ni sihat, tapi tak semua buah dan sayur bagi nutrisi dan fiber yang sama. Saderi pun ada 3 kali ganda fiber lebih dari timun.
-6. Raya dah tak lama. Baju raya dah tempah, tapi perut selalu rasa kembung, penuh, baju pun rasa ketat bila cuba.
-7. Sebab tu cuba selit Kitsui Belloss Fiber ni. Campuran nanas, epal, kiwi, markisa, lemon, pir, bayam, timun dengan saderi, siap ada kultur probiotik yang bantu tambah baik fungsi usus.
-8. Satu sachet, bancuh dengan air. Bantu perut rasa lebih selesa, senang nak sarung baju raya nanti.
-9. Ingat, makan banyak tak semestinya fiber banyak. Ramai antara kita tak cukup fiber setiap hari. So jaga pilihan makanan dan saiz hidangan.
-10. Nak baju raya muat selesa tahun ni, mula dari sekarang. Tekan beg kuning kat bawah.
+1. Korang ingat segenggam timun ni dah cukup fiber? Sebenarnya bayam ada 4 kali ganda lebih.
+2. Korang ingat anggur ni dah cukup? Markisa bagi lebih 10 kali ganda.
+3. Tembikai pun sama, kiwi ada 7 kali ganda lebih.
+4. Raya dah tak lama. Baju raya dah tempah, tapi perut selalu kembung, baju pun rasa ketat.
+5. Sebab tu cuba selit Kitsui Belloss Fiber. Ada nanas, kiwi, markisa, bayam, saderi dan banyak lagi, siap dengan probiotik yang bantu fungsi usus.
+6. Satu sachet bancuh dengan air, perut rasa lebih selesa, senang nak sarung baju raya.
+7. Nak baju raya muat selesa tahun ni, tekan beg kuning kat bawah.
+
+(Versi panjang 10 ayat ada dalam git history; suara lama: public/vo/belloss-aisyah-1.2x.mp3, 70s.)
 
 ## Label (dari b-roll)
 Kotak: KITSUI Belloss Fiber, New Formula, + Probiotic Cultures "help in improving intestinal or gut function", Botanical Beverage Mix: pineapple with apple, kiwi, passion fruit, lemon, pear, spinach, cucumber, celery. Logo halal. Sachet hijau individu.
