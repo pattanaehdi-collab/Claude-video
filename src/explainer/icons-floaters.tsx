@@ -301,9 +301,9 @@ export const EyeDoctor: React.FC<{size?: number}> = ({size = 720}) => {
         <circle cx={200} cy={194} r={4} fill={INK} />
         <path d="M164 222 Q180 234 196 222" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />
       </g>
-      <g transform="translate(80 110) rotate(-8)">
-        <rect x={-58} y={-22} width={116} height={40} rx={10} fill="#3D7BD9" stroke={INK} strokeWidth={5} />
-        {T(0, 8, 20, 'JUMPA DOKTOR', 'white')}
+      <g transform="translate(130 80) rotate(-6)">
+        <rect x={-90} y={-24} width={180} height={44} rx={12} fill="#3D7BD9" stroke={INK} strokeWidth={5} />
+        {T(0, 7, 18, 'JUMPA DOKTOR', 'white')}
       </g>
     </svg>
   );
