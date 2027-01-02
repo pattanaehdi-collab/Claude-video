@@ -1,13 +1,13 @@
 # Skrip: Gentle Care Japanese balm (pain point: tangan pedih basuh pinggan)
 Asas: krim-kurap.md versi B (ikut listing: ekzema, gatal, kulit merengsa). B-roll: public/broll/krim-product.mp4.
 
-1. Pernah tak, baru basuh dua tiga pinggan, tangan dah pedih? Sabun masuk celah jari, terus perit.
-2. Lepas tu tangan merah, gatal, kering sampai merekah. Garu sikit, lagi teruk.
-3. Aku punya tangan dulu pun macam tu. Kalau korang sama, try krim Gentle Care ni. Dari Jepun, guna herba, memang untuk kulit ekzema dengan kulit yang senang merengsa.
-4. Pagi sapu, malam sapu. Gosok sikit je, biar dia kering sendiri.
-5. Bau dia herba, wangi, sejuk-sejuk sikit kat kulit.
-6. Lepas ni basuh pinggan, satu sinki penuh pun siap. Baru perasan, eh, tangan tak pedih pun.
-7. Murah je. Simpan satu kat rumah, senang. Link ada kat bawah ni.
+1. Baru basuh dua tiga pinggan, tangan dah pedih. Sabun kena celah jari, terus perit.
+2. Kulit tangan merah, gatal, kering sampai merekah. Makin digaru, makin melarat.
+3. Siapa yang tangan macam ni, cuba krim Gentle Care ni. Dibangunkan di Jepun, guna herba terpilih, sesuai untuk kulit ekzema dan merengsa.
+4. Sehari dua kali, sapu kat bahagian yang gatal, gosok sikit, biar kering.
+5. Bau herba dia wangi, rasa sejuk-sejuk kat kulit.
+6. Bayangkan lepas ni basuh pinggan banyak pun tangan dah tak rasa pedih.
+7. Harga pun murah bawah 10, baik beli 3 lagi berbaloi. Simpan letak kat rumah. Beg kuning ada kat bawah.
 
 ## Struktur
 - Pain point: ayat 1 hingga 2 (hook basuh pinggan)
@@ -16,7 +16,6 @@ Asas: krim-kurap.md versi B (ikut listing: ekzema, gatal, kulit merengsa). B-rol
 - CTA: ayat 7
 
 ## Flag
-- Ayat 3 "aku punya tangan dulu pun macam tu": guna hanya kalau creator betul-betul ada pengalaman ni. Kalau tak, tukar ke "Ramai yang tangan macam ni."
 - "Tangan tak pedih" ditulis sebagai gambaran ("bayangkan"), bukan jaminan.
 - "Sehari dua kali" dan "rasa sejuk" belum disahkan dengan arahan kotak.
 - Jangan sapu atas luka terbuka / kulit merekah berdarah tanpa nasihat doktor (cadangan disclaimer).
