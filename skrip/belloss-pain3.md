@@ -1,25 +1,26 @@
-# Belloss Fiber: pain point no 3 (andaian: susah buang air / perut tak lawas) -> desirable outcome
-Sumber gaya: skrip testimoni "minum malam, jangan minum pagi" (user paste).
+# Belloss Fiber: pain point no 3 -> desirable outcome
+Pain point 3: Takut nak masuk tandas. Rasa nak membuang, tapi tahan sebab teringat pedih kali terakhir. Makin tahan, makin keras.
+Gaya: skrip testimoni "minum malam, jangan minum pagi" (user paste).
 
 ## Desirable outcome
-- Bangun pagi perut rasa ringan, masuk tandas sekejap je, lawas.
-- Siap pergi kerja tanpa rasa berat atau kembung.
-- Tak perlu cari fiber dan probiotik asing-asing, satu sachet je.
-- Rutin senang: bancuh sebelum tidur, rasa buah.
+- Rasa nak membuang, terus pergi. Tak tahan-tahan, tak takut.
+- Keluar lebih lembut dan senang, tak perlu meneran kuat.
+- Tandas jadi rutin biasa pagi-pagi, bukan benda yang ditakutkan.
+- Satu sachet sebelum tidur, fiber + probiotik sekali.
 
 ## Skrip (~45 saat)
-1. Bangun pagi, perut rasa ringan. Masuk tandas sekejap je, lawas, terus siap pergi kerja.
-2. Tak ada lagi duduk lama dalam tandas, perut berat, kembung sampai ke petang.
-3. Rahsia akak, minum Kitsui Belloss Fiber ni sebelum tidur.
-4. Tapi jangan minum pagi tau, lagi-lagi yang kerja awal. Nanti dalam jalan baru rasa nak ke tandas.
-5. Minum malam, esok pagi baru perut rasa lega.
+1. Sekarang bila rasa nak membuang, akak terus pergi. Tak tahan-tahan dah.
+2. Dulu? Takut nak masuk tandas. Teringat pedih kali terakhir, last-last tahan. Makin tahan, makin keras.
+3. Yang akak ubah, minum Kitsui Belloss Fiber ni sebelum tidur.
+4. Fiber dia bantu lembutkan, jadi esok pagi keluar lebih senang, tak payah meneran kuat-kuat.
+5. Tapi jangan minum pagi tau, lagi-lagi yang kerja awal. Nanti tak sempat sampai office.
 6. Rasa dia sedap, rasa buah, ada epal, ada nanas.
 7. Dulu Belloss ni ada fiber je. Sekarang Kitsui dah upgrade, siap ada probiotik sekali.
 8. Jadi tak payah beli fiber asing, probiotik asing. Satu sachet dah cukup.
-9. Harga pun tengah ada promo. Tekan beg kuning kat bawah, minum malam ni, esok pagi perut lega.
+9. Harga tengah ada promo. Tekan beg kuning kat bawah. Malam ni minum, esok pagi tak takut masuk tandas dah.
 
 ## Flag
-- "prot prot" dari skrip asal dibuang (lawak kasar); boleh masukkan balik kalau nak.
-- Kesan "esok pagi lawas" berbeza ikut orang; guna "bantu", jangan janji pasti.
-- Promo: sahkan masih aktif sebelum sebut.
-- Pain point no 3 ialah andaian; tukar kalau senarai asal lain.
+- "Akak" = testimoni peribadi; guna hanya kalau creator betul-betul minum. Kalau tak, tukar ke "ramai yang...".
+- Jangan janji "tak pedih langsung" atau rawat buasir. Guna "bantu lembutkan", "lebih senang".
+- Disclaimer cadangan: "Kalau pedih teruk atau berdarah, jumpa doktor."
+- Promo: sahkan masih aktif.
