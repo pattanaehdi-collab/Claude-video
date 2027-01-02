@@ -21,14 +21,16 @@ const img = (src: string, atMs: number, endMs?: number, tilt = -2): S2Item =>
   ({type: 'image', src: `hook/${src}.png`, x: CX, y: CY, w: IMG_W, h: IMG_H, atMs, endMs, tilt}) as S2Item;
 const st = (name: string, atMs: number, extra: Partial<S2Item> = {}): S2Item =>
   ({type: 'icon', name, x: CX, y: CY, size: 620, atMs, color: AQUA, ...extra}) as S2Item;
+const sq = (src: string, atMs: number, endMs?: number, tilt = 2): S2Item =>
+  ({type: 'image', src: `hook/${src}.png`, x: CX, y: CY, w: 760, h: 760, atMs, endMs, tilt}) as S2Item;
 const pill = (text: string, atMs: number, y: number, color = GOLD, endMs?: number): S2Item =>
   ({type: 'pill', text, x: CX, y, atMs, endMs, size: 80, color}) as S2Item;
 
 const scenes: S2Scene[] = [
   // 1. "Baru basuh dua tiga pinggan, tangan dah pedih. Sabun kena celah jari, terus perit."
-  {startMs: 0, endMs: 5150, theme: 'red', video: 'none', items: [img('kp-basuh', 0, 3000), img('kp-sabun', 3000, undefined, 2)]},
+  {startMs: 0, endMs: 5150, theme: 'red', video: 'none', items: [img('kp-basuh', 0, 1733), sq('kp-pedih', 1733, 3000), img('kp-sabun', 3000, 4267, 2), sq('kp-paip', 4267, undefined, -2)]},
   // 2. "Kulit tangan merah, gatal, kering sampai merekah. Makin digaru, makin melarat."
-  {startMs: 5150, endMs: 10350, theme: 'rust', video: 'none', items: [img('kp-merekah', 5267)]},
+  {startMs: 5150, endMs: 10350, theme: 'rust', video: 'none', items: [sq('kp-merah', 5267, 6400), sq('kp-gatal', 6400, 7133, -2), sq('kp-kering', 7133, 7733), img('kp-merekah', 7733, 9733), sq('kp-melarat', 9733, undefined, -2)]},
   // 3. "Siapa yang tangan macam ni, cuba krim Gentle Care ni. Dibangunkan di Jepun, guna herba terpilih, sesuai untuk kulit ekzema dan merengsa."
   {
     startMs: 10350, endMs: 17700, theme: 'teal', video: 'card',
