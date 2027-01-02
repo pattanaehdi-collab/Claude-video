@@ -18,6 +18,7 @@ import {MAGNESIUM_PUNGGUNG_PLAN} from './plans/magnesiumPunggung';
 import {OMEGA_SIMPTOM_PLAN} from './plans/omegaSimptom';
 import {PENTAVITE_KENDUR_PLAN} from './plans/pentaviteKendur';
 import {BELLOSS_FIBER_PLAN} from './plans/bellossFiber';
+import {KRIM_PINGGAN_PLAN} from './plans/krimPinggan';
 import {KRIM_GENTLE_PLAN} from './plans/krimGentle';
 import type {S2Scene, Style2Plan} from './types';
 
@@ -116,7 +117,7 @@ export const buildAutoPlan2 = (captions: Caption[], durationMs: number): Style2P
 };
 
 /** Named plans that a composition can pick with the planId prop. */
-export const PLANS: Record<string, Partial<Style2Plan>> = {velto: VELTO_PLAN, vteay: VTEAY_PLAN, k2d3: K2D3_PLAN, velto2: VELTO2_PLAN, sinocare: SINOCARE_PLAN, magnesium: MAGNESIUM_PLAN, shilajit: SHILAJIT_PLAN, magnesiumWanita: MAGNESIUM_WANITA_PLAN, magnesiumHaziq: MAGNESIUM_HAZIQ_PLAN, magnesiumSimptom: MAGNESIUM_SIMPTOM_PLAN, hillside: HILLSIDE_PLAN, omegaRambut: OMEGA_RAMBUT_PLAN, magnesiumPunggung: MAGNESIUM_PUNGGUNG_PLAN, omegaSimptom: OMEGA_SIMPTOM_PLAN, krimGentle: KRIM_GENTLE_PLAN, pentaviteKendur: PENTAVITE_KENDUR_PLAN, bellossFiber: BELLOSS_FIBER_PLAN};
+export const PLANS: Record<string, Partial<Style2Plan>> = {velto: VELTO_PLAN, vteay: VTEAY_PLAN, k2d3: K2D3_PLAN, velto2: VELTO2_PLAN, sinocare: SINOCARE_PLAN, magnesium: MAGNESIUM_PLAN, shilajit: SHILAJIT_PLAN, magnesiumWanita: MAGNESIUM_WANITA_PLAN, magnesiumHaziq: MAGNESIUM_HAZIQ_PLAN, magnesiumSimptom: MAGNESIUM_SIMPTOM_PLAN, hillside: HILLSIDE_PLAN, omegaRambut: OMEGA_RAMBUT_PLAN, magnesiumPunggung: MAGNESIUM_PUNGGUNG_PLAN, omegaSimptom: OMEGA_SIMPTOM_PLAN, krimGentle: KRIM_GENTLE_PLAN, pentaviteKendur: PENTAVITE_KENDUR_PLAN, bellossFiber: BELLOSS_FIBER_PLAN, krimPinggan: KRIM_PINGGAN_PLAN};
 
 export const resolvePlan2 = (captions: Caption[], durationMs: number, planId?: string): Style2Plan => ({
   ...buildAutoPlan2(captions, durationMs),

@@ -300,6 +300,22 @@ export const Root: React.FC = () => (
       }}
       calculateMetadata={calculateVoiceoverMetadata}
     />
+    {/* Gentle Care basuh pinggan: Style 2 photoreal pain/outcome pictures + product b-roll, Aisyah voice-over at 1.2x */}
+    <Composition
+      id="KrimPingganStyle2"
+      component={Main2}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={30}
+      durationInFrames={1070}
+      defaultProps={{
+        ...defaultProps,
+        planId: 'krimPinggan',
+        audioSrc: 'vo/kp-aisyah-1.2x.mp3',
+        captionsFile: 'vo/kp-aisyah-1.2x.json',
+      }}
+      calculateMetadata={calculateVoiceoverMetadata}
+    />
     {/* Kitsui Belloss Fiber raya: Style 2 fruit comparisons + product b-roll, Aisyah voice-over at 1.2x (ElevenLabs) */}
     <Composition
       id="BellossFiberStyle2"

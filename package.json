@@ -25,6 +25,7 @@
     "render:magnesium-punggung": "remotion render MagnesiumPunggungStyle2 out/magnesium-punggung-style2.mp4",
     "render:omega-simptom": "remotion render OmegaSimptomStyle2 out/omega-simptom-style2.mp4",
     "render:krim-gentle": "remotion render KrimGentleStyle2 out/krim-gentle-style2.mp4",
+    "render:krim-pinggan": "remotion render KrimPingganStyle2 out/krim-pinggan-style2.mp4",
     "render:belloss": "remotion render BellossFiberStyle2 out/belloss-fiber-style2.mp4",
     "render:pentavite-kendur": "remotion render PentaviteKendurStyle2 out/pentavite-kendur-style2.mp4",
     "render:style2:safezone": "remotion render Style2 out/preview-style2-safezone.mp4 --props='{\"showSafeZone\":true}'"
