@@ -54,7 +54,7 @@ const scenes: S2Scene[] = [
   {startMs: 25200, endMs: 29100, theme: 'green', video: 'none', items: [img('kp-senyum', 25333)]},
   // 7. "Harga pun murah bawah 10, baik beli 3 lagi berbaloi. Simpan letak kat rumah. Beg kuning ada kat bawah."
   {
-    startMs: 29100, endMs: 35500, theme: 'amber', video: 'card',
+    startMs: 29100, endMs: 36400, theme: 'amber', video: 'card',
     card: {x: CX, y: 600, w: 540, h: 720}, src: CLIP, srcStartMs: 5000,
     items: [
       pill('BAWAH RM10', 30267, 1040, GREEN, 31333),
