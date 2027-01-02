@@ -40,6 +40,7 @@ import {BloodCells, BumperDrop, BustDrop, CalledKak, HormoneStorm, MoodUpDown, N
 import {MenPerks, MenTiles, MorningPeak, SignalBars, SteakOyster, LongBalloon, YoungSalute} from './icons-pmen';
 import {EyeDoctor, EyeSection, FloaterSky, Hourglass, JellyEyeBalloon, NutriNotCure} from './icons-floaters';
 import {HeartStill, LoveBalance, LoveBrain, NotCrazy, NutriLow, SofaTired} from './icons-pgeram';
+import {EyeFeed, GlassesNutri, JuzukHeavy, Mushaf, MushafClose, NoLuteinBody, SoreEye, SubuhRead, Tadarus} from './icons-lquran';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1478,6 +1479,16 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'lq-blur'
+  | 'lq-close'
+  | 'lq-sore'
+  | 'lq-juz'
+  | 'lq-glasses'
+  | 'lq-glasses-ok'
+  | 'lq-nolutein'
+  | 'lq-feed'
+  | 'lq-subuh'
+  | 'lq-tadarus'
   | 'pg-bite'
   | 'pg-crazy'
   | 'pg-dopamine'
@@ -2390,6 +2401,42 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <SeqScene ctx={ctx} items={[{frac: 0, node: <Nutrien14 size={720} />}, {word: 'SEMBILAN', frac: 0, node: <PgVegPop ctx={ctx} />}]} />;
     case 'pg-hug':
       return <Jiggly><div style={{filter: SHADOW}}><CoupleHug size={720} /></div></Jiggly>;
+    case 'lq-blur':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <div style={{filter: SHADOW}}><Mushaf size={720} /></div>},
+            {word: 'BERBAYANG', frac: 0, node: <Jiggly><div style={{filter: SHADOW}}><Mushaf size={720} blur={1} /></div></Jiggly>},
+          ]}
+        />
+      );
+    case 'lq-close':
+      return <Jiggly><div style={{filter: SHADOW}}><MushafClose size={720} /></div></Jiggly>;
+    case 'lq-sore':
+      return <Jiggly><div style={{filter: SHADOW}}><SoreEye size={720} /></div></Jiggly>;
+    case 'lq-juz':
+      return <Jiggly><div style={{filter: SHADOW}}><JuzukHeavy size={720} /></div></Jiggly>;
+    case 'lq-glasses':
+      return <Jiggly><div style={{filter: SHADOW}}><GlassesNutri size={720} stage={0} /></div></Jiggly>;
+    case 'lq-glasses-ok':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <Jiggly><div style={{filter: SHADOW}}><GlassesNutri size={720} stage={0} /></div></Jiggly>},
+            {word: 'TAPI', frac: 0, node: <Jiggly><div style={{filter: SHADOW}}><GlassesNutri size={720} stage={1} /></div></Jiggly>},
+          ]}
+        />
+      );
+    case 'lq-nolutein':
+      return <Jiggly><div style={{filter: SHADOW}}><NoLuteinBody size={720} /></div></Jiggly>;
+    case 'lq-feed':
+      return <Jiggly><div style={{filter: SHADOW}}><EyeFeed size={720} /></div></Jiggly>;
+    case 'lq-subuh':
+      return <Jiggly><div style={{filter: SHADOW}}><SubuhRead size={720} /></div></Jiggly>;
+    case 'lq-tadarus':
+      return <Jiggly><div style={{filter: SHADOW}}><Tadarus size={720} /></div></Jiggly>;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':
