@@ -120,11 +120,11 @@ export const MushafClose: React.FC<{size?: number}> = ({size = 720}) => {
       <g transform={`translate(${272 - push} 196) rotate(-12)`}>
         <path d="M-70 -110 L70 -110 L70 110 L-70 110 Z" fill={COVER} stroke={INK} strokeWidth={7} />
         <rect x={-58} y={-98} width={116} height={196} rx={6} fill="#FFF8E6" stroke={INK} strokeWidth={5} />
-        <g style={{filter: 'blur(1.4px)'}}>
-          <Lines x={-46} y={-70} w={92} n={7} gap={24} />
-        </g>
         <g opacity={0.3} transform="translate(5 4)">
-          <Lines x={-46} y={-70} w={92} n={7} gap={24} />
+          <Ayat cx={0} y={-62} lines={[...FATIHAH_R, ...FATIHAH_L.slice(0, 2)]} gap={26} />
+        </g>
+        <g style={{filter: 'blur(0.9px)'}}>
+          <Ayat cx={0} y={-62} lines={[...FATIHAH_R, ...FATIHAH_L.slice(0, 2)]} gap={26} />
         </g>
         {/* hands */}
         <ellipse cx={-70} cy={60} rx={20} ry={26} fill={SKIN} stroke={INK} strokeWidth={5} />
