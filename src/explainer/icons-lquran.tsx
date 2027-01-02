@@ -1,5 +1,5 @@
 import React from 'react';
-import {fontFamily} from '../fonts';
+import {arabicFont, fontFamily} from '../fonts';
 import {INK} from './theme';
 import {SKIN, useT} from './icons';
 
@@ -35,6 +35,32 @@ const Lines: React.FC<{x: number; y: number; w: number; n?: number; gap?: number
   </g>
 );
 
+
+/* Surah Al-Fatihah, laid out across the two pages of the open mushaf. */
+const FATIHAH_R = [
+  'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',
+  'ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ',
+  'ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',
+  'مَٰلِكِ يَوْمِ ٱلدِّينِ',
+  'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ',
+];
+const FATIHAH_L = [
+  'ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ',
+  'صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ',
+  'عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ',
+  'عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ',
+];
+const Ayat: React.FC<{cx: number; y: number; lines: string[]; gap?: number}> = ({cx, y, lines, gap = 28}) => (
+  <g>
+    {lines.map((t, i) => (
+      <text key={i} x={cx} y={y + i * gap} textAnchor="middle" direction="rtl" fontFamily={arabicFont} fontSize={15} fill={INK}
+        textLength={t.length > 18 ? 100 : undefined} lengthAdjust="spacingAndGlyphs">
+        {t}
+      </text>
+    ))}
+  </g>
+);
+
 /** Open mushaf on a rehal. blur 0..1 doubles the lines (ghost image). */
 export const Mushaf: React.FC<{size?: number; blur?: number; bare?: boolean}> = ({size = 720, blur = 0, bare = false}) => {
   const {frame} = useT();
@@ -52,13 +78,13 @@ export const Mushaf: React.FC<{size?: number; blur?: number; bare?: boolean}> = 
       <rect x={216} y={124} width={114} height={150} rx={6} fill="none" stroke={GOLD} strokeWidth={4} />
       {blur > 0 ? (
         <g opacity={0.35} transform={`translate(${off} ${off * 0.6})`}>
-          <Lines x={80} y={148} w={94} />
-          <Lines x={226} y={148} w={94} />
+          <Ayat cx={127} y={156} lines={FATIHAH_L} gap={34} />
+          <Ayat cx={273} y={152} lines={FATIHAH_R} gap={27} />
         </g>
       ) : null}
-      <g style={{filter: blur > 0 ? `blur(${blur * 1.6}px)` : undefined}}>
-        <Lines x={80} y={148} w={94} />
-        <Lines x={226} y={148} w={94} />
+      <g style={{filter: blur > 0 ? `blur(${blur * 1.2}px)` : undefined}}>
+        <Ayat cx={127} y={156} lines={FATIHAH_L} gap={34} />
+        <Ayat cx={273} y={152} lines={FATIHAH_R} gap={27} />
       </g>
     </g>
   );

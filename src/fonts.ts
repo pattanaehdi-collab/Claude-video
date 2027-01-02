@@ -18,3 +18,12 @@ export const COLORS = {
   white: '#FFFFFF',
   dark: '#111111',
 };
+
+// Amiri (SIL Open Font License), Arabic naskh, for mushaf pages.
+export const arabicFont = 'Amiri';
+loadFont({
+  family: arabicFont,
+  url: staticFile('fonts/Amiri-arabic.woff2'),
+  weight: '400',
+  format: 'woff2',
+});
