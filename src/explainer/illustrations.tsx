@@ -42,6 +42,7 @@ import {EyeDoctor, EyeSection, FloaterSky, Hourglass, JellyEyeBalloon, NutriNotC
 import {HeartStill, LoveBalance, LoveBrain, NotCrazy, NutriLow, SofaTired} from './icons-pgeram';
 import {EyeFeed, GlassesNutri, JuzukHeavy, Mushaf, MushafClose, NoLuteinBody, SoreEye, SubuhRead, Tadarus} from './icons-lquran';
 import {BDissolve, BDrain, BTiles, BigPill, Bersalam, JemaahSemut, KakiTunggu, LemonKkm, NerveWire, StokKering, TerusBangun, TvSemutStool} from './icons-bsolat';
+import {BuyThree, HanaCta, HanaTube, IngredientBadges, KaktusPair, RoseScent, ShaveIrritation, ShaverOuch, SlowGrow, SmoothPair, SurfaceCut, ThreeSteps} from './icons-hfemme';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1416,6 +1417,11 @@ const BsLemon: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   return <LemonKkm size={720} pop={pop} />;
 };
 
+const HfPop: React.FC<{ctx: VisualCtx; words: string[]; render: (pop: number[]) => React.ReactNode}> = ({ctx, words, render}) => {
+  const {frame, fps} = useT();
+  return <>{render(words.map((w) => popAt(frame, fps, wordAt(ctx, w, 0) - 120)))}</>;
+};
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1495,6 +1501,18 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'hf-cactus'
+  | 'hf-surface'
+  | 'hf-irritate'
+  | 'hf-tube'
+  | 'hf-steps'
+  | 'hf-slow'
+  | 'hf-ingredients'
+  | 'hf-rose'
+  | 'hf-ouch'
+  | 'hf-price'
+  | 'hf-smooth'
+  | 'hf-cta'
   | 'bs-jemaah'
   | 'bs-tvsemut'
   | 'bs-wire'
@@ -2499,6 +2517,30 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <Jiggly><div style={{filter: SHADOW}}><TerusBangun size={720} /></div></Jiggly>;
     case 'bs-salam':
       return <Jiggly><div style={{filter: SHADOW}}><Bersalam size={720} /></div></Jiggly>;
+    case 'hf-cactus':
+      return <Jiggly><div style={{filter: SHADOW}}><KaktusPair size={720} /></div></Jiggly>;
+    case 'hf-surface':
+      return <div style={{filter: SHADOW}}><SurfaceCut size={720} /></div>;
+    case 'hf-irritate':
+      return <div style={{filter: SHADOW}}><HfPop ctx={ctx} words={['PEDIH', 'MERAH', 'GELAP']} render={(p) => <ShaveIrritation size={720} pop={p} />} /></div>;
+    case 'hf-tube':
+      return <Jiggly><div style={{filter: SHADOW}}><HanaTube size={720} /></div></Jiggly>;
+    case 'hf-steps':
+      return <div style={{filter: SHADOW}}><HfPop ctx={ctx} words={['SAPU', 'TUNGGU', 'LAP']} render={(p) => <ThreeSteps size={720} pop={p} />} /></div>;
+    case 'hf-slow':
+      return <Jiggly><div style={{filter: SHADOW}}><SlowGrow size={720} /></div></Jiggly>;
+    case 'hf-ingredients':
+      return <div style={{filter: SHADOW}}><HfPop ctx={ctx} words={['CENTELLA', 'NIACINAMIDE', 'GLYCERIN']} render={(p) => <IngredientBadges size={720} pop={p} />} /></div>;
+    case 'hf-rose':
+      return <Jiggly><div style={{filter: SHADOW}}><RoseScent size={720} /></div></Jiggly>;
+    case 'hf-ouch':
+      return <Jiggly><div style={{filter: SHADOW}}><ShaverOuch size={720} /></div></Jiggly>;
+    case 'hf-price':
+      return <div style={{filter: SHADOW}}><HfPop ctx={ctx} words={['DUA']} render={(p) => <BuyThree size={720} p={p[0]} />} /></div>;
+    case 'hf-smooth':
+      return <Jiggly><div style={{filter: SHADOW}}><SmoothPair size={720} /></div></Jiggly>;
+    case 'hf-cta':
+      return <Jiggly><div style={{filter: SHADOW}}><HanaCta size={720} /></div></Jiggly>;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':
