@@ -41,6 +41,7 @@ import {MenPerks, MenTiles, MorningPeak, SignalBars, SteakOyster, LongBalloon, Y
 import {EyeDoctor, EyeSection, FloaterSky, Hourglass, JellyEyeBalloon, NutriNotCure} from './icons-floaters';
 import {HeartStill, LoveBalance, LoveBrain, NotCrazy, NutriLow, SofaTired} from './icons-pgeram';
 import {EyeFeed, GlassesNutri, JuzukHeavy, Mushaf, MushafClose, NoLuteinBody, SoreEye, SubuhRead, Tadarus} from './icons-lquran';
+import {BDissolve, BDrain, BTiles, BigPill, Bersalam, JemaahSemut, LemonKkm, NerveWire, StokKering, TerusBangun, TvSemutStool} from './icons-bsolat';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1400,6 +1401,21 @@ const PgVegPop: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   return <VeggieNine size={720} pop={pop} />;
 };
 
+const BsWire: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  return <NerveWire size={720} pArus={popAt(frame, fps, wordAt(ctx, 'ARUS', 0.5) - 100)} pBalut={popAt(frame, fps, wordAt(ctx, 'PEMBALUT', 0.8) - 100)} />;
+};
+const BsTiles: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  const pop = ['SATU', 'ENAM', 'DUA'].map((w) => popAt(frame, fps, wordAt(ctx, w, 0) - 120));
+  return <BTiles size={720} pop={pop} />;
+};
+const BsLemon: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
+  const {frame, fps} = useT();
+  const pop = ['LEMON', 'SUKROSA', 'BERDAFTAR'].map((w) => popAt(frame, fps, wordAt(ctx, w, 0) - 120));
+  return <LemonKkm size={720} pop={pop} />;
+};
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1479,6 +1495,16 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'energy-man'
   | 'brain-focus'
   | 'jawline'
+  | 'bs-jemaah'
+  | 'bs-tvsemut'
+  | 'bs-wire'
+  | 'bs-btiles'
+  | 'bs-drain'
+  | 'bs-dry'
+  | 'bs-pill'
+  | 'bs-lemon'
+  | 'bs-bangun'
+  | 'bs-salam'
   | 'lq-blur'
   | 'lq-close'
   | 'lq-sore'
@@ -2437,6 +2463,34 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <Jiggly><div style={{filter: SHADOW}}><SubuhRead size={720} /></div></Jiggly>;
     case 'lq-tadarus':
       return <Jiggly><div style={{filter: SHADOW}}><Tadarus size={720} /></div></Jiggly>;
+    case 'bs-jemaah':
+      return <Jiggly><div style={{filter: SHADOW}}><JemaahSemut size={720} /></div></Jiggly>;
+    case 'bs-tvsemut':
+      return <Jiggly><div style={{filter: SHADOW}}><TvSemutStool size={720} /></div></Jiggly>;
+    case 'bs-wire':
+      return <div style={{filter: SHADOW}}><BsWire ctx={ctx} /></div>;
+    case 'bs-btiles':
+      return <div style={{filter: SHADOW}}><BsTiles ctx={ctx} /></div>;
+    case 'bs-drain':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <Jiggly><div style={{filter: SHADOW}}><BDissolve size={720} /></div></Jiggly>},
+            {word: 'BERPELUH', frac: 0, node: <Jiggly><div style={{filter: SHADOW}}><BDrain size={720} /></div></Jiggly>},
+          ]}
+        />
+      );
+    case 'bs-dry':
+      return <Jiggly><div style={{filter: SHADOW}}><StokKering size={720} /></div></Jiggly>;
+    case 'bs-pill':
+      return <Jiggly><div style={{filter: SHADOW}}><BigPill size={720} /></div></Jiggly>;
+    case 'bs-lemon':
+      return <div style={{filter: SHADOW}}><BsLemon ctx={ctx} /></div>;
+    case 'bs-bangun':
+      return <Jiggly><div style={{filter: SHADOW}}><TerusBangun size={720} /></div></Jiggly>;
+    case 'bs-salam':
+      return <Jiggly><div style={{filter: SHADOW}}><Bersalam size={720} /></div></Jiggly>;
     case 'jawline':
       return <JawlineScene ctx={ctx} />;
     case 'brain-focus':
