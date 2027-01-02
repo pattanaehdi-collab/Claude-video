@@ -469,7 +469,7 @@ const RazorHand: React.FC<{x: number; y: number; r?: number; s?: number}> = ({x,
 );
 
 /** Scene 1a: hairy karipap on a plate, razor coming in. */
-export const HairyKaripap: React.FC<{size?: number}> = ({size = 720}) => {
+export const HairyKaripap: React.FC<{size?: number; smooth?: boolean}> = ({size = 720, smooth = false}) => {
   const {frame} = useT();
   const sw = Math.sin(frame / 5) * 6;
   return (
@@ -485,17 +485,33 @@ export const HairyKaripap: React.FC<{size?: number}> = ({size = 720}) => {
         return <ellipse key={i} cx={x} cy={y} rx={15} ry={22} transform={`rotate(${(t * 180) / Math.PI + 90} ${x} ${y})`} fill="#D98B32" stroke={INK} strokeWidth={4} />;
       })}
       <path d="M90 190 Q120 150 170 140" stroke="#F8C98A" strokeWidth={10} fill="none" strokeLinecap="round" />
-      <Curls cx={215} cy={200} rx={125} ry={62} n={120} seed={3} top />
-      {/* loose hairs on table */}
-      <path d="M50 330 q10 -8 20 0 M320 332 q8 -10 18 -2 M250 340 q6 -8 14 -2" stroke="#15110F" strokeWidth={3} fill="none" />
-      <RazorHand x={150 + sw} y={170} r={28} s={0.75} />
-      <Tag x={120} y={76} w={150} t="BULU KARIPAP" fill={PINK} s={18} rot={-6} />
+      {smooth ? (
+        <>
+          <path d="M80 200 Q110 140 190 128" stroke="white" strokeWidth={14} fill="none" strokeLinecap="round" opacity={0.85} />
+          <path d="M232 132 Q300 146 326 196" stroke="white" strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.6} />
+          <path d="M168 196 Q180 184 192 196 M228 196 Q240 184 252 196" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+          <path d="M186 220 Q210 244 234 220" stroke={INK} strokeWidth={6} fill="#C0392B" strokeLinecap="round" />
+          <circle cx={150} cy={218} r={12} fill="#F08A7A" opacity={0.7} />
+          <circle cx={270} cy={218} r={12} fill="#F08A7A" opacity={0.7} />
+          {[[70, 100], [330, 90], [360, 220], [40, 230]].map(([x, y], i) => (
+            <Sparkle key={i} x={x} y={y} s={1.1 + Math.sin(frame / 5 + i) * 0.35} />
+          ))}
+          <Tag x={200} y={352} w={200} t="LICIN BERKILAT!" fill={GREEN} s={20} rot={-3} />
+        </>
+      ) : (
+        <>
+          <Curls cx={215} cy={200} rx={125} ry={62} n={120} seed={3} top />
+          <path d="M50 330 q10 -8 20 0 M320 332 q8 -10 18 -2 M250 340 q6 -8 14 -2" stroke="#15110F" strokeWidth={3} fill="none" />
+          <RazorHand x={150 + sw} y={170} r={28} s={0.75} />
+          <Tag x={120} y={76} w={150} t="BULU KARIPAP" fill={PINK} s={18} rot={-6} />
+        </>
+      )}
     </svg>
   );
 };
 
 /** Scene 1b: original round brown bird, angry brows, hairy beard, razor. */
-export const BeardBird: React.FC<{size?: number}> = ({size = 720}) => {
+export const BeardBird: React.FC<{size?: number; smooth?: boolean}> = ({size = 720, smooth = false}) => {
   const {frame} = useT();
   const sw = Math.sin(frame / 5) * 6;
   return (
@@ -513,19 +529,70 @@ export const BeardBird: React.FC<{size?: number}> = ({size = 720}) => {
       <ellipse cx={250} cy={150} rx={34} ry={30} fill="white" stroke={INK} strokeWidth={5} />
       <circle cx={160} cy={156} r={13} fill={INK} />
       <circle cx={240} cy={156} r={13} fill={INK} />
-      <path d="M104 106 L182 132 L178 150 L100 126 Z" fill="#1E1A18" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
-      <path d="M296 106 L218 132 L222 150 L300 126 Z" fill="#1E1A18" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      {smooth ? (
+        <>
+          <path d="M112 112 Q150 92 184 116" stroke="#1E1A18" strokeWidth={12} fill="none" strokeLinecap="round" />
+          <path d="M288 112 Q250 92 216 116" stroke="#1E1A18" strokeWidth={12} fill="none" strokeLinecap="round" />
+        </>
+      ) : (
+        <>
+          <path d="M104 106 L182 132 L178 150 L100 126 Z" fill="#1E1A18" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+          <path d="M296 106 L218 132 L222 150 L300 126 Z" fill="#1E1A18" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+        </>
+      )}
       <circle cx={120} cy={200} r={12} fill="#F08A7A" opacity={0.7} />
       <circle cx={280} cy={200} r={12} fill="#F08A7A" opacity={0.7} />
       {/* beak */}
       <path d="M176 178 Q200 160 224 178 L200 222 Z" fill="#F0B040" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-      {/* beard */}
-      <Curls cx={200} cy={272} rx={96} ry={44} n={110} seed={7} />
-      {[120, 150, 180, 220, 250, 280].map((x, i) => (
-        <path key={i} d={`M${x} 300 q${i % 2 ? 6 : -6} 26 ${i % 2 ? -4 : 4} 46`} stroke="#15110F" strokeWidth={3} fill="none" />
+      {smooth ? (
+        <>
+          <path d="M170 236 Q200 262 230 236" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+          <path d="M96 130 Q110 80 160 64" stroke="white" strokeWidth={14} fill="none" strokeLinecap="round" opacity={0.8} />
+          <path d="M150 280 Q200 300 250 280" stroke="white" strokeWidth={10} fill="none" strokeLinecap="round" opacity={0.9} />
+          {[[60, 80], [345, 70], [360, 300], [40, 320]].map(([x, y], i) => (
+            <Sparkle key={i} x={x} y={y} s={1.1 + Math.sin(frame / 5 + i) * 0.35} />
+          ))}
+          <Tag x={200} y={362} w={200} t="LICIN BERKILAT!" fill={GREEN} s={20} rot={-3} />
+        </>
+      ) : (
+        <>
+          <Curls cx={200} cy={272} rx={96} ry={44} n={110} seed={7} />
+          {[120, 150, 180, 220, 250, 280].map((x, i) => (
+            <path key={i} d={`M${x} 300 q${i % 2 ? 6 : -6} 26 ${i % 2 ? -4 : 4} 46`} stroke="#15110F" strokeWidth={3} fill="none" />
+          ))}
+          <RazorHand x={262 + sw} y={262} r={-10} s={0.62} />
+          <Tag x={110} y={60} w={150} t="ANGRY BIRD" fill={PINK} s={19} rot={-6} />
+        </>
+      )}
+    </svg>
+  );
+};
+
+/** Scene 6: smooth, shiny hairless calf with a shine sweep. */
+export const SmoothCalf: React.FC<{size?: number}> = ({size = 720}) => {
+  const {frame} = useT();
+  const sweep = ((frame * 6) % 520) - 120;
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      <defs>
+        <clipPath id="calfClip">
+          <path d="M150 30 Q128 110 140 170 Q150 240 160 300 Q164 330 158 350 L222 352 Q230 320 240 280 Q268 190 262 120 Q258 70 250 30 Z" />
+        </clipPath>
+      </defs>
+      <circle cx={200} cy={200} r={180} fill="#E7F3EC" />
+      <g>
+        <path d="M150 30 Q128 110 140 170 Q150 240 160 300 Q164 330 158 350 L222 352 Q230 320 240 280 Q268 190 262 120 Q258 70 250 30 Z" fill="#E9B48C" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        {/* foot */}
+        <path d="M158 350 Q150 372 170 380 L280 382 Q300 380 296 364 Q290 352 252 346 L222 340 Z" fill="#E9B48C" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <g clipPath="url(#calfClip)">
+          <path d="M222 60 Q250 140 232 250" stroke="white" strokeWidth={16} fill="none" strokeLinecap="round" opacity={0.75} />
+          <rect x={120} y={sweep} width={180} height={40} fill="white" opacity={0.45} transform={`skewY(-20)`} />
+        </g>
+      </g>
+      {[[90, 90], [320, 70], [320, 250], [80, 280], [110, 190]].map(([x, y], i) => (
+        <Sparkle key={i} x={x} y={y} s={1 + Math.sin(frame / 5 + i * 1.3) * 0.4} />
       ))}
-      <RazorHand x={262 + sw} y={262} r={-10} s={0.62} />
-      <Tag x={110} y={60} w={150} t="ANGRY BIRD" fill={PINK} s={19} rot={-6} />
+      <Tag x={300} y={170} w={150} t="TANPA BULU" fill={GREEN} s={18} rot={6} />
     </svg>
   );
 };

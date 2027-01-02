@@ -42,7 +42,7 @@ import {EyeDoctor, EyeSection, FloaterSky, Hourglass, JellyEyeBalloon, NutriNotC
 import {HeartStill, LoveBalance, LoveBrain, NotCrazy, NutriLow, SofaTired} from './icons-pgeram';
 import {EyeFeed, GlassesNutri, JuzukHeavy, Mushaf, MushafClose, NoLuteinBody, SoreEye, SubuhRead, Tadarus} from './icons-lquran';
 import {BDissolve, BDrain, BTiles, BigPill, Bersalam, JemaahSemut, KakiTunggu, LemonKkm, NerveWire, StokKering, TerusBangun, TvSemutStool} from './icons-bsolat';
-import {BeardBird, HairyKaripap, BuyThree, HanaCta, HanaTube, IngredientBadges, KaktusPair, RoseScent, ShaveIrritation, ShaverOuch, SlowGrow, SmoothPair, SurfaceCut, ThreeSteps} from './icons-hfemme';
+import {BeardBird, HairyKaripap, SmoothCalf, BuyThree, HanaCta, HanaTube, IngredientBadges, KaktusPair, RoseScent, ShaveIrritation, ShaverOuch, SlowGrow, SmoothPair, SurfaceCut, ThreeSteps} from './icons-hfemme';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1514,6 +1514,9 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'jawline'
   | 'hf-cactus'
   | 'hf-karipap'
+  | 'hf-karipap-licin'
+  | 'hf-bird-licin'
+  | 'hf-calf'
   | 'hf-bird'
   | 'hf-symptom'
   | 'hf-howto'
@@ -2533,6 +2536,12 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <Jiggly><div style={{filter: SHADOW}}><TerusBangun size={720} /></div></Jiggly>;
     case 'bs-salam':
       return <Jiggly><div style={{filter: SHADOW}}><Bersalam size={720} /></div></Jiggly>;
+    case 'hf-karipap-licin':
+      return <Jiggly><div style={{filter: SHADOW}}><HairyKaripap size={720} smooth /></div></Jiggly>;
+    case 'hf-bird-licin':
+      return <Jiggly><div style={{filter: SHADOW}}><BeardBird size={720} smooth /></div></Jiggly>;
+    case 'hf-calf':
+      return <Jiggly><div style={{filter: SHADOW}}><SmoothCalf size={720} /></div></Jiggly>;
     case 'hf-karipap':
       return <Jiggly><div style={{filter: SHADOW}}><HairyKaripap size={720} /></div></Jiggly>;
     case 'hf-bird':
@@ -2543,7 +2552,7 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
           ctx={ctx}
           items={[
             {frac: 0, node: <HfPhoto src="explainer/hana-femme/pedih.jpg" tag="PEDIH & MERAH" />},
-            {word: 'LAMA-LAMA', frac: 0, node: <HfPhoto src="explainer/hana-femme/gelap.jpg" tag="NAMPAK GELAP" color="#5B4636" />},
+            {word: 'DAN', frac: 0.9, node: <HfPhoto src="explainer/hana-femme/gelap.jpg" tag="NAMPAK GELAP" color="#5B4636" />},
           ]}
         />
       );
