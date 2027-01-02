@@ -70,7 +70,7 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'SAPU RASA SEJUK|TUNGGU LIMA MINIT|LEPAS TU LAP JE|BULU TANGGAL|SEKALI LALU',
       colors: {SEJUK: 'blue', LIMA: 'orange', MINIT: 'orange', TANGGAL: 'green'},
       marker: ['LIMA', 'MINIT'],
-      visual: {type: 'clip', src: 'explainer/hana-femme/cara-guna.mp4', startFrom: 0, fullscreen: true},
+      visual: {type: 'clip', src: 'explainer/hana-femme/cara-guna.mp4', startFrom: 0, fullscreen: true, plain: true},
       visualScale: 1.25,
       glow: 'pink',
       sfx: 'pop',

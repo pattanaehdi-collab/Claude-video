@@ -45,6 +45,8 @@ export type Visual =
       shiftX?: number;
       /** Fullscreen only: slide the footage up/down (px, positive = down), e.g. to centre the product. */
       shiftY?: number;
+      /** Fullscreen only: no cream fade over the top, subtitles move to the bottom of the screen. */
+      plain?: boolean;
     }
   /**
    * Built-in animated drawings: 'comb-shock' (shocked man + comb full of fallen hair),

@@ -55,7 +55,7 @@ const Glow: React.FC<{c: string}> = ({c}) => {
 };
 
 /** Full-screen B-roll: muted footage filling the frame, slow push-in, cream fade at the top for the subtitles. */
-const FullClip: React.FC<{src: string; startFrom: number; shiftX: number; shiftY?: number}> = ({src, startFrom, shiftX, shiftY = 0}) => {
+const FullClip: React.FC<{src: string; startFrom: number; shiftX: number; shiftY?: number; plain?: boolean}> = ({src, startFrom, shiftX, shiftY = 0, plain = false}) => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
   // enough zoom that the sideways shift never shows an edge
@@ -67,7 +67,7 @@ const FullClip: React.FC<{src: string; startFrom: number; shiftX: number; shiftY
       <AbsoluteFill style={{transform: `translate(${shiftX}px, ${shiftY}px) scale(${zoom})`}}>
         <OffthreadVideo src={staticFile(src)} muted startFrom={Math.round(startFrom * fps)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
       </AbsoluteFill>
-      <div
+      {plain ? null : <div
         style={{
           position: 'absolute',
           left: 0,
@@ -76,7 +76,7 @@ const FullClip: React.FC<{src: string; startFrom: number; shiftX: number; shiftY
           height: 760,
           background: `linear-gradient(to bottom, ${CREAM} 0%, ${CREAM}E6 45%, ${CREAM}00 100%)`,
         }}
-      />
+      />}
     </AbsoluteFill>
   );
 };
@@ -106,7 +106,7 @@ const SceneView: React.FC<{ts: TimedScene; maxWords: number; boxed: boolean}> = 
   return (
     <AbsoluteFill>
       {full ? (
-        <FullClip src={full.src} startFrom={full.startFrom ?? 0} shiftX={full.shiftX ?? 0} shiftY={full.shiftY ?? 0} />
+        <FullClip src={full.src} startFrom={full.startFrom ?? 0} shiftX={full.shiftX ?? 0} shiftY={full.shiftY ?? 0} plain={full.plain} />
       ) : (
         <Glow c={color(scene.glow, '#9AA3B5')} />
       )}
@@ -124,9 +124,15 @@ const SceneView: React.FC<{ts: TimedScene; maxWords: number; boxed: boolean}> = 
         />
       ) : null}
       <div
-        style={{position: 'absolute', bottom: HEIGHT - (boxed ? TITLE_BOTTOM_BOXED : scene.visual?.type === 'product' || scene.visual?.type === 'clip' || scene.visual?.type === 'meter' ? TITLE_BOTTOM_TALL : TITLE_BOTTOM), left: SAFE.left, right: SAFE.left, display: 'flex', justifyContent: 'center', alignItems: 'flex-end'}}
+        style={{position: 'absolute', bottom: full?.plain ? 520 : HEIGHT - (boxed ? TITLE_BOTTOM_BOXED : scene.visual?.type === 'product' || scene.visual?.type === 'clip' || scene.visual?.type === 'meter' ? TITLE_BOTTOM_TALL : TITLE_BOTTOM), left: SAFE.left, right: SAFE.left, display: 'flex', justifyContent: 'center', alignItems: 'flex-end'}}
       >
-        <KaraokeTitle lines={ts.lines} colors={scene.colors} marker={scene.marker} maxWords={maxWords} />
+        {full?.plain ? (
+          <div style={{background: `${CREAM}EE`, border: `6px solid ${INK}`, borderRadius: 34, padding: '14px 30px 10px', boxShadow: '0 10px 0 rgba(0,0,0,0.25)'}}>
+            <KaraokeTitle lines={ts.lines} colors={scene.colors} marker={scene.marker} maxWords={maxWords} />
+          </div>
+        ) : (
+          <KaraokeTitle lines={ts.lines} colors={scene.colors} marker={scene.marker} maxWords={maxWords} />
+        )}
       </div>
       {scene.visual && !full ? (
         <div
