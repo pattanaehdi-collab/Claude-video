@@ -37,6 +37,7 @@ import {PENTAVITE_ZINK} from './explainer/videos/pentavite-zink';
 import {LUTEIN_FLOATERS} from './explainer/videos/lutein-floaters';
 import {PENTAVITE_GERAM} from './explainer/videos/pentavite-geram';
 import {LUTEIN_QURAN} from './explainer/videos/lutein-quran';
+import {BUBBLY_SOLAT} from './explainer/videos/bubbly-solat';
 import type {ExplainerConfig} from './explainer/types';
 import {buildTimeline} from './explainer/timing';
 
@@ -74,6 +75,7 @@ const EXPLAINER_CONFIGS: {id: string; config: ExplainerConfig}[] = [
   {id: 'Explainer-LuteinFloaters', config: LUTEIN_FLOATERS},
   {id: 'Explainer-PentaviteGeram', config: PENTAVITE_GERAM},
   {id: 'Explainer-LuteinQuran', config: LUTEIN_QURAN},
+  {id: 'Explainer-BubblySolat', config: BUBBLY_SOLAT},
 ];
 const EXPLAINERS = EXPLAINER_CONFIGS.map((e) => ({...e, component: makeExplainer(e.config)}));
 

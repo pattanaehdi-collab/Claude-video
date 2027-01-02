@@ -1036,87 +1036,150 @@
   "confidence": 1
  },
  {
+  "text": " Satu",
+  "startMs": 47785,
+  "endMs": 48031,
+  "timestampMs": 47908,
+  "confidence": 1
+ },
+ {
+  "text": " ni",
+  "startMs": 48092,
+  "endMs": 48215,
+  "timestampMs": 48154,
+  "confidence": 1
+ },
+ {
+  "text": " bawah",
+  "startMs": 48277,
+  "endMs": 48400,
+  "timestampMs": 48338,
+  "confidence": 1
+ },
+ {
+  "text": " sepuluh,",
+  "startMs": 48462,
+  "endMs": 48892,
+  "timestampMs": 48677,
+  "confidence": 1
+ },
+ {
+  "text": " baik",
+  "startMs": 49015,
+  "endMs": 49138,
+  "timestampMs": 49077,
+  "confidence": 1
+ },
+ {
+  "text": " beli",
+  "startMs": 49200,
+  "endMs": 49323,
+  "timestampMs": 49262,
+  "confidence": 1
+ },
+ {
+  "text": " tiga,",
+  "startMs": 49354,
+  "endMs": 49723,
+  "timestampMs": 49538,
+  "confidence": 1
+ },
+ {
+  "text": " lagi",
+  "startMs": 49815,
+  "endMs": 50062,
+  "timestampMs": 49938,
+  "confidence": 1
+ },
+ {
+  "text": " berbaloi.",
+  "startMs": 50123,
+  "endMs": 50646,
+  "timestampMs": 50385,
+  "confidence": 1
+ },
+ {
   "text": " Jaga",
-  "startMs": 47692,
-  "endMs": 47938,
-  "timestampMs": 47815,
+  "startMs": 50849,
+  "endMs": 51046,
+  "timestampMs": 50948,
   "confidence": 1
  },
  {
   "text": " saraf",
-  "startMs": 48031,
-  "endMs": 48185,
-  "timestampMs": 48108,
+  "startMs": 51108,
+  "endMs": 51231,
+  "timestampMs": 51169,
   "confidence": 1
  },
  {
   "text": " korang",
-  "startMs": 48277,
-  "endMs": 48431,
-  "timestampMs": 48354,
+  "startMs": 51292,
+  "endMs": 51477,
+  "timestampMs": 51385,
   "confidence": 1
  },
  {
   "text": " mulai",
-  "startMs": 48492,
-  "endMs": 48800,
-  "timestampMs": 48646,
+  "startMs": 51538,
+  "endMs": 51723,
+  "timestampMs": 51631,
   "confidence": 1
  },
  {
   "text": " hari",
-  "startMs": 48892,
-  "endMs": 48985,
-  "timestampMs": 48938,
+  "startMs": 51815,
+  "endMs": 51908,
+  "timestampMs": 51862,
   "confidence": 1
  },
  {
   "text": " ni.",
-  "startMs": 49077,
-  "endMs": 49354,
-  "timestampMs": 49215,
+  "startMs": 52000,
+  "endMs": 52154,
+  "timestampMs": 52077,
   "confidence": 1
  },
  {
   "text": " Tekan",
-  "startMs": 49446,
-  "endMs": 49600,
-  "timestampMs": 49523,
+  "startMs": 52338,
+  "endMs": 52523,
+  "timestampMs": 52431,
   "confidence": 1
  },
  {
   "text": " beg",
-  "startMs": 49662,
-  "endMs": 49723,
-  "timestampMs": 49692,
+  "startMs": 52585,
+  "endMs": 52646,
+  "timestampMs": 52615,
   "confidence": 1
  },
  {
   "text": " kuning",
-  "startMs": 49785,
-  "endMs": 50031,
-  "timestampMs": 49908,
+  "startMs": 52708,
+  "endMs": 52892,
+  "timestampMs": 52800,
   "confidence": 1
  },
  {
   "text": " sebelum",
-  "startMs": 50092,
-  "endMs": 50277,
-  "timestampMs": 50185,
+  "startMs": 52954,
+  "endMs": 53138,
+  "timestampMs": 53046,
   "confidence": 1
  },
  {
   "text": " stok",
-  "startMs": 50338,
-  "endMs": 50462,
-  "timestampMs": 50400,
+  "startMs": 53169,
+  "endMs": 53262,
+  "timestampMs": 53215,
   "confidence": 1
  },
  {
   "text": " habis!",
-  "startMs": 50554,
-  "endMs": 51077,
-  "timestampMs": 50815,
+  "startMs": 53323,
+  "endMs": 53877,
+  "timestampMs": 53600,
   "confidence": 1
  }
 ]
