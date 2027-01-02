@@ -41,7 +41,7 @@ import {MenPerks, MenTiles, MorningPeak, SignalBars, SteakOyster, LongBalloon, Y
 import {EyeDoctor, EyeSection, FloaterSky, Hourglass, JellyEyeBalloon, NutriNotCure} from './icons-floaters';
 import {HeartStill, LoveBalance, LoveBrain, NotCrazy, NutriLow, SofaTired} from './icons-pgeram';
 import {EyeFeed, GlassesNutri, JuzukHeavy, Mushaf, MushafClose, NoLuteinBody, SoreEye, SubuhRead, Tadarus} from './icons-lquran';
-import {BDissolve, BDrain, BTiles, BigPill, Bersalam, JemaahSemut, LemonKkm, NerveWire, StokKering, TerusBangun, TvSemutStool} from './icons-bsolat';
+import {BDissolve, BDrain, BTiles, BigPill, Bersalam, JemaahSemut, KakiTunggu, LemonKkm, NerveWire, StokKering, TerusBangun, TvSemutStool} from './icons-bsolat';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -2464,7 +2464,15 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
     case 'lq-tadarus':
       return <Jiggly><div style={{filter: SHADOW}}><Tadarus size={720} /></div></Jiggly>;
     case 'bs-jemaah':
-      return <Jiggly><div style={{filter: SHADOW}}><JemaahSemut size={720} /></div></Jiggly>;
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <Jiggly><div style={{filter: SHADOW}}><JemaahSemut size={720} /></div></Jiggly>},
+            {word: 'TUNGGU', frac: 0, node: <Jiggly><div style={{filter: SHADOW}}><KakiTunggu size={720} /></div></Jiggly>},
+          ]}
+        />
+      );
     case 'bs-tvsemut':
       return <Jiggly><div style={{filter: SHADOW}}><TvSemutStool size={720} /></div></Jiggly>;
     case 'bs-wire':

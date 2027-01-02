@@ -384,3 +384,44 @@ export const Bersalam: React.FC<{size?: number}> = ({size = 720}) => {
     </svg>
   );
 };
+
+/** Close-up: still sitting on the sejadah, legs stretched out full of TV static, a stopwatch ticking. */
+export const KakiTunggu: React.FC<{size?: number}> = ({size = 720}) => {
+  const {frame} = useT();
+  const ang = (frame * 6) % 360;
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      <circle cx={200} cy={200} r={180} fill="#FDE4E1" />
+      {/* sejadah */}
+      <path d="M30 350 L370 350 L350 290 L50 290 Z" fill="#B23A48" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M80 334 L320 334" stroke={YELLOW} strokeWidth={4} strokeDasharray="10 8" />
+      {/* torso (side), sitting at the left */}
+      <path d="M40 300 L40 190 Q40 150 80 150 L110 150 Q140 150 140 190 L140 300 Z" fill="white" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <Head x={92} y={104} s={0.9} mood="worry" kopiah sweat />
+      {/* stretched legs = static */}
+      <Static id="tunggu-legs" d="M120 250 L320 250 Q336 250 336 266 L336 290 Q336 304 320 304 L120 304 Z" />
+      {/* feet up */}
+      <path d="M330 230 Q364 228 364 262 L364 300 L332 300 Z" fill={SKIN} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      {/* hand rubbing the knee */}
+      <g transform={`translate(${222 + Math.sin(frame / 3) * 10} 246)`}>
+        <ellipse rx={22} ry={15} fill={SKIN} stroke={INK} strokeWidth={5} />
+      </g>
+      <path d="M130 190 Q180 230 212 244" stroke={INK} strokeWidth={20} strokeLinecap="round" fill="none" />
+      <path d="M130 190 Q180 230 212 244" stroke="white" strokeWidth={10} strokeLinecap="round" fill="none" />
+      <Zap x={250} y={226} r={-15} />
+      <Zap x={300} y={318} r={20} />
+      <Zap x={180} y={318} r={-25} />
+      {/* stopwatch */}
+      <g transform="translate(262 96)">
+        <rect x={-10} y={-74} width={20} height={16} rx={4} fill={INK} />
+        <circle r={58} fill="white" stroke={INK} strokeWidth={7} />
+        {Array.from({length: 12}).map((_, i) => (
+          <path key={i} d="M0 -48 L0 -40" transform={`rotate(${i * 30})`} stroke={INK} strokeWidth={4} strokeLinecap="round" />
+        ))}
+        <path d="M0 0 L0 -40" transform={`rotate(${ang})`} stroke={RED} strokeWidth={6} strokeLinecap="round" />
+        <circle r={6} fill={INK} />
+      </g>
+      <Tag x={262} y={180} w={150} t="TUNGGU..." s={22} rot={4} />
+    </svg>
+  );
+};
