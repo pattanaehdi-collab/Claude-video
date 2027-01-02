@@ -12,7 +12,7 @@ Asas: krim-kurap.md versi B (ikut listing: ekzema, gatal, kulit merengsa). B-rol
 ## Struktur
 - Pain point: ayat 1 hingga 2 (hook basuh pinggan)
 - Produk: ayat 3 hingga 5
-- Desirable outcome: ayat 6 (ayat dari user)
+- Desirable outcome: ayat 6
 - CTA: ayat 7
 
 ## Flag
@@ -20,3 +20,5 @@ Asas: krim-kurap.md versi B (ikut listing: ekzema, gatal, kulit merengsa). B-rol
 - "Tangan tak pedih" ditulis sebagai gambaran ("bayangkan"), bukan jaminan.
 - "Sehari dua kali" dan "rasa sejuk" belum disahkan dengan arahan kotak.
 - Jangan sapu atas luka terbuka / kulit merekah berdarah tanpa nasihat doktor (cadangan disclaimer).
+- "Bawah 10": listing tunjuk dari RM3 (asal RM20); semak harga masa post.
+- "Beli 3 lagi berbaloi": pastikan memang ada diskaun bundle/free shipping untuk 3 unit.
