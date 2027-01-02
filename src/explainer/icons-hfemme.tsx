@@ -426,3 +426,106 @@ export const HanaCta: React.FC<{size?: number}> = ({size = 720}) => {
     </svg>
   );
 };
+
+/* ---- v2 opening icons (owner's reference: hairy karipap / bearded angry bird + blue razor in a cartoon hand) ---- */
+
+/** Curly black hair clump: many small loops scattered in an area. */
+const Curls: React.FC<{cx: number; cy: number; rx: number; ry: number; n: number; seed?: number; top?: boolean}> = ({cx, cy, rx, ry, n, seed = 1, top = false}) => {
+  const out: React.ReactNode[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = Math.sin(i * 12.9898 + seed) * 43758.5453;
+    const b = Math.sin(i * 78.233 + seed) * 12345.678;
+    const u = a - Math.floor(a);
+    const v = b - Math.floor(b);
+    const x = cx + (u * 2 - 1) * rx;
+    const y = cy + (v * 2 - 1) * ry * (top ? Math.max(0.2, 1 - Math.abs(u * 2 - 1) ** 2) : 1);
+    const r = 5 + ((i * 7) % 5);
+    const rot = (i * 57) % 360;
+    out.push(
+      <path key={i} transform={`translate(${x} ${y}) rotate(${rot})`} d={`M${-r} 0 a${r} ${r} 0 1 1 ${r} ${r} a${r * 0.7} ${r * 0.7} 0 1 1 ${-r * 0.4} ${-r}`} stroke="#15110F" strokeWidth={2.6} fill="none" strokeLinecap="round" />,
+    );
+  }
+  return <g>{out}</g>;
+};
+
+/** Blue disposable razor held in a cartoon hand; razor head at (0,0), handle goes down-right. */
+const RazorHand: React.FC<{x: number; y: number; r?: number; s?: number}> = ({x, y, r = 25, s = 1}) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
+    <path d="M-6 10 L10 150 L30 148 L16 10 Z" fill="#3F5BD9" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    <path d="M2 20 L14 140" stroke="#7F95F0" strokeWidth={4} strokeLinecap="round" />
+    <rect x={-52} y={-14} width={112} height={28} rx={8} fill="#5D75E8" stroke={INK} strokeWidth={5} />
+    <rect x={-44} y={-6} width={96} height={8} rx={2} fill="#DCE3EA" stroke={INK} strokeWidth={2} />
+    {/* fist gripping the handle, sleeve going off to the right */}
+    <g transform="translate(20 118) rotate(-25)">
+      <path d="M30 -26 L170 -26 L170 40 L30 40 Z" fill="#F2C29A" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <rect x={150} y={-34} width={60} height={82} rx={10} fill="#3A3A44" stroke={INK} strokeWidth={5} />
+      <rect x={-30} y={-34} width={80} height={86} rx={30} fill="#F2C29A" stroke={INK} strokeWidth={5} />
+      {[-26, -4, 18].map((yy, i) => (
+        <path key={i} d={`M-30 ${yy + 20} L20 ${yy + 20}`} stroke={INK} strokeWidth={3.5} strokeLinecap="round" />
+      ))}
+      <path d="M30 -30 Q-6 -44 -20 -20 Q-10 -6 20 -8" fill="#F2C29A" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    </g>
+  </g>
+);
+
+/** Scene 1a: hairy karipap on a plate, razor coming in. */
+export const HairyKaripap: React.FC<{size?: number}> = ({size = 720}) => {
+  const {frame} = useT();
+  const sw = Math.sin(frame / 5) * 6;
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      <circle cx={200} cy={200} r={180} fill="#F6E4C8" />
+      <ellipse cx={200} cy={280} rx={170} ry={34} fill="white" stroke={INK} strokeWidth={6} />
+      <path d="M40 268 Q40 110 200 110 Q360 110 360 268 Z" fill="#E7A04C" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+      {/* crimped edge */}
+      {Array.from({length: 15}).map((_, i) => {
+        const t = Math.PI + (i / 14) * Math.PI;
+        const x = 200 + Math.cos(t) * 168;
+        const y = 272 + Math.sin(t) * 166;
+        return <ellipse key={i} cx={x} cy={y} rx={15} ry={22} transform={`rotate(${(t * 180) / Math.PI + 90} ${x} ${y})`} fill="#D98B32" stroke={INK} strokeWidth={4} />;
+      })}
+      <path d="M90 190 Q120 150 170 140" stroke="#F8C98A" strokeWidth={10} fill="none" strokeLinecap="round" />
+      <Curls cx={215} cy={200} rx={125} ry={62} n={120} seed={3} top />
+      {/* loose hairs on table */}
+      <path d="M50 330 q10 -8 20 0 M320 332 q8 -10 18 -2 M250 340 q6 -8 14 -2" stroke="#15110F" strokeWidth={3} fill="none" />
+      <RazorHand x={150 + sw} y={170} r={28} s={0.75} />
+      <Tag x={120} y={76} w={150} t="BULU KARIPAP" fill={PINK} s={18} rot={-6} />
+    </svg>
+  );
+};
+
+/** Scene 1b: original round brown bird, angry brows, hairy beard, razor. */
+export const BeardBird: React.FC<{size?: number}> = ({size = 720}) => {
+  const {frame} = useT();
+  const sw = Math.sin(frame / 5) * 6;
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400" style={{overflow: 'visible'}}>
+      <circle cx={200} cy={200} r={180} fill="#E3E8EC" />
+      {/* tuft */}
+      <path d="M190 52 L176 18 L196 40 L204 6 L212 40 L232 20 L216 56 Z" fill="#C8875A" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      {/* wings */}
+      <ellipse cx={62} cy={210} rx={30} ry={60} fill="#B8764A" stroke={INK} strokeWidth={6} transform="rotate(12 62 210)" />
+      <ellipse cx={338} cy={210} rx={30} ry={60} fill="#B8764A" stroke={INK} strokeWidth={6} transform="rotate(-12 338 210)" />
+      <circle cx={200} cy={190} r={140} fill="#C8875A" stroke={INK} strokeWidth={7} />
+      <ellipse cx={200} cy={250} rx={92} ry={70} fill="#F4EDE4" />
+      {/* eyes */}
+      <ellipse cx={150} cy={150} rx={34} ry={30} fill="white" stroke={INK} strokeWidth={5} />
+      <ellipse cx={250} cy={150} rx={34} ry={30} fill="white" stroke={INK} strokeWidth={5} />
+      <circle cx={160} cy={156} r={13} fill={INK} />
+      <circle cx={240} cy={156} r={13} fill={INK} />
+      <path d="M104 106 L182 132 L178 150 L100 126 Z" fill="#1E1A18" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M296 106 L218 132 L222 150 L300 126 Z" fill="#1E1A18" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <circle cx={120} cy={200} r={12} fill="#F08A7A" opacity={0.7} />
+      <circle cx={280} cy={200} r={12} fill="#F08A7A" opacity={0.7} />
+      {/* beak */}
+      <path d="M176 178 Q200 160 224 178 L200 222 Z" fill="#F0B040" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      {/* beard */}
+      <Curls cx={200} cy={272} rx={96} ry={44} n={110} seed={7} />
+      {[120, 150, 180, 220, 250, 280].map((x, i) => (
+        <path key={i} d={`M${x} 300 q${i % 2 ? 6 : -6} 26 ${i % 2 ? -4 : 4} 46`} stroke="#15110F" strokeWidth={3} fill="none" />
+      ))}
+      <RazorHand x={262 + sw} y={262} r={-10} s={0.62} />
+      <Tag x={110} y={60} w={150} t="ANGRY BIRD" fill={PINK} s={19} rot={-6} />
+    </svg>
+  );
+};

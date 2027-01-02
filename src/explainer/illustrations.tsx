@@ -42,7 +42,7 @@ import {EyeDoctor, EyeSection, FloaterSky, Hourglass, JellyEyeBalloon, NutriNotC
 import {HeartStill, LoveBalance, LoveBrain, NotCrazy, NutriLow, SofaTired} from './icons-pgeram';
 import {EyeFeed, GlassesNutri, JuzukHeavy, Mushaf, MushafClose, NoLuteinBody, SoreEye, SubuhRead, Tadarus} from './icons-lquran';
 import {BDissolve, BDrain, BTiles, BigPill, Bersalam, JemaahSemut, KakiTunggu, LemonKkm, NerveWire, StokKering, TerusBangun, TvSemutStool} from './icons-bsolat';
-import {BuyThree, HanaCta, HanaTube, IngredientBadges, KaktusPair, RoseScent, ShaveIrritation, ShaverOuch, SlowGrow, SmoothPair, SurfaceCut, ThreeSteps} from './icons-hfemme';
+import {BeardBird, HairyKaripap, BuyThree, HanaCta, HanaTube, IngredientBadges, KaktusPair, RoseScent, ShaveIrritation, ShaverOuch, SlowGrow, SmoothPair, SurfaceCut, ThreeSteps} from './icons-hfemme';
 import {AshwagandhaPlant, CalmSleeper, CoupleHug, JunkFood, ShilajitRock, SleeplessClock, MoodSwing, Stopwatch, StressHead, WeakLift} from './icons-shilajit';
 import {BlurCenter, ConeRod, Eye, EyeTwitch, Floaters, PainLines} from './icons-eye';
 import {DrinkingMan, Liver} from './icons-liver';
@@ -1422,6 +1422,17 @@ const HfPop: React.FC<{ctx: VisualCtx; words: string[]; render: (pop: number[]) 
   return <>{render(words.map((w) => popAt(frame, fps, wordAt(ctx, w, 0) - 120)))}</>;
 };
 
+const HfPhoto: React.FC<{src: string; tag: string; color?: string}> = ({src, tag, color = '#E5362F'}) => {
+  const {frame, fps} = useT();
+  const p = popAt(frame, fps, 250);
+  return (
+    <div style={{position: 'relative', width: 700, height: 700}}>
+      <PhotoScene src={src} />
+      <div style={{position: 'absolute', left: '50%', bottom: 26, transform: `translateX(-50%) rotate(-3deg) scale(${p})`, background: color, color: 'white', border: `6px solid ${INK}`, borderRadius: 40, padding: '10px 34px', fontFamily, fontWeight: 900, fontSize: 46, whiteSpace: 'nowrap'}}>{tag}</div>
+    </div>
+  );
+};
+
 const DrinkWaterScene: React.FC<{ctx: VisualCtx}> = ({ctx}) => {
   const {ms} = useT();
   const hilang = wordAt(ctx, 'HILANG', 0.7);
@@ -1502,6 +1513,11 @@ export type IllustrationName = 'comb-shock' | 'thinning-head' | 'brittle-hair' |
   | 'brain-focus'
   | 'jawline'
   | 'hf-cactus'
+  | 'hf-karipap'
+  | 'hf-bird'
+  | 'hf-symptom'
+  | 'hf-howto'
+  | 'hf-ouch2'
   | 'hf-surface'
   | 'hf-irritate'
   | 'hf-tube'
@@ -2517,6 +2533,41 @@ export const Illustration: React.FC<{name: IllustrationName; ctx: VisualCtx}> = 
       return <Jiggly><div style={{filter: SHADOW}}><TerusBangun size={720} /></div></Jiggly>;
     case 'bs-salam':
       return <Jiggly><div style={{filter: SHADOW}}><Bersalam size={720} /></div></Jiggly>;
+    case 'hf-karipap':
+      return <Jiggly><div style={{filter: SHADOW}}><HairyKaripap size={720} /></div></Jiggly>;
+    case 'hf-bird':
+      return <Jiggly><div style={{filter: SHADOW}}><BeardBird size={720} /></div></Jiggly>;
+    case 'hf-symptom':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <HfPhoto src="explainer/hana-femme/pedih.jpg" tag="PEDIH & MERAH" />},
+            {word: 'LAMA-LAMA', frac: 0, node: <HfPhoto src="explainer/hana-femme/gelap.jpg" tag="NAMPAK GELAP" color="#5B4636" />},
+          ]}
+        />
+      );
+    case 'hf-howto':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <HfPhoto src="explainer/hana-femme/sapu.jpg" tag="1. SAPU" color="#2F8FD0" />},
+            {word: 'TUNGGU', frac: 0, node: <HfPhoto src="explainer/hana-femme/tunggu.jpg" tag="2. TUNGGU 5 MINIT" color="#E9A23B" />},
+            {word: 'LAP', frac: 0, node: <HfPhoto src="explainer/hana-femme/lap.jpg" tag="3. LAP, TANGGAL!" color="#2E9E5B" />},
+          ]}
+        />
+      );
+    case 'hf-ouch2':
+      return (
+        <SeqScene
+          ctx={ctx}
+          items={[
+            {frac: 0, node: <HfPhoto src="explainer/hana-femme/luka.jpg" tag="TERLUKA!" />},
+            {word: 'KULIT', frac: 0, node: <Jiggly><ShaverOuch size={720} /></Jiggly>},
+          ]}
+        />
+      );
     case 'hf-cactus':
       return <Jiggly><div style={{filter: SHADOW}}><KaktusPair size={720} /></div></Jiggly>;
     case 'hf-surface':

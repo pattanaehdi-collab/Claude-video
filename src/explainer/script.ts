@@ -6,8 +6,10 @@ import type {ExplainerConfig} from './types';
  * creator's video, so it was rewritten); owner added the slang lines and line 10.
  * STYLE 1: voice Sifupat with emotion tags, single take at 1.3x ("Hana Femme" spoken "Hana Fem");
  * male presenter. Intimate areas drawn only as symbols (curry puff, original grumpy chick, eggs).
- * No product footage yet: drawn tube as a placeholder.
+ * Owner's product footage (produk.mp4) in the product scenes; photoreal Higgsfield images for symptoms and how-to.
  */
+const PRODUK = 'explainer/hana-femme/produk.mp4';
+
 export const EXPLAINER: ExplainerConfig = {
   brand: '@sifupat',
   disclaimer: '*Individual results may vary',
@@ -21,13 +23,22 @@ export const EXPLAINER: ExplainerConfig = {
 
   scenes: [
     {
-      text: 'BARU TIGA HARI|CUKUR KARIPAP|DAN ANGRY BIRD|DAH RASA|MACAM KAKTUS?',
-      colors: {KARIPAP: 'orange', ANGRY: 'purple', BIRD: 'purple', KAKTUS: 'green'},
+      text: 'BARU TIGA HARI|CUKUR KARIPAP',
+      colors: {KARIPAP: 'orange'},
+      marker: ['KARIPAP'],
+      visual: {type: 'illustration', name: 'hf-karipap'},
+      visualScale: 1.25,
+      glow: 'orange',
+      sfx: 'whoosh',
+    },
+    {
+      text: 'DAN ANGRY BIRD|DAH RASA|MACAM KAKTUS?',
+      colors: {ANGRY: 'purple', BIRD: 'purple', KAKTUS: 'green'},
       marker: ['KAKTUS?'],
-      visual: {type: 'illustration', name: 'hf-cactus'},
+      visual: {type: 'illustration', name: 'hf-bird'},
       visualScale: 1.25,
       glow: 'green',
-      sfx: 'whoosh',
+      sfx: 'boing',
     },
     {
       text: 'SHAVER MEMANG|POTONG BULU|KAT PERMUKAAN JE|SEBAB TU DIA|CEPAT TIMBUL BALIK',
@@ -41,7 +52,7 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'DAHLAH KENA|ULANG CUKUR|KULIT PULA|JADI PEDIH|MERAH DAN|LAMA-LAMA|NAMPAK GELAP',
       colors: {PEDIH: 'red', MERAH: 'red', GELAP: 'purple'},
       marker: ['GELAP'],
-      visual: {type: 'illustration', name: 'hf-irritate'},
+      visual: {type: 'illustration', name: 'hf-symptom'},
       visualScale: 1.25,
       glow: 'red',
       sfx: 'click',
@@ -50,7 +61,7 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'CARA SENANG|KRIM BUANG BULU|HANA FEMME',
       colors: {HANA: 'pink', FEMME: 'pink'},
       marker: ['HANA', 'FEMME'],
-      visual: {type: 'illustration', name: 'hf-tube'},
+      visual: {type: 'clip', src: PRODUK, startFrom: 0.5, fullscreen: true},
       visualScale: 1.25,
       glow: 'pink',
       sfx: 'ding',
@@ -59,7 +70,7 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'SAPU RASA SEJUK|TUNGGU LIMA MINIT|LEPAS TU LAP JE|BULU TANGGAL|SEKALI LALU',
       colors: {SEJUK: 'blue', LIMA: 'orange', MINIT: 'orange', TANGGAL: 'green'},
       marker: ['LIMA', 'MINIT'],
-      visual: {type: 'illustration', name: 'hf-steps'},
+      visual: {type: 'illustration', name: 'hf-howto'},
       visualScale: 1.25,
       glow: 'pink',
       sfx: 'pop',
@@ -92,7 +103,7 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'KALAU GUNA SHAVER|NI SILAP HARIBULAN|BOLEH TERLUKA|KULIT TELUR|PUN TERKEPIT|SAKIT WEY',
       colors: {TERLUKA: 'red', TERKEPIT: 'red', SAKIT: 'red'},
       marker: ['SAKIT'],
-      visual: {type: 'illustration', name: 'hf-ouch'},
+      visual: {type: 'illustration', name: 'hf-ouch2'},
       visualScale: 1.25,
       glow: 'red',
       sfx: 'boing',
@@ -101,7 +112,7 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'SATU BOTOL BAWAH|DUA PULUH|BAIK BELI TIGA|LAGI BERBALOI',
       colors: {DUA: 'green', PULUH: 'green', TIGA: 'orange', BERBALOI: 'green'},
       marker: ['TIGA'],
-      visual: {type: 'illustration', name: 'hf-price'},
+      visual: {type: 'clip', src: PRODUK, startFrom: 2.5, fullscreen: true},
       visualScale: 1.25,
       glow: 'yellow',
       sfx: 'ding',
@@ -119,7 +130,7 @@ export const EXPLAINER: ExplainerConfig = {
       text: 'BEG KUNING ADA|KAT BAWAH TEKAN|SEBELUM HABIS STOK!',
       colors: {KUNING: 'yellow', HABIS: 'red'},
       marker: ['BEG', 'KUNING'],
-      visual: {type: 'illustration', name: 'hf-cta'},
+      visual: {type: 'clip', src: PRODUK, startFrom: 4.0, fullscreen: true},
       visualScale: 1.25,
       label: 'BEG KUNING KAT BAWAH 👇',
       glow: 'yellow',
